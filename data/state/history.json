@@ -1,71 +1,262 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-10T13:57:54.301Z",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-10T14:09:29.591Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.097,
-          "band": "slight"
+          "jsd": 0.121,
+          "band": "clear"
         },
         "BR": {
-          "jsd": 0.081,
+          "jsd": 0.071,
           "band": "slight"
         },
         "CA": {
-          "jsd": 0.074,
+          "jsd": 0.108,
           "band": "slight"
         },
         "MX": {
-          "jsd": 0.078,
+          "jsd": 0.09,
           "band": "slight"
         },
         "GB": {
-          "jsd": 0.157,
+          "jsd": 0.167,
           "band": "clear"
         },
         "DE": {
-          "jsd": 0.089,
+          "jsd": 0.1,
           "band": "slight"
         },
         "FR": {
-          "jsd": 0.051,
+          "jsd": 0.053,
           "band": "slight"
         },
         "IT": {
-          "jsd": 0.095,
+          "jsd": 0.102,
           "band": "slight"
         },
         "ES": {
-          "jsd": 0.095,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.093,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.072,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.068,
-          "band": "slight"
-        },
-        "ID": {
           "jsd": 0.088,
           "band": "slight"
         },
+        "JP": {
+          "jsd": 0.107,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.071,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.058,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.068,
+          "band": "slight"
+        },
         "AU": {
-          "jsd": 0.103,
+          "jsd": 0.098,
           "band": "slight"
         },
         "ZA": {
-          "jsd": 0.086,
+          "jsd": 0.074,
           "band": "slight"
         }
-      }
+      },
+      "events": [
+        {
+          "id": "evt_0ea3112bb1",
+          "titles": [
+            "Putin boasts about Russia's position in Ukraine ",
+            "Putin boasts of nuclear might and Ukraine advanc",
+            "Vladimir Putin vows to expand Crimea corridor an"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "IT",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_0340c161eb",
+          "titles": [
+            "Netanyahu on the brink with Israeli parliament s",
+            "Netanyahu on the brink with Israeli parliament s",
+            "Israel's parliament to vote on new government as"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "ID",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_dcdc7ec977",
+          "titles": [
+            "Canada-U.S. trade deal unlikely until early 2027",
+            "Lower gasoline prices likely provided some relie",
+            "Canada unveils new foreign policy to cut US reli"
+          ],
+          "countries": [
+            "CA",
+            "KR",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_08582a429a",
+          "titles": [
+            "Rubio says Zelenskyy ‘ungrateful’ to Trump, offe",
+            "トランプ政権はウクライナの勝利「望んでいない」とゼレンスキー氏、ルビオ国務長官「恩知らず」",
+            "Marco Rubio calls Volodymyr Zelenskyy ‘ungratefu"
+          ],
+          "countries": [
+            "GB",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_e94216d4f1",
+          "titles": [
+            "Next year seen as Earth's hottest yet, UK weathe",
+            "2027 already predicted to be world's hottest on "
+          ],
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_ed47bcf399",
+          "titles": [
+            "\"Es 1933 de nuevo\": comunidad judía alerta sobre",
+            "\"Es 1933 de nuevo\": comunidad judía alerta sobre"
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_4592669ca5",
+          "titles": [
+            "One year on, has Australia’s social media ban fo",
+            "Ofcom not 'shying away from fight' with tech fir"
+          ],
+          "countries": [
+            "AU",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_5f22dbeaf9",
+          "titles": [
+            "En Israël, le gouvernement Eisenkot promet une r",
+            "Regierungsbildung in Israel: Eisenkot schließt K"
+          ],
+          "countries": [
+            "DE",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_1355711862",
+          "titles": [
+            "Tiger’s zoo escape in India prompts search using",
+            "Fuga de tigre na Índia: buscas são feitas com el"
+          ],
+          "countries": [
+            "BR",
+            "CA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_da78f5adf0",
+          "titles": [
+            "L'administration Trump reconnaît que le directeu",
+            "\"Contrairement à lui, je n'ai pas demandé ce pri",
+            "Modi heads to Europe, Canada for mega trade deal"
+          ],
+          "countries": [
+            "FR",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_a202d2d003",
+          "titles": [
+            "Navi Pillay, convencida de que israelíes Netanya",
+            "Navi Pillay denuncia el \"desprecio\" a la Justici",
+            "Gadi Eisenkot, el general con fama de íntegro a "
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_3aeb52c747",
+          "titles": [
+            "China flexes military muscle at Zhuhai air show ",
+            "US backs $700 million refinery in African nation"
+          ],
+          "countries": [
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        },
+        {
+          "id": "evt_9096c54aab",
+          "titles": [
+            "Sube Fed tasa de interés; prevé dos alzas más en",
+            "🦅 The Fed Naikkan Suku Bunga 25 Bps, Proyeksika"
+          ],
+          "countries": [
+            "ID",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-10"
+        }
+      ]
     }
   ]
 }
