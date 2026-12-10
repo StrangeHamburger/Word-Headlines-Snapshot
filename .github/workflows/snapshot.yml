@@ -49,6 +49,26 @@ jobs:
       - name: 安装依赖
         run: npm ci
 
+      # 依赖在 optionalDependencies 里时，npm 拉不到会静默跳过并返回 0，
+      # 于是四分钟后跑到向量化才炸（2026-11-24 ~ 12-06 连续两周如此）。
+      # 改成必需依赖后理论上不会发生，但这道检查留着：二十秒内说清楚原因，
+      # 比四分钟后的堆栈好排查。
+      - name: 验证模型依赖可加载
+        run: |
+          node --input-type=module -e "
+            try {
+              const mod = await import('@huggingface/transformers');
+              if (!mod.env || !mod.pipeline) throw new Error('导出的接口不符合预期');
+              // onnxruntime 的原生绑定单独验：包在、二进制不在时，import 这一步才暴露问题
+              await import('onnxruntime-node');
+              console.log('transformers.js 与 onnxruntime 原生绑定均可用');
+            } catch (error) {
+              console.error('模型依赖不可用：' + error.message);
+              console.error('多半是 npm 拉取原生包失败，重跑一次通常即可。');
+              process.exit(1);
+            }
+          "
+
       - name: 单元测试
         run: npm test
 

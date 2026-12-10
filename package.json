@@ -19,7 +19,7 @@
     "diag": "node src/scripts/diag-sim.mjs",
     "links": "node src/scripts/check-links.mjs"
   },
-  "optionalDependencies": {
+  "dependencies": {
     "@huggingface/transformers": "^3.8.1"
   }
 }
