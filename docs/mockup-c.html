@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界头条切片 · C 稿</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{
+    --bg:#0A0B0D; --ink:#EDEAE4; --muted:#7C838C; --line:#23262B;
+    --accent:#E2603F; --accent-soft:rgba(226,96,63,.14);
+    --card:#101216;
+  }
+  html[data-theme="light"]{
+    --bg:#FBFAF7; --ink:#17181A; --muted:#6B6F76; --line:#E6E3DC;
+    --accent:#C2410C; --accent-soft:rgba(194,65,12,.10);
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.6;
+    background-image:radial-gradient(circle at 50% -10%, var(--accent-soft), transparent 55%);
+    background-repeat:no-repeat}
+
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:50;
+    transition:width .1s linear}
+
+  .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;
+    padding:14px 26px;background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .brand{font-size:12px;letter-spacing:.18em;color:var(--muted)}
+  .live{margin-left:auto;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;
+    font-variant-numeric:tabular-nums}
+  .dot{width:6px;height:6px;border-radius:50%;background:#3FA06A;box-shadow:0 0 0 0 rgba(63,160,106,.5);
+    animation:beat 2.4s ease-out infinite}
+  @keyframes beat{0%{box-shadow:0 0 0 0 rgba(63,160,106,.45)}70%{box-shadow:0 0 0 7px rgba(63,160,106,0)}100%{box-shadow:0 0 0 0 rgba(63,160,106,0)}}
+  .theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;
+    width:28px;height:24px;cursor:pointer;font-size:12px;line-height:1}
+  .theme:hover{color:var(--ink);border-color:var(--muted)}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+  .hero{max-width:1180px;margin:0 auto;padding:52px 26px 0}
+  .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--muted);margin:0 0 16px}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:600}
+  .lede{margin:18px 0 0;color:var(--muted);font-size:15px;max-width:34em}
+  .lede b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+
+  /* ---- 世界时间轴 ---- */
+  .world{position:relative;height:220px;margin:38px 0 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .axis{position:absolute;left:0;right:0;top:130px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--line) 8%,var(--line) 92%,transparent)}
+  .arcs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .arcs path{fill:none;stroke:var(--accent);stroke-width:1.1;opacity:.55;
+    stroke-dasharray:600;stroke-dashoffset:600;
+    animation:draw 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--i)*.07s)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* 节点做成零尺寸锚点，pin 与标签各自绝对定位：
+     否则 translate(-50%) 会按"标签宽度"去居中，位置会随文字长短漂移。 */
+  .node{position:absolute;top:130px;width:0;height:0}
+  .pin{position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;
+    background:var(--muted);
+    transition:background .18s ease, box-shadow .18s ease, transform .18s ease}
+  .node.is-night .pin{background:color-mix(in srgb, var(--muted) 55%, transparent)}
+  .label{position:absolute;left:0;transform:translateX(-50%);text-align:center;
+    white-space:nowrap;transition:opacity .2s ease}
+  .node[data-side="up"] .label{bottom:12px}
+  .node[data-side="down"] .label{top:12px}
+  .label b{display:block;font-size:11px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+  .label em{display:block;font-size:10px;font-style:normal;color:var(--muted);
+    font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+  body.has-focus .node:not(.is-lit) .label,
+  body.has-focus .node:not(.is-lit) .pin{opacity:.22}
+  .node.is-lit .pin{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft);transform:scale(1.5)}
+  .node.is-lit .label b{color:var(--accent)}
+
+  .world-note{font-size:10.5px;color:var(--muted);margin:8px 0 0;letter-spacing:.02em}
+
+  .consensus{max-width:1180px;margin:0 auto;padding:26px 26px 0}
+  .c-k{font-size:10px;letter-spacing:.2em;color:var(--accent)}
+  .c-t{font-size:clamp(20px,2.6vw,30px);line-height:1.3;letter-spacing:-.02em;margin:8px 0 0;font-weight:600;max-width:24em}
+  .c-m{margin:10px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .chips{max-width:1180px;margin:34px auto 0;padding:0 26px;display:flex;gap:8px;flex-wrap:wrap}
+  .chip{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+    padding:5px 14px;font-size:12px;cursor:pointer;transition:color .16s,border-color .16s,background .16s}
+  .chip:hover{color:var(--ink)}
+  .chip.is-on{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+
+  .grid{max-width:1180px;margin:22px auto 0;padding:0 26px 40px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}}
+
+  /* 默认可见：入场动效只在 JS 可用时接管（html.js）。
+     否则脚本被拦或观察器没触发，整页会是空白——这是最不能接受的降级。 */
+  .card{padding:22px 0;border-bottom:1px solid var(--line);
+    transition:opacity .32s ease,transform .32s ease}
+  html.js .card{opacity:0;transform:translateY(6px)}
+  html.js .card.is-in{opacity:1;transform:none}
+  .card.is-hidden{display:none}
+  .card.is-dim{opacity:.28 !important}
+  .card.is-hot{transform:translateY(-2px)}
+  .card.is-hot .card-head h2{color:var(--accent)}
+
+  .card-head{display:flex;align-items:baseline;gap:7px;margin-bottom:6px}
+  .card-head h2{font-size:14px;font-weight:600;margin:0;transition:color .18s ease}
+  .code{font-size:10px;color:var(--muted);letter-spacing:.08em}
+  .flag{font-size:12px}
+  .shift{margin-left:auto;font-size:10px;color:var(--accent);letter-spacing:.04em}
+
+  .rows{list-style:none;margin:0;padding:0}
+  .row{padding:9px 0;border-top:1px solid color-mix(in srgb, var(--line) 55%, transparent)}
+  .row:first-child{border-top:none}
+  .hit{display:block;text-decoration:none;color:inherit}
+  .hit.is-static{cursor:default}
+  .title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:13.5px;line-height:1.5}
+  .hit:hover .title{color:var(--accent)}
+  .orig{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:10.5px;color:var(--muted);margin-top:2px}
+  .rowfoot{display:flex;align-items:baseline;gap:8px;margin-top:5px}
+  .src{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .marks{margin-left:auto;display:flex;gap:8px;white-space:nowrap}
+  .count{font-size:10px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .count b{font-weight:600}
+  .days{font-size:10px;color:var(--muted)}
+
+  .silent{font-size:10.5px;color:var(--muted);margin:10px 0 0;padding-left:9px;
+    border-left:1px solid var(--line);line-height:1.5}
+  .silent-k{color:var(--accent);margin-right:6px}
+  .silent-n{margin-left:6px;opacity:.7}
+
+  .meter{display:flex;align-items:center;gap:8px;margin:10px 0 0}
+  .bar{flex:0 0 42px;height:2px;background:color-mix(in srgb, var(--line) 70%, transparent);position:relative}
+  .bar i{position:absolute;inset:0;width:calc(var(--v)*100%);background:var(--accent);opacity:.85;
+    transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1) .15s}
+  html.js .bar i{transform:scaleX(0)}
+  html.js .card.is-in .bar i{transform:scaleX(1)}
+  .meter-t{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  footer{max-width:1180px;margin:0 auto;padding:26px 26px 60px;border-top:1px solid var(--line);
+    font-size:11px;color:var(--muted)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--muted)}
+
+  @media (max-width:700px){
+    .world{height:190px}
+    .label b{font-size:10px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .card{opacity:1;transform:none}
+    .arcs path{stroke-dashoffset:0}
+    .card .bar i{transform:scaleX(1)}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <span class="brand">世界头条切片</span>
+  <span class="live"><i class="dot"></i>15/15 国有效</span>
+  <button class="theme" id="theme" aria-label="切换深浅色">◐</button>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">同一时刻 · 15 个国家 · 各自的前三条</p>
+  <h1>此刻，<br>世界在报什么</h1>
+  <p class="lede">有 <b>10</b> 个国家同时把同一件事放在最前面。</p>
+
+  <div class="world" id="world">
+    <svg class="arcs" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M 205.6 130 Q 247.6 43.8 289.6 130"
+        style="--i:0" /><path d="M 289.6 130 Q 389.2 30.0 488.9 130"
+        style="--i:1" /><path d="M 488.9 130 Q 509.9 66.9 530.9 130"
+        style="--i:2" /><path d="M 530.9 130 Q 551.9 66.9 572.9 130"
+        style="--i:3" /><path d="M 572.9 130 Q 593.9 66.9 614.9 130"
+        style="--i:4" /><path d="M 614.9 130 Q 635.9 66.9 656.9 130"
+        style="--i:5" /><path d="M 656.9 130 Q 698.9 43.8 740.9 130"
+        style="--i:6" /><path d="M 740.9 130 Q 819.4 30.0 897.9 130"
+        style="--i:7" /><path d="M 897.9 130 Q 918.9 66.9 939.9 130"
+        style="--i:8" /></svg>
+    <div class="axis" aria-hidden="true"></div>
+    <div class="nodes"><div class="node " data-code="CA" data-side="up"
+          style="left:20.56%">
+        <span class="pin"></span>
+        <span class="label"><b>加拿大</b><em>09:09</em></span>
+      </div><div class="node " data-code="MX" data-side="down"
+          style="left:24.76%">
+        <span class="pin"></span>
+        <span class="label"><b>墨西哥</b><em>08:09</em></span>
+      </div><div class="node " data-code="US" data-side="up"
+          style="left:28.96%">
+        <span class="pin"></span>
+        <span class="label"><b>美国</b><em>09:09</em></span>
+      </div><div class="node " data-code="BR" data-side="down"
+          style="left:35.83%">
+        <span class="pin"></span>
+        <span class="label"><b>巴西</b><em>11:09</em></span>
+      </div><div class="node " data-code="ES" data-side="up"
+          style="left:48.89%">
+        <span class="pin"></span>
+        <span class="label"><b>西班牙</b><em>15:09</em></span>
+      </div><div class="node " data-code="GB" data-side="down"
+          style="left:53.09%">
+        <span class="pin"></span>
+        <span class="label"><b>英国</b><em>14:09</em></span>
+      </div><div class="node " data-code="FR" data-side="up"
+          style="left:57.29%">
+        <span class="pin"></span>
+        <span class="label"><b>法国</b><em>15:09</em></span>
+      </div><div class="node " data-code="DE" data-side="down"
+          style="left:61.49%">
+        <span class="pin"></span>
+        <span class="label"><b>德国</b><em>15:09</em></span>
+      </div><div class="node " data-code="IT" data-side="up"
+          style="left:65.69%">
+        <span class="pin"></span>
+        <span class="label"><b>意大利</b><em>15:09</em></span>
+      </div><div class="node " data-code="ZA" data-side="down"
+          style="left:69.89%">
+        <span class="pin"></span>
+        <span class="label"><b>南非</b><em>16:09</em></span>
+      </div><div class="node is-night" data-code="IN" data-side="up"
+          style="left:74.09%">
+        <span class="pin"></span>
+        <span class="label"><b>印度</b><em>19:39</em></span>
+      </div><div class="node is-night" data-code="ID" data-side="down"
+          style="left:81.39%">
+        <span class="pin"></span>
+        <span class="label"><b>印尼</b><em>21:09</em></span>
+      </div><div class="node is-night" data-code="KR" data-side="up"
+          style="left:85.59%">
+        <span class="pin"></span>
+        <span class="label"><b>韩国</b><em>23:09</em></span>
+      </div><div class="node is-night" data-code="AU" data-side="down"
+          style="left:89.79%">
+        <span class="pin"></span>
+        <span class="label"><b>澳大利亚</b><em>01:09</em></span>
+      </div><div class="node is-night" data-code="JP" data-side="up"
+          style="left:93.99%">
+        <span class="pin"></span>
+        <span class="label"><b>日本</b><em>23:09</em></span>
+      </div></div>
+  </div>
+  <p class="world-note">按经度排列，欧洲密集处已做避让 · 时间为当地时间 · 弧线连起在报同一件事的国家</p>
+
+  <div class="consensus">
+    <span class="c-k">本期共识</span>
+    <p class="c-t">Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference</p>
+    <p class="c-m">10/15 国在报 · 🇺🇸 🇨🇦 🇬🇧 🇩🇪 🇫🇷 🇮🇹 🇪🇸 🇯🇵 🇮🇳 🇦🇺</p>
+  </div>
+</section>
+
+<nav class="chips" aria-label="按地区筛选"><button class="chip is-on" data-filter="all" aria-pressed="true">
+          全部
+        </button><button class="chip" data-filter="americas" aria-pressed="false">
+          美洲
+        </button><button class="chip" data-filter="europe" aria-pressed="false">
+          欧洲
+        </button><button class="chip" data-filter="asia" aria-pressed="false">
+          亚洲
+        </button><button class="chip" data-filter="oceania" aria-pressed="false">
+          大洋洲
+        </button><button class="chip" data-filter="africa" aria-pressed="false">
+          非洲
+        </button></nav>
+
+<main class="grid"><article class="card" data-country="US" data-region="americas">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇺🇸</span>
+      <h2>美国</h2>
+      <span class="code">US</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="US,CA,GB,IN,ID"><a class="hit" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
+        
+        <span class="rowfoot"><span class="src">Reuters · reuters.com</span><span class="marks"><span class="count"><b>5</b> 国</span></span></span></a></li><li class="row" data-countries="US"><a class="hit" href="https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">House passes bill that would ban lawmakers from buying stocks</span>
+        
+        <span class="rowfoot"><span class="src">NPR · npr.org</span><span class="marks"></span></span></a></li><li class="row" data-countries="US,CA,GB,DE,FR,IT,ES,JP,IN,AU"><a class="hit" href="https://www.nbcnews.com/world/russia/russia-putin-direct-line-press-conference-ukraine-war-kremlin-rcna613650" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Putin boasts of nuclear might and Ukraine advances at annual news conference</span>
+        
+        <span class="rowfoot"><span class="src">NBC News · nbcnews.com</span><span class="marks"><span class="count"><b>10</b> 国</span></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.48"></i></span>
+      <span class="meter-t">明显不同，更关注司法与犯罪</span>
+    </div>
+  </article><article class="card" data-country="BR" data-region="americas">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇧🇷</span>
+      <h2>巴西</h2>
+      <span class="code">BR</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="BR"><a class="hit" href="https://g1.globo.com/politica/noticia/2026/12/09/ajuste-fiscal-camara-projeto-que-taxa-big-techs-aumenta-imposto-sobre-bancos-e-legaliza-vapes-veja-pontos.ghtml" target="_blank" rel="noopener noreferrer"><span class="title" lang="pt">Ajuste fiscal: Câmara aprova projeto que taxa big techs e aumenta imposto sobre bancos; veja pontos</span>
+        
+        <span class="rowfoot"><span class="src">G1 · g1.globo.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="BR"><a class="hit" href="https://www.poder360.com.br/poder-justica/pf-nega-haver-indicios-contra-mendonca-no-celular-de-vorcaro/" target="_blank" rel="noopener noreferrer"><span class="title" lang="pt">PF nega haver indícios contra Mendonça no celular de Vorcaro</span>
+        
+        <span class="rowfoot"><span class="src">Poder360 · poder360.com.br</span><span class="marks"></span></span></a></li><li class="row" data-countries="BR"><a class="hit" href="https://oglobo.globo.com/rio/noticia/2026/12/09/prefeito-assassinado-em-rio-bonito-foi-acusado-de-mandar-matar-deputado-para-assumir-vaga-na-alerj-mas-acabou-absolvido.ghtml" target="_blank" rel="noopener noreferrer"><span class="title" lang="pt">Prefeito assassinado em Rio Bonito foi acusado de mandar matar deputado para assumir vaga na Alerj, mas acabou absolvido</span>
+        
+        <span class="rowfoot"><span class="src">O GLOBO · oglobo.globo.com</span><span class="marks"></span></span></a></li></ol>
+
+    <p class="silent"><span class="silent-k">本期未包含</span>Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">10 国在报</span></p>
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.28"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="CA" data-region="americas">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇨🇦</span>
+      <h2>加拿大</h2>
+      <span class="code">CA</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="CA"><a class="hit" href="https://www.cbc.ca/news/canada/british-columbia/which-firearms-were-used-by-tumbler-ridge-shooter-9.7455087" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Firearms used in Tumbler Ridge mass shooting were legally purchased, RCMP say</span>
+        
+        <span class="rowfoot"><span class="src">CBC · cbc.ca</span><span class="marks"></span></span></a></li><li class="row" data-countries="US,CA,KR,ZA"><a class="hit" href="https://globalnews.ca/news/12186237/canada-us-trade-deal-not-yet-marco-rubio/" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Canada-U.S. trade deal unlikely until early 2027, Rubio suggests</span>
+        
+        <span class="rowfoot"><span class="src">Global News · globalnews.ca</span><span class="marks"><span class="count"><b>4</b> 国</span></span></span></a></li><li class="row" data-countries="CA"><a class="hit" href="https://www.cbc.ca/news/politics/poilievre-conservative-leadership-9.7454409" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">If Conservative caucus ousts Poilievre, he&#39;d run again for leadership: source</span>
+        
+        <span class="rowfoot"><span class="src">CBC · cbc.ca</span><span class="marks"></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.43"></i></span>
+      <span class="meter-t">略有差异，更关注政治与治理</span>
+    </div>
+  </article><article class="card" data-country="MX" data-region="americas">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇲🇽</span>
+      <h2>墨西哥</h2>
+      <span class="code">MX</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="MX"><a class="hit" href="https://www.jornada.com.mx/noticia/2026/12/09/politica/senado-cambia-ley-de-seguros-de-gastos-mayores-fija-tope-de-70-y-80-anos-y-la-devuelve-a-diputados" target="_blank" rel="noopener noreferrer"><span class="title" lang="es">Senado ajusta ley de seguros de gastos mayores; fija tope de 70 y 80 años y la devuelve a Diputados</span>
+        
+        <span class="rowfoot"><span class="src">La Jornada · jornada.com.mx</span><span class="marks"></span></span></a></li><li class="row" data-countries="MX"><a class="hit" href="https://www.jornada.com.mx/noticia/2026/12/09/capital/suspenden-fase-1-de-contingencia-ambiental-en-el-valle-de-mexico" target="_blank" rel="noopener noreferrer"><span class="title" lang="es">Suspenden contingencia ambiental en el Valle de México; Hoy no circula se normaliza</span>
+        
+        <span class="rowfoot"><span class="src">La Jornada · jornada.com.mx</span><span class="marks"></span></span></a></li><li class="row" data-countries="MX"><a class="hit" href="https://www.elfinanciero.com.mx/economia/2026/12/09/ratifica-sp-calificaciones-crediticias-de-mexico-con-perspectiva-negativa/" target="_blank" rel="noopener noreferrer"><span class="title" lang="es">Ratifica S&amp;P calificaciones crediticias de México con perspectiva negativa</span>
+        
+        <span class="rowfoot"><span class="src">El Financiero · elfinanciero.com.mx</span><span class="marks"></span></span></a></li></ol>
+
+    <p class="silent"><span class="silent-k">本期未包含</span>Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">10 国在报</span></p>
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.36"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="GB" data-region="europe">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇬🇧</span>
+      <h2>英国</h2>
+      <span class="code">GB</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="GB"><div class="hit is-static"><span class="title" lang="en">Home Office bans all Eritreans from visiting UK in unprecedented move</span>
+        
+        <span class="rowfoot"><span class="src">The Guardian · news.google.com</span><span class="marks"></span></span></div></li><li class="row" data-countries="US,CA,GB,IN,ID"><a class="hit" href="https://www.bbc.com/news/articles/ck868dxzxpgyo" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Israel&#39;s parliament to vote on new government as Eisenkot hopes to replace Netanyahu</span>
+        
+        <span class="rowfoot"><span class="src">BBC · bbc.com</span><span class="marks"><span class="count"><b>5</b> 国</span></span></span></a></li><li class="row" data-countries="GB,IN"><a class="hit" href="https://www.bbc.com/news/articles/cmp3v6yr055no" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">2027 already predicted to be world&#39;s hottest on record, Met Office warns</span>
+        
+        <span class="rowfoot"><span class="src">BBC · bbc.com</span><span class="marks"><span class="count"><b>2</b> 国</span></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.67"></i></span>
+      <span class="meter-t">明显不同，更关注科技与 AI</span>
+    </div>
+  </article><article class="card" data-country="DE" data-region="europe">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇩🇪</span>
+      <h2>德国</h2>
+      <span class="code">DE</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="DE"><a class="hit" href="https://www.tagesspiegel.de/politik/bis-auf-rechtlich-zwingende-ausgaben-sachsen-anhalts-neuer-finanzminister-kurth-kundigt-haushaltssperre-an-16392276.html" target="_blank" rel="noopener noreferrer"><span class="title" lang="de">„Die Lage ist ernst“: Sachsen-Anhalts neuer Finanzminister Kurth erlässt Haushaltssperre</span>
+        
+        <span class="rowfoot"><span class="src">Tagesspiegel · tagesspiegel.de</span><span class="marks"></span></span></a></li><li class="row" data-countries="DE"><a class="hit" href="https://www.welt.de/politik/deutschland/article6b164a5633e2a8e9010e02d4/afd-in-sachsen-anhalt-laenderchefs-beraten-zuerst-ohne-siegmund-gemeinsames-mittagessen-gestrichen-liveticker.html" target="_blank" rel="noopener noreferrer"><span class="title" lang="de">Länderchefs beraten zuerst ohne Siegmund – gemeinsames Mittagessen gestrichen</span>
+        
+        <span class="rowfoot"><span class="src">WELT · welt.de</span><span class="marks"></span></span></a></li><li class="row" data-countries="DE"><a class="hit" href="https://www.spiegel.de/politik/deutschland/cdu-und-spd-gitta-connemann-fordert-kurswechsel-von-manuela-schwesig-a-cfd4d029-c4bf-457e-a5ef-3155fa4ec719" target="_blank" rel="noopener noreferrer"><span class="title" lang="de">Vorsitzende der Wirtschaftsunion fordert Kurswechsel von Schwesig</span>
+        
+        <span class="rowfoot"><span class="src">Spiegel · spiegel.de</span><span class="marks"></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.40"></i></span>
+      <span class="meter-t">略有差异，更关注政治与治理</span>
+    </div>
+  </article><article class="card" data-country="FR" data-region="europe">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇫🇷</span>
+      <h2>法国</h2>
+      <span class="code">FR</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="FR"><a class="hit" href="https://www.leparisien.fr/economie/retraites/revalorisation-des-pensions-abattement-de-10-sur-les-retraites-les-gagnants-et-les-perdants-du-projet-gouvernemental-10-12-2026-7C2LIAEYSZBMLPD26HI6HPNUCI.php" target="_blank" rel="noopener noreferrer"><span class="title" lang="fr">Revalorisation des pensions, abattement de 10 % sur les retraites : les gagnants et les perdants du projet gouvernemental</span>
+        
+        <span class="rowfoot"><span class="src">Le Parisien · leparisien.fr</span><span class="marks"></span></span></a></li><li class="row" data-countries="FR"><a class="hit" href="https://www.publicsenat.fr/actualites/politique/posts-antisemites-relayes-par-le-compte-facebook-de-jean-luc-melenchon-eric-coquerel-affirme-quil-sagit-derreurs" target="_blank" rel="noopener noreferrer"><span class="title" lang="fr">Posts antisémites relayés par le compte Facebook de Jean-Luc Mélenchon : Eric Coquerel affirme qu’il s’agit « d’erreurs »</span>
+        
+        <span class="rowfoot"><span class="src">Public Sénat · publicsenat.fr</span><span class="marks"></span></span></a></li><li class="row" data-countries="FR"><div class="hit is-static"><span class="title" lang="fr">EN DIRECT, présidentielle 2027 : après le discours d’Emmanuel Macron sur la défense, retrouvez les dernières informations politiques</span>
+        
+        <span class="rowfoot"><span class="src">Le Monde.fr · news.google.com</span><span class="marks"></span></span></div></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.21"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="IT" data-region="europe">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇮🇹</span>
+      <h2>意大利</h2>
+      <span class="code">IT</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="IT"><a class="hit" href="https://tg24.sky.it/politica/2026/12/10/meloni-camera-oggi-diretta" target="_blank" rel="noopener noreferrer"><span class="title" lang="it">Meloni alla Camera: &quot;La proposta di bilancio Ue è irricevibile, accordo lontano&quot;. LIVE</span>
+        
+        <span class="rowfoot"><span class="src">Sky TG24 · tg24.sky.it</span><span class="marks"></span></span></a></li><li class="row" data-countries="IT"><a class="hit" href="https://milano.corriere.it/notizie/cronaca/26_dicembre_09/riccardo-ti-rubava-l-anima-con-il-suo-sorriso-il-ricordo-di-andrea-biffi-che-lo-scelse-per-il-milan-a-sette-anni-67da3d78-d1a2-4d4d-b925-702624378xlk.shtml" target="_blank" rel="noopener noreferrer"><span class="title" lang="it">«Riccardo ti rubava l&#39;anima con il suo sorriso»: il ricordo di Andrea Biffi, che lo scelse per il Milan a sette anni</span>
+        
+        <span class="rowfoot"><span class="src">Corriere Milano · milano.corriere.it</span><span class="marks"></span></span></a></li><li class="row" data-countries="US,CA,GB,DE,FR,IT,ES,JP,IN,AU"><a class="hit" href="https://www.lastampa.it/esteri/2026/12/10/diretta/putin_conferenza_annuale_2026_news_oggi-15823486/" target="_blank" rel="noopener noreferrer"><span class="title" lang="it">Putin: “L’obiettivo è conquistare il Donetsk. Abbiamo atomiche 40 volte più potenti di Hiroshima”</span>
+        
+        <span class="rowfoot"><span class="src">La Stampa · lastampa.it</span><span class="marks"><span class="count"><b>10</b> 国</span></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.41"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="ES" data-region="europe">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇪🇸</span>
+      <h2>西班牙</h2>
+      <span class="code">ES</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="ES"><a class="hit" href="https://as.com/actualidad/politica/las-dos-leyes-que-derogara-feijoo-cuando-llegue-a-la-presidencia-f202612-n/" target="_blank" rel="noopener noreferrer"><span class="title" lang="es">Las dos leyes que derogará Feijóo cuando llegue a la presidencia</span>
+        
+        <span class="rowfoot"><span class="src">Diario AS · as.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="ES"><a class="hit" href="https://cadenaser.com/nacional/2026/12/10/sanchez-pide-por-carta-a-antonio-costa-que-se-retrase-el-consejo-europeo-al-mes-de-enero-cadena-ser/" target="_blank" rel="noopener noreferrer"><span class="title" lang="es">Sánchez pide por carta a António Costa que se retrase el Consejo Europeo al mes de enero</span>
+        
+        <span class="rowfoot"><span class="src">Cadena SER · cadenaser.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="ES"><a class="hit" href="https://www.elespanol.com/espana/politica/20261210/primera-colision-vox-pp-plena-negociacion-gobierno-pacto-populares-socialistas-ue/1003744489372_0.html" target="_blank" rel="noopener noreferrer"><span class="title" lang="es">Primera colisión de Vox con el PP en plena negociación del Gobierno por el pacto entre populares y socialistas en la UE</span>
+        
+        <span class="rowfoot"><span class="src">El Español · elespanol.com</span><span class="marks"></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.35"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="JP" data-region="asia">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇯🇵</span>
+      <h2>日本</h2>
+      <span class="code">JP</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="JP"><a class="hit" href="https://www.yomiuri.co.jp/science/20261210-GYT1T00324/" target="_blank" rel="noopener noreferrer"><span class="title" lang="ja">「エルニーニョ現象」3か月連続で過去最強更新...気象庁、今月は「かなり高温となる可能性」</span>
+        
+        <span class="rowfoot"><span class="src">読売新聞 · yomiuri.co.jp</span><span class="marks"></span></span></a></li><li class="row" data-countries="JP"><a class="hit" href="https://news.yahoo.co.jp/articles/2d966ff8913a699e60641b905cb8d64dafb21022" target="_blank" rel="noopener noreferrer"><span class="title" lang="ja">福岡県議会の金銭授受疑惑で百条委の証人尋問 中尾前副議長は改めて否定 告発した吉松議員「一から十まで全部うそ」</span>
+        
+        <span class="rowfoot"><span class="src">Yahoo!ニュース · news.yahoo.co.jp</span><span class="marks"></span></span></a></li><li class="row" data-countries="JP"><a class="hit" href="https://www.nikkei.com/article/DGXZQOFL1034D0Q6A211C2000000/" target="_blank" rel="noopener noreferrer"><span class="title" lang="ja">日本郵船など海運株安い イスラエル連立合意報道で運賃下落の思惑</span>
+        
+        <span class="rowfoot"><span class="src">日本経済新聞 · nikkei.com</span><span class="marks"></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.43"></i></span>
+      <span class="meter-t">略有差异，更关注健康与医疗</span>
+    </div>
+  </article><article class="card" data-country="KR" data-region="asia">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇰🇷</span>
+      <h2>韩国</h2>
+      <span class="code">KR</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="KR"><a class="hit" href="https://www.khan.co.kr/article/202612101848021" target="_blank" rel="noopener noreferrer"><span class="title" lang="ko">[속보]조희대, 탄핵 사유 6개 조목조목 반박...“계엄 때 강경한 성명서 마련해 공표할 준비했다”</span>
+        
+        <span class="rowfoot"><span class="src">경향신문 · khan.co.kr</span><span class="marks"></span></span></a></li><li class="row" data-countries="KR"><a class="hit" href="https://www.chosun.com/video_photo/2026/12/10/UUGRABPCXJE6FHXN7YW7IJJOFQ/" target="_blank" rel="noopener noreferrer"><span class="title" lang="ko">&quot;나 지금 상황이 어떤가요?&quot; 한준호 휴대전화에 포착된 붉은 하트</span>
+        
+        <span class="rowfoot"><span class="src">조선일보 · chosun.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="KR"><a class="hit" href="https://imnews.imbc.com/news/2026/society/article/6872486_36918.html" target="_blank" rel="noopener noreferrer"><span class="title" lang="ko">주사액에 락스 섞은 방사선사 구속..&quot;도주 우려&quot;</span>
+        
+        <span class="rowfoot"><span class="src">MBC 뉴스 · imnews.imbc.com</span><span class="marks"></span></span></a></li></ol>
+
+    <p class="silent"><span class="silent-k">本期未包含</span>Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">10 国在报</span></p>
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.28"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="IN" data-region="asia">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇮🇳</span>
+      <h2>印度</h2>
+      <span class="code">IN</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="IN"><a class="hit" href="https://www.livelaw.in/top-stories/supreme-court-bars-thiruparankundram-dargah-from-hoisting-flag-at-tree-for-urs-festival-561947" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">BREAKING | Supreme Court Bars Thiruparankundram Sikandar Dargah From Hoisting Flag At Disputed Tree For...</span>
+        
+        <span class="rowfoot"><span class="src">Live Law · livelaw.in</span><span class="marks"></span></span></a></li><li class="row" data-countries="FR,IN"><a class="hit" href="https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow</span>
+        
+        <span class="rowfoot"><span class="src">Al Jazeera · aljazeera.com</span><span class="marks"><span class="count"><b>2</b> 国</span></span></span></a></li><li class="row" data-countries="US,CA,GB,IN,ID"><a class="hit" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
+        
+        <span class="rowfoot"><span class="src">Reuters · reuters.com</span><span class="marks"><span class="count"><b>5</b> 国</span></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.23"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="ID" data-region="asia">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇮🇩</span>
+      <h2>印尼</h2>
+      <span class="code">ID</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="ID"><a class="hit" href="https://news.detik.com/berita/d-8791980/sidang-paripurna-dpd-ri-diwarnai-interupsi-soal-mekanisme-pemilihan-wapres" target="_blank" rel="noopener noreferrer"><span class="title" lang="id">Sidang Paripurna DPD RI Diwarnai Interupsi soal Mekanisme Pemilihan Wapres</span>
+        
+        <span class="rowfoot"><span class="src">detikNews · news.detik.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="ID"><div class="hit is-static"><span class="title" lang="id">Momen Prabowo Colek Sugiono Saat Bicara Petuah &#39;Memimpin dan Dipimpin&#39;</span>
+        
+        <span class="rowfoot"><span class="src">detikNews · news.google.com</span><span class="marks"></span></span></div></li><li class="row" data-countries="ID"><a class="hit" href="https://news.detik.com/berita/d-8791796/buru-jubir-opm-sebby-sambom-polri-komunikasi-dengan-papua-nugini" target="_blank" rel="noopener noreferrer"><span class="title" lang="id">Buru Jubir OPM Sebby Sambom, Polri Komunikasi dengan Papua Nugini</span>
+        
+        <span class="rowfoot"><span class="src">detikNews · news.detik.com</span><span class="marks"></span></span></a></li></ol>
+
+    <p class="silent"><span class="silent-k">本期未包含</span>Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">10 国在报</span></p>
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.27"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="AU" data-region="oceania">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇦🇺</span>
+      <h2>澳大利亚</h2>
+      <span class="code">AU</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="AU"><a class="hit" href="https://www.theguardian.com/australia-news/2026/dec/10/chalmers-says-myefo-will-be-most-responsible-ever-as-labor-looks-to-reset-political-narrative" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Chalmers says Myefo will be ‘most responsible’ ever as Labor looks to reset political narrative</span>
+        
+        <span class="rowfoot"><span class="src">The Guardian · theguardian.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="AU"><a class="hit" href="https://www.theguardian.com/society/2026/dec/10/firefighter-dead-car-domestic-violence-fire-gold-coast-tugun-ntwnfb" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">NSW firefighter dies after ‘driving car full of accelerants’ into Gold Coast unit block in domestic violence attack</span>
+        
+        <span class="rowfoot"><span class="src">The Guardian · theguardian.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="AU"><a class="hit" href="https://www.theage.com.au/national/victoria/vce-2026-student-honour-roll-20261211-p61kh3.html" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">VCE 2026: Student honour roll</span>
+        
+        <span class="rowfoot"><span class="src">The Age · theage.com.au</span><span class="marks"></span></span></a></li></ol>
+
+    
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.39"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article><article class="card" data-country="ZA" data-region="africa">
+    <header class="card-head">
+      <span class="flag" aria-hidden="true">🇿🇦</span>
+      <h2>南非</h2>
+      <span class="code">ZA</span>
+      <span class="shift" title="事件集合与主题结构同时变化">较上次突变</span>
+    </header>
+
+    <ol class="rows"><li class="row" data-countries="ZA"><a class="hit" href="https://www.enca.com/news-top-stories/batohi-believed-matlala-could-be-killed-prison-madlanga-commission-hears" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">Batohi believed Matlala could be killed in prison Madlanga Commission hears</span>
+        
+        <span class="rowfoot"><span class="src">eNCA · enca.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="ZA"><a class="hit" href="https://africa.businessinsider.com/local/markets/south-africas-fifth-nobel-peace-prize-winner-says-citizens-see-her-dollar12-million/j0cl0ep" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">South Africa’s fifth Nobel Peace Prize winner says citizens see her $1.2 million award as a victory over Trump</span>
+        
+        <span class="rowfoot"><span class="src">Business Insider Africa · africa.businessinsider.com</span><span class="marks"></span></span></a></li><li class="row" data-countries="ZA"><a class="hit" href="https://www.news24.com/southafrica/news/uct-wins-court-battle-over-gaza-resolutions-as-high-court-dismisses-professors-challenge-20261210/" target="_blank" rel="noopener noreferrer"><span class="title" lang="en">UCT wins court battle over Gaza resolutions as High Court dismisses professor’s challenge</span>
+        
+        <span class="rowfoot"><span class="src">News24 · news24.com</span><span class="marks"></span></span></a></li></ol>
+
+    <p class="silent"><span class="silent-k">本期未包含</span>Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">10 国在报</span></p>
+
+    <div class="meter" title="与其余国家平均主题结构的差异">
+      <span class="bar"><i style="--v:0.30"></i></span>
+      <span class="meter-t">略有差异</span>
+    </div>
+  </article></main>
+
+<footer>
+  <p>标题来自 Google News Top Stories 的公开 RSS。标注由算法产出，可能存在误差。</p>
+  <p><a href="about.html">方法与免责声明</a> · <a href="status.html">数据状态</a></p>
+</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 深浅色：默认跟随系统，点一次就固定住
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('theme').addEventListener('click', function () {
+    var now = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', now);
+    try { localStorage.setItem('theme', now); } catch (e) {}
+  });
+
+  // 卡片入场：交错出现，幅度很小
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var index = cards.indexOf(entry.target);
+        setTimeout(function () { entry.target.classList.add('is-in'); }, Math.min(index, 12) * 35);
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    cards.forEach(function (card) { io.observe(card); });
+  } else {
+    cards.forEach(function (card) { card.classList.add('is-in'); });
+  }
+  // 兜底：观察器没触发（打印、快照工具、老浏览器）时也要能看见内容
+  setTimeout(function () {
+    cards.forEach(function (card) { card.classList.add('is-in'); });
+  }, 1800);
+
+  var nodes = {};
+  [].forEach.call(document.querySelectorAll('.node'), function (node) {
+    nodes[node.dataset.code] = node;
+  });
+
+  function clearFocus() {
+    document.body.classList.remove('has-focus');
+    Object.keys(nodes).forEach(function (code) { nodes[code].classList.remove('is-lit'); });
+    cards.forEach(function (card) { card.classList.remove('is-dim', 'is-hot'); });
+  }
+
+  // 悬停一条标题 → 时间轴上「还有哪些国家在报这条」亮起来
+  [].forEach.call(document.querySelectorAll('.row'), function (row) {
+    row.addEventListener('mouseenter', function () {
+      var codes = (row.dataset.countries || '').split(',').filter(Boolean);
+      // 只有一条国家时没什么可比的，不做高亮
+      if (codes.length < 2) return;
+      document.body.classList.add('has-focus');
+      codes.forEach(function (code) {
+        if (nodes[code]) nodes[code].classList.add('is-lit');
+      });
+      cards.forEach(function (card) {
+        if (codes.indexOf(card.dataset.country) === -1) card.classList.add('is-dim');
+      });
+    });
+    row.addEventListener('mouseleave', clearFocus);
+  });
+
+  // 悬停时间轴节点 → 把该国卡片托起来
+  Object.keys(nodes).forEach(function (code) {
+    nodes[code].addEventListener('mouseenter', function () {
+      cards.forEach(function (card) {
+        if (card.dataset.country === code) card.classList.add('is-hot');
+        else card.classList.add('is-dim');
+      });
+      nodes[code].classList.add('is-lit');
+    });
+    nodes[code].addEventListener('mouseleave', clearFocus);
+  });
+
+  // 地区筛选
+  var chips = [].slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (other) {
+        other.classList.remove('is-on');
+        other.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('is-on');
+      chip.setAttribute('aria-pressed', 'true');
+
+      var filter = chip.dataset.filter;
+      cards.forEach(function (card) {
+        var show = filter === 'all' || card.dataset.region === filter;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  // 滚动进度
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var max = document.body.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 当地时钟每 30 秒走一次，主题是"同一时刻"，时间得是真的
+  var zones = {"US":"America/New_York","BR":"America/Sao_Paulo","CA":"America/Toronto","MX":"America/Mexico_City","GB":"Europe/London","DE":"Europe/Berlin","FR":"Europe/Paris","IT":"Europe/Rome","ES":"Europe/Madrid","JP":"Asia/Tokyo","KR":"Asia/Seoul","IN":"Asia/Kolkata","ID":"Asia/Jakarta","AU":"Australia/Sydney","ZA":"Africa/Johannesburg"};
+  function tick() {
+    var now = new Date();
+    Object.keys(nodes).forEach(function (code) {
+      var tz = zones[code];
+      if (!tz) return;
+      var el = nodes[code].querySelector('.label em');
+      if (!el) return;
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(now);
+    });
+  }
+  setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>
