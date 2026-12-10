@@ -477,7 +477,10 @@ async function main() {
 
   const degradedReasons = [];
   for (const entry of perCountry) {
-    if (entry.items.length < MIN_ITEMS_FULL) degradedReasons.push(`${entry.country.code}:items_below_minimum`);
+    // 用抓取量判定：去重后变少是正常的（同一事件多家报道），不代表样本不足
+    if ((entry.itemsFetched ?? entry.items.length) < MIN_ITEMS_FULL) {
+      degradedReasons.push(`${entry.country.code}:items_below_minimum`);
+    }
   }
   if (embedder.name === 'stub' || embedder.name === 'tfidf') degradedReasons.push(`embed:${embedder.name}`);
 
