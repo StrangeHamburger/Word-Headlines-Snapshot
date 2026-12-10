@@ -81,6 +81,8 @@ function parseArgs(argv) {
   return opts;
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 const log = (...args) => {
   if (!globalThis.__quiet) console.log(...args);
 };
@@ -257,11 +259,27 @@ async function main() {
     }
   } else {
     for (const country of countries) {
-      const feed = await loadFeed(country, opts);
-      const items = prepareItems(country, feed, opts);
+      let feed = await loadFeed(country, opts);
+      let items = prepareItems(country, feed, opts);
+
+      // Google News 偶尔只回几条（12-10 实测 FR/JP 各挂过一次）。
+      // 一次抖动就会让页面出现"本期未取到数据"，所以短了就重试一次，
+      // 取到更多才换。只在明显不足时触发，正常情况不增加延迟。
+      if (items.length < MIN_ITEMS_VALID && !opts.fixture) {
+        log(`${country.code} 仅 ${items.length} 条，2 秒后重试`);
+        await sleep(2000);
+        const retryFeed = await loadFeed(country, opts);
+        const retryItems = prepareItems(country, retryFeed, opts);
+        if (retryItems.length > items.length) {
+          feed = retryFeed;
+          items = retryItems;
+          feed.retried = true;
+        }
+      }
+
       itemsRaw += items.length;
       perCountry.push({ country, feed, items });
-      log(`${country.code} ${country.name}: ${items.length} 条（HTTP ${feed.httpStatus ?? 'ERR'}）`);
+      log(`${country.code} ${country.name}: ${items.length} 条（HTTP ${feed.httpStatus ?? 'ERR'}${feed.retried ? '，重试后' : ''}）`);
     }
   }
 
