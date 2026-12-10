@@ -80,7 +80,11 @@ function countryBlock(country) {
       // 标题点进事件档案（站内，看这件事各国怎么写）；
       // 来源单独保留外链，想直接读原文就点来源。
       const eventHref = `mockup-event.html?e=${encodeURIComponent(item.eventId)}`;
-      const body = `<span class="t" lang="${translated ? 'zh-CN' : esc(item.lang || '')}">${esc(head)}</span>
+      // data-zh / data-orig 同时带着，右上角的「中/原」按钮切的是同一段文字
+      const swap = translated
+        ? ` data-zh="${esc(item.titleDisplay)}" data-orig="${esc(item.titleOriginal)}" data-lang="${esc(item.lang || '')}"`
+        : '';
+      const body = `<span class="t" lang="${translated ? 'zh-CN' : esc(item.lang || '')}"${swap}>${esc(head)}</span>
         ${tail ? `<span class="o" lang="${esc(item.lang || '')}">${esc(tail)}</span>` : ''}
         <span class="m">${item.linkDecoded
           ? `<a class="src" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.publisher || '')}</a>`
@@ -155,6 +159,7 @@ function renderPage(snapshot, landmask) {
   <header class="bar">
     <span class="brand">世界头条切片</span>
     <nav class="tabs" aria-label="地区">${tabs}</nav>
+    <button class="lang" id="lang" type="button" title="切换译文／原文">中</button>
     <span class="meta"><i class="live" aria-hidden="true"></i><span id="clock">${esc(bjTime(snapshot.generatedAt))}</span> 北京 · ${valid}/${snapshot.countries.length} 国</span>
   </header>
 
@@ -216,7 +221,13 @@ const CSS = `
   .tab.is-on{color:var(--amber)}
   .tab.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:-2px;height:1px;
     background:var(--amber)}
-  .meta{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;
+  .lang{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);
+    font-size:11px;line-height:1;padding:5px 9px;border-radius:4px;cursor:pointer;
+    letter-spacing:.08em;transition:color .18s,border-color .18s}
+  .lang:hover{color:var(--ink);border-color:var(--muted)}
+  .lang.is-off{opacity:.4;cursor:not-allowed}
+  body.orig-mode .o{display:none}
+  .meta{font-size:11px;color:var(--muted);white-space:nowrap;
     font-variant-numeric:tabular-nums}
 
   .stage{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -616,10 +627,23 @@ const JS = `
     regionAverage[region] = { lon: lon / list.length, lat: lat / list.length };
   });
 
+  /**
+   * 取与当前角度最近的等价目标角。
+   *
+   * 拖动时 rotY 会一直累加（转三圈就是 +6π），而目标角只在 (-π, π]。
+   * 直接插值就会从 6π 慢慢转回 0.5，看起来像"突然转了一整圈"。
+   * 所以先把目标角搬回当前角附近，永远走最短的那条路。
+   */
+  function nearestTurn(target, current) {
+    var twoPi = Math.PI * 2;
+    var diff = ((target - current) % twoPi + twoPi + Math.PI) % twoPi - Math.PI;
+    return current + diff;
+  }
+
   function rotateToCountry(code) {
     for (var i = 0; i < POINTS.length; i += 1) {
       if (POINTS[i].code !== code) continue;
-      targetRotY = POINTS[i].lon * Math.PI / 180;
+      targetRotY = nearestTurn(POINTS[i].lon * Math.PI / 180, rotY);
       // 纬度按真实值转，才真正"正对"；只在高纬限幅，避免翻过头
       targetRotX = Math.max(-1.1, Math.min(1.1, POINTS[i].lat * Math.PI / 180));
       needsDraw = true;
@@ -631,7 +655,7 @@ const JS = `
   function rotateToRegion(region) {
     var avg = regionAverage[region];
     if (!avg) return;
-    targetRotY = avg.lon * Math.PI / 180;
+    targetRotY = nearestTurn(avg.lon * Math.PI / 180, rotY);
     targetRotX = Math.max(-1.1, Math.min(1.1, avg.lat * Math.PI / 180));
     needsDraw = true;
   }
@@ -719,6 +743,29 @@ const JS = `
   var firstTab = document.querySelector('.tab');
   if (firstTab) setRegion(firstTab.dataset.region, null);
 
+  // 「中/原」：有译文就切，没有就置灰
+  var langBtn = document.getElementById('lang');
+  var swapEls = [].slice.call(document.querySelectorAll('.t[data-zh]'));
+  var showingZh = true;
+
+  if (!swapEls.length) {
+    langBtn.disabled = true;
+    langBtn.classList.add('is-off');
+    langBtn.textContent = '原';
+    langBtn.title = '未配置翻译，标题即原文';
+  } else {
+    langBtn.addEventListener('click', function () {
+      showingZh = !showingZh;
+      document.body.classList.toggle('orig-mode', !showingZh);
+      swapEls.forEach(function (el) {
+        el.textContent = showingZh ? el.dataset.zh : el.dataset.orig;
+        el.setAttribute('lang', showingZh ? 'zh-CN' : (el.dataset.lang || ''));
+      });
+      langBtn.textContent = showingZh ? '中' : '原';
+      langBtn.title = showingZh ? '当前显示译文，点一下看原文' : '当前显示原文，点一下看译文';
+    });
+  }
+
   // 顶栏时钟每秒走一次：这是"此刻"，不该停
   var clock = document.getElementById('clock');
   setInterval(function () {
@@ -734,11 +781,18 @@ const JS = `
 `;
 
 async function main() {
-  const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data/latest.json'), 'utf8'));
+  const argv = process.argv;
+  const dataIndex = argv.indexOf('--data');
+  const dataPath = dataIndex === -1 ? 'data/latest.json' : argv[dataIndex + 1];
+  const outIndex = argv.indexOf('--out');
+  const outPath = outIndex === -1 ? 'docs/mockup-f.html' : argv[outIndex + 1];
+
+  // 支持绝对路径：path.join 遇到绝对路径不会重置，必须 resolve
+  const snapshot = JSON.parse(await readFile(path.resolve(ROOT, dataPath), 'utf8'));
   const landmask = JSON.parse(await readFile(path.join(ROOT, 'src/assets/landmask.json'), 'utf8'));
   const html = renderPage(snapshot, landmask);
-  await writeFile(path.join(ROOT, 'docs/mockup-f.html'), html, 'utf8');
-  console.log(`已写出 docs/mockup-f.html（${Math.round(html.length / 1024)} KB）`);
+  await writeFile(path.resolve(ROOT, outPath), html, 'utf8');
+  console.log(`已写出 ${outPath}（${Math.round(html.length / 1024)} KB）`);
 }
 
 main().catch((error) => {
