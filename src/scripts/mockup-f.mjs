@@ -157,7 +157,7 @@ function renderPage(snapshot, landmask) {
   <header class="bar">
     <span class="brand">世界头条切片</span>
     <nav class="tabs" aria-label="地区">${tabs}</nav>
-    <span class="meta">${esc(bjTime(snapshot.generatedAt))} 北京 · ${valid}/${snapshot.countries.length} 国</span>
+    <span class="meta"><i class="live" aria-hidden="true"></i><span id="clock">${esc(bjTime(snapshot.generatedAt))}</span> 北京 · ${valid}/${snapshot.countries.length} 国</span>
   </header>
 
   <main class="stage">
@@ -275,8 +275,41 @@ const CSS = `
   .silent span{margin-left:6px;opacity:.7}
   .offset{font-size:9.5px;color:var(--muted);margin:6px 0 0;opacity:.65}
 
+  /* 入场与切换：面板里的国家依次浮起，不整块闪现 */
+  @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes appIn{from{opacity:0}to{opacity:1}}
+  .app{animation:appIn .5s ease both}
+  .panel.is-on .p-body .country{animation:riseIn .46s cubic-bezier(.2,.7,.2,1) both}
+  .panel.is-on .p-body .country:nth-child(1){animation-delay:.02s}
+  .panel.is-on .p-body .country:nth-child(2){animation-delay:.06s}
+  .panel.is-on .p-body .country:nth-child(3){animation-delay:.10s}
+  .panel.is-on .p-body .country:nth-child(4){animation-delay:.14s}
+  .panel.is-on .p-body .country:nth-child(5){animation-delay:.18s}
+
+  .country{padding-left:12px;padding-right:10px;border-radius:6px;
+    transition:background .25s ease,color .2s}
+  .country:hover{background:linear-gradient(90deg,rgba(232,86,47,.07),transparent 70%)}
+  .country:hover .c-head h3{color:var(--accent)}
+
+  .tab.is-on{color:#fff;background:rgba(232,86,47,.10);border-color:rgba(232,86,47,.42);
+    box-shadow:0 0 0 1px rgba(232,86,47,.14),0 0 22px rgba(232,86,47,.16)}
+  .tab{position:relative;overflow:hidden}
+  .tab::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:1px;
+    background:var(--accent);transition:left .28s ease,right .28s ease}
+  .tab.is-on::after{left:14px;right:14px}
+
+  .live{width:6px;height:6px;border-radius:50%;background:#3FA06A;display:inline-block;
+    margin-right:7px;box-shadow:0 0 0 0 rgba(63,160,106,.5);animation:beat 2.6s ease-out infinite}
+  @keyframes beat{0%{box-shadow:0 0 0 0 rgba(63,160,106,.45)}
+    70%{box-shadow:0 0 0 7px rgba(63,160,106,0)}100%{box-shadow:0 0 0 0 rgba(63,160,106,0)}}
+
+  .brand{background:linear-gradient(92deg,var(--ink),rgba(237,234,228,.55));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
   @media (prefers-reduced-motion:reduce){
-    .panel{transition:none}
+    .panel,.country,.tab,.tab::after{transition:none}
+    .app,.panel.is-on .p-body .country{animation:none}
+    .live{animation:none}
   }
 `;
 
@@ -344,7 +377,7 @@ const JS = `
   window.addEventListener('resize', resize);
   resize();
 
-  function draw() {
+  function draw(now) {
     ctx.clearRect(0, 0, w, h);
 
     var ocean = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
@@ -413,6 +446,16 @@ const JS = `
         ctx.fillStyle = halo;
         ctx.beginPath(); ctx.arc(px, py, 26, 0, Math.PI * 2); ctx.fill();
       }
+      // 多国同报的光点带一圈呼吸环：正在扩散的那件事，值得一直在动
+      if (pt.top >= 5 && !reduce) {
+        var phase = ((now || 0) / 1400 + p * 0.3) % 1;
+        ctx.beginPath();
+        ctx.arc(px, py, 4 + phase * 12, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(232,86,47,' + (0.38 * (1 - phase)) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
       ctx.beginPath(); ctx.arc(px, py, hot ? 5 : 3, 0, Math.PI * 2);
       ctx.fillStyle = hot ? '#FF6A3D' : '#E8562F'; ctx.fill();
       ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + (hot ? .85 : .4) + ')'; ctx.stroke();
@@ -428,14 +471,27 @@ const JS = `
     needsDraw = false;
   }
 
-  function loop() {
+  var lastDraw = 0;
+  var idleSince = performance.now();
+
+  function loop(now) {
     var d = Math.abs(targetRotY - rotY) + Math.abs(targetRotX - rotX);
     if (d > 0.0015) {
       rotY += (targetRotY - rotY) * 0.14;
       rotX += (targetRotX - rotX) * 0.14;
       needsDraw = true;
+      idleSince = now;
+    } else if (!dragging && !hovered && !focusCode && now - idleSince > 2600) {
+      // 闲下来慢慢转，别让画面死着；转速很低，不抢注意力
+      rotY -= 0.00055;
+      targetRotY = rotY;
+      needsDraw = true;
     }
-    if (needsDraw) draw();
+
+    if (needsDraw && now - lastDraw > 33) {
+      draw(now);
+      lastDraw = now;
+    }
     requestAnimationFrame(loop);
   }
 
@@ -456,7 +512,9 @@ const JS = `
     if (dragging) {
       var dx = e.clientX - lastX, dy = e.clientY - lastY;
       moved += Math.abs(dx) + Math.abs(dy);
-      rotY += dx * 0.006;
+      // 向右拖，球面应向右走。x1 = x·cosY − z·sinY，对 rotY 求导为负，
+      // 所以这里必须减，加号会让拖动方向整个反过来。
+      rotY -= dx * 0.006;
       rotX = Math.max(-0.75, Math.min(0.75, rotX + dy * 0.004));
       targetRotY = rotY; targetRotX = rotX;
       lastX = e.clientX; lastY = e.clientY;
@@ -583,6 +641,15 @@ const JS = `
   // 初始定位到第一个地区
   var firstTab = document.querySelector('.tab');
   if (firstTab) setRegion(firstTab.dataset.region, null);
+
+  // 顶栏时钟每秒走一次：这是"此刻"，不该停
+  var clock = document.getElementById('clock');
+  setInterval(function () {
+    if (!clock) return;
+    clock.textContent = new Intl.DateTimeFormat('zh-CN', {
+      timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false
+    }).format(new Date());
+  }, 30000);
 
   requestAnimationFrame(loop);
   requestAnimationFrame(bgLoop);
