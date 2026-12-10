@@ -5,7 +5,7 @@
 - 产品与算法设计：[`docs/02-detailed-design.md`](docs/02-detailed-design.md)
 - 可行性与风险：[`docs/01-feasibility-review.md`](docs/01-feasibility-review.md)
 
-**当前状态：管线已全线打通，每天自动出两张快照；尚未部署，聚类阈值尚未标定。**
+**当前状态：数据管线全线打通、每天自动出两张快照；新前端（可交互地球）设计已定稿，尚未接入生产渲染。**
 
 | 环节 | 状态 |
 |---|---|
@@ -15,29 +15,50 @@
 | 跨语言聚类（领导者聚类） | ⚠️ 能用，**阈值未标定** |
 | 内容筛查（簇级，默认 review） | ✅ 只记录不真删 |
 | 共识计数 | ✅ |
-| 本期未包含（带诚实性守卫） | ✅ |
+| 本期未包含（带诚实性守卫） | ✅ 真实数据上撤销过假指控 |
 | 议程偏移（主题分布 JSD） | ✅ |
-| 时间变化 / 连续 N 天 | ⬜ 未做 |
+| 时间变化（事件血缘 + 较上次突变） | ✅ 数据层完成，**前端尚未展示** |
 | 链接解析（batchexecute 逐条） | ✅ 45/45 |
 | 翻译（DeepL / OpenAI 兼容 / Workers AI） | ✅ 代码就绪，**未配密钥** |
-| 渲染（单文件 HTML，零外部请求） | ✅ |
+| 状态页 / 关于页 | ✅ |
+| 生产渲染（当前线上页面） | ⚠️ 旧的静态排版 |
+| 新前端（栏目式 + 地球） | ⚠️ 设计稿完成，**未接入** |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
 | 部署（Cloudflare Pages + 自定义域名） | ⬜ 未做 |
 | 阈值校准 | ⬜ 等标注 |
 
 ---
 
-## 它现在长什么样
+## 两个页面，别搞混
 
-`data/index.html` 是完整产物，直接双击就能看。结构：
+### 1. 生产页面：`data/index.html`
 
-- 页首：`今天 15 国都在报什么` + 更新时间 + 有效样本国数
-- 共识条：仅当达到门槛时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**
-- 15 张国家卡片，每张 3 条标题。每条可点则跳原文，解不出原始地址就**不给链接**（绝不让用户点进 Google 中转页）
-- 卡片底部：`本期未包含`（该国没报、但多国在报的事件）、`议程偏移`（档位 + 一句话）
-- 页脚：说明与方法
+CI 每 12 小时生成一次，就是现在真正会发布的东西。旧的静态排版：
 
-页面 27 KB，**0 个 `<script>`、0 个外部请求**、样式全内联。大陆网络下少一个外链就少一次整页白屏。
+- 页首 `今天 15 国都在报什么` + 更新时间 + 有效国数
+- 共识条：仅当达标时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**
+- 15 张国家卡片，每张 3 条标题；可点则跳原文，解不出原始地址就**不给链接**
+- 卡片底部：`本期未包含`、`议程偏移`
+- 另生成 `status.html`（数据健康）与 `about.html`（方法与免责）
+
+约 30 KB，**0 个 `<script>`、0 个外部请求**、样式全内联。
+
+### 2. 新前端设计稿：`docs/mockup-f.html`
+
+**还不是产品**，是已定稿的交互设计，等你确认后再落到 `src/lib/render.mjs`。
+
+- 进入即一颗**可拖动的地球**：陆地由 1° 掩膜点阵绘制，明暗按真实太阳位置算（此刻哪半边是白天就是亮的）
+- **悬停某个国家**（地球上的光点，或右侧国家模块）→ 地球把它转到正面
+- 顶部地区标签切换，一屏一地区，**不滚长页**
+- 背景是随地区平移缩放的世界地图
+
+重新生成：
+
+```bash
+node src/scripts/mockup-f.mjs      # → docs/mockup-f.html
+```
+
+历史稿保留在 `docs/mockup-a.html` ~ `docs/mockup-e.html`，可按需对照。
 
 ---
 
@@ -80,7 +101,7 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 94 个单元测试，不需要网络
+npm test                                     # 124 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 ```
@@ -128,6 +149,7 @@ node src/scripts/calibrate.mjs      # 输出阈值曲线，推荐写入 constant
 
 ```
 src/
+  assets/landmask.json     1° 陆地掩膜（360×180 位，10.5 KB base64，公有领域数据）
   config/feeds.json        15 国 + 5 备用
   config/topics.json       11 主题 × 80 条英文锚点
   config/entities.json     实体别名表（共用专名的强证据）
@@ -139,14 +161,25 @@ src/
   lib/silent.mjs           本期未包含的诚实性守卫
   lib/topics.mjs           主题分类
   lib/offset.mjs           议程偏移（JSD 分档）
+  lib/lineage.mjs          跨时点事件血缘（连续天数）
+  lib/shift.mjs            较上次突变
   lib/translate.mjs        翻译 provider
   lib/links-new.mjs        Google 链接还原
-  lib/render.mjs           渲染成单文件 HTML
+  lib/render.mjs           生产渲染（当前旧版）
+  lib/status.mjs           状态页数据与渲染
+  lib/about.mjs            关于页
   run.mjs                  主流程
-  scripts/                 探针、校准、体检工具
-tests/unit/                94 个测试
-data/                      产物（latest/previous/index.html/state/history.json）
-docs/                      设计文档与可行性评审
+  scripts/
+    probe-feeds.mjs        探针
+    make-pairs.mjs         生成标注候选
+    calibrate.mjs          阈值校准
+    screen-preview.mjs     筛查预检
+    diag-sim.mjs           逐对打印相似度与门槛判定
+    build-landmask.mjs     由 Natural Earth 边界生成陆地掩膜
+    mockup-f.mjs           新前端设计稿生成器
+tests/unit/                124 个测试
+data/                      产物（latest/previous/index.html/status/about/state/history）
+docs/                      设计文档、可行性评审、设计稿
 ```
 
 ---
@@ -154,6 +187,8 @@ docs/                      设计文档与可行性评审
 ## 注意
 
 - `tests/fixtures/feeds/*.xml` 是**假数据**，域名全是 `*.example.com`，只用于离线自测。
-- `data/latest.json`、`data/previous.json`、`data/index.html`、`data/state/history.json` 是**产品本身**，必须入库。
+- `data/latest.json`、`data/previous.json`、`data/index.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
+- `data/state/history.json` 存的是跨时点血缘，**丢了就要重新攒连续天数**，不要当缓存清掉。
+- `docs/mockup-*.html` 是设计稿，不参与发布。
 - **VPN 只解决"你能不能跑"，不解决"用户能不能打开"。** 产品按内容自包含设计，不能把"用户自备 VPN"写进前提——能挂 VPN 的人，恰好是最不需要这个产品的人。
 - 面向大陆用户的两个前置事实尚未确认：**备案能否通过**、**自定义域名在大陆的实际可达性**。这两项不是代码能解决的，见设计 §23.4。
