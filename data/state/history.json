@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-10T14:09:29.591Z",
+  "updatedAt": "2026-12-10T22:13:04.003Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -255,6 +255,277 @@
           ],
           "days": 1,
           "lastDate": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-10T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.102,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.051,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.075,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.07,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.124,
+          "band": "clear"
+        },
+        "FR": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.114,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.093,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.108,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.099,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.099,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.075,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.108,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.063,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_b3ebc5bb08",
+          "titles": [
+            "Eisenkot replaces Netanyahu as Israel's PM after",
+            "Israel's Eisenkot ousts Netanyahu, takes power w",
+            "Israel’s Eisenkot ousts Netanyahu, takes power w"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "KR",
+            "MX",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_0ea3112bb1",
+          "titles": [
+            "Putin boasts of nuclear might and Ukraine advanc",
+            "Putin touts Russia’s nuclear arsenal and gains i",
+            "Putin says conquest of east Ukraine 'inevitable'"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "IN",
+            "JP",
+            "MX",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_4c54d1e325",
+          "titles": [
+            "Judge rejects Luigi Mangione's double jeopardy c",
+            "Judge rejects Mangione's double jeopardy claims,",
+            "Luigi Mangione must face state murder trial, New"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_cbb5ed3987",
+          "titles": [
+            "Lebanon PM says no ‘retreat under pressure’ as H",
+            "Lebanon PM says no ‘retreat under pressure’ as H"
+          ],
+          "countries": [
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_dcdc7ec977",
+          "titles": [
+            "Canada has been quietly building its first ever ",
+            "Carney says Canada to create foreign spy agency "
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_44f5593621",
+          "titles": [
+            "UK blocks visitor visas for Eritreans over refus",
+            "Eritrean nationals blocked from visiting UK afte"
+          ],
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_628d85e257",
+          "titles": [
+            "Jensen Huang Pledges to Remake Nvidia’s Chip Bus",
+            "Nvidia retrata su futuro: vincula su balance a l"
+          ],
+          "countries": [
+            "ES",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_49714da362",
+          "titles": [
+            "Putin says he will bolster military assets on Ru",
+            "Guerra Ucraina, Putin: \"Nostro arsenale nucleare"
+          ],
+          "countries": [
+            "AU",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_252e8a005c",
+          "titles": [
+            "Living through apartheid in South Africa taught ",
+            "South Africa’s fifth Nobel Peace Prize winner sa"
+          ],
+          "countries": [
+            "IN",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_9f5a00cea9",
+          "titles": [
+            "AfD’s Ulrich Siegmund joins Germany’s 16 state l",
+            "Ministerpräsidentenkonferenz: Kanzler Merz beton"
+          ],
+          "countries": [
+            "DE",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_42add7c011",
+          "titles": [
+            "Hargreaves Lansdown customers struggle to access",
+            "Law firm flags class action over Woolworths brea",
+            "Bunnings hit by cyber attack, with 70,000 custom"
+          ],
+          "countries": [
+            "AU",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_509a22db93",
+          "titles": [
+            "“I give her a lot of credit,” President Donald T",
+            "Trump says he spoke to Xi about killing of Chine"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_429a4a012d",
+          "titles": [
+            "The US sent a letter of demand to Ramaphosa, and",
+            "Nobel Peace Prize winner Pillay condemns US and "
+          ],
+          "countries": [
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
+        },
+        {
+          "id": "evt_52bc46822e",
+          "titles": [
+            "Canon français: la maire de Grenoble demande l'a",
+            "Les cheveux blonds et habillée comme maman, Ingr",
+            "Vladimir Poutine annonce un renforcement de la d"
+          ],
+          "countries": [
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-11"
         }
       ]
     }
