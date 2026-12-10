@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T13:43:47.836Z",
+  "updatedAt": "2026-12-10T13:57:54.301Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.109,
+          "jsd": 0.097,
           "band": "slight"
         },
         "BR": {
-          "jsd": 0.101,
+          "jsd": 0.081,
           "band": "slight"
         },
         "CA": {
-          "jsd": 0.109,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.077,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.145,
-          "band": "clear"
-        },
-        "DE": {
-          "jsd": 0.095,
-          "band": "slight"
-        },
-        "FR": {
           "jsd": 0.074,
           "band": "slight"
         },
+        "MX": {
+          "jsd": 0.078,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.157,
+          "band": "clear"
+        },
+        "DE": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.051,
+          "band": "slight"
+        },
         "IT": {
-          "jsd": 0.112,
+          "jsd": 0.095,
           "band": "slight"
         },
         "ES": {
@@ -42,27 +42,27 @@
           "band": "slight"
         },
         "JP": {
-          "jsd": 0.088,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.062,
-          "band": "slight"
-        },
-        "IN": {
           "jsd": 0.093,
           "band": "slight"
         },
+        "KR": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.068,
+          "band": "slight"
+        },
         "ID": {
-          "jsd": 0.077,
+          "jsd": 0.088,
           "band": "slight"
         },
         "AU": {
-          "jsd": 0.154,
-          "band": "clear"
+          "jsd": 0.103,
+          "band": "slight"
         },
         "ZA": {
-          "jsd": 0.089,
+          "jsd": 0.086,
           "band": "slight"
         }
       }

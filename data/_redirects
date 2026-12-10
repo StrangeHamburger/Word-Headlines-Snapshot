@@ -1,0 +1,4 @@
+/about /about.html 200
+/status /status.html 200
+/about/ /about.html 200
+/status/ /status.html 200

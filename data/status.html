@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据状态 · 世界头条切片</title>
+<style>
+  :root { --bg:#f7f7f5; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e2e2de; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14140f; --fg:#ecece8; --muted:#9a9a93; --line:#2e2e28; --card:#1c1c17; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); line-height:1.6;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; }
+  h2 { font-size:1rem; margin:32px 0 10px; }
+  .sub { color:var(--muted); font-size:.85rem; margin:0 0 20px; }
+  .top { display:flex; gap:20px; flex-wrap:wrap; padding:16px 20px; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; }
+  .top div { font-size:.85rem; }
+  .top b { display:block; font-size:1.1rem; font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-weight:600; color:var(--muted); font-size:.78rem; }
+  tr:last-child td { border-bottom:none; }
+  .code { color:var(--muted); font-size:.75rem; margin-left:6px; }
+  .flag { margin-right:6px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+  .note { color:var(--muted); }
+  .res { font-size:.85rem; color:var(--muted); }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>数据状态</h1>
+  <p class="sub">最近一次运行 12/10 21:57（北京时间） · 下次 12/11 00:00</p>
+
+  <div class="top">
+    <div>总体<b>正常</b></div>
+    <div>有效国家<b>15 / 15</b></div>
+    <div>翻译<b>stub</b></div>
+    <div>本月翻译字符<b>0 / 400,000</b></div>
+  </div>
+
+  <h2>各国抓取</h2>
+  <table>
+    <thead><tr><th>国家</th><th>状态</th><th>最近成功</th><th>HTTP</th><th>条数</th><th>耗时(ms)</th><th>连续失败</th><th>备注</th></tr></thead>
+    <tbody>
+<tr>
+        <td><span class="flag">🇺🇸</span>美国<span class="code">US</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>123</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇧🇷</span>巴西<span class="code">BR</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>552</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇨🇦</span>加拿大<span class="code">CA</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>49</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇲🇽</span>墨西哥<span class="code">MX</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>46</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇬🇧</span>英国<span class="code">GB</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>56</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇩🇪</span>德国<span class="code">DE</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>43</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇫🇷</span>法国<span class="code">FR</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>62</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇮🇹</span>意大利<span class="code">IT</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>54</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇪🇸</span>西班牙<span class="code">ES</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>55</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇯🇵</span>日本<span class="code">JP</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>45</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇰🇷</span>韩国<span class="code">KR</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>49</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇮🇳</span>印度<span class="code">IN</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>55</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇮🇩</span>印尼<span class="code">ID</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>64</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇦🇺</span>澳大利亚<span class="code">AU</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>54</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇿🇦</span>南非<span class="code">ZA</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/10 21:57</td>
+        <td>200</td>
+        <td>15</td>
+        <td>57</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>关于这张表</h2>
+  <p class="res">绿点只代表本次抓取成功，不代表内容质量。连续失败次数从上一次状态累积；某国失败时页面会显示它的旧数据并标注。</p>
+  <p class="res">本次运行没有触发国家替换。</p>
+
+  <footer>
+    <p><a href="index.html">← 回到首页</a> · <a href="about.html">关于本站</a></p>
+  </footer>
+</div>
+</body>
+</html>
