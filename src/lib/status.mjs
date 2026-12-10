@@ -7,6 +7,7 @@
  */
 
 import { MONTH_CHAR_LIMIT } from './translate.mjs';
+import { headMeta } from './site.mjs';
 
 /** 两次运行间隔（§3）：06:00 / 16:00 UTC。 */
 const RUN_HOURS = [6, 16];
@@ -152,7 +153,12 @@ export function renderStatusHtml(status) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>数据状态 · 世界头条切片</title>
+${headMeta({
+  title: '数据状态 · 世界头条切片',
+  description: '国家源的抓取健康度：HTTP 状态、条数、连续失败次数与翻译配额。绿点只代表本次抓取成功，不代表内容质量。',
+  themeColor: '#f7f7f5',
+  themeColorDark: '#14140f',
+})}
 <style>
   :root { --bg:#f7f7f5; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e2e2de; --card:#fff; }
   @media (prefers-color-scheme: dark) { :root { --bg:#14140f; --fg:#ecece8; --muted:#9a9a93; --line:#2e2e28; --card:#1c1c17; } }

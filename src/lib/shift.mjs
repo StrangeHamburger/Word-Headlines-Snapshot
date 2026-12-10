@@ -69,6 +69,7 @@ export function distributionFromLabels(topicIds, items, alpha = 0.5) {
  * @param {object} params.previousSnapshot   上一份快照（data/previous.json）
  * @param {string} params.code               国家码
  * @param {string[]} params.topicIds
+ * @param {string=} params.currentSlot       本次快照的 slot；与上一份相同则不做比较
  * @param {number=} params.denominatorMin
  * @param {number=} params.setMin
  * @param {number=} params.topicMin
@@ -80,6 +81,7 @@ export function computeSuddenShift(params) {
     previousSnapshot,
     code,
     topicIds,
+    currentSlot = null,
     denominatorMin = DENOM_MIN,
     setMin = SHIFT_SET,
     topicMin = SHIFT_TOPIC,
@@ -87,6 +89,10 @@ export function computeSuddenShift(params) {
 
   if (!previousSnapshot || !previousSnapshot.stats) return null;
   if ((previousSnapshot.stats.countriesValid ?? 0) < denominatorMin) return null;
+
+  // 同一时间窗内重跑（手动 dispatch）：eventId 会因重新聚类而全变，
+  // 拿这份快照与自己比，setDistance 恒为 1，每国都会被判成突变。宁可不判。
+  if (currentSlot && previousSnapshot.slot === currentSlot) return null;
 
   const previousCountry = (previousSnapshot.countries || []).find((entry) => entry.code === code);
   if (!previousCountry || previousCountry.status?.ok === false) return null;

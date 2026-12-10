@@ -37,7 +37,7 @@ import { createScreen } from './lib/screen.mjs';
 import { buildEntityIndex, clusterItems } from './lib/cluster.mjs';
 import { createEmbedder, cosine } from './lib/embed.mjs';
 import { createTranslator } from './lib/translate.mjs';
-import { renderHtml, findBannedWords } from './lib/render.mjs';
+import { renderHtml, renderEventHtml, findBannedWords } from './lib/render.mjs';
 import { resolveArticleUrls } from './lib/links-new.mjs';
 import { createSummarizer, enrichArticles } from './lib/article.mjs';
 import { pickSilentEvent } from './lib/silent.mjs';
@@ -561,6 +561,14 @@ async function main() {
   // 读的是**当前的 latest.json**，也就是上一次运行的产物。
   // 不能读 previous.json：那一份要等本轮写盘时由 latest 改名生成，
   // 此刻它还是上上次的（或根本不存在），拿它比会永远得 null。
+  //
+  // 时间点提前算：突变要判断「跟谁比」，同一 6 小时窗口内重跑（手动 dispatch）
+  // 拿到的上一份快照 slot 与本次相同，eventId 会因重新聚类而全变，
+  // setDistance 恒为 1——那种比较必须挡掉，否则每国都会挂上「突变」。
+  const now = new Date();
+  const slot = new Date(Math.floor(now.getTime() / (6 * 3600 * 1000)) * 6 * 3600 * 1000);
+  const currentSlotKey = slot.toISOString();
+
   let previousSnapshot = null;
   try {
     previousSnapshot = JSON.parse(await readFile(path.resolve(ROOT, opts.out, 'latest.json'), 'utf8'));
@@ -644,6 +652,7 @@ async function main() {
         previousSnapshot,
         code: country.code,
         topicIds: topicModel.topicIds,
+        currentSlot: currentSlotKey,
       }),
     };
   });
@@ -666,9 +675,6 @@ async function main() {
     }
   }
   if (embedder.name === 'stub' || embedder.name === 'tfidf') degradedReasons.push(`embed:${embedder.name}`);
-
-  const now = new Date();
-  const slot = new Date(Math.floor(now.getTime() / (6 * 3600 * 1000)) * 6 * 3600 * 1000);
 
   const snapshot = {
     schemaVersion: '1.0',
@@ -713,7 +719,12 @@ async function main() {
   const outDir = path.resolve(ROOT, opts.out);
   await mkdir(path.join(outDir, 'snapshots'), { recursive: true });
 
-  const html = renderHtml(snapshot);
+  // 陆地掩膜内联进页面：零外部请求，也不需要额外文件
+  const landmask = JSON.parse(await readFile(path.join(ROOT, 'src/assets/landmask.json'), 'utf8'));
+  const html = renderHtml(snapshot, { landmask });
+  const eventHtml = renderEventHtml(snapshot);
+  // 只扫首页：事件档案页装的是各国全部 15 条原始标题，
+  // 把别人的标题也纳入 D27 扫描，构建会因为一条外媒用词随机失败。
   const banned = findBannedWords(html);
   if (banned.length > 0) throw new Error(`渲染结果含禁用词：${banned.join('、')}`);
 
@@ -727,6 +738,7 @@ async function main() {
   await writeFile(latestPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'snapshots', `${slot.toISOString().replace(/[:.]/g, '')}.json`), `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'index.html'), html, 'utf8');
+  await writeFile(path.join(outDir, 'event.html'), eventHtml, 'utf8');
 
   // ---------------------------------------------------------------- 状态页与关于页
   //
@@ -792,7 +804,7 @@ async function main() {
   log('');
   log(`有效国家 ${denominator}/${countries.length}，簇 ${keptClusters.length} 个，剔除 ${droppedClusters.size} 个`);
   log(`议程偏移 ${offsets.size} 国，历史 ${trimmed.slots.length}/${RETENTION_SLOTS} 份`);
-  log(`已写出 ${path.relative(ROOT, latestPath)} 与 data/index.html`);
+  log(`已写出 ${path.relative(ROOT, outDir)}（latest.json / index.html / event.html）`);
   if (!consensusCandidate) log('（本次没有达到门槛的共识事件，区块不渲染）');
 }
 

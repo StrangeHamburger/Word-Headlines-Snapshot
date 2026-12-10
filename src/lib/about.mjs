@@ -9,6 +9,7 @@
  */
 
 import { CONTACT_URL } from './constants.mjs';
+import { headMeta } from './site.mjs';
 
 function escapeHtml(value) {
   return String(value ?? '').replace(
@@ -40,7 +41,12 @@ export function renderAboutHtml(params = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>关于本站 · 世界头条切片</title>
+${headMeta({
+  title: '关于本站 · 世界头条切片',
+  description: '世界头条切片的方法与免责：样本怎么取、共识与「本期未包含」怎么算、议程偏移为什么不是立场判断。',
+  themeColor: '#f7f7f5',
+  themeColorDark: '#14140f',
+})}
 <style>
   :root { --bg:#f7f7f5; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e2e2de; --card:#fff; --accent:#b3462f; }
   @media (prefers-color-scheme: dark) { :root { --bg:#14140f; --fg:#ecece8; --muted:#9a9a93; --line:#2e2e28; --card:#1c1c17; --accent:#e0765c; } }
@@ -71,7 +77,7 @@ export function renderAboutHtml(params = {}) {
   <p class="lede">同一时刻，把 15 个国家的头条并排放，看哪些事件大家都在报、哪些只有个别地方在报。</p>
 
   <div class="card">
-    <p><b>它不是新闻阅读器。</b>没有摘要、没有图片、没有正文，也不做推荐。只做一件事：让同一时间点上不同地方的选题差异可见。</p>
+    <p><b>它不是新闻阅读器。</b>没有图片、不转载正文全文，也不做推荐。只做一件事：让同一时间点上不同地方的选题差异可见。</p>
     <p>本期：<b>${validCountries ?? '—'} 个国家</b> · ${stats.itemsAfterDedupe ?? '—'} 条标题 · ${stats.clusters ?? '—'} 个事件簇</p>
   </div>
 
@@ -115,7 +121,7 @@ export function renderAboutHtml(params = {}) {
   <p>但需要说明：<b>部分来源网站本身可能需要可访问境外网络才能打开</b>。这是对方站点的可达性问题，不是本站能解决的。本站不提供、也不引导任何绕过手段。如果你只想核对本站给出的结论，只看页面内容即可完成，不需要点开任何外链。</p>
 
   <h2>链接怎么处理</h2>
-  <p>每条标题的链接<b>直达发布方真实域名，不经过任何中转页</b>。如果某条链接无法还原出真实域名，该条不显示为可点链接，只保留标题与来源名——宁可不给出口，也不把你送进一个看不出终点的地方。</p>
+  <p>每条标题点进去是<b>站内的事件档案</b>：同一件事在各国被报道时的原始标题与来源，按国家排开。要去原站，点旁边的来源名——<b>直达发布方真实域名，不经过任何中转页</b>。如果某条链接无法还原出真实域名，该条就不显示为可点链接，只保留标题与来源名——宁可不给出口，也不把你送进一个看不出终点的地方。</p>
 
   <h2>更新节奏与故障处理</h2>
   <p>每天两次：北京时间 14:00 与次日 00:00。抓取失败的国家会在状态页标注，连续失败次数公开；样本不足的国家不参与共识分母，也不参与"未包含"与"议程偏移"的判断。</p>

@@ -5,7 +5,7 @@
 - 产品与算法设计：[`docs/02-detailed-design.md`](docs/02-detailed-design.md)
 - 可行性与风险：[`docs/01-feasibility-review.md`](docs/01-feasibility-review.md)
 
-**当前状态：数据管线全线打通、每天自动出两张快照；新前端（可交互地球）设计已定稿，尚未接入生产渲染。**
+**当前状态：数据管线全线打通、每天自动出两张快照；栏目式 + 可交互地球的新页面已接入生产渲染。**
 
 | 环节 | 状态 |
 |---|---|
@@ -13,50 +13,52 @@
 | 解析 / 去重（同国 + 同事件） | ✅ |
 | 向量化（e5-small q8，384 维） | ✅ |
 | 跨语言聚类（领导者聚类） | ⚠️ 能用，**阈值未标定** |
-| 内容筛查（簇级，默认 review） | ✅ 只记录不真删 |
+| 内容筛查（簇级，默认 review） | ✅ `hard` 整簇剔除，`soft` 只记录 |
 | 共识计数 | ✅ |
 | 本期未包含（带诚实性守卫） | ✅ 真实数据上撤销过假指控 |
 | 议程偏移（主题分布 JSD） | ✅ |
-| 时间变化（事件血缘 + 较上次突变） | ✅ 数据层完成，**前端尚未展示** |
+| 时间变化（事件血缘 + 较上次突变） | ✅ 突变徽标已上页；**连续天数待历史积累** |
 | 链接解析（batchexecute 逐条） | ✅ 45/45 |
 | 翻译（DeepL / OpenAI 兼容 / Workers AI） | ✅ 代码就绪，**未配密钥** |
 | 状态页 / 关于页 | ✅ |
-| 生产渲染（当前线上页面） | ⚠️ 旧的静态排版 |
-| 新前端（栏目式 + 地球） | ⚠️ 设计稿完成，**未接入** |
+| 生产渲染（栏目式 + 可交互地球） | ✅ 已接入 |
+| 事件档案页（同一事件各国怎么报） | ✅ |
+| 页面元信息（og / favicon / theme-color） | ✅ |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
 | 部署（Cloudflare Pages + 自定义域名） | ⬜ 未做 |
 | 阈值校准 | ⬜ 等标注 |
 
 ---
 
-## 两个页面，别搞混
+## 页面
 
-### 1. 生产页面：`data/index.html`
+### 1. 生产页面：`data/index.html`（栏目式 + 可交互地球）
 
-CI 每 12 小时生成一次，就是现在真正会发布的东西。旧的静态排版：
+CI 每 12 小时生成一次，就是现在真正会发布的东西：
 
-- 页首 `今天 15 国都在报什么` + 更新时间 + 有效国数
-- 共识条：仅当达标时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**
-- 15 张国家卡片，每张 3 条标题；可点则跳原文，解不出原始地址就**不给链接**
-- 卡片底部：`本期未包含`、`议程偏移`
-- 另生成 `status.html`（数据健康）与 `about.html`（方法与免责）
+- 左半屏一颗**可拖动的地球**：陆地由内联 1° 掩膜点阵绘制，明暗按真实太阳位置算（此刻哪半边是白天就是亮的）
+- **悬停某个国家**（地球上的光点，或右侧国家模块）→ 地球把它转到正面；点击光点直接切到该地区并定位到那一国
+- 顶部地区标签切换，一屏一地区，**不滚长页**；背景世界地图随地区平移缩放
+- 每国 3 条标题：**标题进站内事件档案**，来源单独外链（D25：解不出真实域名就只显示来源名、不给链接）
+- 国家块底部：`本期未包含`、`议程偏移`；整块压暗表示这次没取到数
+- 共识事件挂在球下方，仅当达标时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**（D18）
+- 另生成 `event.html`（见下）、`status.html`（数据健康）与 `about.html`（方法与免责）
 
-约 30 KB，**0 个 `<script>`、0 个外部请求**、样式全内联。
+约 60 KB，**0 个外部请求**：样式、脚本、陆地掩膜全部内联。没有脚本时面板回到正常流、五个地区依次排开，内容仍然读得完。
 
-### 2. 新前端设计稿：`docs/mockup-f.html`
+### 2. 事件档案：`data/event.html`
 
-**还不是产品**，是已定稿的交互设计，等你确认后再落到 `src/lib/render.mjs`。
+同一件事在各国被报道时的原始标题与来源，按 `?e=<eventId>` 查表；没报这件事的有效样本国单独列出（"样本里没有出现"不等于"没报道"）。不做「每事件一页」——一次快照一百多个簇，每天两百多个文件，仓库会被撑爆。
 
-- 进入即一颗**可拖动的地球**：陆地由 1° 掩膜点阵绘制，明暗按真实太阳位置算（此刻哪半边是白天就是亮的）
-- **悬停某个国家**（地球上的光点，或右侧国家模块）→ 地球把它转到正面
-- 顶部地区标签切换，一屏一地区，**不滚长页**
-- 背景是随地区平移缩放的世界地图
+### 3. 设计稿：`docs/mockup-f.html`
 
-重新生成：
+`src/scripts/mockup-f.mjs` 是设计阶段的原型，产出留在 `docs/` 供对照：
 
 ```bash
 node src/scripts/mockup-f.mjs      # → docs/mockup-f.html
 ```
+
+**生产版本的移植在 `src/lib/render.mjs`，两边不再自动同步 —— 改页面请改 `render.mjs`。**
 
 历史稿保留在 `docs/mockup-a.html` ~ `docs/mockup-e.html`，可按需对照。
 
@@ -101,7 +103,7 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 124 个单元测试，不需要网络
+npm test                                     # 152 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 ```
@@ -110,7 +112,12 @@ node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条
 
 ## 内容筛查（面向大陆发布）
 
-发布前检查敏感话题。**默认 `review` 模式：有命中就不自动发布，等人确认。**
+发布前检查敏感话题，按**事件簇**处理，`hard` 与 `soft` 两条路的待遇不同：
+
+- **`hard` 命中：整簇剔除**，自动执行、不经人工；剔除后从 rank 16 起回补，保持每国样本 15 条
+- **`soft` 命中：只记录、不剔除**，页面照常发布，命中数写进 `status.json` 与状态页
+
+设计 §19.1 原本要求「`review` 模式有命中就不发布、等人工确认」——这一条**尚未实现**，当前的 review 是「记录并发布」。改不改要单独决定：真按文档执行，任何一次 soft 命中都会让定时快照停摆。记录见 §23.12。
 
 ```bash
 node src/scripts/screen-preview.mjs --check   # 先看规则清单，确认没有乱写的 hard 规则
@@ -165,7 +172,8 @@ src/
   lib/shift.mjs            较上次突变
   lib/translate.mjs        翻译 provider
   lib/links-new.mjs        Google 链接还原
-  lib/render.mjs           生产渲染（当前旧版）
+  lib/render.mjs           生产渲染（栏目式 + 地球 + 事件档案）
+  lib/site.mjs             站点名 / favicon / og 元信息
   lib/status.mjs           状态页数据与渲染
   lib/about.mjs            关于页
   run.mjs                  主流程
@@ -177,8 +185,8 @@ src/
     diag-sim.mjs           逐对打印相似度与门槛判定
     build-landmask.mjs     由 Natural Earth 边界生成陆地掩膜
     mockup-f.mjs           新前端设计稿生成器
-tests/unit/                124 个测试
-data/                      产物（latest/previous/index.html/status/about/state/history）
+tests/unit/                152 个测试
+data/                      产物（latest/previous/index.html/event.html/status/about/state/history）
 docs/                      设计文档、可行性评审、设计稿
 ```
 
@@ -187,7 +195,7 @@ docs/                      设计文档、可行性评审、设计稿
 ## 注意
 
 - `tests/fixtures/feeds/*.xml` 是**假数据**，域名全是 `*.example.com`，只用于离线自测。
-- `data/latest.json`、`data/previous.json`、`data/index.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
+- `data/latest.json`、`data/previous.json`、`data/index.html`、`data/event.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
 - `data/state/history.json` 存的是跨时点血缘，**丢了就要重新攒连续天数**，不要当缓存清掉。
 - `docs/mockup-*.html` 是设计稿，不参与发布。
 - **VPN 只解决"你能不能跑"，不解决"用户能不能打开"。** 产品按内容自包含设计，不能把"用户自备 VPN"写进前提——能挂 VPN 的人，恰好是最不需要这个产品的人。

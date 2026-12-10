@@ -68,6 +68,36 @@ test('突变：上一份快照有效国家不足时返回 null', () => {
   assert.equal(shift, null);
 });
 
+test('突变：上一份快照与本次是同一个 slot 时不比较（手动重跑）', () => {
+  const current = [item('a1', 'sport'), item('a2', 'sport')];
+  const previous = snapshot('DE', [item('b1', 'politics'), item('b2', 'politics')]);
+
+  const shift = computeSuddenShift({
+    currentItems: current,
+    previousSnapshot: previous,
+    code: 'DE',
+    topicIds: TOPICS,
+    currentSlot: previous.slot,
+  });
+
+  assert.equal(shift, null, '同一时间窗的两份产物不能互相比出「突变」');
+});
+
+test('突变：不同 slot 时照常比较', () => {
+  const current = [item('a1', 'sport'), item('a2', 'sport')];
+  const previous = snapshot('DE', [item('b1', 'politics'), item('b2', 'politics')]);
+
+  const shift = computeSuddenShift({
+    currentItems: current,
+    previousSnapshot: previous,
+    code: 'DE',
+    topicIds: TOPICS,
+    currentSlot: '2026-12-10T06:00:00.000Z',
+  });
+
+  assert.equal(shift.isShift, true);
+});
+
 test('突变：输出保留对比时间点，便于解释"跟谁比"', () => {
   const previous = snapshot('DE', [item('b', 'sport')]);
   const shift = computeSuddenShift({ currentItems: [item('a', 'politics')], previousSnapshot: previous, code: 'DE', topicIds: TOPICS });

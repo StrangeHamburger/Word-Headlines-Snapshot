@@ -2026,4 +2026,27 @@ v1.0 列出的 7 个阻塞项**已全部决议**，实现不再等待答复。�
 
 事件集合只统计 `consensusCount >= 2` 的条目：单国事件的 id 每次运行都会重算，纳入会让 `setDistance` 恒等于 1。
 
-**前端尚未展示这两个标记**（突变徽标、连续 N 天标签的视觉）——留到前端设计环节一起定。
+时间标记的视觉已随 F 稿落地：突变徽标与国家块标题同排，连续 N 天挂在条目的 meta 行（见 §23.12）。连续天数要等 `state/history.json` 攒到第二个自然日才会出现——现有数据里全是 1 天。
+
+### 23.12 v1.11：页面元信息、突变徽标与筛查口径对齐
+
+落地 F 稿到 `render.mjs` 时补的三处：
+
+| 改动 | 原因 | 落点 |
+|---|---|---|
+| 四个页面共用 `headMeta()`：`<title>`（样本国数 + 时间）、description、og:type/site_name/locale/title/description、theme-color（深浅两档用 media）、内联 SVG favicon（`data:` URI） | §11.9 列的元信息在 v1.0 遗漏；产品靠截图与链接预览传播，`<head>` 是唯一的第二入口。各页各写一遍必然漂移，收进 `src/lib/site.mjs` | `src/lib/site.mjs`、`render.mjs`、`status.mjs`、`about.mjs` |
+| `country.suddenShift.isShift` 渲染为「较上次突变」徽标 | v1.10 只存了数据，页面上看不到；突变是跨时点判断，`title` 里写明口径（事件集合 + 议题分布） | `src/lib/render.mjs` |
+| 无脚本时地区标题改用真实 `<h2 class="sr">`，不再用 CSS 伪元素；补 `<noscript>` 说明 | 伪元素文本进不了无障碍树，而且与标签页重复一次；一份来源对两类读者都成立 | 同上 |
+
+仍然不做 `og:image` 与 `canonical`：v1 不生成分享图，也没有自定义域名。写占位值等于造一个指向不存在资源的引用，比没有更糟。
+
+**加徽标时抓到的一个真 bug**：`latest.json` 里 15 个国家的 `suddenShift` 全是 `isShift: true, setDistance: 1`，`comparedTo` 与本次 `slot` 相同。原因是同一 6 小时窗口内手动重跑了一次（13:57Z 与 14:09Z 两次 dispatch 都落在 `12:00Z` 这个 slot），上一份快照与本次同 slot，聚类重跑后 eventId 整体重算，事件集合完全不相交，Jaccard 距离恒为 1——这不是"新闻全变了"，是拿快照跟自己比。
+
+修法两层，缺一不可：
+
+1. `computeSuddenShift` 增加 `currentSlot`，与 `previousSnapshot.slot` 相同直接返回 `null`（`run.mjs` 把 slot 计算提前到突变之前）
+2. 渲染层再挡一次：`comparedTo === snapshot.slot` 时不显示徽标。旧快照里已经写坏的字段不会因为代码更新而消失，展示端必须自己能识别「这次比较无效」
+
+**筛查口径没有改，只把话说清楚**：`hard` 命中自动整簇剔除；`soft` 命中只记录、照常发布。设计 §19.1 写的是「review 有命中就不发布、等人工确认」，与实现不一致。没有改代码，因为定时任务无人值守、soft 命中在真实数据里几乎每轮都有（2026-12-10 这轮 1 条），按文档阻断的后果是快照停更，而不是内容变安全。要真做到 §19.1，需要先有确认通道（预检表 + 人工 dispatch），不是加一行 `process.exit(1)`。默认维持「记录并发布」，README 与本节把差异写明。
+
+测试同步到 152 条（新增：元信息、徽标、同 slot 不比较、事件档案页 head）；`data/index.html`、`data/event.html`、`data/status.html`、`data/about.html` 由同一份 `latest.json` / `status.json` 重新渲染，不是手工改的产物。

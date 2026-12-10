@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { escapeHtml, flagEmoji, formatSlot, renderHtml, findBannedWords } from '../../src/lib/render.mjs';
+import { escapeHtml, flagEmoji, formatSlot, renderHtml, renderEventHtml, findBannedWords } from '../../src/lib/render.mjs';
 import { createEmbedder, cosine, tokenize } from '../../src/lib/embed.mjs';
 import { createTranslator } from '../../src/lib/translate.mjs';
 
@@ -98,7 +98,7 @@ test('共识条不带宽链接（D18）', () => {
   const html = renderHtml(snapshot);
 
   assert.ok(html.includes('全球峰会'));
-  assert.ok(html.includes('13 国同时报道'));
+  assert.ok(html.includes('13 国同报'));
   assert.ok(!html.includes('should-not-link'), '共识条不能带链接');
 });
 
@@ -120,6 +120,14 @@ test('翻译与原文字段同时保留，便于核对', () => {
   assert.ok(html.includes('Opposition gewinnt knapp'));
 });
 
+test('没有 translation 字段的旧快照也能显示译文', () => {
+  const snapshot = makeSnapshot();
+  assert.equal(snapshot.countries[0].items[0].translation, undefined);
+  const html = renderHtml(snapshot);
+  assert.ok(html.includes('data-zh="反对党以微弱优势获胜"'), '译文要能就地切回原文');
+  assert.ok(html.includes('lang="zh-CN"'));
+});
+
 test('渲染结果不含指控性词（D27）', () => {
   const html = renderHtml(makeSnapshot());
   assert.deepEqual(findBannedWords(html), []);
@@ -138,8 +146,18 @@ test('取不到数据的国家渲染成失败态而不是空白卡', () => {
     agendaOffset: null,
   });
   const html = renderHtml(snapshot);
-  assert.ok(html.includes('card--failed'));
+  assert.ok(html.includes('class="country is-failed"'));
   assert.ok(html.includes('本期未取到数据'));
+});
+
+test('取到数但没条目时不说「未取到数据」', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries[0].items = [];
+  snapshot.countries[0].displayItems = [];
+  snapshot.countries[0].silentEvent = null;
+  const html = renderHtml(snapshot);
+  assert.ok(!html.includes('class="country is-failed"'));
+  assert.ok(html.includes('本期没有可展示的条目'));
 });
 
 test('标题里的 HTML 被转义，不能突破属性', () => {
@@ -148,6 +166,226 @@ test('标题里的 HTML 被转义，不能突破属性', () => {
   const html = renderHtml(snapshot);
   assert.ok(!html.includes('<img src=x'));
   assert.ok(html.includes('&lt;img src=x'));
+});
+
+// ---------------------------------------------------------------- 页面结构
+
+test('每国只出现在自己的地区面板里，标签与面板一一对应', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries.push({
+    code: 'JP',
+    name: '日本',
+    region: 'asia',
+    status: { ok: true },
+    displayItems: [],
+    items: [],
+    silentEvent: null,
+    agendaOffset: null,
+  });
+
+  const html = renderHtml(snapshot);
+  assert.match(html, /class="tab is-on"[^>]*data-region="europe"/);
+  assert.ok(html.includes('data-region="asia"'));
+  assert.ok(html.includes('class="panel is-on" data-region="europe"'));
+
+  // 德国在 europe 面板、日本在 asia 面板：按面板切片检查，不靠全局计数
+  const panelOf = (region) =>
+    html.match(new RegExp(`<section class="panel[^"]*" data-region="${region}"[\\s\\S]*?</section>`))[0];
+  assert.ok(panelOf('europe').includes('德国'));
+  assert.ok(!panelOf('europe').includes('日本'));
+  assert.ok(panelOf('asia').includes('日本'));
+});
+
+test('地区写错时归到「其他」，不悄悄算进亚洲', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries[0].region = 'mars';
+  const html = renderHtml(snapshot);
+
+  const panels = [...html.matchAll(/<section class="panel[^"]*" data-region="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(panels, ['others']);
+  assert.ok(html.includes('其他'));
+});
+
+test('关于页与状态页的入口留在页面上', () => {
+  const html = renderHtml(makeSnapshot());
+  assert.ok(html.includes('href="about.html"'));
+  assert.ok(html.includes('href="status.html"'));
+});
+
+test('页面零外部请求：没有外链脚本/样式/字体/图片', () => {
+  const html = renderHtml(makeSnapshot());
+  for (const pattern of [/<script[^>]+src=/i, /@import/i, /url\(\s*['"]?https?:/i]) {
+    assert.ok(!pattern.test(html), `不应出现外部资源：${pattern}`);
+  }
+  // favicon 是内联 data: URI；<link> 只允许这一种，不能指向任何外部地址
+  for (const tag of html.match(/<link\b[^>]*>/gi) || []) {
+    assert.match(tag, /href="data:/, `link 只允许内联 data: URI：${tag}`);
+  }
+});
+
+test('页面元信息：标题带样本国数与时间，og / theme-color / favicon 齐全', () => {
+  const html = renderHtml(makeSnapshot());
+  assert.match(html, /<title>世界头条切片 · 2 国头条样本 10\/28 14:00<\/title>/);
+  assert.ok(html.includes('property="og:title"'));
+  assert.ok(html.includes('property="og:description"'));
+  assert.ok(html.includes('property="og:site_name"'));
+  assert.ok(html.includes('name="theme-color"'));
+  assert.ok(html.includes('rel="icon" href="data:image/svg+xml,'));
+  assert.ok(!html.includes('og:image'), 'design §11.9：v1 不生成分享图');
+  assert.ok(!html.includes('rel="canonical"'), '还没有自定义域名，宁缺不假');
+});
+
+test('突变国家显示「较上次突变」，没突变的不显示', () => {
+  assert.ok(!renderHtml(makeSnapshot()).includes('较上次突变'));
+
+  const shifted = makeSnapshot();
+  shifted.countries[0].suddenShift = {
+    isShift: true,
+    setDistance: 0.9,
+    topicDistance: 0.2,
+    comparedTo: '2026-10-28T00:00:00.000Z',
+  };
+  const html = renderHtml(shifted);
+  assert.ok(html.includes('较上次突变'));
+  assert.ok(html.includes('class="c-shift"'));
+});
+
+test('同一时间窗里的「突变」不挂到页面上（手动重跑会全变）', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries[0].suddenShift = {
+    isShift: true,
+    setDistance: 1,
+    topicDistance: 0.2,
+    comparedTo: snapshot.slot,
+  };
+  assert.ok(!renderHtml(snapshot).includes('较上次突变'));
+});
+
+test('无脚本时给出文字说明，不只靠样式', () => {
+  const html = renderHtml(makeSnapshot());
+  assert.ok(html.includes('<noscript>'));
+  assert.ok(html.includes('地区切换与地球需要 JavaScript'));
+  assert.equal(html.split('地区切换与地球需要 JavaScript').length - 1, 1);
+});
+
+test('事件档案页的 head 也带元信息', () => {
+  const html = renderEventHtml(makeSnapshot());
+  assert.ok(html.includes('property="og:title"'));
+  assert.ok(html.includes('name="theme-color"'));
+  assert.ok(html.includes('rel="icon" href="data:image/svg+xml,'));
+});
+
+test('没有脚本时也有可读的降级样式', () => {
+  const html = renderHtml(makeSnapshot());
+  assert.ok(html.includes('html:not(.js) .panel'), '面板要在无 JS 时回到正常流');
+  assert.ok(html.includes('html:not(.js) .globe-pane{display:none}'), '没有脚本就别留一块空画布');
+});
+
+test('标题里的 </script> 作为文本转义，页面只留两个脚本块', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries[0].items[0].titleOriginal = 'x</script><script>alert(1)</script>';
+  snapshot.countries[0].items[0].titleDisplay = snapshot.countries[0].items[0].titleOriginal;
+
+  const html = renderHtml(snapshot);
+  assert.ok(!html.includes('<script>alert(1)'), '原始字符串不能出现在页面里');
+  assert.ok(html.includes('&lt;/script&gt;'), '标题按实体转义');
+  assert.equal(html.split('</script>').length - 1, 2, '只允许两个 script 收尾');
+});
+
+// ---------------------------------------------------------------- 事件档案页
+
+function eventSnapshot() {
+  return {
+    schemaVersion: '1.0',
+    generatedAt: '2026-12-10T06:03:21.000Z',
+    slot: '2026-12-10T06:00:00.000Z',
+    stats: { countriesValid: 2 },
+    topConsensus: null,
+    countries: [
+      {
+        code: 'DE',
+        name: '德国',
+        region: 'europe',
+        status: { ok: true, itemsFetched: 15 },
+        items: [
+          {
+            rank: 2,
+            eventId: 'evt_shared',
+            titleOriginal: 'Opposition gewinnt knapp',
+            titleDisplay: '反对党以微弱优势获胜',
+            lang: 'de',
+            publisher: 'Spiegel',
+            url: 'https://www.spiegel.de/politik/x',
+            linkDecoded: true,
+            summary: '德国基民盟与社民党席位接近。',
+            publishedAt: '2026-12-10T05:00:00.000Z',
+            consensusCount: 12,
+            consecutiveDays: 3,
+          },
+        ],
+      },
+      {
+        code: 'JP',
+        name: '日本',
+        region: 'asia',
+        status: { ok: true, itemsFetched: 15 },
+        items: [
+          {
+            rank: 1,
+            eventId: 'evt_shared',
+            titleOriginal: '野党が僅差で勝利',
+            titleDisplay: '在野党以微弱优势获胜',
+            lang: 'ja',
+            publisher: '読売新聞',
+            url: 'news.google.com/rss/articles/xxx',
+            linkDecoded: false,
+            consensusCount: 12,
+            consecutiveDays: 3,
+          },
+          {
+            rank: 3,
+            eventId: 'evt_jp_only',
+            titleOriginal: '日本だけの話',
+            titleDisplay: '只有日本在报',
+            lang: 'ja',
+            publisher: '日経',
+            url: 'https://www.nikkei.com/x',
+            linkDecoded: true,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+test('事件档案页：同一事件收齐各国标题，解不出地址的不给外链', () => {
+  const html = renderEventHtml(eventSnapshot());
+  assert.ok(html.includes('事件档案'));
+  assert.ok(html.includes('"evt_shared"'));
+  assert.ok(html.includes('Opposition gewinnt knapp'));
+  assert.ok(html.includes('野党が僅差で勝利'));
+  assert.ok(!html.includes('news.google.com'), '解不出真实域名时不得出现中转地址');
+});
+
+test('事件档案页：没报这件事的有效样本国列为「没有出现」', () => {
+  const html = renderEventHtml(eventSnapshot());
+  const data = JSON.parse(html.match(/var EVENTS = (.*);\n/)[1]);
+  const shared = data.evt_shared;
+  assert.equal(shared.entries.length, 2);
+  assert.deepEqual(shared.missing, [], '两国都在报，缺失列表应为空');
+
+  const jpOnly = data.evt_jp_only;
+  assert.equal(jpOnly.entries.length, 1);
+  assert.deepEqual(jpOnly.missing.map((c) => c.code), ['DE']);
+  assert.equal(jpOnly.totalValid, 2);
+});
+
+test('事件档案页：标题里的 </script> 不能截断内联数据', () => {
+  const snapshot = eventSnapshot();
+  snapshot.countries[1].items[1].titleOriginal = 'bad</script><script>alert(1)</script>';
+  const html = renderEventHtml(snapshot);
+  assert.ok(!html.includes('<script>alert(1)'));
+  assert.ok(!html.includes('</script><script>'));
 });
 
 // ---------------------------------------------------------------- 向量化

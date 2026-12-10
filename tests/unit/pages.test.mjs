@@ -173,6 +173,7 @@ test('关于页：包含设计要求的每一条声明', () => {
     '不引导任何绕过手段',       // D11/D26
     '原文以链接指向的页面为准', // 翻译声明
     '直达发布方真实域名',       // D25
+    '站内的事件档案',           // 标题进站内档案，来源才出站
     '算法排序结果',             // 样本不是头版
     '不是新闻阅读器',
   ];
@@ -191,4 +192,21 @@ test('关于页：没有状态数据时也能渲染，不抛错', () => {
   const html = renderAboutHtml({ snapshot: { stats: { itemsAfterDedupe: 200, clusters: 150 } } });
   assert.ok(html.includes('关于本站'));
   assert.ok(html.includes('200'));
+});
+
+test('状态页与关于页也带页面元信息（design §11.9）', () => {
+  const status = sampleStatus();
+  const pages = [
+    renderStatusHtml(status),
+    renderAboutHtml({ snapshot: { slot: NOW.toISOString(), stats: {} }, status }),
+  ];
+
+  for (const html of pages) {
+    assert.ok(html.includes('property="og:title"'));
+    assert.ok(html.includes('property="og:description"'));
+    assert.ok(html.includes('name="theme-color"'));
+    assert.ok(html.includes('rel="icon" href="data:image/svg+xml,'));
+    assert.ok(html.includes('name="description"'));
+    assert.equal((html.match(/<title>/g) || []).length, 1, '标题只能出现一次');
+  }
 });
