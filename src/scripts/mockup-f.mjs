@@ -351,8 +351,10 @@ const JS = `
     z: Math.cos(decl * Math.PI / 180) * Math.cos(sunLon * Math.PI / 180)
   };
 
-  var targetRotY = -sunLon * Math.PI / 180;
-  var targetRotX = -decl * Math.PI / 180 * 0.5;
+  // 球面点 x1 = cos(lat)·sin(lon − rotY)，要让经度 L 转到正中，必须 rotY = L。
+  // 写成 −L 会把美洲、亚洲直接转到背面去。
+  var targetRotY = sunLon * Math.PI / 180;
+  var targetRotX = decl * Math.PI / 180;
   rotY = targetRotY; rotX = targetRotX;
 
   function resize() {
@@ -608,9 +610,9 @@ const JS = `
   function rotateToCountry(code) {
     for (var i = 0; i < POINTS.length; i += 1) {
       if (POINTS[i].code !== code) continue;
-      targetRotY = -POINTS[i].lon * Math.PI / 180;
-      // 纬度不要转太狠，否则极区会翻到正面，认不出是哪
-      targetRotX = Math.max(-0.45, Math.min(0.45, POINTS[i].lat * Math.PI / 180 * 0.55));
+      targetRotY = POINTS[i].lon * Math.PI / 180;
+      // 纬度按真实值转，才真正"正对"；只在高纬限幅，避免翻过头
+      targetRotX = Math.max(-1.1, Math.min(1.1, POINTS[i].lat * Math.PI / 180));
       needsDraw = true;
       return true;
     }
@@ -620,8 +622,8 @@ const JS = `
   function rotateToRegion(region) {
     var avg = regionAverage[region];
     if (!avg) return;
-    targetRotY = -avg.lon * Math.PI / 180;
-    targetRotX = Math.max(-0.45, Math.min(0.45, avg.lat * Math.PI / 180 * 0.55));
+    targetRotY = avg.lon * Math.PI / 180;
+    targetRotX = Math.max(-1.1, Math.min(1.1, avg.lat * Math.PI / 180));
     needsDraw = true;
   }
 
