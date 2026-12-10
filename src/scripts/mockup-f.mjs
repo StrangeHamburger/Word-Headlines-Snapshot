@@ -115,16 +115,11 @@ function renderPage(snapshot, landmask) {
 
   const tabs = activeRegions
     .map((region, index) => `<button class="tab${index === 0 ? ' is-on' : ''}" data-region="${region}"
-      aria-pressed="${index === 0}">${REGION_LABEL[region]}<em>${regions.get(region).length}</em></button>`)
+      aria-pressed="${index === 0}">${REGION_LABEL[region]}</button>`)
     .join('');
 
   const panels = activeRegions
     .map((region, index) => `<section class="panel${index === 0 ? ' is-on' : ''}" data-region="${region}">
-      <header class="p-head">
-        <h2>${REGION_LABEL[region]}</h2>
-        <span class="p-en">${REGION_EN[region]}</span>
-        <span class="p-count">${regions.get(region).length} 国 · 各国前 3 条</span>
-      </header>
       <div class="p-body">${regions.get(region).map(countryBlock).join('')}</div>
     </section>`)
     .join('');
@@ -205,14 +200,19 @@ const CSS = `
   .bar{display:flex;align-items:center;gap:24px;padding:16px 26px;
     border-bottom:1px solid var(--line);flex:0 0 auto}
   .brand{font-size:12px;letter-spacing:.26em;opacity:.8;white-space:nowrap}
-  .tabs{display:flex;gap:6px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+  /* 标签不做胶囊、不做底色：它就是一行字，选中的那条下面有一根短线 */
+  .tabs{display:flex;align-items:baseline;gap:0;margin-left:10px;overflow-x:auto;
+    scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{background:none;border:1px solid transparent;color:var(--muted);font-size:12.5px;
-    padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
-    display:flex;align-items:center;gap:6px;transition:color .18s,background .18s,border-color .18s}
-  .tab em{font-style:normal;font-size:10px;opacity:.55;font-variant-numeric:tabular-nums}
+  .tab{background:none;border:0;color:var(--muted);font-size:12px;letter-spacing:.16em;
+    padding:2px 16px;cursor:pointer;white-space:nowrap;position:relative;
+    transition:color .2s}
+  .tab + .tab::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:1px;
+    background:var(--line)}
   .tab:hover{color:var(--ink)}
-  .tab.is-on{color:var(--ink);background:rgba(255,255,255,.07);border-color:var(--line)}
+  .tab.is-on{color:var(--amber)}
+  .tab.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:-2px;height:1px;
+    background:var(--amber)}
   .meta{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;
     font-variant-numeric:tabular-nums}
 
@@ -234,26 +234,21 @@ const CSS = `
     letter-spacing:.16em;color:var(--muted);opacity:.55}
 
   .panel-pane{position:relative;min-height:0;overflow:hidden}
-  .panel{position:absolute;inset:0;overflow-y:auto;padding:26px 30px 40px;
+  .panel{position:absolute;inset:0;overflow-y:auto;padding:34px 40px 48px;
     opacity:0;transform:translateY(8px);pointer-events:none;
     transition:opacity .32s ease,transform .32s ease}
   .panel.is-on{opacity:1;transform:none;pointer-events:auto}
   .panel::-webkit-scrollbar{width:8px}
   .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px}
 
-  .p-head{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;
-    border-bottom:1px solid var(--line);position:sticky;top:0;background:transparent;
-    backdrop-filter:blur(2px);z-index:1}
-  .p-head h2{font-size:20px;margin:0;font-weight:600;letter-spacing:-.01em}
-  .p-en{font-size:9px;letter-spacing:.3em;color:var(--muted)}
-  .p-count{margin-left:auto;font-size:10.5px;color:var(--muted)}
+  .p-body{max-width:640px}
+  @media (max-width:900px){.p-body{max-width:none}}
 
-  .p-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;padding-top:6px}
-  @media (max-width:1150px){.p-body{grid-template-columns:1fr}}
-
-  .country{padding:18px 0 16px;border-bottom:1px solid rgba(255,255,255,.06);position:relative}
-  .c-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
-  .c-head h3{font-size:14px;font-weight:600;margin:0;transition:color .2s}
+  .country{padding:22px 0 20px;border-bottom:1px solid rgba(255,255,255,.055);
+    position:relative;cursor:default}
+  .c-head{display:flex;align-items:baseline;gap:9px;margin-bottom:10px}
+  .c-head h3{font-size:17px;font-weight:600;margin:0;letter-spacing:-.01em;
+    transition:color .2s}
   .c-code{font-size:9.5px;color:var(--muted);letter-spacing:.14em}
   .c-flag{font-size:11px}
   .country.is-hot .c-head h3{color:var(--accent)}
@@ -291,12 +286,6 @@ const CSS = `
   .country:hover{background:linear-gradient(90deg,rgba(232,86,47,.07),transparent 70%)}
   .country:hover .c-head h3{color:var(--accent)}
 
-  .tab.is-on{color:#fff;background:rgba(232,86,47,.10);border-color:rgba(232,86,47,.42);
-    box-shadow:0 0 0 1px rgba(232,86,47,.14),0 0 22px rgba(232,86,47,.16)}
-  .tab{position:relative;overflow:hidden}
-  .tab::after{content:"";position:absolute;left:50%;right:50%;bottom:4px;height:1px;
-    background:var(--accent);transition:left .28s ease,right .28s ease}
-  .tab.is-on::after{left:14px;right:14px}
 
   .live{width:6px;height:6px;border-radius:50%;background:#3FA06A;display:inline-block;
     margin-right:7px;box-shadow:0 0 0 0 rgba(63,160,106,.5);animation:beat 2.6s ease-out infinite}
@@ -307,7 +296,7 @@ const CSS = `
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
   @media (prefers-reduced-motion:reduce){
-    .panel,.country,.tab,.tab::after{transition:none}
+    .panel,.country,.tab{transition:none}
     .app,.panel.is-on .p-body .country{animation:none}
     .live{animation:none}
   }
@@ -629,12 +618,21 @@ const JS = `
     tab.addEventListener('click', function () { setRegion(tab.dataset.region, null); });
   });
 
-  document.querySelectorAll('.item').forEach(function (item) {
-    item.addEventListener('mouseenter', function () {
-      focusCode = item.dataset.country; needsDraw = true;
+  // 鼠标落在**国家模块**上就定位地球，不再要求精确移到某条标题上
+  document.querySelectorAll('.country').forEach(function (block) {
+    block.addEventListener('mouseenter', function () {
+      focusCode = block.dataset.country;
+      needsDraw = true;
+      document.querySelectorAll('.country').forEach(function (other) {
+        other.classList.toggle('is-hot', other === block);
+      });
     });
-    item.addEventListener('mouseleave', function () {
-      focusCode = null; needsDraw = true;
+    block.addEventListener('mouseleave', function () {
+      focusCode = null;
+      needsDraw = true;
+      document.querySelectorAll('.country').forEach(function (other) {
+        other.classList.remove('is-hot');
+      });
     });
   });
 
