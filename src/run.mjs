@@ -44,6 +44,8 @@ import { createTopicModel, countryTopicDistribution } from './lib/topics.mjs';
 import { computeAgendaOffset } from './lib/offset.mjs';
 import { buildStatus, renderStatusHtml } from './lib/status.mjs';
 import { renderAboutHtml } from './lib/about.mjs';
+import { assignEventLineage, shanghaiDate } from './lib/lineage.mjs';
+import { computeSuddenShift } from './lib/shift.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -364,6 +366,16 @@ async function main() {
 
   const keptClusters = clusters.filter((cluster) => !droppedClusters.has(cluster));
 
+  // ---------------------------------------------------------------- 历史（血缘与分位都用它）
+  const historyPath = path.join(path.resolve(ROOT, opts.out), 'state', 'history.json');
+  let history = { schemaVersion: 2, slots: [] };
+  try {
+    history = JSON.parse(await readFile(historyPath, 'utf8'));
+    if (!Array.isArray(history.slots)) history = { schemaVersion: 2, slots: [] };
+  } catch {
+    // 首次运行没有历史：血缘全部当新事件，分位用固定阈值并标 provisional
+  }
+
   // ---------------------------------------------------------------- 事件 id 与共识计数
   const validCountries = perCountry.filter((entry) => entry.items.length >= MIN_ITEMS_VALID);
   const validCodes = new Set(validCountries.map((entry) => entry.country.code));
@@ -372,9 +384,33 @@ async function main() {
   for (const cluster of keptClusters) {
     const codes = [...new Set(cluster.members.map((member) => member.country))].filter((code) => validCodes.has(code));
     cluster.reportingCodes = codes;
-    cluster.eventId = `evt_${shortHash(codes.join(',') + cluster.members.map((m) => m.titleOriginal).sort().join('|'))}`;
-    cluster.clusterId = `cl_${cluster.eventId.slice(4, 12)}`;
   }
+
+  // 跨时点血缘：对上的继承上一份的 eventId 与连续天数，对不上的算新事件。
+  // 不这么做的话 eventId 是内容哈希，换个措辞就是新事件，连续天数永远是 1。
+  const previousEvents = (history.slots[history.slots.length - 1]?.events) || [];
+  const todayKey = shanghaiDate(new Date());
+  const lineage = await assignEventLineage({
+    clusters: keptClusters,
+    previousEvents,
+    embed: (texts) => embedder.embed(texts),
+    // 注意：embed 的 cosine 吃数组，血缘模块按 {vector} 调用，必须包一层
+    cosine: (a, b) => cosine(a.vector, b.vector),
+    entitiesOf,
+    today: todayKey,
+    newId: () => `evt_${shortHash(`${todayKey}|${Math.random()}|${keptClusters.length}`).slice(0, 10)}`,
+  });
+
+  keptClusters.forEach((cluster, index) => {
+    const assigned = lineage.byCluster.get(index);
+    cluster.eventId = assigned.eventId;
+    cluster.consecutiveDays = assigned.consecutiveDays;
+    cluster.matchSim = assigned.matchSim;
+    cluster.clusterId = `cl_${cluster.eventId.slice(4, 12)}`;
+  });
+
+  const matchedCount = keptClusters.filter((cluster) => cluster.matchSim !== null).length;
+  log(`血缘：${matchedCount}/${keptClusters.length} 个簇接上上一份快照`);
 
   // members 是 clusterItems 内部复制出来的对象，不能用 includes 比对引用，按 id 建索引
   const clusterByItemId = new Map();
@@ -388,6 +424,7 @@ async function main() {
     item.eventId = cluster ? cluster.eventId : `evt_${shortHash(item.titleOriginal)}`;
     item.consensusCount = cluster ? cluster.reportingCodes.length : 1;
     item.consensusRatio = denominator ? Number((item.consensusCount / denominator).toFixed(3)) : null;
+    item.consecutiveDays = cluster ? cluster.consecutiveDays : 1;
   }
 
   // 同国同事件只保留排名最靠前的一条：
@@ -457,14 +494,6 @@ async function main() {
 
   // ---------------------------------------------------------------- 议程偏移（§9.3）
   // 横向指标：某国主题分布 vs 其余国家留一平均。历史序列只用于把固定阈值换成该国自己的分位。
-  const historyPath = path.join(path.resolve(ROOT, opts.out), 'state', 'history.json');
-  let history = { schemaVersion: 1, slots: [] };
-  try {
-    history = JSON.parse(await readFile(historyPath, 'utf8'));
-    if (!Array.isArray(history.slots)) history = { schemaVersion: 1, slots: [] };
-  } catch {
-    // 首次运行没有历史，用固定阈值并标 provisional
-  }
   const historyOf = (code) =>
     history.slots.map((slotEntry) => slotEntry.countries?.[code]?.jsd).filter((value) => Number.isFinite(value));
 
@@ -498,6 +527,18 @@ async function main() {
     if (offset) offsets.set(entry.code, offset);
   }
   log(`议程偏移：${offsets.size}/${topicDists.length} 国有结果（基线 ${topicDists.length} 国）`);
+
+  // ---------------------------------------------------------------- 较上次突变（§10.4）
+  //
+  // 读的是**当前的 latest.json**，也就是上一次运行的产物。
+  // 不能读 previous.json：那一份要等本轮写盘时由 latest 改名生成，
+  // 此刻它还是上上次的（或根本不存在），拿它比会永远得 null。
+  let previousSnapshot = null;
+  try {
+    previousSnapshot = JSON.parse(await readFile(path.resolve(ROOT, opts.out, 'latest.json'), 'utf8'));
+  } catch {
+    previousSnapshot = null;
+  }
 
   // ---------------------------------------------------------------- 组装每国结果
   let suppressedClaims = 0;
@@ -560,7 +601,7 @@ async function main() {
         consensusCount: item.consensusCount,
         consensusRatio: item.consensusRatio,
         isUnique: item.consensusCount <= 1,
-        consecutiveDays: 0,
+        consecutiveDays: item.consecutiveDays || 1,
         matchConfidence: item.cluster ? Number(item.cluster.cohesion.toFixed(3)) : null,
         topic: item.topic || null,
         topicConfidence: item.topicConfidence ?? null,
@@ -568,7 +609,12 @@ async function main() {
       displayItems: displayIds,
       silentEvent,
       agendaOffset: offsets.get(country.code) || null,
-      suddenShift: null,
+      suddenShift: computeSuddenShift({
+        currentItems: items,
+        previousSnapshot,
+        code: country.code,
+        topicIds: topicModel.topicIds,
+      }),
     };
   });
 
@@ -703,10 +749,13 @@ async function main() {
     countriesHistory[code] = { jsd: offset.value, band: offset.band };
   }
   const slots = (history.slots || []).filter((entry) => entry.slot !== slotKey);
-  slots.push({ slot: slotKey, countries: countriesHistory });
+  // 只存「两国以上在报」的事件：实测全部 160 个事件 22.7 KB，只留多国事件 4.1 KB，
+  // 14 份差一个量级，而单国事件本来也不构成共识。代价是单国事件不累计连续天数。
+  const historyEvents = lineage.events.filter((event) => event.countries.length >= 2);
+  slots.push({ slot: slotKey, countries: countriesHistory, events: historyEvents });
   slots.sort((a, b) => String(a.slot).localeCompare(String(b.slot)));
 
-  const trimmed = { schemaVersion: 1, updatedAt: new Date().toISOString(), slots: slots.slice(-RETENTION_SLOTS) };
+  const trimmed = { schemaVersion: 2, updatedAt: new Date().toISOString(), slots: slots.slice(-RETENTION_SLOTS) };
   await mkdir(path.join(outDir, 'state'), { recursive: true });
   await writeFile(historyPath, `${JSON.stringify(trimmed, null, 2)}\n`, 'utf8');
 
