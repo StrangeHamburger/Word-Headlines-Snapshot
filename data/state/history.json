@@ -1,68 +1,68 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T13:30:49.632Z",
+  "updatedAt": "2026-12-10T13:43:47.836Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.094,
+          "jsd": 0.109,
           "band": "slight"
         },
         "BR": {
-          "jsd": 0.055,
+          "jsd": 0.101,
           "band": "slight"
         },
         "CA": {
-          "jsd": 0.085,
+          "jsd": 0.109,
           "band": "slight"
         },
         "MX": {
-          "jsd": 0.078,
+          "jsd": 0.077,
           "band": "slight"
         },
         "GB": {
-          "jsd": 0.146,
+          "jsd": 0.145,
           "band": "clear"
         },
         "DE": {
-          "jsd": 0.071,
+          "jsd": 0.095,
           "band": "slight"
         },
         "FR": {
-          "jsd": 0.069,
+          "jsd": 0.074,
           "band": "slight"
         },
         "IT": {
-          "jsd": 0.099,
+          "jsd": 0.112,
           "band": "slight"
         },
         "ES": {
-          "jsd": 0.1,
+          "jsd": 0.095,
           "band": "slight"
         },
         "JP": {
-          "jsd": 0.082,
+          "jsd": 0.088,
           "band": "slight"
         },
         "KR": {
-          "jsd": 0.046,
-          "band": "close"
+          "jsd": 0.062,
+          "band": "slight"
         },
         "IN": {
-          "jsd": 0.059,
+          "jsd": 0.093,
           "band": "slight"
         },
         "ID": {
-          "jsd": 0.091,
+          "jsd": 0.077,
           "band": "slight"
         },
         "AU": {
-          "jsd": 0.089,
-          "band": "slight"
+          "jsd": 0.154,
+          "band": "clear"
         },
         "ZA": {
-          "jsd": 0.072,
+          "jsd": 0.089,
           "band": "slight"
         }
       }
