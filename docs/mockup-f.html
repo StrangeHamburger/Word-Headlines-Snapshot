@@ -105,6 +105,10 @@
 
   .country{padding-left:12px;padding-right:10px;border-radius:6px;
     transition:background .25s ease,color .2s}
+  /* 从地球点过来的那一国：闪一下，让人知道落在哪 */
+  @keyframes flashHit{0%{background:rgba(232,86,47,.22)}
+    100%{background:rgba(232,86,47,0)}}
+  .country.is-flash{animation:flashHit 1.4s ease-out both}
   .country:hover{background:linear-gradient(90deg,rgba(232,86,47,.07),transparent 70%)}
   .country:hover .c-head h3{color:var(--accent)}
 
@@ -119,7 +123,7 @@
 
   @media (prefers-reduced-motion:reduce){
     .panel,.country,.tab{transition:none}
-    .app,.panel.is-on .p-body .country{animation:none}
+    .app,.panel.is-on .p-body .country,.country.is-flash{animation:none}
     .live{animation:none}
   }
 </style>
@@ -746,6 +750,31 @@ var REGION_CENTER = {"americas":{"lon":-100,"lat":12,"span":150},"europe":{"lon"
 
     document.querySelectorAll('.country').forEach(function (c) {
       c.classList.toggle('is-hot', hotCode && c.dataset.country === hotCode);
+    });
+
+    // 切到哪个地区，面板回到顶部；指名到某个国家时，再把它滚进视野并闪一下
+    var activePanel = document.querySelector('.panel[data-region="' + region + '"]');
+    if (activePanel) activePanel.scrollTop = 0;
+    if (hotCode) revealCountry(hotCode);
+  }
+
+  /**
+   * 把某个国家滚进视野并闪一下。
+   * 面板刚切成 is-on，要等一帧再做平滑滚动，否则浏览器算的还是旧的布局。
+   */
+  function revealCountry(code) {
+    var el = document.querySelector('.country[data-country="' + code + '"]');
+    if (!el) return;
+    requestAnimationFrame(function () {
+      var panel = el.closest('.panel');
+      if (panel) {
+        var top = el.offsetTop - panel.clientHeight / 2 + el.clientHeight / 2;
+        panel.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+      } else {
+        el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      el.classList.add('is-flash');
+      setTimeout(function () { el.classList.remove('is-flash'); }, 1400);
     });
   }
 
