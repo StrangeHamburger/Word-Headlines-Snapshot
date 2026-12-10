@@ -573,11 +573,40 @@ const JS = `
   resizeBg();
 
   // ---------------------------------------------------------------- 切换地区
+  var activeRegion = null;
+  var regionAverage = {};
+
   var regionCodes = {};
   POINTS.forEach(function (p) {
     if (!regionCodes[p.region]) regionCodes[p.region] = [];
     regionCodes[p.region].push(p);
   });
+  Object.keys(regionCodes).forEach(function (region) {
+    var list = regionCodes[region];
+    var lon = 0, lat = 0;
+    for (var i = 0; i < list.length; i += 1) { lon += list[i].lon; lat += list[i].lat; }
+    regionAverage[region] = { lon: lon / list.length, lat: lat / list.length };
+  });
+
+  function rotateToCountry(code) {
+    for (var i = 0; i < POINTS.length; i += 1) {
+      if (POINTS[i].code !== code) continue;
+      targetRotY = -POINTS[i].lon * Math.PI / 180;
+      // 纬度不要转太狠，否则极区会翻到正面，认不出是哪
+      targetRotX = Math.max(-0.45, Math.min(0.45, POINTS[i].lat * Math.PI / 180 * 0.55));
+      needsDraw = true;
+      return true;
+    }
+    return false;
+  }
+
+  function rotateToRegion(region) {
+    var avg = regionAverage[region];
+    if (!avg) return;
+    targetRotY = -avg.lon * Math.PI / 180;
+    targetRotX = Math.max(-0.45, Math.min(0.45, avg.lat * Math.PI / 180 * 0.55));
+    needsDraw = true;
+  }
 
   function setRegion(region, hotCode) {
     var tabs = document.querySelectorAll('.tab');
@@ -596,17 +625,14 @@ const JS = `
       targetView.lon = v.lon; targetView.lat = v.lat; targetView.span = v.span;
     }
 
-    var codes = regionCodes[region] || [];
-    if (codes.length) {
-      var sumLon = 0;
-      for (var k = 0; k < codes.length; k += 1) sumLon += codes[k].lon;
-      var avgLon = sumLon / codes.length;
-      var sumLat = 0;
-      for (var m = 0; m < codes.length; m += 1) sumLat += codes[m].lat;
-      targetRotY = -avgLon * Math.PI / 180;
-      targetRotX = Math.max(-0.5, Math.min(0.5, sumLat / codes.length * Math.PI / 180 * 0.6));
-      focusCode = hotCode || null;
-      needsDraw = true;
+    activeRegion = region;
+    focusCode = hotCode || null;
+
+    // 有具体国家就对谁；没有就回到该地区的平均位置
+    if (hotCode && rotateToCountry(hotCode)) {
+      // 已对准
+    } else {
+      rotateToRegion(region);
     }
 
     document.querySelectorAll('.country').forEach(function (c) {
@@ -622,14 +648,14 @@ const JS = `
   document.querySelectorAll('.country').forEach(function (block) {
     block.addEventListener('mouseenter', function () {
       focusCode = block.dataset.country;
-      needsDraw = true;
+      rotateToCountry(block.dataset.country);
       document.querySelectorAll('.country').forEach(function (other) {
         other.classList.toggle('is-hot', other === block);
       });
     });
     block.addEventListener('mouseleave', function () {
       focusCode = null;
-      needsDraw = true;
+      rotateToRegion(activeRegion);
       document.querySelectorAll('.country').forEach(function (other) {
         other.classList.remove('is-hot');
       });
