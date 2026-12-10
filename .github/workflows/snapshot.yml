@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       translate:
-        description: '翻译 provider（留空表示不翻译）'
+        description: '翻译 provider：auto 会按已配置的密钥自动选，没有密钥就不翻译'
         required: false
-        default: 'stub'
+        default: 'auto'
       limit:
         description: '每国保留条数'
         required: false
@@ -75,13 +75,17 @@ jobs:
       - name: 生成快照
         env:
           HF_ENDPOINT: ${{ vars.HF_ENDPOINT }}
+          # 翻译：配了哪家的密钥就走哪家，一个都没有就自动不翻译（页面照出）
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
           CF_WORKERS_AI_TOKEN: ${{ secrets.CF_WORKERS_AI_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: |
           node src/run.mjs \
             --embed e5 \
-            --translate "${{ inputs.translate || 'stub' }}" \
+            --translate "${{ inputs.translate || 'auto' }}" \
             --limit "${{ inputs.limit || '15' }}"
 
       - name: 摘要

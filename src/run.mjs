@@ -53,7 +53,7 @@ function parseArgs(argv) {
     fromRaw: null,
     offline: false,
     embed: 'stub',
-    translate: 'stub',
+    translate: 'auto',
     limit: LIMIT_PER_COUNTRY,
     linkConcurrency: 4,
     quiet: false,
@@ -75,7 +75,7 @@ function parseArgs(argv) {
   --fixture <dir>   用本地 XML 代替网络抓取（离线自检）
   --offline         不联网、不解析链接、不下载模型
   --embed <p>       stub | tfidf | e5（默认 stub）
-  --translate <p>   stub | fake | deepl | workers-ai（默认 stub）
+  --translate <p>   auto | stub | fake | deepl | openai | workers-ai（默认 auto）
   --limit <n>       每国保留条数（默认 15）
   --out <dir>       输出目录（默认 data）
 `);
@@ -85,6 +85,29 @@ function parseArgs(argv) {
   return opts;
 }
 
+/**
+ * 决定用哪个翻译 provider。
+ *
+ * auto：按环境里实际存在的密钥挑，优先级 DeepL > OpenAI 兼容 > 不翻译。
+ * 显式指定则原样使用（密钥缺失时 createTranslator 内部会降级到 stub 并说明原因）。
+ */
+function resolveTranslatorOptions(requested) {
+  const env = process.env;
+  const openaiLike = env.OPENAI_API_KEY
+    ? { provider: 'openai', apiKey: env.OPENAI_API_KEY, endpoint: env.OPENAI_BASE_URL, model: env.TRANSLATE_MODEL }
+    : null;
+
+  if (requested && requested !== 'auto') {
+    if (requested === 'deepl') return { provider: 'deepl', apiKey: env.DEEPL_API_KEY };
+    if (requested === 'openai') return openaiLike || { provider: 'openai' };
+    if (requested === 'workers-ai') return { provider: 'workers-ai', apiKey: env.CF_WORKERS_AI_TOKEN, accountId: env.CF_ACCOUNT_ID };
+    return { provider: requested };
+  }
+
+  if (env.DEEPL_API_KEY) return { provider: 'deepl', apiKey: env.DEEPL_API_KEY };
+  if (openaiLike) return openaiLike;
+  return { provider: 'stub' };
+}
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const log = (...args) => {
@@ -379,7 +402,11 @@ async function main() {
   }
 
   // ---------------------------------------------------------------- 翻译（≤ 展示项 + 共识标签）
-  const translator = createTranslator({ provider: opts.translate });
+  //
+  // provider=auto 时按已有的密钥挑一个：有 DeepL 用 DeepL，有 OpenAI 兼容的就用兼容接口，
+  // 都没有就退到 stub（不翻译，页面照出）。这样换供应商不用改工作流。
+  const translator = createTranslator(resolveTranslatorOptions(opts.translate));
+  log(`翻译：${translator.name}${translator.name === 'stub' ? '（未配置密钥，标题保留原文）' : ''}`);
   const consensusCandidate = keptClusters
     .filter(
       (cluster) =>
