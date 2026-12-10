@@ -23,6 +23,8 @@ import {
   MIN_ITEMS_VALID,
   DENOM_MIN,
   MIN_ITEMS_FULL,
+  MIN_ITEMS_TOPIC,
+  RETENTION_SLOTS,
   MIN_CLUSTER_COUNTRIES,
   COHESION_MIN,
   TAU_MIN,
@@ -38,6 +40,8 @@ import { createTranslator } from './lib/translate.mjs';
 import { renderHtml, findBannedWords } from './lib/render.mjs';
 import { resolveArticleUrls } from './lib/links-new.mjs';
 import { pickSilentEvent } from './lib/silent.mjs';
+import { createTopicModel, countryTopicDistribution } from './lib/topics.mjs';
+import { computeAgendaOffset } from './lib/offset.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -299,6 +303,16 @@ async function main() {
   });
   log(`向量化完成（${embedder.name}，${embedder.dim} 维）`);
 
+  // ---------------------------------------------------------------- 主题（§9）
+  const topicsConfig = JSON.parse(await readFile(path.join(ROOT, 'src/config/topics.json'), 'utf8'));
+  const topicModel = await createTopicModel(topicsConfig, (texts) => embedder.embed(texts));
+  for (const item of allItems) {
+    const { topic, topicConfidence } = topicModel.argmax(item.vector);
+    item.topic = topic;
+    item.topicConfidence = topicConfidence;
+  }
+  log(`主题分类完成（${topicModel.topicIds.length} 类，${topicModel.anchorCount} 条锚点）`);
+
   // ---------------------------------------------------------------- 聚类
   const clusters = clusterItems(allItems, {
     cosine: (a, b) => cosine(a.vector, b.vector),
@@ -410,6 +424,50 @@ async function main() {
     consensusCandidate.labelZh = last.titleDisplay || last.titleOriginal;
   }
 
+  // ---------------------------------------------------------------- 议程偏移（§9.3）
+  // 横向指标：某国主题分布 vs 其余国家留一平均。历史序列只用于把固定阈值换成该国自己的分位。
+  const historyPath = path.join(path.resolve(ROOT, opts.out), 'state', 'history.json');
+  let history = { schemaVersion: 1, slots: [] };
+  try {
+    history = JSON.parse(await readFile(historyPath, 'utf8'));
+    if (!Array.isArray(history.slots)) history = { schemaVersion: 1, slots: [] };
+  } catch {
+    // 首次运行没有历史，用固定阈值并标 provisional
+  }
+  const historyOf = (code) =>
+    history.slots.map((slotEntry) => slotEntry.countries?.[code]?.jsd).filter((value) => Number.isFinite(value));
+
+  const topicDists = perCountry
+    .filter((entry) => (entry.itemsFetched ?? entry.items.length) >= MIN_ITEMS_TOPIC)
+    .map((entry) => ({
+      code: entry.country.code,
+      distribution: countryTopicDistribution(
+        topicModel,
+        entry.items.map((item) => item.vector),
+      ),
+    }))
+    .filter((entry) => entry.distribution);
+
+  const offsets = new Map();
+  for (const entry of topicDists) {
+    // 该国各主题的条目数：用于判断"更关注 X"是否有足够支撑
+    const topicCounts = {};
+    for (const item of perCountry.find((candidate) => candidate.country.code === entry.code).items) {
+      topicCounts[item.topic] = (topicCounts[item.topic] || 0) + 1;
+    }
+
+    const offset = computeAgendaOffset({
+      code: entry.code,
+      dists: topicDists,
+      topics: topicModel.topicIds,
+      zhName: topicModel.zhName,
+      history: historyOf(entry.code),
+      topicCounts,
+    });
+    if (offset) offsets.set(entry.code, offset);
+  }
+  log(`议程偏移：${offsets.size}/${topicDists.length} 国有结果（基线 ${topicDists.length} 国）`);
+
   // ---------------------------------------------------------------- 组装每国结果
   let suppressedClaims = 0;
   const outputCountries = perCountry.map((entry) => {
@@ -473,12 +531,12 @@ async function main() {
         isUnique: item.consensusCount <= 1,
         consecutiveDays: 0,
         matchConfidence: item.cluster ? Number(item.cluster.cohesion.toFixed(3)) : null,
-        topic: null,
-        topicConfidence: null,
+        topic: item.topic || null,
+        topicConfidence: item.topicConfidence ?? null,
       })),
       displayItems: displayIds,
       silentEvent,
-      agendaOffset: null, // 需要历史分位，接上 state/history.json 后再填
+      agendaOffset: offsets.get(country.code) || null,
       suddenShift: null,
     };
   });
@@ -557,8 +615,24 @@ async function main() {
   await writeFile(path.join(outDir, 'snapshots', `${slot.toISOString().replace(/[:.]/g, '')}.json`), `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'index.html'), html, 'utf8');
 
+  // 历史：只留各国的 JSD 与档位。它唯一的作用是把固定阈值换成该国自己的分位（§9.4），
+  // 所以不需要存标题或向量——存了会让仓库每天涨几百 KB，换不来任何东西。
+  const slotKey = slot.toISOString();
+  const countriesHistory = {};
+  for (const [code, offset] of offsets) {
+    countriesHistory[code] = { jsd: offset.value, band: offset.band };
+  }
+  const slots = (history.slots || []).filter((entry) => entry.slot !== slotKey);
+  slots.push({ slot: slotKey, countries: countriesHistory });
+  slots.sort((a, b) => String(a.slot).localeCompare(String(b.slot)));
+
+  const trimmed = { schemaVersion: 1, updatedAt: new Date().toISOString(), slots: slots.slice(-RETENTION_SLOTS) };
+  await mkdir(path.join(outDir, 'state'), { recursive: true });
+  await writeFile(historyPath, `${JSON.stringify(trimmed, null, 2)}\n`, 'utf8');
+
   log('');
   log(`有效国家 ${denominator}/${countries.length}，簇 ${keptClusters.length} 个，剔除 ${droppedClusters.size} 个`);
+  log(`议程偏移 ${offsets.size} 国，历史 ${trimmed.slots.length}/${RETENTION_SLOTS} 份`);
   log(`已写出 ${path.relative(ROOT, latestPath)} 与 data/index.html`);
   if (!consensusCandidate) log('（本次没有达到门槛的共识事件，区块不渲染）');
 }

@@ -12,6 +12,9 @@ import { DISPLAY_ITEMS, CONSECUTIVE_TAG } from './constants.mjs';
 
 const BANNED_WORDS = ['沉默', '封锁', '审查'];
 
+/** 议程偏移档位的人话（§9.4）。刻意不显示 JSD 数值——0.72 这种小数读者无从判断。 */
+const BAND_LABEL = { close: '与多数国家接近', slight: '略有差异', clear: '明显不同' };
+
 export function escapeHtml(value) {
   return String(value ?? '').replace(
     /[&<>"']/g,
@@ -90,10 +93,12 @@ function renderCountry(country) {
           <span class="card__silent-count">${silent.reportingCountries} 国在报</span></p>`
     : '';
 
+  // 档位总要显示，那句话可以没有（§9.4：界面只显示档位与这句话，不显示 0.72 这种小数）
+  const offset = country.agendaOffset;
   const offsetBlock =
-    country.agendaOffset && country.agendaOffset.band && country.agendaOffset.band !== 'none'
+    offset && offset.band && offset.band !== 'none'
       ? `<p class="card__offset"><span class="card__offset-label">议程偏移</span>
-          ${escapeHtml(country.agendaOffset.note || '')}</p>`
+          ${escapeHtml(BAND_LABEL[offset.band] || offset.band)}${offset.note ? `：${escapeHtml(offset.note)}` : ''}</p>`
       : '';
 
   const failed = country.status && country.status.ok === false;

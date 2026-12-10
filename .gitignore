@@ -8,8 +8,11 @@ data/tmp/
 data/cache/
 data/review/
 data/snapshots/
-data/state/
 dist/
+
+# 历史序列必须入库：议程偏移的分档阈值依赖它，丢了就要从头再攒 6 份。
+data/state/*
+!data/state/history.json
 
 # 注意：data/latest.json、data/previous.json、data/index.html、data/status.json
 # 是**产品本身**，必须入库——Cloudflare Pages 直接发布 data/ 目录。
