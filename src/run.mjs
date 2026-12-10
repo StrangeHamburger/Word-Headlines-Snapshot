@@ -42,6 +42,8 @@ import { resolveArticleUrls } from './lib/links-new.mjs';
 import { pickSilentEvent } from './lib/silent.mjs';
 import { createTopicModel, countryTopicDistribution } from './lib/topics.mjs';
 import { computeAgendaOffset } from './lib/offset.mjs';
+import { buildStatus, renderStatusHtml } from './lib/status.mjs';
+import { renderAboutHtml } from './lib/about.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
@@ -346,11 +348,13 @@ async function main() {
   // ---------------------------------------------------------------- 簇级筛查（指标之前）
   const droppedClusters = new Set();
   let softHits = 0;
+  let hardHits = 0;
   for (const cluster of clusters) {
     const verdict = screenCluster(cluster.members);
     if (!verdict.hit) continue;
     if (verdict.severity === 'hard') {
       droppedClusters.add(cluster);
+      hardHits += 1;
       log(`筛查剔除一簇（hard）：${cluster.members[0]?.titleOriginal?.slice(0, 40)}…`);
     } else {
       softHits += 1;
@@ -606,7 +610,13 @@ async function main() {
       clusters: keptClusters.length,
       degraded: degradedReasons.length > 0,
       degradedReasons,
-      screening: { mode: SCREEN_MODE, droppedClusters: droppedClusters.size, softHits },
+      screening: {
+        mode: SCREEN_MODE,
+        softHits,
+        hardHits,
+        excludedClusters: droppedClusters.size,
+        excludedItems: [...droppedClusters].reduce((sum, cluster) => sum + cluster.members.length, 0),
+      },
       silentSuppressed: suppressedClaims,
       denominator,
     },
@@ -641,6 +651,49 @@ async function main() {
   await writeFile(latestPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'snapshots', `${slot.toISOString().replace(/[:.]/g, '')}.json`), `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'index.html'), html, 'utf8');
+
+  // ---------------------------------------------------------------- 状态页与关于页
+  //
+  // 上一份状态要读回来：连续失败次数、最近成功时间、本月翻译字符数都是累积量，
+  // 每次从零开始会让状态页永远显示"连续失败 1 次"，看不出真实故障。
+  let previousStatus = null;
+  try {
+    previousStatus = JSON.parse(await readFile(path.join(outDir, 'status.json'), 'utf8'));
+  } catch {
+    previousStatus = null;
+  }
+
+  const status = buildStatus({
+    perCountry,
+    translator,
+    embedder,
+    screening: snapshot.stats.screening,
+    previous: previousStatus,
+    now,
+  });
+
+  const statusHtml = renderStatusHtml(status);
+  const aboutHtml = renderAboutHtml({ snapshot, status, constants: { TAU_MIN } });
+
+  for (const [name, body] of [
+    ['status.html', statusHtml],
+    ['about.html', aboutHtml],
+  ]) {
+    const bannedWords = findBannedWords(body);
+    if (bannedWords.length > 0) throw new Error(`${name} 含禁用词：${bannedWords.join('、')}`);
+  }
+
+  await writeFile(path.join(outDir, 'status.json'), `${JSON.stringify(status, null, 2)}\n`, 'utf8');
+  await writeFile(path.join(outDir, 'status.html'), statusHtml, 'utf8');
+  await writeFile(path.join(outDir, 'about.html'), aboutHtml, 'utf8');
+  // Cloudflare Pages 不会把 about.html 映射到 /about，用 _redirects 补上
+  await writeFile(
+    path.join(outDir, '_redirects'),
+    ['/about /about.html 200', '/status /status.html 200', '/about/ /about.html 200', '/status/ /status.html 200', ''].join('\n'),
+    'utf8',
+  );
+
+  log(`状态：${status.overall}（${status.countries.filter((entry) => entry.ok).length}/${status.countries.length} 正常）`);
 
   // 历史：只留各国的 JSD 与档位。它唯一的作用是把固定阈值换成该国自己的分位（§9.4），
   // 所以不需要存标题或向量——存了会让仓库每天涨几百 KB，换不来任何东西。

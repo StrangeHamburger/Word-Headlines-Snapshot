@@ -118,3 +118,8 @@ export const SCREEN_MODE = ['review', 'auto'].includes(process.env.SCREEN_MODE)
 export function tauFor(denominator) {
   return Math.max(TAU_MIN, Math.ceil(TAU_RATIO * denominator));
 }
+/**
+ * 对外联系地址（关于页、版权请求用）。
+ * 上线前必须换成真实可达的地址——写一个收不到信的信箱比不写更糟。
+ */
+export const CONTACT_URL = 'https://github.com/StrangeHamburger/Word-Headlines-Snapshot/issues';

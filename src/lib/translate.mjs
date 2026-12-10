@@ -153,7 +153,7 @@ export function parseTitleArray(content, expectedLength) {
  */
 export function createTranslator(options = {}) {
   let provider = options.provider || 'stub';
-  const charsUsed = options.charsUsed || 0;
+  let usedChars = options.charsUsed || 0;
 
   // 没密钥就降级，不要抛错——发布流程不能因为缺密钥中断
   const needsKey = provider === 'deepl' || provider === 'openai';
@@ -167,7 +167,7 @@ export function createTranslator(options = {}) {
   async function translate(entries, { target = 'zh-CN' } = {}) {
     const chars = entries.reduce((sum, entry) => sum + String(entry.text || '').length, 0);
 
-    if (charsUsed + chars > MONTH_CHAR_LIMIT) {
+    if (usedChars + chars > MONTH_CHAR_LIMIT) {
       return { texts: entries.map(() => null), provider: name, chars: 0, skipped: 'month_budget' };
     }
 
@@ -209,11 +209,19 @@ export function createTranslator(options = {}) {
       if (texts.length !== entries.length) {
         return { texts: entries.map(() => null), provider: name, chars: 0, error: 'count_mismatch' };
       }
+      usedChars += chars;
       return { texts, provider: name, chars };
     } catch (error) {
       return { texts: entries.map(() => null), provider: name, chars: 0, error: String(error?.message || error) };
     }
   }
 
-  return { name, translate };
+  return {
+    name,
+    translate,
+    // 状态页要展示本月已用字符数（§5.5），跨运行累积由 buildStatus 负责
+    get charsUsed() {
+      return usedChars;
+    },
+  };
 }

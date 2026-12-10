@@ -220,7 +220,7 @@ export function renderHtml(snapshot) {
   <footer>
     <p>每条标题保留原文，译文仅供参考；标题链接指向发布方页面，解不出原始地址的条目不提供跳转。</p>
     <p>国家顺序固定，不按热度排序——排序本身会变成一种编辑立场。</p>
-    <p>生成于 ${escapeHtml(snapshot.generatedAt || '')}</p>
+    <p><a href="about.html">关于本站与口径说明</a> · <a href="status.html">数据状态</a> · 生成于 ${escapeHtml(snapshot.generatedAt || '')}</p>
   </footer>
 </div>
 </body>
