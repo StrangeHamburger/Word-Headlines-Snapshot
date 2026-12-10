@@ -67,6 +67,7 @@ function buildEvents(snapshot) {
         publishedAt: item.publishedAt,
         rank: item.rank,
         consensus: item.consensusCount,
+        summary: item.summary || null,
       });
       event.days = Math.max(event.days, item.consecutiveDays || 1);
       if (item.topic) event.topics[item.topic] = (event.topics[item.topic] || 0) + 1;
@@ -190,6 +191,7 @@ const CSS = `
   .e-head b{color:var(--ink);font-weight:500;font-size:12px}
   .e-title{display:block;font-size:14px;line-height:1.55;margin:4px 0 5px;color:var(--ink)}
   a.e-title:hover{color:var(--accent);text-decoration:none}
+  .e-sum{font-size:12.5px;line-height:1.65;color:rgba(237,234,228,.78);margin:2px 0 6px}
   .e-src{font-size:10.5px;color:var(--muted)}
   .e-src a{color:var(--amber);text-decoration:none}
   .e-src a:hover{text-decoration:underline}
@@ -268,6 +270,7 @@ const JS = `
     } else {
       html += '<span class="e-title">' + esc(entry.title) + '</span>';
     }
+    if (entry.summary) html += '<p class="e-sum">' + esc(entry.summary) + '</p>';
     html += '<div class="e-src">' + esc(entry.publisher || '') +
       (entry.url ? ' · <a href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">读原文</a>' : '') +
       (entry.publishedAt ? ' · ' + time(entry.publishedAt) : '') + '</div>';

@@ -39,6 +39,7 @@ import { createEmbedder, cosine } from './lib/embed.mjs';
 import { createTranslator } from './lib/translate.mjs';
 import { renderHtml, findBannedWords } from './lib/render.mjs';
 import { resolveArticleUrls } from './lib/links-new.mjs';
+import { createSummarizer, enrichArticles } from './lib/article.mjs';
 import { pickSilentEvent } from './lib/silent.mjs';
 import { createTopicModel, countryTopicDistribution } from './lib/topics.mjs';
 import { computeAgendaOffset } from './lib/offset.mjs';
@@ -475,6 +476,33 @@ async function main() {
 
   // 展示项定下来之后才解析链接：目标只有这几十条
   await resolveDisplayedLinks(perCountry, opts);
+
+  // ---------------------------------------------------------------- 正文摘要（可选）
+  //
+  // 只对**已解析出真实域名**的展示项抓正文，抓完在内存里概括，正文不留存。
+  // 没有密钥就整段跳过——不摘抄原文，也不编造概括。
+  const summarizer = createSummarizer({
+    apiKey: process.env.OPENAI_API_KEY,
+    endpoint: process.env.OPENAI_BASE_URL,
+    model: process.env.SUMMARY_MODEL || process.env.TRANSLATE_MODEL,
+  });
+
+  if (summarizer) {
+    const displayed = perCountry.flatMap((entry) => entry.displayItems || []);
+    const summaries = await enrichArticles(displayed, { summarizer });
+    let ok = 0;
+    for (const item of displayed) {
+      const hit = summaries.get(item.url);
+      if (hit?.summary) {
+        item.summary = hit.summary;
+        item.summaryProvider = hit.provider;
+        ok += 1;
+      }
+    }
+    log(`正文摘要：${ok}/${displayed.length} 条取到概括`);
+  } else {
+    log('正文摘要：未配置密钥，跳过（不摘抄原文）');
+  }
   if (consensusCandidate) translateTargets.push({ titleOriginal: consensusCandidate.label, lang: 'en' });
 
   const translationResult =
@@ -605,6 +633,8 @@ async function main() {
         matchConfidence: item.cluster ? Number(item.cluster.cohesion.toFixed(3)) : null,
         topic: item.topic || null,
         topicConfidence: item.topicConfidence ?? null,
+        summary: item.summary || null,
+        summaryProvider: item.summary ? item.summaryProvider || null : null,
       })),
       displayItems: displayIds,
       silentEvent,

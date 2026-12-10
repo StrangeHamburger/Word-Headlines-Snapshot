@@ -86,6 +86,7 @@ function countryBlock(country) {
         : '';
       const body = `<span class="t" lang="${translated ? 'zh-CN' : esc(item.lang || '')}"${swap}>${esc(head)}</span>
         ${tail ? `<span class="o" lang="${esc(item.lang || '')}">${esc(tail)}</span>` : ''}
+        ${item.summary ? `<span class="s">${esc(item.summary)}</span>` : ''}
         <span class="m">${item.linkDecoded
           ? `<a class="src" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.publisher || '')}</a>`
           : esc(item.publisher || '')}${marks.length ? ` · ${marks.join(' · ')}` : ''}</span>`;
@@ -276,6 +277,8 @@ const CSS = `
   .hit:hover .t{color:var(--amber)}
   .o{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
     font-size:10px;color:var(--muted);margin-top:2px}
+  .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:11px;line-height:1.55;color:rgba(237,234,228,.62);margin-top:4px}
   .m{display:block;font-size:9.5px;color:var(--muted);margin-top:4px;opacity:.75}
   .m b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
   .m .src{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.18)}
