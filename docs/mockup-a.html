@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界头条切片 · A（照规范）</title>
+<style>
+  :root{
+    --bg:#FBFAF7; --surface:#FFFFFF; --ink:#17181A; --muted:#6B6F76;
+    --hairline:#E6E3DC; --consensus:#8A8F98; --unique:#C2410C; --ok:#15803D;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141412; --surface:#1C1C19; --ink:#EDEBE5; --muted:#A3A099;
+           --hairline:#302F2B; --consensus:#8E8A82; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:8px;top:8px;background:var(--surface);padding:8px}
+  .wrap{max-width:1200px;margin:0 auto;padding:28px 20px 56px}
+  .masthead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    border-bottom:1px solid var(--hairline);padding-bottom:14px}
+  .masthead h1{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .masthead nav a{color:var(--muted);text-decoration:none;font-size:12px;margin-left:14px}
+  .masthead nav a[aria-current]{color:var(--ink)}
+  .statusline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    font-size:11px;color:var(--muted);padding:10px 0 18px}
+  .statusline p{margin:0}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+  .sep{color:var(--hairline)}
+
+  .consensus{padding:12px 0 20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .tc-label{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+  .tc-event{font-size:14px;font-weight:600}
+  .tc-count{font-size:11px;color:var(--consensus);font-variant-numeric:tabular-nums}
+
+  .region{font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.1em;
+    margin:26px 0 10px;font-weight:500}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:1199px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:767px){ .grid{grid-template-columns:1fr} }
+
+  .card{background:var(--surface);border:1px solid var(--hairline);border-radius:8px;
+    padding:16px;min-height:210px;display:flex;flex-direction:column}
+  .card-head{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+  .card-head h3{font-size:16px;font-weight:600;margin:0;line-height:1.3}
+  .code{font-size:11px;color:var(--muted);margin-left:6px;font-weight:400}
+  .flag{font-size:14px}
+  .badge{margin-left:auto;font-size:10px;color:var(--unique);border:1px solid var(--unique);
+    border-radius:3px;padding:1px 5px;white-space:nowrap}
+
+  .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .item-link{display:block;text-decoration:none;color:inherit}
+  .item-static{cursor:default}
+  .rank{font-size:10px;color:var(--consensus);font-variant-numeric:tabular-nums;margin-right:6px}
+  .title{display:block;font-size:14px;line-height:1.45;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item-link:hover .title{text-decoration:underline;text-decoration-color:var(--hairline)}
+  .orig{display:block;font-size:11px;line-height:1.3;color:var(--muted);margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .mark{font-size:10px;color:var(--consensus);margin-left:6px;white-space:nowrap}
+  .mark-count{font-variant-numeric:tabular-nums}
+  .meta{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+
+  .silent{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--hairline);
+    font-size:11px;color:var(--muted)}
+  .silent-n{color:var(--consensus)}
+
+  .offset{margin-top:auto;padding-top:12px}
+  .offset-bar{height:2px;background:linear-gradient(90deg,
+    var(--unique) 0%, var(--unique) calc(var(--intensity) * 100%),
+    var(--hairline) calc(var(--intensity) * 100%));
+    opacity:calc(.35 + var(--intensity) * .65)}
+  .offset-label{display:block;font-size:10px;color:var(--muted);margin-top:6px}
+
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--hairline);
+    font-size:11px;color:var(--muted)}
+  footer p{margin:0 0 6px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="masthead">
+    <h1>世界头条切片</h1>
+    <nav aria-label="站点"><a href="#" aria-current="page">头条</a><a href="#">状态</a><a href="#">关于</a></nav>
+  </header>
+
+  <div class="statusline">
+    <span class="dot" aria-hidden="true"></span>
+    <p>数据抓取于 <time>22:09</time>，15/15 国有效</p>
+    <span class="sep" aria-hidden="true">·</span>
+    <p>下次更新 00:00</p>
+  </div>
+
+  <section class="consensus" aria-label="本期共识">
+    <span class="tc-label">本期共识</span>
+    <span class="tc-event">Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference</span>
+    <span class="tc-count">10/15 国样本在报</span>
+  </section>
+
+  <main id="main"><h2 class="region">美洲</h2>
+      <div class="grid"><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇺🇸</span>
+        <h3>美国<span class="code">US</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
+          
+          <span class="mark mark-count">5 国</span></a>
+        <span class="meta">Reuters · reuters.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="en">House passes bill that would ban lawmakers from buying stocks</span>
+          
+          </a>
+        <span class="meta">NPR · npr.org</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.nbcnews.com/world/russia/russia-putin-direct-line-press-conference-ukraine-war-kremlin-rcna613650" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="en">Putin boasts of nuclear might and Ukraine advances at annual news conference</span>
+          
+          <span class="mark mark-count">10 国</span></a>
+        <span class="meta">NBC News · nbcnews.com</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.48"></div>
+        <span class="offset-label">议程偏移：明显不同，更关注司法与犯罪</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇧🇷</span>
+        <h3>巴西<span class="code">BR</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://g1.globo.com/politica/noticia/2026/12/09/ajuste-fiscal-camara-projeto-que-taxa-big-techs-aumenta-imposto-sobre-bancos-e-legaliza-vapes-veja-pontos.ghtml" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="pt">Ajuste fiscal: Câmara aprova projeto que taxa big techs e aumenta imposto sobre bancos; veja pontos</span>
+          
+          </a>
+        <span class="meta">G1 · g1.globo.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.poder360.com.br/poder-justica/pf-nega-haver-indicios-contra-mendonca-no-celular-de-vorcaro/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="pt">PF nega haver indícios contra Mendonça no celular de Vorcaro</span>
+          
+          </a>
+        <span class="meta">Poder360 · poder360.com.br</span>
+      </li><li class="item">
+        <a class="item-link" href="https://oglobo.globo.com/rio/noticia/2026/12/09/prefeito-assassinado-em-rio-bonito-foi-acusado-de-mandar-matar-deputado-para-assumir-vaga-na-alerj-mas-acabou-absolvido.ghtml" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="pt">Prefeito assassinado em Rio Bonito foi acusado de mandar matar deputado para assumir vaga na Alerj, mas acabou absolvido</span>
+          
+          </a>
+        <span class="meta">O GLOBO · oglobo.globo.com</span>
+      </li></ol>
+      <p class="silent">本期未包含：Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">（10 国在报）</span></p>
+      <div class="offset"><div class="offset-bar" style="--intensity:0.28"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇨🇦</span>
+        <h3>加拿大<span class="code">CA</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.cbc.ca/news/canada/british-columbia/which-firearms-were-used-by-tumbler-ridge-shooter-9.7455087" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="en">Firearms used in Tumbler Ridge mass shooting were legally purchased, RCMP say</span>
+          
+          </a>
+        <span class="meta">CBC · cbc.ca</span>
+      </li><li class="item">
+        <a class="item-link" href="https://globalnews.ca/news/12186237/canada-us-trade-deal-not-yet-marco-rubio/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="en">Canada-U.S. trade deal unlikely until early 2027, Rubio suggests</span>
+          
+          <span class="mark mark-count">4 国</span></a>
+        <span class="meta">Global News · globalnews.ca</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.cbc.ca/news/politics/poilievre-conservative-leadership-9.7454409" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="en">If Conservative caucus ousts Poilievre, he&#39;d run again for leadership: source</span>
+          
+          </a>
+        <span class="meta">CBC · cbc.ca</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.43"></div>
+        <span class="offset-label">议程偏移：略有差异，更关注政治与治理</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇲🇽</span>
+        <h3>墨西哥<span class="code">MX</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.jornada.com.mx/noticia/2026/12/09/politica/senado-cambia-ley-de-seguros-de-gastos-mayores-fija-tope-de-70-y-80-anos-y-la-devuelve-a-diputados" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="es">Senado ajusta ley de seguros de gastos mayores; fija tope de 70 y 80 años y la devuelve a Diputados</span>
+          
+          </a>
+        <span class="meta">La Jornada · jornada.com.mx</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.jornada.com.mx/noticia/2026/12/09/capital/suspenden-fase-1-de-contingencia-ambiental-en-el-valle-de-mexico" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="es">Suspenden contingencia ambiental en el Valle de México; Hoy no circula se normaliza</span>
+          
+          </a>
+        <span class="meta">La Jornada · jornada.com.mx</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.elfinanciero.com.mx/economia/2026/12/09/ratifica-sp-calificaciones-crediticias-de-mexico-con-perspectiva-negativa/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="es">Ratifica S&amp;P calificaciones crediticias de México con perspectiva negativa</span>
+          
+          </a>
+        <span class="meta">El Financiero · elfinanciero.com.mx</span>
+      </li></ol>
+      <p class="silent">本期未包含：Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">（10 国在报）</span></p>
+      <div class="offset"><div class="offset-bar" style="--intensity:0.36"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article></div>
+<h2 class="region">欧洲</h2>
+      <div class="grid"><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇬🇧</span>
+        <h3>英国<span class="code">GB</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <div class="item-link item-static"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="en">Home Office bans all Eritreans from visiting UK in unprecedented move</span>
+          
+          </div>
+        <span class="meta">The Guardian · news.google.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.bbc.com/news/articles/ck868dxzxpgyo" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="en">Israel&#39;s parliament to vote on new government as Eisenkot hopes to replace Netanyahu</span>
+          
+          <span class="mark mark-count">5 国</span></a>
+        <span class="meta">BBC · bbc.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.bbc.com/news/articles/cmp3v6yr055no" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="en">2027 already predicted to be world&#39;s hottest on record, Met Office warns</span>
+          
+          <span class="mark mark-count">2 国</span></a>
+        <span class="meta">BBC · bbc.com</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.67"></div>
+        <span class="offset-label">议程偏移：明显不同，更关注科技与 AI</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇩🇪</span>
+        <h3>德国<span class="code">DE</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.tagesspiegel.de/politik/bis-auf-rechtlich-zwingende-ausgaben-sachsen-anhalts-neuer-finanzminister-kurth-kundigt-haushaltssperre-an-16392276.html" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="de">„Die Lage ist ernst“: Sachsen-Anhalts neuer Finanzminister Kurth erlässt Haushaltssperre</span>
+          
+          </a>
+        <span class="meta">Tagesspiegel · tagesspiegel.de</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.welt.de/politik/deutschland/article6b164a5633e2a8e9010e02d4/afd-in-sachsen-anhalt-laenderchefs-beraten-zuerst-ohne-siegmund-gemeinsames-mittagessen-gestrichen-liveticker.html" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="de">Länderchefs beraten zuerst ohne Siegmund – gemeinsames Mittagessen gestrichen</span>
+          
+          </a>
+        <span class="meta">WELT · welt.de</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.spiegel.de/politik/deutschland/cdu-und-spd-gitta-connemann-fordert-kurswechsel-von-manuela-schwesig-a-cfd4d029-c4bf-457e-a5ef-3155fa4ec719" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="de">Vorsitzende der Wirtschaftsunion fordert Kurswechsel von Schwesig</span>
+          
+          </a>
+        <span class="meta">Spiegel · spiegel.de</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.40"></div>
+        <span class="offset-label">议程偏移：略有差异，更关注政治与治理</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇫🇷</span>
+        <h3>法国<span class="code">FR</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.leparisien.fr/economie/retraites/revalorisation-des-pensions-abattement-de-10-sur-les-retraites-les-gagnants-et-les-perdants-du-projet-gouvernemental-10-12-2026-7C2LIAEYSZBMLPD26HI6HPNUCI.php" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="fr">Revalorisation des pensions, abattement de 10 % sur les retraites : les gagnants et les perdants du projet gouvernemental</span>
+          
+          </a>
+        <span class="meta">Le Parisien · leparisien.fr</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.publicsenat.fr/actualites/politique/posts-antisemites-relayes-par-le-compte-facebook-de-jean-luc-melenchon-eric-coquerel-affirme-quil-sagit-derreurs" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="fr">Posts antisémites relayés par le compte Facebook de Jean-Luc Mélenchon : Eric Coquerel affirme qu’il s’agit « d’erreurs »</span>
+          
+          </a>
+        <span class="meta">Public Sénat · publicsenat.fr</span>
+      </li><li class="item">
+        <div class="item-link item-static"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="fr">EN DIRECT, présidentielle 2027 : après le discours d’Emmanuel Macron sur la défense, retrouvez les dernières informations politiques</span>
+          
+          </div>
+        <span class="meta">Le Monde.fr · news.google.com</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.21"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇮🇹</span>
+        <h3>意大利<span class="code">IT</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://tg24.sky.it/politica/2026/12/10/meloni-camera-oggi-diretta" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="it">Meloni alla Camera: &quot;La proposta di bilancio Ue è irricevibile, accordo lontano&quot;. LIVE</span>
+          
+          </a>
+        <span class="meta">Sky TG24 · tg24.sky.it</span>
+      </li><li class="item">
+        <a class="item-link" href="https://milano.corriere.it/notizie/cronaca/26_dicembre_09/riccardo-ti-rubava-l-anima-con-il-suo-sorriso-il-ricordo-di-andrea-biffi-che-lo-scelse-per-il-milan-a-sette-anni-67da3d78-d1a2-4d4d-b925-702624378xlk.shtml" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="it">«Riccardo ti rubava l&#39;anima con il suo sorriso»: il ricordo di Andrea Biffi, che lo scelse per il Milan a sette anni</span>
+          
+          </a>
+        <span class="meta">Corriere Milano · milano.corriere.it</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.lastampa.it/esteri/2026/12/10/diretta/putin_conferenza_annuale_2026_news_oggi-15823486/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="it">Putin: “L’obiettivo è conquistare il Donetsk. Abbiamo atomiche 40 volte più potenti di Hiroshima”</span>
+          
+          <span class="mark mark-count">10 国</span></a>
+        <span class="meta">La Stampa · lastampa.it</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.41"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇪🇸</span>
+        <h3>西班牙<span class="code">ES</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://as.com/actualidad/politica/las-dos-leyes-que-derogara-feijoo-cuando-llegue-a-la-presidencia-f202612-n/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="es">Las dos leyes que derogará Feijóo cuando llegue a la presidencia</span>
+          
+          </a>
+        <span class="meta">Diario AS · as.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://cadenaser.com/nacional/2026/12/10/sanchez-pide-por-carta-a-antonio-costa-que-se-retrase-el-consejo-europeo-al-mes-de-enero-cadena-ser/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="es">Sánchez pide por carta a António Costa que se retrase el Consejo Europeo al mes de enero</span>
+          
+          </a>
+        <span class="meta">Cadena SER · cadenaser.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.elespanol.com/espana/politica/20261210/primera-colision-vox-pp-plena-negociacion-gobierno-pacto-populares-socialistas-ue/1003744489372_0.html" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="es">Primera colisión de Vox con el PP en plena negociación del Gobierno por el pacto entre populares y socialistas en la UE</span>
+          
+          </a>
+        <span class="meta">El Español · elespanol.com</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.35"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article></div>
+<h2 class="region">亚洲</h2>
+      <div class="grid"><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇯🇵</span>
+        <h3>日本<span class="code">JP</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.yomiuri.co.jp/science/20261210-GYT1T00324/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="ja">「エルニーニョ現象」3か月連続で過去最強更新...気象庁、今月は「かなり高温となる可能性」</span>
+          
+          </a>
+        <span class="meta">読売新聞 · yomiuri.co.jp</span>
+      </li><li class="item">
+        <a class="item-link" href="https://news.yahoo.co.jp/articles/2d966ff8913a699e60641b905cb8d64dafb21022" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="ja">福岡県議会の金銭授受疑惑で百条委の証人尋問 中尾前副議長は改めて否定 告発した吉松議員「一から十まで全部うそ」</span>
+          
+          </a>
+        <span class="meta">Yahoo!ニュース · news.yahoo.co.jp</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.nikkei.com/article/DGXZQOFL1034D0Q6A211C2000000/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="ja">日本郵船など海運株安い イスラエル連立合意報道で運賃下落の思惑</span>
+          
+          </a>
+        <span class="meta">日本経済新聞 · nikkei.com</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.43"></div>
+        <span class="offset-label">议程偏移：略有差异，更关注健康与医疗</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇰🇷</span>
+        <h3>韩国<span class="code">KR</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.khan.co.kr/article/202612101848021" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="ko">[속보]조희대, 탄핵 사유 6개 조목조목 반박...“계엄 때 강경한 성명서 마련해 공표할 준비했다”</span>
+          
+          </a>
+        <span class="meta">경향신문 · khan.co.kr</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.chosun.com/video_photo/2026/12/10/UUGRABPCXJE6FHXN7YW7IJJOFQ/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="ko">&quot;나 지금 상황이 어떤가요?&quot; 한준호 휴대전화에 포착된 붉은 하트</span>
+          
+          </a>
+        <span class="meta">조선일보 · chosun.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://imnews.imbc.com/news/2026/society/article/6872486_36918.html" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="ko">주사액에 락스 섞은 방사선사 구속..&quot;도주 우려&quot;</span>
+          
+          </a>
+        <span class="meta">MBC 뉴스 · imnews.imbc.com</span>
+      </li></ol>
+      <p class="silent">本期未包含：Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">（10 国在报）</span></p>
+      <div class="offset"><div class="offset-bar" style="--intensity:0.28"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇮🇳</span>
+        <h3>印度<span class="code">IN</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.livelaw.in/top-stories/supreme-court-bars-thiruparankundram-dargah-from-hoisting-flag-at-tree-for-urs-festival-561947" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="en">BREAKING | Supreme Court Bars Thiruparankundram Sikandar Dargah From Hoisting Flag At Disputed Tree For...</span>
+          
+          </a>
+        <span class="meta">Live Law · livelaw.in</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="en">Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow</span>
+          
+          <span class="mark mark-count">2 国</span></a>
+        <span class="meta">Al Jazeera · aljazeera.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
+          
+          <span class="mark mark-count">5 国</span></a>
+        <span class="meta">Reuters · reuters.com</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.23"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇮🇩</span>
+        <h3>印尼<span class="code">ID</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://news.detik.com/berita/d-8791980/sidang-paripurna-dpd-ri-diwarnai-interupsi-soal-mekanisme-pemilihan-wapres" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="id">Sidang Paripurna DPD RI Diwarnai Interupsi soal Mekanisme Pemilihan Wapres</span>
+          
+          </a>
+        <span class="meta">detikNews · news.detik.com</span>
+      </li><li class="item">
+        <div class="item-link item-static"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="id">Momen Prabowo Colek Sugiono Saat Bicara Petuah &#39;Memimpin dan Dipimpin&#39;</span>
+          
+          </div>
+        <span class="meta">detikNews · news.google.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://news.detik.com/berita/d-8791796/buru-jubir-opm-sebby-sambom-polri-komunikasi-dengan-papua-nugini" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="id">Buru Jubir OPM Sebby Sambom, Polri Komunikasi dengan Papua Nugini</span>
+          
+          </a>
+        <span class="meta">detikNews · news.detik.com</span>
+      </li></ol>
+      <p class="silent">本期未包含：Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">（10 国在报）</span></p>
+      <div class="offset"><div class="offset-bar" style="--intensity:0.27"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article></div>
+<h2 class="region">大洋洲</h2>
+      <div class="grid"><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇦🇺</span>
+        <h3>澳大利亚<span class="code">AU</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.theguardian.com/australia-news/2026/dec/10/chalmers-says-myefo-will-be-most-responsible-ever-as-labor-looks-to-reset-political-narrative" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="en">Chalmers says Myefo will be ‘most responsible’ ever as Labor looks to reset political narrative</span>
+          
+          </a>
+        <span class="meta">The Guardian · theguardian.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.theguardian.com/society/2026/dec/10/firefighter-dead-car-domestic-violence-fire-gold-coast-tugun-ntwnfb" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="en">NSW firefighter dies after ‘driving car full of accelerants’ into Gold Coast unit block in domestic violence attack</span>
+          
+          </a>
+        <span class="meta">The Guardian · theguardian.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.theage.com.au/national/victoria/vce-2026-student-honour-roll-20261211-p61kh3.html" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="en">VCE 2026: Student honour roll</span>
+          
+          </a>
+        <span class="meta">The Age · theage.com.au</span>
+      </li></ol>
+      
+      <div class="offset"><div class="offset-bar" style="--intensity:0.39"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article></div>
+<h2 class="region">非洲</h2>
+      <div class="grid"><article class="card">
+      <header class="card-head">
+        <span class="flag" aria-hidden="true">🇿🇦</span>
+        <h3>南非<span class="code">ZA</span></h3>
+        <span class="badge">较上次突变</span>
+      </header>
+      <ol class="items"><li class="item">
+        <a class="item-link" href="https://www.enca.com/news-top-stories/batohi-believed-matlala-could-be-killed-prison-madlanga-commission-hears" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">01</span>
+          <span class="title" lang="en">Batohi believed Matlala could be killed in prison Madlanga Commission hears</span>
+          
+          </a>
+        <span class="meta">eNCA · enca.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://africa.businessinsider.com/local/markets/south-africas-fifth-nobel-peace-prize-winner-says-citizens-see-her-dollar12-million/j0cl0ep" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">02</span>
+          <span class="title" lang="en">South Africa’s fifth Nobel Peace Prize winner says citizens see her $1.2 million award as a victory over Trump</span>
+          
+          </a>
+        <span class="meta">Business Insider Africa · africa.businessinsider.com</span>
+      </li><li class="item">
+        <a class="item-link" href="https://www.news24.com/southafrica/news/uct-wins-court-battle-over-gaza-resolutions-as-high-court-dismisses-professors-challenge-20261210/" target="_blank" rel="noopener noreferrer"><span class="rank" aria-hidden="true">03</span>
+          <span class="title" lang="en">UCT wins court battle over Gaza resolutions as High Court dismisses professor’s challenge</span>
+          
+          </a>
+        <span class="meta">News24 · news24.com</span>
+      </li></ol>
+      <p class="silent">本期未包含：Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span class="silent-n">（10 国在报）</span></p>
+      <div class="offset"><div class="offset-bar" style="--intensity:0.30"></div>
+        <span class="offset-label">议程偏移：略有差异</span></div>
+    </article></div></main>
+
+  <footer>
+    <p>标题来自 Google News Top Stories 的公开 RSS；本站只做样本展示与算法标注。</p>
+    <p>标注为辅助信息，可能存在误差。<a href="#">方法与免责声明</a></p>
+  </footer>
+</div>
+</body>
+</html>
