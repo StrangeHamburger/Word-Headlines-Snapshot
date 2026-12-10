@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10T13:30:49.632Z",
+  "slots": [
+    {
+      "slot": "2026-12-10T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.055,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.085,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.078,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.146,
+          "band": "clear"
+        },
+        "DE": {
+          "jsd": 0.071,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.069,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.099,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.059,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.072,
+          "band": "slight"
+        }
+      }
+    }
+  ]
+}
