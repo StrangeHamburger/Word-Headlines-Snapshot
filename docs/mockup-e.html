@@ -6,8 +6,8 @@
 <title>世界头条切片</title>
 <style>
   :root{
-    --bg:#06070A; --ink:#EDEAE4; --muted:#79808C; --line:rgba(255,255,255,.08);
-    --accent:#E8562F; --accent-2:#F2A03D; --panel:#0B0D12;
+    --bg:#05060A; --ink:#EDEAE4; --muted:#79808C; --line:rgba(255,255,255,.08);
+    --accent:#E8562F; --amber:#F2A03D;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -15,78 +15,78 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;overflow-x:hidden}
 
-  /* ---- 顶部 ---- */
   .topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:22px;
-    padding:16px 28px;background:linear-gradient(180deg,rgba(6,7,10,.92),rgba(6,7,10,0));
-    backdrop-filter:blur(6px)}
-  .brand{font-size:12px;letter-spacing:.24em;color:var(--ink);opacity:.85}
-  .rnav{margin-left:auto;display:flex;gap:18px}
-  .rnav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.08em;
-    transition:color .2s}
+    padding:16px 30px;background:linear-gradient(180deg,rgba(5,6,10,.94),rgba(5,6,10,0))}
+  .brand{font-size:12px;letter-spacing:.26em;opacity:.8}
+  .rnav{margin-left:auto;display:flex;gap:20px}
+  .rnav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;transition:color .2s}
   .rnav a:hover,.rnav a.is-on{color:var(--accent)}
-  .clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-  /* ---- 地球 ---- */
-  .hero{position:relative;height:100vh;min-height:640px;display:flex;
-    align-items:center;justify-content:center;overflow:hidden}
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
   #globe{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
   #globe:active{cursor:grabbing}
-  .hero-copy{position:relative;z-index:2;text-align:center;pointer-events:none;
-    transform:translateY(-6vh)}
-  .eyebrow{font-size:11px;letter-spacing:.26em;color:var(--accent);margin:0 0 18px}
-  h1{font-size:clamp(30px,4.6vw,54px);line-height:1.12;letter-spacing:-.03em;margin:0;font-weight:600;
-    text-shadow:0 2px 40px rgba(0,0,0,.65)}
-  .hint{margin:20px 0 0;font-size:12px;color:var(--muted);letter-spacing:.06em}
-  .hero-foot{position:absolute;left:0;right:0;bottom:26px;z-index:2;display:flex;
-    align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-  .chip-consensus{font-size:11px;color:var(--ink);border:1px solid var(--line);
-    border-radius:999px;padding:6px 14px;background:rgba(11,13,18,.6)}
-  .scroll-hint{font-size:10px;letter-spacing:.2em;color:var(--muted);opacity:.7}
+  .hero-copy{position:absolute;left:0;right:0;top:11vh;z-index:2;text-align:center;
+    pointer-events:none}
+  .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--amber);margin:0 0 16px;opacity:.85}
+  h1{font-size:clamp(28px,4.2vw,50px);line-height:1.1;letter-spacing:-.03em;margin:0;font-weight:600;
+    text-shadow:0 2px 50px rgba(0,0,0,.85)}
+  .sub{margin:16px auto 0;font-size:13px;color:var(--muted);max-width:30em;
+    text-shadow:0 1px 20px rgba(0,0,0,.9)}
+  .hero-foot{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:flex;
+    align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+  .chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:6px 15px;
+    background:rgba(10,12,17,.7);color:var(--ink)}
+  .hint{font-size:10px;letter-spacing:.22em;color:var(--muted);opacity:.6}
 
-  /* ---- 地区区 ---- */
-  main{position:relative;z-index:2;background:linear-gradient(180deg,transparent,var(--bg) 12%)}
-  .region{max-width:1220px;margin:0 auto;padding:90px 28px 30px;scroll-margin-top:64px}
-  .r-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);
-    padding-bottom:14px}
-  .r-num{font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+  main{position:relative;z-index:2;background:linear-gradient(180deg,rgba(5,6,10,0),var(--bg) 6%)}
+  .region{max-width:1240px;margin:0 auto;padding:96px 30px 24px;scroll-margin-top:70px}
+  .r-head{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;
+    border-bottom:1px solid var(--line);position:relative}
+  .r-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent)}
+  .r-num{font-size:11px;color:var(--accent);letter-spacing:.1em;font-variant-numeric:tabular-nums}
   .r-head h2{font-size:clamp(22px,3vw,34px);margin:0;font-weight:600;letter-spacing:-.02em}
-  .r-en{font-size:10px;letter-spacing:.3em;color:var(--muted)}
+  .r-en{font-size:10px;letter-spacing:.32em;color:var(--muted)}
   .r-count{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.1em}
 
-  .r-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 46px}
-  @media (max-width:1000px){.r-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:660px){.r-body{grid-template-columns:1fr}}
+  .r-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+  @media (max-width:1040px){.r-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:680px){.r-body{grid-template-columns:1fr}}
 
-  .country{padding:26px 0;border-bottom:1px solid var(--line);
-    opacity:0;transform:translateY(14px);
-    transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+  .country{padding:1px 0;opacity:0;transform:translateY(16px);
+    transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
   .country.is-in{opacity:1;transform:none}
+  .c-inner{padding:24px 0 22px;border-bottom:1px solid var(--line);position:relative}
+  .c-inner::before{content:"";position:absolute;left:-14px;top:26px;bottom:22px;width:1px;
+    background:transparent;transition:background .25s}
+  .country.is-hot .c-inner::before{background:var(--accent)}
   .country.is-hot .c-head h3{color:var(--accent)}
 
   .c-head{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
   .c-head h3{font-size:15px;font-weight:600;margin:0;transition:color .2s}
-  .c-code{font-size:10px;color:var(--muted);letter-spacing:.12em}
+  .c-code{font-size:10px;color:var(--muted);letter-spacing:.14em}
   .c-flag{font-size:12px}
 
   .items{list-style:none;margin:0;padding:0}
-  .item{padding:8px 0;border-top:1px solid rgba(255,255,255,.04)}
+  .item{padding:8px 0;border-top:1px solid rgba(255,255,255,.045)}
   .item:first-child{border-top:none}
   .hit{display:block;text-decoration:none;color:inherit}
   .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
     font-size:13.5px;line-height:1.5;transition:color .18s}
-  .hit:hover .t{color:var(--accent)}
+  .hit:hover .t{color:var(--amber)}
   .o{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
     font-size:10.5px;color:var(--muted);margin-top:2px}
-  .m{display:block;font-size:10px;color:var(--muted);margin-top:5px;opacity:.8}
+  .m{display:block;font-size:10px;color:var(--muted);margin-top:5px;opacity:.75}
   .m b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
 
-  .silent{font-size:10.5px;color:var(--muted);margin:12px 0 0;padding-left:10px;
+  .silent{font-size:10.5px;color:var(--muted);margin:12px 0 0;padding-left:11px;
     border-left:1px solid var(--accent);line-height:1.5}
   .silent span{margin-left:8px;opacity:.7}
-  .offset{font-size:10px;color:var(--muted);margin:8px 0 0;opacity:.75}
+  .offset{font-size:10px;color:var(--muted);margin:8px 0 0;opacity:.7}
 
-  footer{max-width:1220px;margin:40px auto 0;padding:26px 28px 70px;border-top:1px solid var(--line);
-    font-size:11px;color:var(--muted)}
+  footer{max-width:1240px;margin:40px auto 0;padding:26px 30px 70px;
+    border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
   footer p{margin:0 0 6px}
   footer a{color:var(--muted)}
 
@@ -107,13 +107,13 @@
 <section class="hero" id="hero">
   <canvas id="globe" aria-label="可拖动的地球，点击国家跳到对应地区"></canvas>
   <div class="hero-copy">
-    <p class="eyebrow">同一时刻 · 15/15 国</p>
-    <h1>拖动地球，<br>看各地此刻在报什么</h1>
-    <p class="hint">点击任意光点，跳到该地区的头条</p>
+    <p class="eyebrow">同一时刻 · 15/15 国 · 每国前 15 条</p>
+    <h1>拖动这颗星球</h1>
+    <p class="sub">亮着的半边是此刻的白天。点任意光点，跳到那个地区的头条。</p>
   </div>
   <div class="hero-foot">
-    <span class="chip-consensus">10 国同报 · Putin boasts about Russia&#39;s position i</span>
-    <span class="scroll-hint">向下滚动</span>
+    <span class="chip">10 国同报 · Putin boasts about Russia&#39;s position</span>
+    <span class="hint">拖动旋转 · 点击跳转</span>
   </div>
 </section>
 
@@ -126,65 +126,73 @@
       <span class="r-count">4 国</span>
     </header>
     <div class="r-body"><article class="country" data-country="US">
-    <header class="c-head">
-      <span class="c-flag">🇺🇸</span>
-      <h3>美国</h3>
-      <span class="c-code">US</span>
-    </header>
-    <ol class="items"><li class="item" data-country="US"><a class="hit" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇺🇸</span>
+        <h3>美国</h3>
+        <span class="c-code">US</span>
+      </header>
+      <ol class="items"><li class="item" data-country="US"><a class="hit" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
         
         <span class="m">Reuters · <b>5</b> 国</span></a></li><li class="item" data-country="US"><a class="hit" href="https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">House passes bill that would ban lawmakers from buying stocks</span>
         
         <span class="m">NPR</span></a></li><li class="item" data-country="US"><a class="hit" href="https://www.nbcnews.com/world/russia/russia-putin-direct-line-press-conference-ukraine-war-kremlin-rcna613650" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Putin boasts of nuclear might and Ukraine advances at annual news conference</span>
         
         <span class="m">NBC News · <b>10</b> 国</span></a></li></ol>
-    
-    <p class="offset">议程明显不同 · 更关注司法与犯罪</p>
+      
+      <p class="offset">议程明显不同 · 更关注司法与犯罪</p>
+    </div>
   </article><article class="country" data-country="BR">
-    <header class="c-head">
-      <span class="c-flag">🇧🇷</span>
-      <h3>巴西</h3>
-      <span class="c-code">BR</span>
-    </header>
-    <ol class="items"><li class="item" data-country="BR"><a class="hit" href="https://g1.globo.com/politica/noticia/2026/12/09/ajuste-fiscal-camara-projeto-que-taxa-big-techs-aumenta-imposto-sobre-bancos-e-legaliza-vapes-veja-pontos.ghtml" target="_blank" rel="noopener noreferrer"><span class="t" lang="pt">Ajuste fiscal: Câmara aprova projeto que taxa big techs e aumenta imposto sobre bancos; veja pontos</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇧🇷</span>
+        <h3>巴西</h3>
+        <span class="c-code">BR</span>
+      </header>
+      <ol class="items"><li class="item" data-country="BR"><a class="hit" href="https://g1.globo.com/politica/noticia/2026/12/09/ajuste-fiscal-camara-projeto-que-taxa-big-techs-aumenta-imposto-sobre-bancos-e-legaliza-vapes-veja-pontos.ghtml" target="_blank" rel="noopener noreferrer"><span class="t" lang="pt">Ajuste fiscal: Câmara aprova projeto que taxa big techs e aumenta imposto sobre bancos; veja pontos</span>
         
         <span class="m">G1</span></a></li><li class="item" data-country="BR"><a class="hit" href="https://www.poder360.com.br/poder-justica/pf-nega-haver-indicios-contra-mendonca-no-celular-de-vorcaro/" target="_blank" rel="noopener noreferrer"><span class="t" lang="pt">PF nega haver indícios contra Mendonça no celular de Vorcaro</span>
         
         <span class="m">Poder360</span></a></li><li class="item" data-country="BR"><a class="hit" href="https://oglobo.globo.com/rio/noticia/2026/12/09/prefeito-assassinado-em-rio-bonito-foi-acusado-de-mandar-matar-deputado-para-assumir-vaga-na-alerj-mas-acabou-absolvido.ghtml" target="_blank" rel="noopener noreferrer"><span class="t" lang="pt">Prefeito assassinado em Rio Bonito foi acusado de mandar matar deputado para assumir vaga na Alerj, mas acabou absolvido</span>
         
         <span class="m">O GLOBO</span></a></li></ol>
-    <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
-    <p class="offset">议程略有差异</p>
+      <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
+      <p class="offset">议程略有差异</p>
+    </div>
   </article><article class="country" data-country="CA">
-    <header class="c-head">
-      <span class="c-flag">🇨🇦</span>
-      <h3>加拿大</h3>
-      <span class="c-code">CA</span>
-    </header>
-    <ol class="items"><li class="item" data-country="CA"><a class="hit" href="https://www.cbc.ca/news/canada/british-columbia/which-firearms-were-used-by-tumbler-ridge-shooter-9.7455087" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Firearms used in Tumbler Ridge mass shooting were legally purchased, RCMP say</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇨🇦</span>
+        <h3>加拿大</h3>
+        <span class="c-code">CA</span>
+      </header>
+      <ol class="items"><li class="item" data-country="CA"><a class="hit" href="https://www.cbc.ca/news/canada/british-columbia/which-firearms-were-used-by-tumbler-ridge-shooter-9.7455087" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Firearms used in Tumbler Ridge mass shooting were legally purchased, RCMP say</span>
         
         <span class="m">CBC</span></a></li><li class="item" data-country="CA"><a class="hit" href="https://globalnews.ca/news/12186237/canada-us-trade-deal-not-yet-marco-rubio/" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Canada-U.S. trade deal unlikely until early 2027, Rubio suggests</span>
         
         <span class="m">Global News · <b>4</b> 国</span></a></li><li class="item" data-country="CA"><a class="hit" href="https://www.cbc.ca/news/politics/poilievre-conservative-leadership-9.7454409" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">If Conservative caucus ousts Poilievre, he&#39;d run again for leadership: source</span>
         
         <span class="m">CBC</span></a></li></ol>
-    
-    <p class="offset">议程略有差异 · 更关注政治与治理</p>
+      
+      <p class="offset">议程略有差异 · 更关注政治与治理</p>
+    </div>
   </article><article class="country" data-country="MX">
-    <header class="c-head">
-      <span class="c-flag">🇲🇽</span>
-      <h3>墨西哥</h3>
-      <span class="c-code">MX</span>
-    </header>
-    <ol class="items"><li class="item" data-country="MX"><a class="hit" href="https://www.jornada.com.mx/noticia/2026/12/09/politica/senado-cambia-ley-de-seguros-de-gastos-mayores-fija-tope-de-70-y-80-anos-y-la-devuelve-a-diputados" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Senado ajusta ley de seguros de gastos mayores; fija tope de 70 y 80 años y la devuelve a Diputados</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇲🇽</span>
+        <h3>墨西哥</h3>
+        <span class="c-code">MX</span>
+      </header>
+      <ol class="items"><li class="item" data-country="MX"><a class="hit" href="https://www.jornada.com.mx/noticia/2026/12/09/politica/senado-cambia-ley-de-seguros-de-gastos-mayores-fija-tope-de-70-y-80-anos-y-la-devuelve-a-diputados" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Senado ajusta ley de seguros de gastos mayores; fija tope de 70 y 80 años y la devuelve a Diputados</span>
         
         <span class="m">La Jornada</span></a></li><li class="item" data-country="MX"><a class="hit" href="https://www.jornada.com.mx/noticia/2026/12/09/capital/suspenden-fase-1-de-contingencia-ambiental-en-el-valle-de-mexico" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Suspenden contingencia ambiental en el Valle de México; Hoy no circula se normaliza</span>
         
         <span class="m">La Jornada</span></a></li><li class="item" data-country="MX"><a class="hit" href="https://www.elfinanciero.com.mx/economia/2026/12/09/ratifica-sp-calificaciones-crediticias-de-mexico-con-perspectiva-negativa/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Ratifica S&amp;P calificaciones crediticias de México con perspectiva negativa</span>
         
         <span class="m">El Financiero</span></a></li></ol>
-    <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
-    <p class="offset">议程略有差异</p>
+      <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
+      <p class="offset">议程略有差异</p>
+    </div>
   </article></div>
   </section><section class="region" id="region-europe" data-region="europe">
     <header class="r-head">
@@ -194,80 +202,90 @@
       <span class="r-count">5 国</span>
     </header>
     <div class="r-body"><article class="country" data-country="GB">
-    <header class="c-head">
-      <span class="c-flag">🇬🇧</span>
-      <h3>英国</h3>
-      <span class="c-code">GB</span>
-    </header>
-    <ol class="items"><li class="item" data-country="GB"><div class="hit"><span class="t" lang="en">Home Office bans all Eritreans from visiting UK in unprecedented move</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇬🇧</span>
+        <h3>英国</h3>
+        <span class="c-code">GB</span>
+      </header>
+      <ol class="items"><li class="item" data-country="GB"><div class="hit"><span class="t" lang="en">Home Office bans all Eritreans from visiting UK in unprecedented move</span>
         
         <span class="m">The Guardian</span></div></li><li class="item" data-country="GB"><a class="hit" href="https://www.bbc.com/news/articles/ck868dxzxpgyo" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Israel&#39;s parliament to vote on new government as Eisenkot hopes to replace Netanyahu</span>
         
         <span class="m">BBC · <b>5</b> 国</span></a></li><li class="item" data-country="GB"><a class="hit" href="https://www.bbc.com/news/articles/cmp3v6yr055no" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">2027 already predicted to be world&#39;s hottest on record, Met Office warns</span>
         
         <span class="m">BBC · <b>2</b> 国</span></a></li></ol>
-    
-    <p class="offset">议程明显不同 · 更关注科技与 AI</p>
+      
+      <p class="offset">议程明显不同 · 更关注科技与 AI</p>
+    </div>
   </article><article class="country" data-country="DE">
-    <header class="c-head">
-      <span class="c-flag">🇩🇪</span>
-      <h3>德国</h3>
-      <span class="c-code">DE</span>
-    </header>
-    <ol class="items"><li class="item" data-country="DE"><a class="hit" href="https://www.tagesspiegel.de/politik/bis-auf-rechtlich-zwingende-ausgaben-sachsen-anhalts-neuer-finanzminister-kurth-kundigt-haushaltssperre-an-16392276.html" target="_blank" rel="noopener noreferrer"><span class="t" lang="de">„Die Lage ist ernst“: Sachsen-Anhalts neuer Finanzminister Kurth erlässt Haushaltssperre</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇩🇪</span>
+        <h3>德国</h3>
+        <span class="c-code">DE</span>
+      </header>
+      <ol class="items"><li class="item" data-country="DE"><a class="hit" href="https://www.tagesspiegel.de/politik/bis-auf-rechtlich-zwingende-ausgaben-sachsen-anhalts-neuer-finanzminister-kurth-kundigt-haushaltssperre-an-16392276.html" target="_blank" rel="noopener noreferrer"><span class="t" lang="de">„Die Lage ist ernst“: Sachsen-Anhalts neuer Finanzminister Kurth erlässt Haushaltssperre</span>
         
         <span class="m">Tagesspiegel</span></a></li><li class="item" data-country="DE"><a class="hit" href="https://www.welt.de/politik/deutschland/article6b164a5633e2a8e9010e02d4/afd-in-sachsen-anhalt-laenderchefs-beraten-zuerst-ohne-siegmund-gemeinsames-mittagessen-gestrichen-liveticker.html" target="_blank" rel="noopener noreferrer"><span class="t" lang="de">Länderchefs beraten zuerst ohne Siegmund – gemeinsames Mittagessen gestrichen</span>
         
         <span class="m">WELT</span></a></li><li class="item" data-country="DE"><a class="hit" href="https://www.spiegel.de/politik/deutschland/cdu-und-spd-gitta-connemann-fordert-kurswechsel-von-manuela-schwesig-a-cfd4d029-c4bf-457e-a5ef-3155fa4ec719" target="_blank" rel="noopener noreferrer"><span class="t" lang="de">Vorsitzende der Wirtschaftsunion fordert Kurswechsel von Schwesig</span>
         
         <span class="m">Spiegel</span></a></li></ol>
-    
-    <p class="offset">议程略有差异 · 更关注政治与治理</p>
+      
+      <p class="offset">议程略有差异 · 更关注政治与治理</p>
+    </div>
   </article><article class="country" data-country="FR">
-    <header class="c-head">
-      <span class="c-flag">🇫🇷</span>
-      <h3>法国</h3>
-      <span class="c-code">FR</span>
-    </header>
-    <ol class="items"><li class="item" data-country="FR"><a class="hit" href="https://www.leparisien.fr/economie/retraites/revalorisation-des-pensions-abattement-de-10-sur-les-retraites-les-gagnants-et-les-perdants-du-projet-gouvernemental-10-12-2026-7C2LIAEYSZBMLPD26HI6HPNUCI.php" target="_blank" rel="noopener noreferrer"><span class="t" lang="fr">Revalorisation des pensions, abattement de 10 % sur les retraites : les gagnants et les perdants du projet gouvernemental</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇫🇷</span>
+        <h3>法国</h3>
+        <span class="c-code">FR</span>
+      </header>
+      <ol class="items"><li class="item" data-country="FR"><a class="hit" href="https://www.leparisien.fr/economie/retraites/revalorisation-des-pensions-abattement-de-10-sur-les-retraites-les-gagnants-et-les-perdants-du-projet-gouvernemental-10-12-2026-7C2LIAEYSZBMLPD26HI6HPNUCI.php" target="_blank" rel="noopener noreferrer"><span class="t" lang="fr">Revalorisation des pensions, abattement de 10 % sur les retraites : les gagnants et les perdants du projet gouvernemental</span>
         
         <span class="m">Le Parisien</span></a></li><li class="item" data-country="FR"><a class="hit" href="https://www.publicsenat.fr/actualites/politique/posts-antisemites-relayes-par-le-compte-facebook-de-jean-luc-melenchon-eric-coquerel-affirme-quil-sagit-derreurs" target="_blank" rel="noopener noreferrer"><span class="t" lang="fr">Posts antisémites relayés par le compte Facebook de Jean-Luc Mélenchon : Eric Coquerel affirme qu’il s’agit « d’erreurs »</span>
         
         <span class="m">Public Sénat</span></a></li><li class="item" data-country="FR"><div class="hit"><span class="t" lang="fr">EN DIRECT, présidentielle 2027 : après le discours d’Emmanuel Macron sur la défense, retrouvez les dernières informations politiques</span>
         
         <span class="m">Le Monde.fr</span></div></li></ol>
-    
-    <p class="offset">议程略有差异</p>
+      
+      <p class="offset">议程略有差异</p>
+    </div>
   </article><article class="country" data-country="IT">
-    <header class="c-head">
-      <span class="c-flag">🇮🇹</span>
-      <h3>意大利</h3>
-      <span class="c-code">IT</span>
-    </header>
-    <ol class="items"><li class="item" data-country="IT"><a class="hit" href="https://tg24.sky.it/politica/2026/12/10/meloni-camera-oggi-diretta" target="_blank" rel="noopener noreferrer"><span class="t" lang="it">Meloni alla Camera: &quot;La proposta di bilancio Ue è irricevibile, accordo lontano&quot;. LIVE</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇮🇹</span>
+        <h3>意大利</h3>
+        <span class="c-code">IT</span>
+      </header>
+      <ol class="items"><li class="item" data-country="IT"><a class="hit" href="https://tg24.sky.it/politica/2026/12/10/meloni-camera-oggi-diretta" target="_blank" rel="noopener noreferrer"><span class="t" lang="it">Meloni alla Camera: &quot;La proposta di bilancio Ue è irricevibile, accordo lontano&quot;. LIVE</span>
         
         <span class="m">Sky TG24</span></a></li><li class="item" data-country="IT"><a class="hit" href="https://milano.corriere.it/notizie/cronaca/26_dicembre_09/riccardo-ti-rubava-l-anima-con-il-suo-sorriso-il-ricordo-di-andrea-biffi-che-lo-scelse-per-il-milan-a-sette-anni-67da3d78-d1a2-4d4d-b925-702624378xlk.shtml" target="_blank" rel="noopener noreferrer"><span class="t" lang="it">«Riccardo ti rubava l&#39;anima con il suo sorriso»: il ricordo di Andrea Biffi, che lo scelse per il Milan a sette anni</span>
         
         <span class="m">Corriere Milano</span></a></li><li class="item" data-country="IT"><a class="hit" href="https://www.lastampa.it/esteri/2026/12/10/diretta/putin_conferenza_annuale_2026_news_oggi-15823486/" target="_blank" rel="noopener noreferrer"><span class="t" lang="it">Putin: “L’obiettivo è conquistare il Donetsk. Abbiamo atomiche 40 volte più potenti di Hiroshima”</span>
         
         <span class="m">La Stampa · <b>10</b> 国</span></a></li></ol>
-    
-    <p class="offset">议程略有差异</p>
+      
+      <p class="offset">议程略有差异</p>
+    </div>
   </article><article class="country" data-country="ES">
-    <header class="c-head">
-      <span class="c-flag">🇪🇸</span>
-      <h3>西班牙</h3>
-      <span class="c-code">ES</span>
-    </header>
-    <ol class="items"><li class="item" data-country="ES"><a class="hit" href="https://as.com/actualidad/politica/las-dos-leyes-que-derogara-feijoo-cuando-llegue-a-la-presidencia-f202612-n/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Las dos leyes que derogará Feijóo cuando llegue a la presidencia</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇪🇸</span>
+        <h3>西班牙</h3>
+        <span class="c-code">ES</span>
+      </header>
+      <ol class="items"><li class="item" data-country="ES"><a class="hit" href="https://as.com/actualidad/politica/las-dos-leyes-que-derogara-feijoo-cuando-llegue-a-la-presidencia-f202612-n/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Las dos leyes que derogará Feijóo cuando llegue a la presidencia</span>
         
         <span class="m">Diario AS</span></a></li><li class="item" data-country="ES"><a class="hit" href="https://cadenaser.com/nacional/2026/12/10/sanchez-pide-por-carta-a-antonio-costa-que-se-retrase-el-consejo-europeo-al-mes-de-enero-cadena-ser/" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Sánchez pide por carta a António Costa que se retrase el Consejo Europeo al mes de enero</span>
         
         <span class="m">Cadena SER</span></a></li><li class="item" data-country="ES"><a class="hit" href="https://www.elespanol.com/espana/politica/20261210/primera-colision-vox-pp-plena-negociacion-gobierno-pacto-populares-socialistas-ue/1003744489372_0.html" target="_blank" rel="noopener noreferrer"><span class="t" lang="es">Primera colisión de Vox con el PP en plena negociación del Gobierno por el pacto entre populares y socialistas en la UE</span>
         
         <span class="m">El Español</span></a></li></ol>
-    
-    <p class="offset">议程略有差异</p>
+      
+      <p class="offset">议程略有差异</p>
+    </div>
   </article></div>
   </section><section class="region" id="region-asia" data-region="asia">
     <header class="r-head">
@@ -277,65 +295,73 @@
       <span class="r-count">4 国</span>
     </header>
     <div class="r-body"><article class="country" data-country="JP">
-    <header class="c-head">
-      <span class="c-flag">🇯🇵</span>
-      <h3>日本</h3>
-      <span class="c-code">JP</span>
-    </header>
-    <ol class="items"><li class="item" data-country="JP"><a class="hit" href="https://www.yomiuri.co.jp/science/20261210-GYT1T00324/" target="_blank" rel="noopener noreferrer"><span class="t" lang="ja">「エルニーニョ現象」3か月連続で過去最強更新...気象庁、今月は「かなり高温となる可能性」</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇯🇵</span>
+        <h3>日本</h3>
+        <span class="c-code">JP</span>
+      </header>
+      <ol class="items"><li class="item" data-country="JP"><a class="hit" href="https://www.yomiuri.co.jp/science/20261210-GYT1T00324/" target="_blank" rel="noopener noreferrer"><span class="t" lang="ja">「エルニーニョ現象」3か月連続で過去最強更新...気象庁、今月は「かなり高温となる可能性」</span>
         
         <span class="m">読売新聞</span></a></li><li class="item" data-country="JP"><a class="hit" href="https://news.yahoo.co.jp/articles/2d966ff8913a699e60641b905cb8d64dafb21022" target="_blank" rel="noopener noreferrer"><span class="t" lang="ja">福岡県議会の金銭授受疑惑で百条委の証人尋問 中尾前副議長は改めて否定 告発した吉松議員「一から十まで全部うそ」</span>
         
         <span class="m">Yahoo!ニュース</span></a></li><li class="item" data-country="JP"><a class="hit" href="https://www.nikkei.com/article/DGXZQOFL1034D0Q6A211C2000000/" target="_blank" rel="noopener noreferrer"><span class="t" lang="ja">日本郵船など海運株安い イスラエル連立合意報道で運賃下落の思惑</span>
         
         <span class="m">日本経済新聞</span></a></li></ol>
-    
-    <p class="offset">议程略有差异 · 更关注健康与医疗</p>
+      
+      <p class="offset">议程略有差异 · 更关注健康与医疗</p>
+    </div>
   </article><article class="country" data-country="KR">
-    <header class="c-head">
-      <span class="c-flag">🇰🇷</span>
-      <h3>韩国</h3>
-      <span class="c-code">KR</span>
-    </header>
-    <ol class="items"><li class="item" data-country="KR"><a class="hit" href="https://www.khan.co.kr/article/202612101848021" target="_blank" rel="noopener noreferrer"><span class="t" lang="ko">[속보]조희대, 탄핵 사유 6개 조목조목 반박...“계엄 때 강경한 성명서 마련해 공표할 준비했다”</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇰🇷</span>
+        <h3>韩国</h3>
+        <span class="c-code">KR</span>
+      </header>
+      <ol class="items"><li class="item" data-country="KR"><a class="hit" href="https://www.khan.co.kr/article/202612101848021" target="_blank" rel="noopener noreferrer"><span class="t" lang="ko">[속보]조희대, 탄핵 사유 6개 조목조목 반박...“계엄 때 강경한 성명서 마련해 공표할 준비했다”</span>
         
         <span class="m">경향신문</span></a></li><li class="item" data-country="KR"><a class="hit" href="https://www.chosun.com/video_photo/2026/12/10/UUGRABPCXJE6FHXN7YW7IJJOFQ/" target="_blank" rel="noopener noreferrer"><span class="t" lang="ko">&quot;나 지금 상황이 어떤가요?&quot; 한준호 휴대전화에 포착된 붉은 하트</span>
         
         <span class="m">조선일보</span></a></li><li class="item" data-country="KR"><a class="hit" href="https://imnews.imbc.com/news/2026/society/article/6872486_36918.html" target="_blank" rel="noopener noreferrer"><span class="t" lang="ko">주사액에 락스 섞은 방사선사 구속..&quot;도주 우려&quot;</span>
         
         <span class="m">MBC 뉴스</span></a></li></ol>
-    <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
-    <p class="offset">议程略有差异</p>
+      <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
+      <p class="offset">议程略有差异</p>
+    </div>
   </article><article class="country" data-country="IN">
-    <header class="c-head">
-      <span class="c-flag">🇮🇳</span>
-      <h3>印度</h3>
-      <span class="c-code">IN</span>
-    </header>
-    <ol class="items"><li class="item" data-country="IN"><a class="hit" href="https://www.livelaw.in/top-stories/supreme-court-bars-thiruparankundram-dargah-from-hoisting-flag-at-tree-for-urs-festival-561947" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">BREAKING | Supreme Court Bars Thiruparankundram Sikandar Dargah From Hoisting Flag At Disputed Tree For...</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇮🇳</span>
+        <h3>印度</h3>
+        <span class="c-code">IN</span>
+      </header>
+      <ol class="items"><li class="item" data-country="IN"><a class="hit" href="https://www.livelaw.in/top-stories/supreme-court-bars-thiruparankundram-dargah-from-hoisting-flag-at-tree-for-urs-festival-561947" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">BREAKING | Supreme Court Bars Thiruparankundram Sikandar Dargah From Hoisting Flag At Disputed Tree For...</span>
         
         <span class="m">Live Law</span></a></li><li class="item" data-country="IN"><a class="hit" href="https://www.aljazeera.com/news/2026/12/10/modi-heads-to-europe-canada-for-mega-trade-deals-under-trump-tariff-shadow" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Modi heads to Europe, Canada for mega trade deals under Trump tariff shadow</span>
         
         <span class="m">Al Jazeera · <b>2</b> 国</span></a></li><li class="item" data-country="IN"><a class="hit" href="https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Netanyahu on the brink with Israeli parliament set to vote in new government</span>
         
         <span class="m">Reuters · <b>5</b> 国</span></a></li></ol>
-    
-    <p class="offset">议程略有差异</p>
+      
+      <p class="offset">议程略有差异</p>
+    </div>
   </article><article class="country" data-country="ID">
-    <header class="c-head">
-      <span class="c-flag">🇮🇩</span>
-      <h3>印尼</h3>
-      <span class="c-code">ID</span>
-    </header>
-    <ol class="items"><li class="item" data-country="ID"><a class="hit" href="https://news.detik.com/berita/d-8791980/sidang-paripurna-dpd-ri-diwarnai-interupsi-soal-mekanisme-pemilihan-wapres" target="_blank" rel="noopener noreferrer"><span class="t" lang="id">Sidang Paripurna DPD RI Diwarnai Interupsi soal Mekanisme Pemilihan Wapres</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇮🇩</span>
+        <h3>印尼</h3>
+        <span class="c-code">ID</span>
+      </header>
+      <ol class="items"><li class="item" data-country="ID"><a class="hit" href="https://news.detik.com/berita/d-8791980/sidang-paripurna-dpd-ri-diwarnai-interupsi-soal-mekanisme-pemilihan-wapres" target="_blank" rel="noopener noreferrer"><span class="t" lang="id">Sidang Paripurna DPD RI Diwarnai Interupsi soal Mekanisme Pemilihan Wapres</span>
         
         <span class="m">detikNews</span></a></li><li class="item" data-country="ID"><div class="hit"><span class="t" lang="id">Momen Prabowo Colek Sugiono Saat Bicara Petuah &#39;Memimpin dan Dipimpin&#39;</span>
         
         <span class="m">detikNews</span></div></li><li class="item" data-country="ID"><a class="hit" href="https://news.detik.com/berita/d-8791796/buru-jubir-opm-sebby-sambom-polri-komunikasi-dengan-papua-nugini" target="_blank" rel="noopener noreferrer"><span class="t" lang="id">Buru Jubir OPM Sebby Sambom, Polri Komunikasi dengan Papua Nugini</span>
         
         <span class="m">detikNews</span></a></li></ol>
-    <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
-    <p class="offset">议程略有差异</p>
+      <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
+      <p class="offset">议程略有差异</p>
+    </div>
   </article></div>
   </section><section class="region" id="region-oceania" data-region="oceania">
     <header class="r-head">
@@ -345,20 +371,22 @@
       <span class="r-count">1 国</span>
     </header>
     <div class="r-body"><article class="country" data-country="AU">
-    <header class="c-head">
-      <span class="c-flag">🇦🇺</span>
-      <h3>澳大利亚</h3>
-      <span class="c-code">AU</span>
-    </header>
-    <ol class="items"><li class="item" data-country="AU"><a class="hit" href="https://www.theguardian.com/australia-news/2026/dec/10/chalmers-says-myefo-will-be-most-responsible-ever-as-labor-looks-to-reset-political-narrative" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Chalmers says Myefo will be ‘most responsible’ ever as Labor looks to reset political narrative</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇦🇺</span>
+        <h3>澳大利亚</h3>
+        <span class="c-code">AU</span>
+      </header>
+      <ol class="items"><li class="item" data-country="AU"><a class="hit" href="https://www.theguardian.com/australia-news/2026/dec/10/chalmers-says-myefo-will-be-most-responsible-ever-as-labor-looks-to-reset-political-narrative" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Chalmers says Myefo will be ‘most responsible’ ever as Labor looks to reset political narrative</span>
         
         <span class="m">The Guardian</span></a></li><li class="item" data-country="AU"><a class="hit" href="https://www.theguardian.com/society/2026/dec/10/firefighter-dead-car-domestic-violence-fire-gold-coast-tugun-ntwnfb" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">NSW firefighter dies after ‘driving car full of accelerants’ into Gold Coast unit block in domestic violence attack</span>
         
         <span class="m">The Guardian</span></a></li><li class="item" data-country="AU"><a class="hit" href="https://www.theage.com.au/national/victoria/vce-2026-student-honour-roll-20261211-p61kh3.html" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">VCE 2026: Student honour roll</span>
         
         <span class="m">The Age</span></a></li></ol>
-    
-    <p class="offset">议程略有差异</p>
+      
+      <p class="offset">议程略有差异</p>
+    </div>
   </article></div>
   </section><section class="region" id="region-africa" data-region="africa">
     <header class="r-head">
@@ -368,20 +396,22 @@
       <span class="r-count">1 国</span>
     </header>
     <div class="r-body"><article class="country" data-country="ZA">
-    <header class="c-head">
-      <span class="c-flag">🇿🇦</span>
-      <h3>南非</h3>
-      <span class="c-code">ZA</span>
-    </header>
-    <ol class="items"><li class="item" data-country="ZA"><a class="hit" href="https://www.enca.com/news-top-stories/batohi-believed-matlala-could-be-killed-prison-madlanga-commission-hears" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Batohi believed Matlala could be killed in prison Madlanga Commission hears</span>
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">🇿🇦</span>
+        <h3>南非</h3>
+        <span class="c-code">ZA</span>
+      </header>
+      <ol class="items"><li class="item" data-country="ZA"><a class="hit" href="https://www.enca.com/news-top-stories/batohi-believed-matlala-could-be-killed-prison-madlanga-commission-hears" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">Batohi believed Matlala could be killed in prison Madlanga Commission hears</span>
         
         <span class="m">eNCA</span></a></li><li class="item" data-country="ZA"><a class="hit" href="https://africa.businessinsider.com/local/markets/south-africas-fifth-nobel-peace-prize-winner-says-citizens-see-her-dollar12-million/j0cl0ep" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">South Africa’s fifth Nobel Peace Prize winner says citizens see her $1.2 million award as a victory over Trump</span>
         
         <span class="m">Business Insider Africa</span></a></li><li class="item" data-country="ZA"><a class="hit" href="https://www.news24.com/southafrica/news/uct-wins-court-battle-over-gaza-resolutions-as-high-court-dismisses-professors-challenge-20261210/" target="_blank" rel="noopener noreferrer"><span class="t" lang="en">UCT wins court battle over Gaza resolutions as High Court dismisses professor’s challenge</span>
         
         <span class="m">News24</span></a></li></ol>
-    <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
-    <p class="offset">议程略有差异</p>
+      <p class="silent">本期未包含 Putin boasts about Russia&#39;s position in Ukraine and nuclear arsenal in his year-end news conference<span>10 国在报</span></p>
+      <p class="offset">议程略有差异</p>
+    </div>
   </article></div>
   </section>
 </main>
@@ -392,135 +422,230 @@
 </footer>
 
 <script>
-var POINTS = [{"code":"US","name":"美国","region":"americas","lon":-98,"lat":39,"consensus":10},{"code":"BR","name":"巴西","region":"americas","lon":-51,"lat":-10,"consensus":2},{"code":"CA","name":"加拿大","region":"americas","lon":-106,"lat":56,"consensus":10},{"code":"MX","name":"墨西哥","region":"americas","lon":-102,"lat":23,"consensus":2},{"code":"GB","name":"英国","region":"europe","lon":-2,"lat":54,"consensus":10},{"code":"DE","name":"德国","region":"europe","lon":10,"lat":51,"consensus":10},{"code":"FR","name":"法国","region":"europe","lon":2,"lat":47,"consensus":10},{"code":"IT","name":"意大利","region":"europe","lon":12,"lat":42,"consensus":10},{"code":"ES","name":"西班牙","region":"europe","lon":-4,"lat":40,"consensus":10},{"code":"JP","name":"日本","region":"asia","lon":138,"lat":36,"consensus":10},{"code":"KR","name":"韩国","region":"asia","lon":128,"lat":36,"consensus":4},{"code":"IN","name":"印度","region":"asia","lon":78,"lat":22,"consensus":10},{"code":"ID","name":"印尼","region":"asia","lon":113,"lat":-2,"consensus":5},{"code":"AU","name":"澳大利亚","region":"oceania","lon":133,"lat":-25,"consensus":10},{"code":"ZA","name":"南非","region":"africa","lon":24,"lat":-29,"consensus":4}];
+var POINTS = [{"code":"US","name":"美国","region":"americas","lon":-98,"lat":39,"top":10},{"code":"BR","name":"巴西","region":"americas","lon":-51,"lat":-10,"top":2},{"code":"CA","name":"加拿大","region":"americas","lon":-106,"lat":56,"top":10},{"code":"MX","name":"墨西哥","region":"americas","lon":-102,"lat":23,"top":2},{"code":"GB","name":"英国","region":"europe","lon":-2,"lat":54,"top":10},{"code":"DE","name":"德国","region":"europe","lon":10,"lat":51,"top":10},{"code":"FR","name":"法国","region":"europe","lon":2,"lat":47,"top":10},{"code":"IT","name":"意大利","region":"europe","lon":12,"lat":42,"top":10},{"code":"ES","name":"西班牙","region":"europe","lon":-4,"lat":40,"top":10},{"code":"JP","name":"日本","region":"asia","lon":138,"lat":36,"top":10},{"code":"KR","name":"韩国","region":"asia","lon":128,"lat":36,"top":4},{"code":"IN","name":"印度","region":"asia","lon":78,"lat":22,"top":10},{"code":"ID","name":"印尼","region":"asia","lon":113,"lat":-2,"top":5},{"code":"AU","name":"澳大利亚","region":"oceania","lon":133,"lat":-25,"top":10},{"code":"ZA","name":"南非","region":"africa","lon":24,"lat":-29,"top":4}];
+var LAND = {"width":360,"height":180,"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADf//8AAf///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////D//////n/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gf/x////////wAAAAAbgAAB4AAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAf//8A///////+AAAAB/ngAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAcH3Hv/5////////8AAAAA/gAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAcIAAQP/AH///////+AAAAAPCAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAADwDAc+f+AP///////4AAAAAAAAAAAAAB4AAAAB/8AAAAAAAAAAAAAAAAAAAAAH9wc374AAAf/////8AAAAAAAAAAAAH4AAAA////AAAB/gAAAAAAAAAAAAAAAAwAAA/QAAAH/////8AAAAAAAAAAAAOAAAAP///wAAAAAAAAAAAAAAAAAAAAP8AYe+c3AAAD/////4AAAAAAAAAAAA4AAAH////++HgAOAAAAAAAAAAAAAAAfv+4+w/4gAAB/////wAAAAAAAAAAADwAHgH///////4AfgAAAAAgAAAAAAAAPf/4O4//9AAB/////wAAAAAAAAAAADwAPb////////4m//gAAAAAAAf+AAAAAA/+A8f//4AB////8gAAAAAAA/gAAAAAfv/////////////8AAAAAB///+H//H/+PeDwf+AA3////AAAAAAA//4AAAA8fv///////////////P8gAf////////A4CPz4H8AAP///wAAAAAAD///wADH/n3/////////////////8AD////////////34Z/wA///4AAAAAAAP///+M////n/////////////////+4E/////////////gD/8Af//gAAAAAAAf//5+P////f/////////////////fw/////////////6AD8YAf/wAAf8AAAA/8f+D///////////////////////AgEf///////////zw7/AAP/gAAP4AAAB/4/+f//////////////////////8AMAf//////////+DIA/gAH/gAAAAAAAH/z/////////////////////////+AAH///////////8AwgOAAD+AAAAAAAA//H/////////////////////////6AAP///////////wAA/AAAB+AAAAAAAB/+H//////////////////////nP+AAAH//z////////wAA/wAAAOAAAAAAAB//D/////////////////////+A/4AAAA/zAD///////gAA/4wAAAAAAAAAAB//Ab///////////////////+eDgAAAAABwAA///////4AA/94AAAAAAAAAYA5+A///////////////////4AAHAAAAAADcAAD//////4AAf/8AAAAAAAAA8AC+C///////////////////wAAfgAAAAAMAAAA///////wAf/8AAAAAAAAA4AO8H///////////////////AAA/gAAAABgAAAA///////8A///AAAAAAAAA8ANwH//////////////////8AAB/AAAAAEAAAAAf///////z///4AAAAAAAHOAEDv//////////////////+AAA+AAAAAAAAAABH///////x///8AAAAAAAHHAf/////////////////////6AA8AAAAAAAAAAAD///////x///8AAAAAAAGPz//////////////////////6AAwAAAAAAAAAAAD///////9///6AAAAAAAAPj//////////////////////6AAQAAAAAAAAAAAC///////////MAAAAAAAAYf//////////////////////7AAAAAAAAAAAAAABv////////+MNAAAAAAAAD///////////////////////zAAAAAAAAAAAAAAAH////////7gfgAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAL/////////gCgAAAAAAAH///////////////////////iAAAAAAAAAAAAAAAP/////////pAAAAAAAAAD/////uP/x//////////////DAAAAAAAAAAAAAAAP/////////+AAAAAAAAAB//v//Gf/B/////////////+AAAAAAAAAAAAAAAAP////////8wAAAAAAAAAB//H/+AP+P/////////////8CAAAAAAAAAAAAAAAP////////wAAAAAAAAADj/jz/8AD/H/////////////4HgAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4Bw/8AA/B////////////+APAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/wA8f8Ph/g////////////8AAAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/gMHfJ///x///////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/AMCOP///h//////////+JwAMAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH/AAAHH///g//////////8BwAIAAAAAAAAAAAAAAAH///////wAAAAAAAAAAH+AAYGH///w//////////+w4A4AAAAAAAAAAAAAAAD///////wAAAAAAAAAAAgf+ACBs//////////////g4D4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAAj/+AAAA//////////////AYf4AAAAAAAAAAAAAAAA///////gAAAAAAAAAAB//8AAAA//////////////Ah2AAAAAAAAAAAAAAAAAP/////+AAAAAAAAAAAD//+AAAB//////////////gDwAAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAH///4GAB//////////////gDAAAAAAAAAAAAAAAAAAG/////4AAAAAAAAAAAP///8P4h//////////////wCAAAAAAAAAAAAAAAAAACf////4AAAAAAAAAAAP////v////////////////gAAAAAAAAAAAAAAAAAAABP//hgYAAAAAAAAAAAP//////3//P///////////wAAAAAAAAAAAAAAAAAAAAv//AAYAAAAAAAAAAAf//////9//H///////////wAAAAAAAAAAAAAAAAAAAB3/+AAcAAAAAAAAAAB///////4//h///////////gAAAAAAAAAAAAAAAAAAAAR/+AANAAAAAAAAAAD///////8//wH//////////AAAAAAAAAAAAAAAAAAAAAJ/+AAEAAAAAAAAAAH///////+f/0B/////////+AAAAAAAAAAAAAAAAAAAAAI/8AAAAAAAAAAAAAH///////+f/44Af///////+QAAAAAAAAAAAAAAAAAAAAAf8AAAAAAAAAAAAAP////////H//+AP///////4gAAAAAAAAAAAAAAAAAAAAAP8AAuAAAAAAAAAAP////////H///AD///v///ggAAAAAAAAAAAAAAAAAAAAAH+AABgAAAAAAAAAf////////n//+AD//4P//YAAAAAAAAAAAAAAAAAAAAAAAP+A4AYAAAAAAAAAP////////j//+AAf/4H/+AAAAAAAAAAAAAAAAgAAAAAAAH/B4ABwAAAAAAAAP////////h//8AAf/gD/8YAAAAAAAAAAAAAAAAAAAAAAAD/nwAD9AAAAAAAAP////////x//4AAf/AD/8QAAAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAP////////4//gAAf+AD/+AAwAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAf////////4f+AAAf8AD//AAwAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAf////////8f8AAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf////////+fgAAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAf/////////eAAAAHwAAP/gAMAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAf/////////gAAAAHwAAM/gACAAAAAAAAAAAAAAAAAAAAAAAADABAAAAAAAAAP/////////gYAAADwAAEfgAJAAAAAAAAAAAAAAAAAAAAAAAADgPfKAAAAAAAH/////////34AAADwAAIOABAAAAAAAAAAAAAAAAAAAAAAAAAAyPf+AAAAAAAD//////////4AAADoAAIEACBAAAAAAAAAAAAAAAAAAAAAAAAA8///AAAAAAAB//////////wAAABIAAMAAAFAAAAAAAAAAAAAAAAAAAAAAAAAE///gAAAAAAB//////////wAAAAMAAEAAALgAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAf/////////gAAAAMAADAAMCAAAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAP/B///////gAAAAAAADgAOAAAAAAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAACAA///////AAAAAAAAxgA+AAAAAAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAD/////+AAAAAAAAZgB4AAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAD/////8AAAAAAAAMwH8AAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAH/////4AAAAAAAAHQf8AIAAAAAAAAAAAAAAAAAAAAAAAAD////8AAAAAAAAAH/////gAAAAAAAAHgf88IAAAAAAAAAAAAAAAAAAAAAAAAD////+AAAAAAAAAH/////AAAAAAAAADwf8AAgAAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAH/////AAAAAAAAABwP5wBwAAAAAAAAAAAAAAAAAAAAAAAH/////6AAAAAAAAD////+AAAAAAAAAB8P5wATwAAAAAAAAAAAAAAAAAAAAAAD//////4AAAAAAAB////8AAAAAAAAAA8AxQif+AAAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAB////4AAAAAAAAAAcAAIAD/gAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMAAIAI/ywAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAADgAAAI/8BAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAB+AAAA/4AIAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///4AAAAAAAAAAAAmogAOMAAAAAAAAAAAAAAAAAAAAAB///////AAAAAAAAf///8AAAAAAAAAAAABCAAAGADAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///8AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAP///8AAAAAAAAAAAAAAAgCAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///+AQAAAAAAAAAAAAB+CAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAAf///+AQAAAAAAAAAAAAD8DAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+AwAAAAAAAAAAAA38DgAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAA////8BwAAAAAAAAAAAD/8DgAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////8PwAAAAAAAAAAAD//HwAABABAAAAAAAAAAAAAAAAAAf////4AAAAAAAA////wPgAAAAAAAAAAAP//3wAAAACAAAAAAAAAAAAAAAAAAP////wAAAAAAAA////APgAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAAf///4AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAD////+AAIAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf////+AAEAAAAAAAAAAAAAAAAAAAAP////AAAAAAAAAP///AfAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAP//+APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAH//+AOAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAD//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAAAAA//AAAAAAAAAAAAAAP/////4AAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAA/+AAAAAAAAAAAAAAP/AP//wAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA/4AAAAAAAAAAAAAAf8AG//gAAAAAAAAAAAAAAAAAAAAAA//3AAAAAAAAAAAAYAAAAAAAAAAAAAAAOAAF//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAABAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAgAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAQAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAcAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAADQAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAOAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAH4AAAAAAB4HgAD8AAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAA//AAAD//////////wAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAf///4Af///////////AAAAAAAAAAAAAAAAAAAAAAAz4AAAAAAAAAAAAAAAPz////8B/////////////wAAAAAAAAAAAAAAAAAAAAA78AAAAAAAAAAA8/8///////wf/////////////+AAAAAAAAAAAAAAAAAAAAH9+AAAAAAAAZ////////////w////////////////4AAAAAAAAAAAAAAAAAAAB+AAAAAAAB//////////////////////////////4AAAAAAAAABmAAB8f+HB/+AAAAAAAP//////////////////////////////gAAAAAAAAP/c/oAf/////4AAAAAAAP/////////////////////////////8AAAAAAAD/////////////gAAAAAAB//////////////////////////////wAAAAAAAD////////////wAAAAAAP///////////////////////////////wAAAAAD/////////////4AAAAAAD////////////////////////////////wAAAADh/////////////AAAAB8A/////////////////////////////////+AAAAA4Af///////////gAAAH+AA///////////////////////////////+AAAAAAAAH///////////+A/A/wAA///////////////////////////////8AAAAAAAf//////////////gAAAf////////////////////////////////+AAAAAAAH///////////////h////////////////////////////////////wAAAAAAP/////////////////////////////////////////////////////gA+/gAAH/////////////////////////////////////////////////////8/////v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"};
 
 (function () {
   var canvas = document.getElementById('globe');
   var ctx = canvas.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var rotY = -0.6, rotX = 0.28;
+  var rotY = -1.2, rotX = 0.22;
   var velY = 0.0016, velX = 0;
   var dragging = false, lastX = 0, lastY = 0, moved = 0;
-  var hovered = null;
-  var focusCode = null;
-  var w = 0, h = 0, cx = 0, cy = 0, R = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var hovered = null, focusCode = null;
+  var w = 0, h = 0, cx = 0, cy = 0, R = 0;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+
+  var LW = LAND.width, LH = LAND.height;
+  var bytes = (function () {
+    var bin = atob(LAND.data);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  })();
+
+  // 陆地格 → 世界坐标，一次性预计算
+  var land = [];
+  for (var gy = 0; gy < LH; gy += 1) {
+    var la = (90 - (gy + 0.5)) * Math.PI / 180;
+    var cla = Math.cos(la), sla = Math.sin(la);
+    for (var gx = 0; gx < LW; gx += 1) {
+      var idx = gy * LW + gx;
+      if (!(bytes[idx >> 3] & (1 << (7 - (idx & 7))))) continue;
+      var lo = (-180 + (gx + 0.5)) * Math.PI / 180;
+      land.push(cla * Math.sin(lo), sla, cla * Math.cos(lo));
+    }
+  }
+
+  // 太阳方向：由当前 UTC 推算出此刻的直射点
+  var now = new Date();
+  var utcHours = now.getUTCHours() + now.getUTCMinutes() / 60;
+  var sunLon = (180 - utcHours * 15) * Math.PI / 180;
+  var dayOfYear = Math.floor((now - new Date(Date.UTC(now.getUTCFullYear(), 0, 0))) / 86400000);
+  var decl = (-23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10))) * Math.PI / 180;
+  var sun = {
+    x: Math.cos(decl) * Math.sin(sunLon),
+    y: Math.sin(decl),
+    z: Math.cos(decl) * Math.cos(sunLon)
+  };
 
   function resize() {
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = w / 2; cy = h / 2;
-    R = Math.min(w, h) * 0.34;
+    cx = w / 2;
+    cy = h * 0.60;
+    R = Math.min(w * 0.30, h * 0.34);
   }
   window.addEventListener('resize', resize);
   resize();
 
-  function project(lat, lon) {
+  var cosY = 1, sinY = 0, cosX = 1, sinX = 0;
+
+  function sph(lat, lon) {
     var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-    var x = Math.cos(la) * Math.sin(lo);
-    var y = Math.sin(la);
-    var z = Math.cos(la) * Math.cos(lo);
+    return { x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) };
+  }
 
-    var cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
-    var x1 = x * cy1 - z * sy1;
-    var z1 = x * sy1 + z * cy1;
-
-    var cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
-    var y1 = y * cx1 - z1 * sx1;
-    var z2 = y * sx1 + z1 * cx1;
-
+  function proj(v) {
+    var x1 = v.x * cosY - v.z * sinY;
+    var z1 = v.x * sinY + v.z * cosY;
+    var y1 = v.y * cosX - z1 * sinX;
+    var z2 = v.y * sinX + z1 * cosX;
     return { x: cx + x1 * R, y: cy - y1 * R, z: z2 };
   }
 
-  function ring(latFixed, isMeridian, value) {
-    ctx.beginPath();
-    var started = false;
-    for (var a = -180; a <= 180; a += 3) {
-      var p = isMeridian ? project(a, value) : project(value, a);
-      if (p.z > 0) {
-        if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-        else ctx.lineTo(p.x, p.y);
-      } else {
-        started = false;
-      }
-    }
-    ctx.stroke();
-  }
+  // 固定星点（种子固定，刷新不会乱跳）
+  var STARS = [];
+  (function () {
+    var seed = 20261210;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < 140; i += 1) STARS.push(rnd() * 4000, rnd() * 3000, rnd() < 0.2 ? 2 : 1);
+  })();
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
 
-    // 球体：中心一点极淡的暖光，像被照到的一面
-    var g = ctx.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R * 1.15);
-    g.addColorStop(0, 'rgba(242,160,61,.10)');
-    g.addColorStop(.55, 'rgba(20,24,34,.55)');
-    g.addColorStop(1, 'rgba(6,7,10,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2); ctx.fill();
+    // 一层很淡的星点，只提供纵深，不抢戏
+    ctx.fillStyle = 'rgba(255,255,255,.22)';
+    for (var st = 0; st < STARS.length; st += 3) {
+      ctx.fillRect(STARS[st], STARS[st + 1], STARS[st + 2], STARS[st + 2]);
+    }
 
-    // 经纬网
+    var atmo = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.28);
+    atmo.addColorStop(0, 'rgba(80,130,190,0)');
+    atmo.addColorStop(.5, 'rgba(80,130,190,.10)');
+    atmo.addColorStop(1, 'rgba(80,130,190,0)');
+    ctx.fillStyle = atmo;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2); ctx.fill();
+
+    cosY = Math.cos(rotY); sinY = Math.sin(rotY);
+    cosX = Math.cos(rotX); sinX = Math.sin(rotX);
+
+    // 极淡的经纬网：只画正面，给球一层体积
     ctx.lineWidth = 1;
-    for (var lat = -60; lat <= 60; lat += 30) {
-      ctx.strokeStyle = 'rgba(255,255,255,' + (lat === 0 ? '.14' : '.055') + ')';
-      ring(lat, false);
+    ctx.strokeStyle = 'rgba(255,255,255,.045)';
+    for (var glat = -60; glat <= 60; glat += 30) {
+      ctx.beginPath();
+      var started = false;
+      for (var q = -180; q <= 180; q += 4) {
+        var gv = sph(glat, q);
+        var gp = proj(gv);
+        if (gp.z > 0) { if (!started) { ctx.moveTo(gp.x, gp.y); started = true; } else ctx.lineTo(gp.x, gp.y); }
+        else started = false;
+      }
+      ctx.stroke();
     }
-    for (var lon = -180; lon < 180; lon += 30) {
-      ctx.strokeStyle = 'rgba(255,255,255,.045)';
-      ring(lon, true);
+    for (var glon = -180; glon < 180; glon += 30) {
+      ctx.beginPath();
+      var started2 = false;
+      for (var q2 = -90; q2 <= 90; q2 += 4) {
+        var gv2 = sph(q2, glon);
+        var gp2 = proj(gv2);
+        if (gp2.z > 0) { if (!started2) { ctx.moveTo(gp2.x, gp2.y); started2 = true; } else ctx.lineTo(gp2.x, gp2.y); }
+        else started2 = false;
+      }
+      ctx.stroke();
     }
 
-    // 国家光点
-    var hitList = [];
-    POINTS.forEach(function (p) {
-      var s = project(p.lat, p.lon);
-      if (s.z <= 0.02) return;
-      hitList.push({ code: p.code, x: s.x, y: s.y, name: p.name, region: p.region, z: s.z });
+    var buckets = [[], [], [], []];
+    var size = 2.6;
 
-      var depth = Math.max(0, Math.min(1, s.z));
-      var isHot = hovered === p.code || focusCode === p.code;
-      var radius = isHot ? 5.5 : 3.2;
+    for (var i = 0; i < land.length; i += 3) {
+      var x0 = land[i], y0 = land[i + 1], z0 = land[i + 2];
 
-      if (isHot) {
-        var halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 26);
-        halo.addColorStop(0, 'rgba(232,86,47,.45)');
+      var x1 = x0 * cosY - z0 * sinY;
+      var z1 = x0 * sinY + z0 * cosY;
+      var y1 = y0 * cosX - z1 * sinX;
+      var z2 = y0 * sinX + z1 * cosX;
+      if (z2 <= 0.02) continue;
+
+      var illum = x0 * sun.x + y0 * sun.y + z0 * sun.z;
+      var level = illum > 0.12 ? (z2 > 0.55 ? 0 : 1) : (z2 > 0.45 ? 2 : 3);
+      buckets[level].push(cx + x1 * R, cy - y1 * R);
+    }
+
+    var styles = [
+      'rgba(248,208,152,0.96)',
+      'rgba(198,150,98,0.74)',
+      'rgba(60,80,110,0.88)',
+      'rgba(34,46,66,0.72)'
+    ];
+    for (var b = 0; b < buckets.length; b += 1) {
+      var pts = buckets[b];
+      if (pts.length === 0) continue;
+      ctx.fillStyle = styles[b];
+      ctx.beginPath();
+      for (var k = 0; k < pts.length; k += 2) {
+        ctx.rect(pts[k] - size / 2, pts[k + 1] - size / 2, size, size);
+      }
+      ctx.fill();
+    }
+
+    var hits = [];
+    for (var p = 0; p < POINTS.length; p += 1) {
+      var pt = POINTS[p];
+      var plat = pt.lat * Math.PI / 180, plon = pt.lon * Math.PI / 180;
+      var vx = Math.cos(plat) * Math.sin(plon), vy = Math.sin(plat), vz = Math.cos(plat) * Math.cos(plon);
+
+      var ax = vx * cosY - vz * sinY;
+      var az = vx * sinY + vz * cosY;
+      var ay = vy * cosX - az * sinX;
+      var zz = vy * sinX + az * cosX;
+      if (zz <= 0.02) continue;
+
+      var px = cx + ax * R, py = cy - ay * R;
+      hits.push({ code: pt.code, x: px, y: py, name: pt.name, region: pt.region, top: pt.top });
+
+      var hot = hovered === pt.code || focusCode === pt.code;
+      if (hot) {
+        var halo = ctx.createRadialGradient(px, py, 0, px, py, 30);
+        halo.addColorStop(0, 'rgba(232,86,47,.5)');
         halo.addColorStop(1, 'rgba(232,86,47,0)');
         ctx.fillStyle = halo;
-        ctx.beginPath(); ctx.arc(s.x, s.y, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 30, 0, Math.PI * 2); ctx.fill();
       }
 
       ctx.beginPath();
-      ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = isHot ? '#E8562F' : 'rgba(242,160,61,' + (0.35 + depth * 0.5) + ')';
+      ctx.arc(px, py, hot ? 5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = hot ? '#FF6A3D' : '#E8562F';
       ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (hot ? .8 : .35) + ')';
+      ctx.stroke();
 
-      if (isHot) {
-        ctx.fillStyle = '#EDEAE4';
+      if (hot) {
+        ctx.fillStyle = '#F5F2EC';
         ctx.font = '600 12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(p.name, s.x, s.y - 12);
+        ctx.fillText(pt.name, px, py - 14);
+        ctx.fillStyle = 'rgba(245,242,236,.65)';
+        ctx.font = '10px ui-monospace,Consolas,monospace';
+        ctx.fillText(pt.top >= 2 ? pt.top + ' 国同报' : '本地事件', px, py + 20);
       }
-    });
+    }
 
-    window.__hits = hitList;
-    return hitList;
+    window.__hits = hits;
   }
 
   function frame() {
     if (!dragging) {
       rotY += velY;
       rotX += velX;
-      velX *= 0.94;
-      rotX = Math.max(-0.7, Math.min(0.7, rotX));
-      if (Math.abs(velY) < 0.0006 && !reduce) velY += (0.0016 - velY) * 0.02;
+      velX *= 0.93;
+      rotX = Math.max(-0.75, Math.min(0.75, rotX));
+      if (Math.abs(velY) < 0.0007 && !reduce) velY += (0.0017 - velY) * 0.02;
     }
-    // 有目标国家时，缓慢转向它的经度
     if (focusCode) {
-      var target = POINTS.filter(function (p) { return p.code === focusCode; })[0];
+      var target = null;
+      for (var i = 0; i < POINTS.length; i += 1) {
+        if (POINTS[i].code === focusCode) target = POINTS[i];
+      }
       if (target) {
         var want = -target.lon * Math.PI / 180;
         var diff = ((want - rotY + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-        rotY += diff * 0.06;
+        rotY += diff * 0.07;
         velY *= 0.9;
       }
     }
@@ -529,7 +654,7 @@ var POINTS = [{"code":"US","name":"美国","region":"americas","lon":-98,"lat":3
   }
 
   function pick(x, y) {
-    var best = null, bestD = 30;
+    var best = null, bestD = 26;
     (window.__hits || []).forEach(function (hit) {
       var d = Math.hypot(hit.x - x, hit.y - y);
       if (d < bestD) { bestD = d; best = hit; }
@@ -543,82 +668,70 @@ var POINTS = [{"code":"US","name":"美国","region":"americas","lon":-98,"lat":3
   });
   canvas.addEventListener('pointermove', function (e) {
     var rect = canvas.getBoundingClientRect();
-    var mx = e.clientX - rect.left, my = e.clientY - rect.top;
-
     if (dragging) {
       var dx = e.clientX - lastX, dy = e.clientY - lastY;
       moved += Math.abs(dx) + Math.abs(dy);
       rotY += dx * 0.006;
-      rotX = Math.max(-0.7, Math.min(0.7, rotX + dy * 0.004));
-      velY = dx * 0.0006;
+      rotX = Math.max(-0.75, Math.min(0.75, rotX + dy * 0.004));
+      velY = dx * 0.0007;
       velX = dy * 0.0002;
       lastX = e.clientX; lastY = e.clientY;
       return;
     }
-    var hit = pick(mx, my);
+    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
     hovered = hit ? hit.code : null;
     canvas.style.cursor = hit ? 'pointer' : 'grab';
   });
   canvas.addEventListener('pointerup', function (e) {
     dragging = false;
-    if (moved > 6) return; // 是拖动，不是点击
+    if (moved > 6) return;
     var rect = canvas.getBoundingClientRect();
     var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
-    if (hit) {
-      focusCode = hit.code;
-      var target = document.getElementById('region-' + hit.region);
-      if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-      highlightCountry(hit.code);
-    }
+    if (!hit) return;
+    focusCode = hit.code;
+    var section = document.getElementById('region-' + hit.region);
+    if (section) section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.querySelectorAll('.country').forEach(function (c) {
+      c.classList.toggle('is-hot', c.dataset.country === hit.code);
+    });
   });
   canvas.addEventListener('pointerleave', function () {
     dragging = false; hovered = null; focusCode = null;
     document.querySelectorAll('.country').forEach(function (c) { c.classList.remove('is-hot'); });
   });
 
-  function reduced() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function highlightCountry(code) {
-    document.querySelectorAll('.country').forEach(function (c) {
-      c.classList.toggle('is-hot', c.dataset.country === code);
-    });
-  }
-
-  // 卡片入场
   var cards = [].slice.call(document.querySelectorAll('.country'));
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var i = cards.indexOf(entry.target);
-        setTimeout(function () { entry.target.classList.add('is-in'); }, Math.min(i, 14) * 40);
+        setTimeout(function () { entry.target.classList.add('is-in'); }, Math.min(i, 14) * 45);
         io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -12% 0px' });
     cards.forEach(function (c) { io.observe(c); });
-    setTimeout(function () { cards.forEach(function (c) { c.classList.add('is-in'); }); }, 2200);
+    setTimeout(function () { cards.forEach(function (c) { c.classList.add('is-in'); }); }, 2400);
   } else {
     cards.forEach(function (c) { c.classList.add('is-in'); });
   }
 
-  // 悬停标题 → 地球转向这个国家
   document.querySelectorAll('.item').forEach(function (item) {
     item.addEventListener('mouseenter', function () { focusCode = item.dataset.country; });
     item.addEventListener('mouseleave', function () { focusCode = null; });
   });
 
-  // 顶部地区导航：滚到对应区，并高亮
   document.querySelectorAll('.rnav a').forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
       var region = link.dataset.region;
-      var target = document.getElementById('region-' + region);
-      if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      var section = document.getElementById('region-' + region);
+      if (section) section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       document.querySelectorAll('.rnav a').forEach(function (a) { a.classList.remove('is-on'); });
       link.classList.add('is-on');
-      focusCode = (POINTS.filter(function (p) { return p.region === region; })[0] || {}).code || null;
+      for (var i = 0; i < POINTS.length; i += 1) {
+        if (POINTS[i].region === region) { focusCode = POINTS[i].code; break; }
+      }
     });
   });
 

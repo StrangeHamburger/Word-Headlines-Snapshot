@@ -4,11 +4,10 @@
  *
  *   node src/scripts/mockup-e.mjs
  *
- * 进入页面先看到一颗可拖动的地球：15 个国家按真实经纬度落在球面上，
- * 点到任意一个国家，地球会转向它，并跳到下方对应地区的新闻区。
+ * 地球不是经纬网格，是用 1° 陆地掩膜画出来的点阵星球（src/assets/landmask.json）。
+ * 明暗按真实太阳位置计算：此刻地球哪半边是白天，它就亮着。
  *
- * 全程无外部请求：星球是 Canvas 手绘的经纬网 + 投影点，
- * 没有任何图片、地图瓦片或第三方库。
+ * 零外部请求：没有 three.js、没有地图瓦片、没有图片。
  */
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -22,7 +21,6 @@ const REGION_ORDER = ['americas', 'europe', 'asia', 'oceania', 'africa'];
 const REGION_LABEL = { americas: '美洲', europe: '欧洲', asia: '亚洲', oceania: '大洋洲', africa: '非洲' };
 const REGION_EN = { americas: 'AMERICAS', europe: 'EUROPE', asia: 'ASIA', oceania: 'OCEANIA', africa: 'AFRICA' };
 
-/** 真实经纬度，用来把国家钉到球面上。 */
 const GEO = {
   US: [-98, 39], CA: [-106, 56], MX: [-102, 23], BR: [-51, -10],
   ES: [-4, 40], GB: [-2, 54], FR: [2, 47], DE: [10, 51], IT: [12, 42],
@@ -83,14 +81,16 @@ function countryBlock(country) {
   const silent = country.silentEvent;
 
   return `<article class="country" data-country="${esc(country.code)}">
-    <header class="c-head">
-      <span class="c-flag">${flag(country.code)}</span>
-      <h3>${esc(country.name)}</h3>
-      <span class="c-code">${esc(country.code)}</span>
-    </header>
-    <ol class="items">${rows}</ol>
-    ${silent ? `<p class="silent">本期未包含 ${esc(silent.labelZh || silent.label)}<span>${silent.reportingCountries} 国在报</span></p>` : ''}
-    ${offset ? `<p class="offset">议程${esc(BAND_LABEL[offset.band] || offset.band)}${offset.note ? ` · ${esc(offset.note)}` : ''}</p>` : ''}
+    <div class="c-inner">
+      <header class="c-head">
+        <span class="c-flag">${flag(country.code)}</span>
+        <h3>${esc(country.name)}</h3>
+        <span class="c-code">${esc(country.code)}</span>
+      </header>
+      <ol class="items">${rows}</ol>
+      ${silent ? `<p class="silent">本期未包含 ${esc(silent.labelZh || silent.label)}<span>${silent.reportingCountries} 国在报</span></p>` : ''}
+      ${offset ? `<p class="offset">议程${esc(BAND_LABEL[offset.band] || offset.band)}${offset.note ? ` · ${esc(offset.note)}` : ''}</p>` : ''}
+    </div>
   </article>`;
 }
 
@@ -106,7 +106,7 @@ function regionSection(region, countries) {
   </section>`;
 }
 
-function renderPage(snapshot) {
+function renderPage(snapshot, landmask) {
   const regions = new Map();
   for (const country of snapshot.countries) {
     const region = REGION_ORDER.includes(country.region) ? country.region : 'asia';
@@ -132,7 +132,7 @@ function renderPage(snapshot) {
       region: REGION_ORDER.includes(country.region) ? country.region : 'asia',
       lon: GEO[country.code][0],
       lat: GEO[country.code][1],
-      consensus: Math.max(0, ...country.items.map((item) => item.consensusCount || 0)),
+      top: Math.max(0, ...country.items.map((item) => item.consensusCount || 0)),
     }));
 
   const consensus = snapshot.topConsensus;
@@ -156,13 +156,13 @@ function renderPage(snapshot) {
 <section class="hero" id="hero">
   <canvas id="globe" aria-label="可拖动的地球，点击国家跳到对应地区"></canvas>
   <div class="hero-copy">
-    <p class="eyebrow">同一时刻 · ${snapshot.stats.countriesValid}/${snapshot.countries.length} 国</p>
-    <h1>拖动地球，<br>看各地此刻在报什么</h1>
-    <p class="hint">点击任意光点，跳到该地区的头条</p>
+    <p class="eyebrow">同一时刻 · ${snapshot.stats.countriesValid}/${snapshot.countries.length} 国 · 每国前 15 条</p>
+    <h1>拖动这颗星球</h1>
+    <p class="sub">亮着的半边是此刻的白天。点任意光点，跳到那个地区的头条。</p>
   </div>
   <div class="hero-foot">
-    ${consensus ? `<span class="chip-consensus">${consensus.reportingCountries} 国同报 · ${esc(consensus.labelZh || consensus.label).slice(0, 42)}</span>` : ''}
-    <span class="scroll-hint">向下滚动</span>
+    ${consensus ? `<span class="chip">${consensus.reportingCountries} 国同报 · ${esc(consensus.labelZh || consensus.label).slice(0, 40)}</span>` : ''}
+    <span class="hint">拖动旋转 · 点击跳转</span>
   </div>
 </section>
 
@@ -177,6 +177,7 @@ ${sections}
 
 <script>
 var POINTS = ${JSON.stringify(points)};
+var LAND = ${JSON.stringify({ width: landmask.width, height: landmask.height, data: landmask.data })};
 ${JS}
 </script>
 </body>
@@ -185,8 +186,8 @@ ${JS}
 
 const CSS = `
   :root{
-    --bg:#06070A; --ink:#EDEAE4; --muted:#79808C; --line:rgba(255,255,255,.08);
-    --accent:#E8562F; --accent-2:#F2A03D; --panel:#0B0D12;
+    --bg:#05060A; --ink:#EDEAE4; --muted:#79808C; --line:rgba(255,255,255,.08);
+    --accent:#E8562F; --amber:#F2A03D;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -194,78 +195,78 @@ const CSS = `
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;overflow-x:hidden}
 
-  /* ---- 顶部 ---- */
   .topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:22px;
-    padding:16px 28px;background:linear-gradient(180deg,rgba(6,7,10,.92),rgba(6,7,10,0));
-    backdrop-filter:blur(6px)}
-  .brand{font-size:12px;letter-spacing:.24em;color:var(--ink);opacity:.85}
-  .rnav{margin-left:auto;display:flex;gap:18px}
-  .rnav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.08em;
-    transition:color .2s}
+    padding:16px 30px;background:linear-gradient(180deg,rgba(5,6,10,.94),rgba(5,6,10,0))}
+  .brand{font-size:12px;letter-spacing:.26em;opacity:.8}
+  .rnav{margin-left:auto;display:flex;gap:20px}
+  .rnav a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;transition:color .2s}
   .rnav a:hover,.rnav a.is-on{color:var(--accent)}
-  .clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .clock{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-  /* ---- 地球 ---- */
-  .hero{position:relative;height:100vh;min-height:640px;display:flex;
-    align-items:center;justify-content:center;overflow:hidden}
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden}
   #globe{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
   #globe:active{cursor:grabbing}
-  .hero-copy{position:relative;z-index:2;text-align:center;pointer-events:none;
-    transform:translateY(-6vh)}
-  .eyebrow{font-size:11px;letter-spacing:.26em;color:var(--accent);margin:0 0 18px}
-  h1{font-size:clamp(30px,4.6vw,54px);line-height:1.12;letter-spacing:-.03em;margin:0;font-weight:600;
-    text-shadow:0 2px 40px rgba(0,0,0,.65)}
-  .hint{margin:20px 0 0;font-size:12px;color:var(--muted);letter-spacing:.06em}
-  .hero-foot{position:absolute;left:0;right:0;bottom:26px;z-index:2;display:flex;
-    align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-  .chip-consensus{font-size:11px;color:var(--ink);border:1px solid var(--line);
-    border-radius:999px;padding:6px 14px;background:rgba(11,13,18,.6)}
-  .scroll-hint{font-size:10px;letter-spacing:.2em;color:var(--muted);opacity:.7}
+  .hero-copy{position:absolute;left:0;right:0;top:11vh;z-index:2;text-align:center;
+    pointer-events:none}
+  .eyebrow{font-size:11px;letter-spacing:.28em;color:var(--amber);margin:0 0 16px;opacity:.85}
+  h1{font-size:clamp(28px,4.2vw,50px);line-height:1.1;letter-spacing:-.03em;margin:0;font-weight:600;
+    text-shadow:0 2px 50px rgba(0,0,0,.85)}
+  .sub{margin:16px auto 0;font-size:13px;color:var(--muted);max-width:30em;
+    text-shadow:0 1px 20px rgba(0,0,0,.9)}
+  .hero-foot{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:flex;
+    align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+  .chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:6px 15px;
+    background:rgba(10,12,17,.7);color:var(--ink)}
+  .hint{font-size:10px;letter-spacing:.22em;color:var(--muted);opacity:.6}
 
-  /* ---- 地区区 ---- */
-  main{position:relative;z-index:2;background:linear-gradient(180deg,transparent,var(--bg) 12%)}
-  .region{max-width:1220px;margin:0 auto;padding:90px 28px 30px;scroll-margin-top:64px}
-  .r-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);
-    padding-bottom:14px}
-  .r-num{font-size:11px;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.1em}
+  main{position:relative;z-index:2;background:linear-gradient(180deg,rgba(5,6,10,0),var(--bg) 6%)}
+  .region{max-width:1240px;margin:0 auto;padding:96px 30px 24px;scroll-margin-top:70px}
+  .r-head{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;
+    border-bottom:1px solid var(--line);position:relative}
+  .r-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:2px;
+    background:linear-gradient(90deg,var(--accent),transparent)}
+  .r-num{font-size:11px;color:var(--accent);letter-spacing:.1em;font-variant-numeric:tabular-nums}
   .r-head h2{font-size:clamp(22px,3vw,34px);margin:0;font-weight:600;letter-spacing:-.02em}
-  .r-en{font-size:10px;letter-spacing:.3em;color:var(--muted)}
+  .r-en{font-size:10px;letter-spacing:.32em;color:var(--muted)}
   .r-count{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.1em}
 
-  .r-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 46px}
-  @media (max-width:1000px){.r-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:660px){.r-body{grid-template-columns:1fr}}
+  .r-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 48px}
+  @media (max-width:1040px){.r-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:680px){.r-body{grid-template-columns:1fr}}
 
-  .country{padding:26px 0;border-bottom:1px solid var(--line);
-    opacity:0;transform:translateY(14px);
-    transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+  .country{padding:1px 0;opacity:0;transform:translateY(16px);
+    transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
   .country.is-in{opacity:1;transform:none}
+  .c-inner{padding:24px 0 22px;border-bottom:1px solid var(--line);position:relative}
+  .c-inner::before{content:"";position:absolute;left:-14px;top:26px;bottom:22px;width:1px;
+    background:transparent;transition:background .25s}
+  .country.is-hot .c-inner::before{background:var(--accent)}
   .country.is-hot .c-head h3{color:var(--accent)}
 
   .c-head{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
   .c-head h3{font-size:15px;font-weight:600;margin:0;transition:color .2s}
-  .c-code{font-size:10px;color:var(--muted);letter-spacing:.12em}
+  .c-code{font-size:10px;color:var(--muted);letter-spacing:.14em}
   .c-flag{font-size:12px}
 
   .items{list-style:none;margin:0;padding:0}
-  .item{padding:8px 0;border-top:1px solid rgba(255,255,255,.04)}
+  .item{padding:8px 0;border-top:1px solid rgba(255,255,255,.045)}
   .item:first-child{border-top:none}
   .hit{display:block;text-decoration:none;color:inherit}
   .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
     font-size:13.5px;line-height:1.5;transition:color .18s}
-  .hit:hover .t{color:var(--accent)}
+  .hit:hover .t{color:var(--amber)}
   .o{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
     font-size:10.5px;color:var(--muted);margin-top:2px}
-  .m{display:block;font-size:10px;color:var(--muted);margin-top:5px;opacity:.8}
+  .m{display:block;font-size:10px;color:var(--muted);margin-top:5px;opacity:.75}
   .m b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
 
-  .silent{font-size:10.5px;color:var(--muted);margin:12px 0 0;padding-left:10px;
+  .silent{font-size:10.5px;color:var(--muted);margin:12px 0 0;padding-left:11px;
     border-left:1px solid var(--accent);line-height:1.5}
   .silent span{margin-left:8px;opacity:.7}
-  .offset{font-size:10px;color:var(--muted);margin:8px 0 0;opacity:.75}
+  .offset{font-size:10px;color:var(--muted);margin:8px 0 0;opacity:.7}
 
-  footer{max-width:1220px;margin:40px auto 0;padding:26px 28px 70px;border-top:1px solid var(--line);
-    font-size:11px;color:var(--muted)}
+  footer{max-width:1240px;margin:40px auto 0;padding:26px 30px 70px;
+    border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
   footer p{margin:0 0 6px}
   footer a{color:var(--muted)}
 
@@ -281,128 +282,222 @@ const JS = `
   var ctx = canvas.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var rotY = -0.6, rotX = 0.28;
+  var rotY = -1.2, rotX = 0.22;
   var velY = 0.0016, velX = 0;
   var dragging = false, lastX = 0, lastY = 0, moved = 0;
-  var hovered = null;
-  var focusCode = null;
-  var w = 0, h = 0, cx = 0, cy = 0, R = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var hovered = null, focusCode = null;
+  var w = 0, h = 0, cx = 0, cy = 0, R = 0;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+
+  var LW = LAND.width, LH = LAND.height;
+  var bytes = (function () {
+    var bin = atob(LAND.data);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  })();
+
+  // 陆地格 → 世界坐标，一次性预计算
+  var land = [];
+  for (var gy = 0; gy < LH; gy += 1) {
+    var la = (90 - (gy + 0.5)) * Math.PI / 180;
+    var cla = Math.cos(la), sla = Math.sin(la);
+    for (var gx = 0; gx < LW; gx += 1) {
+      var idx = gy * LW + gx;
+      if (!(bytes[idx >> 3] & (1 << (7 - (idx & 7))))) continue;
+      var lo = (-180 + (gx + 0.5)) * Math.PI / 180;
+      land.push(cla * Math.sin(lo), sla, cla * Math.cos(lo));
+    }
+  }
+
+  // 太阳方向：由当前 UTC 推算出此刻的直射点
+  var now = new Date();
+  var utcHours = now.getUTCHours() + now.getUTCMinutes() / 60;
+  var sunLon = (180 - utcHours * 15) * Math.PI / 180;
+  var dayOfYear = Math.floor((now - new Date(Date.UTC(now.getUTCFullYear(), 0, 0))) / 86400000);
+  var decl = (-23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10))) * Math.PI / 180;
+  var sun = {
+    x: Math.cos(decl) * Math.sin(sunLon),
+    y: Math.sin(decl),
+    z: Math.cos(decl) * Math.cos(sunLon)
+  };
 
   function resize() {
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = w / 2; cy = h / 2;
-    R = Math.min(w, h) * 0.34;
+    cx = w / 2;
+    cy = h * 0.60;
+    R = Math.min(w * 0.30, h * 0.34);
   }
   window.addEventListener('resize', resize);
   resize();
 
-  function project(lat, lon) {
+  var cosY = 1, sinY = 0, cosX = 1, sinX = 0;
+
+  function sph(lat, lon) {
     var la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-    var x = Math.cos(la) * Math.sin(lo);
-    var y = Math.sin(la);
-    var z = Math.cos(la) * Math.cos(lo);
+    return { x: Math.cos(la) * Math.sin(lo), y: Math.sin(la), z: Math.cos(la) * Math.cos(lo) };
+  }
 
-    var cy1 = Math.cos(rotY), sy1 = Math.sin(rotY);
-    var x1 = x * cy1 - z * sy1;
-    var z1 = x * sy1 + z * cy1;
-
-    var cx1 = Math.cos(rotX), sx1 = Math.sin(rotX);
-    var y1 = y * cx1 - z1 * sx1;
-    var z2 = y * sx1 + z1 * cx1;
-
+  function proj(v) {
+    var x1 = v.x * cosY - v.z * sinY;
+    var z1 = v.x * sinY + v.z * cosY;
+    var y1 = v.y * cosX - z1 * sinX;
+    var z2 = v.y * sinX + z1 * cosX;
     return { x: cx + x1 * R, y: cy - y1 * R, z: z2 };
   }
 
-  function ring(latFixed, isMeridian, value) {
-    ctx.beginPath();
-    var started = false;
-    for (var a = -180; a <= 180; a += 3) {
-      var p = isMeridian ? project(a, value) : project(value, a);
-      if (p.z > 0) {
-        if (!started) { ctx.moveTo(p.x, p.y); started = true; }
-        else ctx.lineTo(p.x, p.y);
-      } else {
-        started = false;
-      }
-    }
-    ctx.stroke();
-  }
+  // 固定星点（种子固定，刷新不会乱跳）
+  var STARS = [];
+  (function () {
+    var seed = 20261210;
+    function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    for (var i = 0; i < 140; i += 1) STARS.push(rnd() * 4000, rnd() * 3000, rnd() < 0.2 ? 2 : 1);
+  })();
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
 
-    // 球体：中心一点极淡的暖光，像被照到的一面
-    var g = ctx.createRadialGradient(cx - R * .3, cy - R * .35, R * .1, cx, cy, R * 1.15);
-    g.addColorStop(0, 'rgba(242,160,61,.10)');
-    g.addColorStop(.55, 'rgba(20,24,34,.55)');
-    g.addColorStop(1, 'rgba(6,7,10,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2); ctx.fill();
+    // 一层很淡的星点，只提供纵深，不抢戏
+    ctx.fillStyle = 'rgba(255,255,255,.22)';
+    for (var st = 0; st < STARS.length; st += 3) {
+      ctx.fillRect(STARS[st], STARS[st + 1], STARS[st + 2], STARS[st + 2]);
+    }
 
-    // 经纬网
+    var atmo = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.28);
+    atmo.addColorStop(0, 'rgba(80,130,190,0)');
+    atmo.addColorStop(.5, 'rgba(80,130,190,.10)');
+    atmo.addColorStop(1, 'rgba(80,130,190,0)');
+    ctx.fillStyle = atmo;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2); ctx.fill();
+
+    cosY = Math.cos(rotY); sinY = Math.sin(rotY);
+    cosX = Math.cos(rotX); sinX = Math.sin(rotX);
+
+    // 极淡的经纬网：只画正面，给球一层体积
     ctx.lineWidth = 1;
-    for (var lat = -60; lat <= 60; lat += 30) {
-      ctx.strokeStyle = 'rgba(255,255,255,' + (lat === 0 ? '.14' : '.055') + ')';
-      ring(lat, false);
+    ctx.strokeStyle = 'rgba(255,255,255,.045)';
+    for (var glat = -60; glat <= 60; glat += 30) {
+      ctx.beginPath();
+      var started = false;
+      for (var q = -180; q <= 180; q += 4) {
+        var gv = sph(glat, q);
+        var gp = proj(gv);
+        if (gp.z > 0) { if (!started) { ctx.moveTo(gp.x, gp.y); started = true; } else ctx.lineTo(gp.x, gp.y); }
+        else started = false;
+      }
+      ctx.stroke();
     }
-    for (var lon = -180; lon < 180; lon += 30) {
-      ctx.strokeStyle = 'rgba(255,255,255,.045)';
-      ring(lon, true);
+    for (var glon = -180; glon < 180; glon += 30) {
+      ctx.beginPath();
+      var started2 = false;
+      for (var q2 = -90; q2 <= 90; q2 += 4) {
+        var gv2 = sph(q2, glon);
+        var gp2 = proj(gv2);
+        if (gp2.z > 0) { if (!started2) { ctx.moveTo(gp2.x, gp2.y); started2 = true; } else ctx.lineTo(gp2.x, gp2.y); }
+        else started2 = false;
+      }
+      ctx.stroke();
     }
 
-    // 国家光点
-    var hitList = [];
-    POINTS.forEach(function (p) {
-      var s = project(p.lat, p.lon);
-      if (s.z <= 0.02) return;
-      hitList.push({ code: p.code, x: s.x, y: s.y, name: p.name, region: p.region, z: s.z });
+    var buckets = [[], [], [], []];
+    var size = 2.6;
 
-      var depth = Math.max(0, Math.min(1, s.z));
-      var isHot = hovered === p.code || focusCode === p.code;
-      var radius = isHot ? 5.5 : 3.2;
+    for (var i = 0; i < land.length; i += 3) {
+      var x0 = land[i], y0 = land[i + 1], z0 = land[i + 2];
 
-      if (isHot) {
-        var halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, 26);
-        halo.addColorStop(0, 'rgba(232,86,47,.45)');
+      var x1 = x0 * cosY - z0 * sinY;
+      var z1 = x0 * sinY + z0 * cosY;
+      var y1 = y0 * cosX - z1 * sinX;
+      var z2 = y0 * sinX + z1 * cosX;
+      if (z2 <= 0.02) continue;
+
+      var illum = x0 * sun.x + y0 * sun.y + z0 * sun.z;
+      var level = illum > 0.12 ? (z2 > 0.55 ? 0 : 1) : (z2 > 0.45 ? 2 : 3);
+      buckets[level].push(cx + x1 * R, cy - y1 * R);
+    }
+
+    var styles = [
+      'rgba(248,208,152,0.96)',
+      'rgba(198,150,98,0.74)',
+      'rgba(60,80,110,0.88)',
+      'rgba(34,46,66,0.72)'
+    ];
+    for (var b = 0; b < buckets.length; b += 1) {
+      var pts = buckets[b];
+      if (pts.length === 0) continue;
+      ctx.fillStyle = styles[b];
+      ctx.beginPath();
+      for (var k = 0; k < pts.length; k += 2) {
+        ctx.rect(pts[k] - size / 2, pts[k + 1] - size / 2, size, size);
+      }
+      ctx.fill();
+    }
+
+    var hits = [];
+    for (var p = 0; p < POINTS.length; p += 1) {
+      var pt = POINTS[p];
+      var plat = pt.lat * Math.PI / 180, plon = pt.lon * Math.PI / 180;
+      var vx = Math.cos(plat) * Math.sin(plon), vy = Math.sin(plat), vz = Math.cos(plat) * Math.cos(plon);
+
+      var ax = vx * cosY - vz * sinY;
+      var az = vx * sinY + vz * cosY;
+      var ay = vy * cosX - az * sinX;
+      var zz = vy * sinX + az * cosX;
+      if (zz <= 0.02) continue;
+
+      var px = cx + ax * R, py = cy - ay * R;
+      hits.push({ code: pt.code, x: px, y: py, name: pt.name, region: pt.region, top: pt.top });
+
+      var hot = hovered === pt.code || focusCode === pt.code;
+      if (hot) {
+        var halo = ctx.createRadialGradient(px, py, 0, px, py, 30);
+        halo.addColorStop(0, 'rgba(232,86,47,.5)');
         halo.addColorStop(1, 'rgba(232,86,47,0)');
         ctx.fillStyle = halo;
-        ctx.beginPath(); ctx.arc(s.x, s.y, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 30, 0, Math.PI * 2); ctx.fill();
       }
 
       ctx.beginPath();
-      ctx.arc(s.x, s.y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = isHot ? '#E8562F' : 'rgba(242,160,61,' + (0.35 + depth * 0.5) + ')';
+      ctx.arc(px, py, hot ? 5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = hot ? '#FF6A3D' : '#E8562F';
       ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,255,255,' + (hot ? .8 : .35) + ')';
+      ctx.stroke();
 
-      if (isHot) {
-        ctx.fillStyle = '#EDEAE4';
+      if (hot) {
+        ctx.fillStyle = '#F5F2EC';
         ctx.font = '600 12px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(p.name, s.x, s.y - 12);
+        ctx.fillText(pt.name, px, py - 14);
+        ctx.fillStyle = 'rgba(245,242,236,.65)';
+        ctx.font = '10px ui-monospace,Consolas,monospace';
+        ctx.fillText(pt.top >= 2 ? pt.top + ' 国同报' : '本地事件', px, py + 20);
       }
-    });
+    }
 
-    window.__hits = hitList;
-    return hitList;
+    window.__hits = hits;
   }
 
   function frame() {
     if (!dragging) {
       rotY += velY;
       rotX += velX;
-      velX *= 0.94;
-      rotX = Math.max(-0.7, Math.min(0.7, rotX));
-      if (Math.abs(velY) < 0.0006 && !reduce) velY += (0.0016 - velY) * 0.02;
+      velX *= 0.93;
+      rotX = Math.max(-0.75, Math.min(0.75, rotX));
+      if (Math.abs(velY) < 0.0007 && !reduce) velY += (0.0017 - velY) * 0.02;
     }
-    // 有目标国家时，缓慢转向它的经度
     if (focusCode) {
-      var target = POINTS.filter(function (p) { return p.code === focusCode; })[0];
+      var target = null;
+      for (var i = 0; i < POINTS.length; i += 1) {
+        if (POINTS[i].code === focusCode) target = POINTS[i];
+      }
       if (target) {
         var want = -target.lon * Math.PI / 180;
         var diff = ((want - rotY + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-        rotY += diff * 0.06;
+        rotY += diff * 0.07;
         velY *= 0.9;
       }
     }
@@ -411,7 +506,7 @@ const JS = `
   }
 
   function pick(x, y) {
-    var best = null, bestD = 30;
+    var best = null, bestD = 26;
     (window.__hits || []).forEach(function (hit) {
       var d = Math.hypot(hit.x - x, hit.y - y);
       if (d < bestD) { bestD = d; best = hit; }
@@ -425,82 +520,70 @@ const JS = `
   });
   canvas.addEventListener('pointermove', function (e) {
     var rect = canvas.getBoundingClientRect();
-    var mx = e.clientX - rect.left, my = e.clientY - rect.top;
-
     if (dragging) {
       var dx = e.clientX - lastX, dy = e.clientY - lastY;
       moved += Math.abs(dx) + Math.abs(dy);
       rotY += dx * 0.006;
-      rotX = Math.max(-0.7, Math.min(0.7, rotX + dy * 0.004));
-      velY = dx * 0.0006;
+      rotX = Math.max(-0.75, Math.min(0.75, rotX + dy * 0.004));
+      velY = dx * 0.0007;
       velX = dy * 0.0002;
       lastX = e.clientX; lastY = e.clientY;
       return;
     }
-    var hit = pick(mx, my);
+    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
     hovered = hit ? hit.code : null;
     canvas.style.cursor = hit ? 'pointer' : 'grab';
   });
   canvas.addEventListener('pointerup', function (e) {
     dragging = false;
-    if (moved > 6) return; // 是拖动，不是点击
+    if (moved > 6) return;
     var rect = canvas.getBoundingClientRect();
     var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
-    if (hit) {
-      focusCode = hit.code;
-      var target = document.getElementById('region-' + hit.region);
-      if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
-      highlightCountry(hit.code);
-    }
+    if (!hit) return;
+    focusCode = hit.code;
+    var section = document.getElementById('region-' + hit.region);
+    if (section) section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    document.querySelectorAll('.country').forEach(function (c) {
+      c.classList.toggle('is-hot', c.dataset.country === hit.code);
+    });
   });
   canvas.addEventListener('pointerleave', function () {
     dragging = false; hovered = null; focusCode = null;
     document.querySelectorAll('.country').forEach(function (c) { c.classList.remove('is-hot'); });
   });
 
-  function reduced() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function highlightCountry(code) {
-    document.querySelectorAll('.country').forEach(function (c) {
-      c.classList.toggle('is-hot', c.dataset.country === code);
-    });
-  }
-
-  // 卡片入场
   var cards = [].slice.call(document.querySelectorAll('.country'));
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var i = cards.indexOf(entry.target);
-        setTimeout(function () { entry.target.classList.add('is-in'); }, Math.min(i, 14) * 40);
+        setTimeout(function () { entry.target.classList.add('is-in'); }, Math.min(i, 14) * 45);
         io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -12% 0px' });
     cards.forEach(function (c) { io.observe(c); });
-    setTimeout(function () { cards.forEach(function (c) { c.classList.add('is-in'); }); }, 2200);
+    setTimeout(function () { cards.forEach(function (c) { c.classList.add('is-in'); }); }, 2400);
   } else {
     cards.forEach(function (c) { c.classList.add('is-in'); });
   }
 
-  // 悬停标题 → 地球转向这个国家
   document.querySelectorAll('.item').forEach(function (item) {
     item.addEventListener('mouseenter', function () { focusCode = item.dataset.country; });
     item.addEventListener('mouseleave', function () { focusCode = null; });
   });
 
-  // 顶部地区导航：滚到对应区，并高亮
   document.querySelectorAll('.rnav a').forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
       var region = link.dataset.region;
-      var target = document.getElementById('region-' + region);
-      if (target) target.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      var section = document.getElementById('region-' + region);
+      if (section) section.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       document.querySelectorAll('.rnav a').forEach(function (a) { a.classList.remove('is-on'); });
       link.classList.add('is-on');
-      focusCode = (POINTS.filter(function (p) { return p.region === region; })[0] || {}).code || null;
+      for (var i = 0; i < POINTS.length; i += 1) {
+        if (POINTS[i].region === region) { focusCode = POINTS[i].code; break; }
+      }
     });
   });
 
@@ -510,10 +593,10 @@ const JS = `
 
 async function main() {
   const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data/latest.json'), 'utf8'));
-  const html = renderPage(snapshot);
-  const out = path.join(ROOT, 'docs/mockup-e.html');
-  await writeFile(out, html, 'utf8');
-  console.log(`已写出 docs/mockup-e.html（${Math.round(html.length / 1024)} KB）`);
+  const landmask = JSON.parse(await readFile(path.join(ROOT, 'src/assets/landmask.json'), 'utf8'));
+  const html = renderPage(snapshot, landmask);
+  await writeFile(path.join(ROOT, 'docs/mockup-e.html'), html, 'utf8');
+  console.log(`已写出 docs/mockup-e.html（${Math.round(html.length / 1024)} KB，陆地 ${landmask.landCells} 格）`);
 }
 
 main().catch((error) => {
