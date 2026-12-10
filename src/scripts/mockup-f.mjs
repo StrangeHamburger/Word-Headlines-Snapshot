@@ -1,0 +1,603 @@
+#!/usr/bin/env node
+/**
+ * F 稿：栏目式（一次只看一个地区）。
+ *
+ *   node src/scripts/mockup-f.mjs
+ *
+ * 解决三件事：
+ *   1. 不再是一张长滚动页——顶部标签切地区，一屏装完，页面本身不滚动。
+ *   2. 地图定位精确——背景地图直接对准当前地区，不做猜测式的"滚到哪算哪"。
+ *   3. 流畅——球体只在需要时重画（拖动、转向、悬停），静止时不占帧。
+ */
+
+import { readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import process from 'node:process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+
+const REGION_ORDER = ['americas', 'europe', 'asia', 'oceania', 'africa'];
+const REGION_LABEL = { americas: '美洲', europe: '欧洲', asia: '亚洲', oceania: '大洋洲', africa: '非洲' };
+const REGION_EN = { americas: 'AMERICAS', europe: 'EUROPE', asia: 'ASIA', oceania: 'OCEANIA', africa: 'AFRICA' };
+
+const GEO = {
+  US: [-98, 39], CA: [-106, 56], MX: [-102, 23], BR: [-51, -10],
+  ES: [-4, 40], GB: [-2, 54], FR: [2, 47], DE: [10, 51], IT: [12, 42],
+  ZA: [24, -29], IN: [78, 22], ID: [113, -2], AU: [133, -25], KR: [128, 36], JP: [138, 36],
+};
+
+/** 背景地图的取景：中心经纬度与跨度（度）。 */
+const REGION_VIEW = {
+  world: { lon: 0, lat: 12, span: 350 },
+  americas: { lon: -100, lat: 12, span: 150 },
+  europe: { lon: 14, lat: 50, span: 70 },
+  asia: { lon: 96, lat: 28, span: 130 },
+  oceania: { lon: 146, lat: -25, span: 72 },
+  africa: { lon: 18, lat: 2, span: 72 },
+};
+
+const BAND_LABEL = { close: '接近', slight: '略有差异', clear: '明显不同' };
+
+function esc(value) {
+  return String(value ?? '').replace(
+    /[&<>"']/g,
+    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
+  );
+}
+
+function flag(code) {
+  const upper = String(code || '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(upper)) return '🏳️';
+  return String.fromCodePoint(...[...upper].map((char) => 0x1f1e6 + char.charCodeAt(0) - 65));
+}
+
+function bjTime(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric',
+    hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(date);
+}
+
+function displayedItems(country) {
+  const byEvent = new Map(country.items.map((item) => [item.eventId, item]));
+  const picked = (country.displayItems || []).map((id) => byEvent.get(id)).filter(Boolean);
+  return (picked.length > 0 ? picked : country.items).slice(0, 3);
+}
+
+function countryBlock(country) {
+  const rows = displayedItems(country)
+    .map((item) => {
+      const translated = item.translation && item.titleDisplay !== item.titleOriginal;
+      const head = translated ? item.titleDisplay : item.titleOriginal;
+      const tail = translated ? item.titleOriginal : null;
+      const marks = [];
+      if (item.consensusCount >= 2) marks.push(`<b>${item.consensusCount}</b> 国`);
+      if (item.consecutiveDays >= 3) marks.push(`连续 ${item.consecutiveDays} 天`);
+
+      const body = `<span class="t" lang="${translated ? 'zh-CN' : esc(item.lang || '')}">${esc(head)}</span>
+        ${tail ? `<span class="o" lang="${esc(item.lang || '')}">${esc(tail)}</span>` : ''}
+        <span class="m">${esc(item.publisher || '')}${marks.length ? ` · ${marks.join(' · ')}` : ''}</span>`;
+
+      return `<li class="item" data-country="${esc(country.code)}">${item.linkDecoded
+        ? `<a class="hit" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${body}</a>`
+        : `<div class="hit">${body}</div>`}</li>`;
+    })
+    .join('');
+
+  const silent = country.silentEvent;
+  const offset = country.agendaOffset;
+
+  return `<article class="country" data-country="${esc(country.code)}">
+    <header class="c-head">
+      <span class="c-flag">${flag(country.code)}</span>
+      <h3>${esc(country.name)}</h3>
+      <span class="c-code">${esc(country.code)}</span>
+    </header>
+    <ol class="items">${rows}</ol>
+    ${silent ? `<p class="silent">本期未包含 ${esc(silent.labelZh || silent.label)}<span>${silent.reportingCountries} 国在报</span></p>` : ''}
+    ${offset ? `<p class="offset">议程${esc(BAND_LABEL[offset.band] || offset.band)}${offset.note ? ` · ${esc(offset.note)}` : ''}</p>` : ''}
+  </article>`;
+}
+
+function renderPage(snapshot, landmask) {
+  const regions = new Map();
+  for (const country of snapshot.countries) {
+    const region = REGION_ORDER.includes(country.region) ? country.region : 'asia';
+    if (!regions.has(region)) regions.set(region, []);
+    regions.get(region).push(country);
+  }
+
+  const activeRegions = REGION_ORDER.filter((region) => regions.has(region));
+  const first = activeRegions[0];
+
+  const tabs = activeRegions
+    .map((region, index) => `<button class="tab${index === 0 ? ' is-on' : ''}" data-region="${region}"
+      aria-pressed="${index === 0}">${REGION_LABEL[region]}<em>${regions.get(region).length}</em></button>`)
+    .join('');
+
+  const panels = activeRegions
+    .map((region, index) => `<section class="panel${index === 0 ? ' is-on' : ''}" data-region="${region}">
+      <header class="p-head">
+        <h2>${REGION_LABEL[region]}</h2>
+        <span class="p-en">${REGION_EN[region]}</span>
+        <span class="p-count">${regions.get(region).length} 国 · 各国前 3 条</span>
+      </header>
+      <div class="p-body">${regions.get(region).map(countryBlock).join('')}</div>
+    </section>`)
+    .join('');
+
+  const points = snapshot.countries
+    .filter((country) => GEO[country.code])
+    .map((country) => ({
+      code: country.code,
+      name: country.name,
+      region: activeRegions.includes(country.region) ? country.region : 'asia',
+      lon: GEO[country.code][0],
+      lat: GEO[country.code][1],
+      top: Math.max(0, ...country.items.map((item) => item.consensusCount || 0)),
+    }));
+
+  const consensus = snapshot.topConsensus;
+  const valid = snapshot.stats.countriesValid;
+
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>世界头条切片</title>
+<style>${CSS}</style>
+</head>
+<body>
+<canvas id="bgmap" aria-hidden="true"></canvas>
+<div class="app">
+  <header class="bar">
+    <span class="brand">世界头条切片</span>
+    <nav class="tabs" aria-label="地区">${tabs}</nav>
+    <span class="meta">${esc(bjTime(snapshot.generatedAt))} 北京 · ${valid}/${snapshot.countries.length} 国</span>
+  </header>
+
+  <main class="stage">
+    <section class="globe-pane">
+      <canvas id="globe" aria-label="可拖动的地球，点击国家切换到该地区"></canvas>
+      <div class="globe-cap">
+        ${consensus
+          ? `<span class="cap-k">${consensus.reportingCountries} 国同报</span><span class="cap-t">${esc(consensus.labelZh || consensus.label).slice(0, 46)}</span>`
+          : '<span class="cap-k">本期没有跨区共识</span>'}
+      </div>
+      <p class="globe-hint">拖动旋转 · 点光点切地区</p>
+    </section>
+
+    <section class="panel-pane">
+      ${panels}
+    </section>
+  </main>
+</div>
+
+<script>
+var POINTS = ${JSON.stringify(points)};
+var LAND = ${JSON.stringify({ width: landmask.width, height: landmask.height, data: landmask.data })};
+var REGION_CENTER = ${JSON.stringify(Object.fromEntries(activeRegions.map((region) => [region, REGION_VIEW[region]])))};
+${JS}
+</script>
+</body>
+</html>`;
+}
+
+const CSS = `
+  :root{
+    --bg:#05060A; --ink:#EDEAE4; --muted:#79808C; --line:rgba(255,255,255,.08);
+    --accent:#E8562F; --amber:#F2A03D;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);line-height:1.6;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased}
+
+  #bgmap{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.14;pointer-events:none}
+
+  .app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+
+  .bar{display:flex;align-items:center;gap:24px;padding:16px 26px;
+    border-bottom:1px solid var(--line);flex:0 0 auto}
+  .brand{font-size:12px;letter-spacing:.26em;opacity:.8;white-space:nowrap}
+  .tabs{display:flex;gap:6px;margin-left:8px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{background:none;border:1px solid transparent;color:var(--muted);font-size:12.5px;
+    padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    display:flex;align-items:center;gap:6px;transition:color .18s,background .18s,border-color .18s}
+  .tab em{font-style:normal;font-size:10px;opacity:.55;font-variant-numeric:tabular-nums}
+  .tab:hover{color:var(--ink)}
+  .tab.is-on{color:var(--ink);background:rgba(255,255,255,.07);border-color:var(--line)}
+  .meta{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap;
+    font-variant-numeric:tabular-nums}
+
+  .stage{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    min-height:0}
+  @media (max-width:900px){
+    .stage{grid-template-columns:1fr;grid-template-rows:38vh 1fr}
+  }
+
+  .globe-pane{position:relative;min-height:0;border-right:1px solid var(--line)}
+  @media (max-width:900px){.globe-pane{border-right:none;border-bottom:1px solid var(--line)}}
+  #globe{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #globe:active{cursor:grabbing}
+  .globe-cap{position:absolute;left:26px;right:26px;bottom:52px;font-size:12px;
+    display:flex;flex-direction:column;gap:2px;pointer-events:none}
+  .cap-k{font-size:10px;letter-spacing:.2em;color:var(--accent)}
+  .cap-t{color:var(--ink);opacity:.9;line-height:1.4}
+  .globe-hint{position:absolute;left:26px;bottom:22px;margin:0;font-size:10px;
+    letter-spacing:.16em;color:var(--muted);opacity:.55}
+
+  .panel-pane{position:relative;min-height:0;overflow:hidden}
+  .panel{position:absolute;inset:0;overflow-y:auto;padding:26px 30px 40px;
+    opacity:0;transform:translateY(8px);pointer-events:none;
+    transition:opacity .32s ease,transform .32s ease}
+  .panel.is-on{opacity:1;transform:none;pointer-events:auto}
+  .panel::-webkit-scrollbar{width:8px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px}
+
+  .p-head{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;
+    border-bottom:1px solid var(--line);position:sticky;top:0;background:transparent;
+    backdrop-filter:blur(2px);z-index:1}
+  .p-head h2{font-size:20px;margin:0;font-weight:600;letter-spacing:-.01em}
+  .p-en{font-size:9px;letter-spacing:.3em;color:var(--muted)}
+  .p-count{margin-left:auto;font-size:10.5px;color:var(--muted)}
+
+  .p-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;padding-top:6px}
+  @media (max-width:1150px){.p-body{grid-template-columns:1fr}}
+
+  .country{padding:18px 0 16px;border-bottom:1px solid rgba(255,255,255,.06);position:relative}
+  .c-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+  .c-head h3{font-size:14px;font-weight:600;margin:0;transition:color .2s}
+  .c-code{font-size:9.5px;color:var(--muted);letter-spacing:.14em}
+  .c-flag{font-size:11px}
+  .country.is-hot .c-head h3{color:var(--accent)}
+
+  .items{list-style:none;margin:0;padding:0}
+  .item{padding:7px 0;border-top:1px solid rgba(255,255,255,.04)}
+  .item:first-child{border-top:none}
+  .hit{display:block;text-decoration:none;color:inherit}
+  .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:13px;line-height:1.5;transition:color .16s}
+  .hit:hover .t{color:var(--amber)}
+  .o{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:10px;color:var(--muted);margin-top:2px}
+  .m{display:block;font-size:9.5px;color:var(--muted);margin-top:4px;opacity:.75}
+  .m b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+
+  .silent{font-size:10px;color:var(--muted);margin:10px 0 0;padding-left:9px;
+    border-left:1px solid var(--accent);line-height:1.45}
+  .silent span{margin-left:6px;opacity:.7}
+  .offset{font-size:9.5px;color:var(--muted);margin:6px 0 0;opacity:.65}
+
+  @media (prefers-reduced-motion:reduce){
+    .panel{transition:none}
+  }
+`;
+
+const JS = `
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var canvas = document.getElementById('globe');
+  var ctx = canvas.getContext('2d');
+  var dpr = Math.min(1.75, window.devicePixelRatio || 1);
+
+  var rotY = 0, rotX = 0.12;
+  var dragRotY = 0, dragRotX = 0.12;
+  var hovered = null, focusCode = null;
+  var dragging = false, lastX = 0, lastY = 0, moved = 0;
+  var w = 0, h = 0, cx = 0, cy = 0, R = 0;
+  var needsDraw = true;
+
+  // ---- 陆地 ----
+  var LW = LAND.width, LH = LAND.height;
+  var bytes = (function () {
+    var bin = atob(LAND.data);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+    return out;
+  })();
+
+  var land = [];        // 球面用：世界坐标
+  var landLL = [];      // 平面地图用：经纬度
+  for (var gy = 0; gy < LH; gy += 1) {
+    var la = (90 - (gy + 0.5)) * Math.PI / 180;
+    var cla = Math.cos(la), sla = Math.sin(la);
+    for (var gx = 0; gx < LW; gx += 1) {
+      var idx = gy * LW + gx;
+      if (!(bytes[idx >> 3] & (1 << (7 - (idx & 7))))) continue;
+      var lo = (-180 + (gx + 0.5)) * Math.PI / 180;
+      land.push(cla * Math.sin(lo), sla, cla * Math.cos(lo));
+      landLL.push(-180 + (gx + 0.5), 90 - (gy + 0.5));
+    }
+  }
+
+  // ---- 太阳 ----
+  var now = new Date();
+  var utcHours = now.getUTCHours() + now.getUTCMinutes() / 60;
+  var sunLon = (180 - utcHours * 15);
+  var dayOfYear = Math.floor((now - new Date(Date.UTC(now.getUTCFullYear(), 0, 0))) / 86400000);
+  var decl = -23.44 * Math.cos((2 * Math.PI / 365) * (dayOfYear + 10));
+  var sun = {
+    x: Math.cos(decl * Math.PI / 180) * Math.sin(sunLon * Math.PI / 180),
+    y: Math.sin(decl * Math.PI / 180),
+    z: Math.cos(decl * Math.PI / 180) * Math.cos(sunLon * Math.PI / 180)
+  };
+
+  var targetRotY = -sunLon * Math.PI / 180;
+  var targetRotX = -decl * Math.PI / 180 * 0.5;
+  rotY = targetRotY; rotX = targetRotX;
+
+  function resize() {
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = w / 2; cy = h / 2;
+    R = Math.min(w, h) * 0.40;
+    needsDraw = true;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+
+    var ocean = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+    ocean.addColorStop(0, 'rgba(30,50,76,.98)');
+    ocean.addColorStop(.65, 'rgba(15,27,44,.98)');
+    ocean.addColorStop(1, 'rgba(9,16,28,.98)');
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = ocean; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(120,170,230,.25)'; ctx.lineWidth = 1; ctx.stroke();
+
+    var atmo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
+    atmo.addColorStop(0, 'rgba(90,140,200,0)');
+    atmo.addColorStop(.5, 'rgba(90,140,200,.12)');
+    atmo.addColorStop(1, 'rgba(90,140,200,0)');
+    ctx.fillStyle = atmo;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2); ctx.fill();
+
+    var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+    // 拖动时降采样，保证跟手；静止时全量
+    var stride = dragging ? 6 : 3;
+    var buckets = [[], [], [], []];
+
+    for (var i = 0; i < land.length; i += stride) {
+      var x0 = land[i], y0 = land[i + 1], z0 = land[i + 2];
+      var x1 = x0 * cosY - z0 * sinY;
+      var z1 = x0 * sinY + z0 * cosY;
+      var y1 = y0 * cosX - z1 * sinX;
+      var z2 = y0 * sinX + z1 * cosX;
+      if (z2 <= 0.03) continue;
+
+      var illum = x0 * sun.x + y0 * sun.y + z0 * sun.z;
+      var level = illum > 0.12 ? (z2 > 0.55 ? 0 : 1) : (z2 > 0.45 ? 2 : 3);
+      buckets[level].push(cx + x1 * R, cy - y1 * R);
+    }
+
+    var styles = ['rgba(250,214,160,.98)', 'rgba(206,160,106,.80)', 'rgba(96,126,166,.85)', 'rgba(66,90,124,.80)'];
+    for (var b = 0; b < 4; b += 1) {
+      var pts = buckets[b];
+      if (!pts.length) continue;
+      ctx.fillStyle = styles[b];
+      ctx.beginPath();
+      for (var k = 0; k < pts.length; k += 2) ctx.rect(pts[k] - 1.3, pts[k + 1] - 1.3, 2.6, 2.6);
+      ctx.fill();
+    }
+
+    var hits = [];
+    for (var p = 0; p < POINTS.length; p += 1) {
+      var pt = POINTS[p];
+      var plat = pt.lat * Math.PI / 180, plon = pt.lon * Math.PI / 180;
+      var vx = Math.cos(plat) * Math.sin(plon), vy = Math.sin(plat), vz = Math.cos(plat) * Math.cos(plon);
+      var ax = vx * cosY - vz * sinY;
+      var az = vx * sinY + vz * cosY;
+      var ay = vy * cosX - az * sinX;
+      var zz = vy * sinX + az * cosX;
+      if (zz <= 0.03) continue;
+      var px = cx + ax * R, py = cy - ay * R;
+      hits.push({ code: pt.code, x: px, y: py, name: pt.name, region: pt.region });
+
+      var hot = hovered === pt.code || focusCode === pt.code;
+      if (hot) {
+        var halo = ctx.createRadialGradient(px, py, 0, px, py, 26);
+        halo.addColorStop(0, 'rgba(232,86,47,.55)');
+        halo.addColorStop(1, 'rgba(232,86,47,0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(px, py, 26, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(px, py, hot ? 5 : 3, 0, Math.PI * 2);
+      ctx.fillStyle = hot ? '#FF6A3D' : '#E8562F'; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + (hot ? .85 : .4) + ')'; ctx.stroke();
+
+      if (hot) {
+        ctx.fillStyle = '#F5F2EC';
+        ctx.font = '600 12px -apple-system,"PingFang SC",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pt.name, px, py - 13);
+      }
+    }
+    window.__hits = hits;
+    needsDraw = false;
+  }
+
+  function loop() {
+    var d = Math.abs(targetRotY - rotY) + Math.abs(targetRotX - rotX);
+    if (d > 0.0015) {
+      rotY += (targetRotY - rotY) * 0.14;
+      rotX += (targetRotX - rotX) * 0.14;
+      needsDraw = true;
+    }
+    if (needsDraw) draw();
+    requestAnimationFrame(loop);
+  }
+
+  function pick(x, y) {
+    var best = null, bestD = 24;
+    (window.__hits || []).forEach(function (hit) {
+      var dd = Math.hypot(hit.x - x, hit.y - y);
+      if (dd < bestD) { bestD = dd; best = hit; }
+    });
+    return best;
+  }
+
+  canvas.addEventListener('pointerdown', function (e) {
+    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (dragging) {
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      rotY += dx * 0.006;
+      rotX = Math.max(-0.75, Math.min(0.75, rotX + dy * 0.004));
+      targetRotY = rotY; targetRotX = rotX;
+      lastX = e.clientX; lastY = e.clientY;
+      needsDraw = true;
+      return;
+    }
+    var rect = canvas.getBoundingClientRect();
+    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
+    var next = hit ? hit.code : null;
+    if (next !== hovered) { hovered = next; needsDraw = true; }
+    canvas.style.cursor = hit ? 'pointer' : 'grab';
+  });
+  canvas.addEventListener('pointerup', function (e) {
+    dragging = false;
+    needsDraw = true;
+    if (moved > 6) return;
+    var rect = canvas.getBoundingClientRect();
+    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
+    if (hit) setRegion(hit.region, hit.code);
+  });
+  canvas.addEventListener('pointerleave', function () {
+    dragging = false; hovered = null; needsDraw = true;
+  });
+
+  // ---------------------------------------------------------------- 背景地图
+  var bgc = document.getElementById('bgmap');
+  var bgx = bgc.getContext('2d');
+  var bgW = 0, bgH = 0;
+  var view = { lon: 0, lat: 12, span: 350 };
+  var targetView = { lon: 0, lat: 12, span: 350 };
+
+  function resizeBg() {
+    bgW = bgc.clientWidth; bgH = bgc.clientHeight;
+    bgc.width = Math.floor(bgW * dpr); bgc.height = Math.floor(bgH * dpr);
+    bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawBg();
+  }
+
+  function drawBg() {
+    bgx.clearRect(0, 0, bgW, bgH);
+    var k = bgW / view.span;
+    var ox = bgW / 2 - view.lon * k;
+    var oy = bgH / 2 + view.lat * k;
+    bgx.fillStyle = 'rgba(186,212,255,.85)';
+    bgx.beginPath();
+    for (var i = 0; i < landLL.length; i += 2) {
+      var px = ox + landLL[i] * k;
+      var py = oy - landLL[i + 1] * k;
+      if (px < -3 || px > bgW + 3 || py < -3 || py > bgH + 3) continue;
+      bgx.rect(px, py, 1.6, 1.6);
+    }
+    bgx.fill();
+  }
+
+  function bgLoop() {
+    var dl = targetView.lon - view.lon;
+    var dp = targetView.lat - view.lat;
+    var ds = targetView.span - view.span;
+    if (Math.abs(dl) > 0.02 || Math.abs(dp) > 0.02 || Math.abs(ds) > 0.02) {
+      view.lon += dl * 0.14; view.lat += dp * 0.14; view.span += ds * 0.14;
+      drawBg();
+    }
+    requestAnimationFrame(bgLoop);
+  }
+
+  window.addEventListener('resize', function () { resize(); resizeBg(); });
+  resizeBg();
+
+  // ---------------------------------------------------------------- 切换地区
+  var regionCodes = {};
+  POINTS.forEach(function (p) {
+    if (!regionCodes[p.region]) regionCodes[p.region] = [];
+    regionCodes[p.region].push(p);
+  });
+
+  function setRegion(region, hotCode) {
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i += 1) {
+      var on = tabs[i].dataset.region === region;
+      tabs[i].classList.toggle('is-on', on);
+      tabs[i].setAttribute('aria-pressed', String(on));
+    }
+    var panels = document.querySelectorAll('.panel');
+    for (var j = 0; j < panels.length; j += 1) {
+      panels[j].classList.toggle('is-on', panels[j].dataset.region === region);
+    }
+
+    var v = REGION_CENTER[region];
+    if (v) {
+      targetView.lon = v.lon; targetView.lat = v.lat; targetView.span = v.span;
+    }
+
+    var codes = regionCodes[region] || [];
+    if (codes.length) {
+      var sumLon = 0;
+      for (var k = 0; k < codes.length; k += 1) sumLon += codes[k].lon;
+      var avgLon = sumLon / codes.length;
+      var sumLat = 0;
+      for (var m = 0; m < codes.length; m += 1) sumLat += codes[m].lat;
+      targetRotY = -avgLon * Math.PI / 180;
+      targetRotX = Math.max(-0.5, Math.min(0.5, sumLat / codes.length * Math.PI / 180 * 0.6));
+      focusCode = hotCode || null;
+      needsDraw = true;
+    }
+
+    document.querySelectorAll('.country').forEach(function (c) {
+      c.classList.toggle('is-hot', hotCode && c.dataset.country === hotCode);
+    });
+  }
+
+  document.querySelectorAll('.tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { setRegion(tab.dataset.region, null); });
+  });
+
+  document.querySelectorAll('.item').forEach(function (item) {
+    item.addEventListener('mouseenter', function () {
+      focusCode = item.dataset.country; needsDraw = true;
+    });
+    item.addEventListener('mouseleave', function () {
+      focusCode = null; needsDraw = true;
+    });
+  });
+
+  // 初始定位到第一个地区
+  var firstTab = document.querySelector('.tab');
+  if (firstTab) setRegion(firstTab.dataset.region, null);
+
+  requestAnimationFrame(loop);
+  requestAnimationFrame(bgLoop);
+})();
+`;
+
+async function main() {
+  const snapshot = JSON.parse(await readFile(path.join(ROOT, 'data/latest.json'), 'utf8'));
+  const landmask = JSON.parse(await readFile(path.join(ROOT, 'src/assets/landmask.json'), 'utf8'));
+  const html = renderPage(snapshot, landmask);
+  await writeFile(path.join(ROOT, 'docs/mockup-f.html'), html, 'utf8');
+  console.log(`已写出 docs/mockup-f.html（${Math.round(html.length / 1024)} KB）`);
+}
+
+main().catch((error) => {
+  console.error('生成失败：', error);
+  process.exit(1);
+});
