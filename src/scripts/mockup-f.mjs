@@ -77,13 +77,16 @@ function countryBlock(country) {
       if (item.consensusCount >= 2) marks.push(`<b>${item.consensusCount}</b> 国`);
       if (item.consecutiveDays >= 3) marks.push(`连续 ${item.consecutiveDays} 天`);
 
+      // 标题点进事件档案（站内，看这件事各国怎么写）；
+      // 来源单独保留外链，想直接读原文就点来源。
+      const eventHref = `mockup-event.html?e=${encodeURIComponent(item.eventId)}`;
       const body = `<span class="t" lang="${translated ? 'zh-CN' : esc(item.lang || '')}">${esc(head)}</span>
         ${tail ? `<span class="o" lang="${esc(item.lang || '')}">${esc(tail)}</span>` : ''}
-        <span class="m">${esc(item.publisher || '')}${marks.length ? ` · ${marks.join(' · ')}` : ''}</span>`;
+        <span class="m">${item.linkDecoded
+          ? `<a class="src" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.publisher || '')}</a>`
+          : esc(item.publisher || '')}${marks.length ? ` · ${marks.join(' · ')}` : ''}</span>`;
 
-      return `<li class="item" data-country="${esc(country.code)}">${item.linkDecoded
-        ? `<a class="hit" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${body}</a>`
-        : `<div class="hit">${body}</div>`}</li>`;
+      return `<li class="item" data-country="${esc(country.code)}"><a class="hit" href="${esc(eventHref)}">${body}</a></li>`;
     })
     .join('');
 
@@ -264,6 +267,8 @@ const CSS = `
     font-size:10px;color:var(--muted);margin-top:2px}
   .m{display:block;font-size:9.5px;color:var(--muted);margin-top:4px;opacity:.75}
   .m b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
+  .m .src{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.18)}
+  .m .src:hover{color:var(--amber)}
 
   .silent{font-size:10px;color:var(--muted);margin:10px 0 0;padding-left:9px;
     border-left:1px solid var(--accent);line-height:1.45}
