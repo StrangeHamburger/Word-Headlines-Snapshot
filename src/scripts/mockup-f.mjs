@@ -163,7 +163,7 @@ function renderPage(snapshot, landmask) {
           ? `<span class="cap-k">${consensus.reportingCountries} 国同报</span><span class="cap-t">${esc(consensus.labelZh || consensus.label).slice(0, 46)}</span>`
           : '<span class="cap-k">本期没有跨区共识</span>'}
       </div>
-      <p class="globe-hint">拖动旋转 · 点光点切地区</p>
+      <p class="globe-hint">拖动旋转 · 悬停光点转到正面 · 点击切地区</p>
     </section>
 
     <section class="panel-pane">
@@ -512,9 +512,22 @@ const JS = `
     }
     var rect = canvas.getBoundingClientRect();
     var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
-    var next = hit ? hit.code : null;
-    if (next !== hovered) { hovered = next; needsDraw = true; }
-    canvas.style.cursor = hit ? 'pointer' : 'grab';
+
+    if (hit) {
+      // 悬停光点：直接把这个国家转到正面。
+      // 转过去之后光标必然离开光点，所以不能因为"此刻没命中"就清焦点，
+      // 否则会转到一半又转回去、来回抖。焦点只在移到另一个光点或离开画布时改。
+      canvas.style.cursor = 'pointer';
+      if (hit.code !== focusCode) {
+        focusCode = hit.code;
+        rotateToCountry(hit.code);
+        document.querySelectorAll('.country').forEach(function (c) {
+          c.classList.toggle('is-hot', c.dataset.country === hit.code);
+        });
+      }
+    } else {
+      canvas.style.cursor = 'grab';
+    }
   });
   canvas.addEventListener('pointerup', function (e) {
     dragging = false;
@@ -525,7 +538,11 @@ const JS = `
     if (hit) setRegion(hit.region, hit.code);
   });
   canvas.addEventListener('pointerleave', function () {
-    dragging = false; hovered = null; needsDraw = true;
+    dragging = false; hovered = null;
+    focusCode = null;
+    rotateToRegion(activeRegion);
+    document.querySelectorAll('.country').forEach(function (c) { c.classList.remove('is-hot'); });
+    needsDraw = true;
   });
 
   // ---------------------------------------------------------------- 背景地图
