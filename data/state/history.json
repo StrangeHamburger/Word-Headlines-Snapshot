@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11T07:51:23.159Z",
+  "updatedAt": "2026-12-11T23:04:42.443Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -869,6 +869,305 @@
           ],
           "days": 1,
           "lastDate": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-11T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.119,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.065,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.118,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.11,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.062,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.074,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.062,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.104,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.07,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.094,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_3b4116267a",
+          "titles": [
+            "Harry and Meghan among millions whose passport d",
+            "Passport details of celebrities, world leaders e",
+            "Prince Harry's and Meghan's passports leaked in "
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_6e89bde9ea",
+          "titles": [
+            "Trump parabeniza novo primeiro-ministro de Israe",
+            "イスラエル新首相にアイゼンコット氏 ネタニヤフ氏が退陣",
+            "Gadi Eisenkot, ya como primer ministro de Israel"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "FR",
+            "ID",
+            "JP",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_d41ea4bff4",
+          "titles": [
+            "Punch, the beloved orphaned monkey with a stuffe",
+            "Baby monkey Punch, global internet sensation, di",
+            "Internet star Punch the monkey dies at Japanese "
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_ba7b2434c9",
+          "titles": [
+            "Unseated Israeli PM Netanyahu calls for protests",
+            "World reacts as Eisenkot ousts Netanyahu as Isra",
+            "Israel’s Benjamin Netanyahu ousted by ex-army ch"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "IN",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_ee280ed7c3",
+          "titles": [
+            "LIVE | At least 1 dead in shooting at Milwaukee ",
+            "Milwaukee police respond to reported shooting at",
+            "Al menos dos muertos en un tiroteo cerca de un c"
+          ],
+          "countries": [
+            "CA",
+            "ES",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_a0594ba0b5",
+          "titles": [
+            "Guerre en Ukraine: Donald Trump dit avoir négoci",
+            "Trump Says Putin Agreed To 2 Separate Holiday Ce",
+            "Putin stimmt laut Trump zwei Feuerpausen zu"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "IN",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_c9de922e5b",
+          "titles": [
+            "Car bomb kills three senior military officers in",
+            "Un coche bomba en Kyiv mata a 3 altos mandos mil",
+            "Explosion à Kiev : que sait-on des trois militai"
+          ],
+          "countries": [
+            "FR",
+            "GB",
+            "IT",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_e498e8b057",
+          "titles": [
+            "Trump says Putin agreed to holiday ceasefire and",
+            "Ukraine and Russia signal support for Trump-back",
+            "Democrats Eye Ways to Repeal Trump’s Tariffs and"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "ID",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_429a4a012d",
+          "titles": [
+            "Israel's new prime minister Eisenkot likely to v",
+            "South African ambassador to the United States in",
+            "Eisenkot pledges a ‘new chapter for Israel’ as w"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "US",
+            "ZA"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_91075a6d96",
+          "titles": [
+            "India deploys drones, elephants and special forc",
+            "India deploys drones, elephants and special forc",
+            "Escaped tiger in India evades capture despite be"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_bc75bdb2e1",
+          "titles": [
+            "Senate moves closer to averting US government sh",
+            "US Senate tees up vote to avert shutdown, but da",
+            "With a potential shutdown looming, Senate will v"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_2ac7df7a51",
+          "titles": [
+            "Appeals court rules Pentagon can’t punish Mark K",
+            "Court rules Pentagon can’t punish Mark Kelly for"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_337059a1be",
+          "titles": [
+            "Putin Ancam Respons Global Jika Ukraina Serang K",
+            "„Die häufigste Frage: Wann endet der Krieg in de"
+          ],
+          "countries": [
+            "DE",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_63eecba2fa",
+          "titles": [
+            "Dozens killed in Russian attacks on Ukraine as T",
+            "Trump anuncia una tregua entre Rusia y Ucrania p"
+          ],
+          "countries": [
+            "AU",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_e7142bf735",
+          "titles": [
+            "Escala 5x2: PGR defende mais tempo para a implem",
+            "5x2: governo publica novas regras para pagamento",
+            "Calor e 5 frentes frias até o Natal"
+          ],
+          "countries": [
+            "BR",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
         }
       ]
     }
