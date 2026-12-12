@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11T23:04:42.443Z",
+  "updatedAt": "2026-12-12T07:56:02.784Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -1165,6 +1165,336 @@
           "countries": [
             "BR",
             "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-12T06:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.11,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.067,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.113,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.069,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.053,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.083,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.085,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.055,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.134,
+          "band": "clear"
+        },
+        "ZA": {
+          "jsd": 0.078,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_3da4b12860",
+          "titles": [
+            "One killed in shooting at Milwaukee Islamic cent",
+            "Dos muertos y un herido en un tiroteo en un cent",
+            "Shooter kills 1 person and wounds another in “ta"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_429a4a012d",
+          "titles": [
+            "Unseated Israeli PM Netanyahu calls for protests",
+            "Era Netanyahu Berakhir, Gadi Eisenkot Pimpin Pem",
+            "Netanyahu Vows to Fight Israel’s New Government."
+          ],
+          "countries": [
+            "CA",
+            "ES",
+            "GB",
+            "ID",
+            "IN",
+            "MX",
+            "US",
+            "ZA"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_50fc54e1d0",
+          "titles": [
+            "Ukraine and Russia signal support for Trump-back",
+            "Guerre en Ukraine : après une conversation avec ",
+            "Putin and Zelenskyy support proposal for Russia-"
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "FR",
+            "GB",
+            "JP",
+            "KR",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_c0a3498ffe",
+          "titles": [
+            "US Congress passes funding bill to avert Christm",
+            "US Senate passes bill to avert government shutdo",
+            "Senate passes deal to avoid a government shutdow"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "IN",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_20186206fe",
+          "titles": [
+            "Massive explosion rocks Serbian town home to exp",
+            "Massive blast at Serbian explosives factory near",
+            "Plusieurs fortes explosions dans une usine d'exp"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "FR",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_f364b0eeb2",
+          "titles": [
+            ": Muere a los 117 años, Ethel Caterham, la perso",
+            "World’s oldest person, British great-grandmother",
+            "Ethel Caterham, la doyenne de l’humanité, est dé"
+          ],
+          "countries": [
+            "ES",
+            "FR",
+            "GB",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_d41ea4bff4",
+          "titles": [
+            "Punch, the orphaned monkey that attracted a glob",
+            "Punch, the beloved orphaned monkey with a stuffe",
+            "What Was the Cause of Death for Punch, the Belov"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_91075a6d96",
+          "titles": [
+            "How Canada's Carney and India's Modi are mending",
+            "Inside India newsletter: Modi is turning Trump’s",
+            "Trade deal between Canada and India taking 'fina"
+          ],
+          "countries": [
+            "CA",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_8f0dad489f",
+          "titles": [
+            "El Senado vota un proyecto de financiación para ",
+            "El Senado aprueba una ley de financiación provis",
+            "Budget 2027 : le gouvernement écarte le risque d"
+          ],
+          "countries": [
+            "ES",
+            "FR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_337059a1be",
+          "titles": [
+            "ウクライナがロシア都市を攻撃、14人死亡 南部タガンログ",
+            "„Die häufigste Frage: Wann endet der Krieg in de",
+            "Putin Ancam Respons Global Jika Ukraina Serang K"
+          ],
+          "countries": [
+            "DE",
+            "ID",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_a366a4de3a",
+          "titles": [
+            "Anthony Albanese reassures Australians after hig",
+            "Cyber attacks cause mass disruption worldwide as"
+          ],
+          "countries": [
+            "AU",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_e498e8b057",
+          "titles": [
+            "Trump team on Nvidia CEO Jensen Huang: ‘Don’t as",
+            "Albo on AI collision course with Trump"
+          ],
+          "countries": [
+            "AU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_4196787203",
+          "titles": [
+            "Harry, Meghan, Altman: What we know about the gl",
+            "Burnham warns of cyber threat to Britain after P"
+          ],
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_ee8d8ce80b",
+          "titles": [
+            "Gunman suspected of livestreaming fatal US mosqu",
+            "Warning for motorists in South Africa, and South"
+          ],
+          "countries": [
+            "AU",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_e5b2f94f70",
+          "titles": [
+            "強硬派でも現実的、イスラエル新首相・アイゼンコット氏...ガザは「外交的解決を優先」",
+            "Mit diesen Männern will Gadi Eisenkot Israel ver"
+          ],
+          "countries": [
+            "DE",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_e7142bf735",
+          "titles": [
+            "Escala 5x2: PGR defende mais tempo para a implem",
+            "Empresas acionam Justiça após paralisação de ôni",
+            "Leia a íntegra da nota de Mendonça sobre ação co"
+          ],
+          "countries": [
+            "BR",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-12"
+        },
+        {
+          "id": "evt_a5a12cb2d3",
+          "titles": [
+            "Putin e Zelensky accettano la tregua proposta da",
+            "Guerra, ultime notizie. Eisenkot: «Presto incont",
+            "\"Esilio in Turchia per Raúl Castro e Miguel Díaz"
+          ],
+          "countries": [
+            "ID",
+            "IT"
           ],
           "days": 1,
           "lastDate": "2026-12-12"
