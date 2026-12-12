@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-12T07:56:02.784Z",
+  "updatedAt": "2026-12-12T21:50:31.372Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -1498,6 +1498,363 @@
           ],
           "days": 1,
           "lastDate": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-12T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.059,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.078,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.065,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.081,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.12,
+          "band": "clear"
+        },
+        "DE": {
+          "jsd": 0.048,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.063,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.075,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.12,
+          "band": "clear"
+        },
+        "ID": {
+          "jsd": 0.095,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.061,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.073,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_7acdb94ecc",
+          "titles": [
+            "Serbia factory blasts kill 11, injure more than ",
+            "Blast at Serbia explosives factory kills 11 and ",
+            "Blasts at Serbian explosives plant kill 11, inju"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "ES",
+            "GB",
+            "ID",
+            "IT",
+            "JP",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_dc05b8baf0",
+          "titles": [
+            "Belgium government collapses, PM Bart De Wever r",
+            "Crise budgétaire en Belgique: le roi Philippe a ",
+            "Crisi di governo in Belgio: salta l'accordo sul "
+          ],
+          "countries": [
+            "AU",
+            "ES",
+            "FR",
+            "IN",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_429a4a012d",
+          "titles": [
+            "\"Él piensa que su misión en la vida es ser prime",
+            "De la izquierda a los ultraortodoxos: ¿cómo gobe",
+            "‘Next PM of Israel’: Netanyahu changes his X bio"
+          ],
+          "countries": [
+            "ES",
+            "ID",
+            "IN",
+            "MX"
+          ],
+          "days": 3,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_5b2c520517",
+          "titles": [
+            "Why Donald Trump Is excluding South Africa from ",
+            "Putin Will Loom Over Trump’s Miami G20 Summit Fr",
+            "Trump invited world leaders to his Doral resort."
+          ],
+          "countries": [
+            "CA",
+            "IT",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_92a1fe938b",
+          "titles": [
+            "Details emerge of deadly Milwaukee mosque shooti",
+            "Details emerge of deadly Milwaukee mosque shooti",
+            "Details emerge of deadly Milwaukee mosque shooti"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_3261f3d778",
+          "titles": [
+            "Pregnant woman and husband among nine killed in ",
+            "Pregnant woman and husband among nine killed in ",
+            "Israele, Trump appoggia Eisenkot. Gaza, uccisa d"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_e16d402c63",
+          "titles": [
+            "Manusia Tertua di Dunia Asal Inggris Meninggal D",
+            "La persona más anciana del mundo fallece a los 1",
+            "Ethel Caterham, world’s oldest person, dies at 1"
+          ],
+          "countries": [
+            "AU",
+            "ID",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_337059a1be",
+          "titles": [
+            "«Il va arrêter»: Donald Trump se dit confiant da",
+            "„Die häufigste Frage: Wann endet der Krieg in de",
+            "米ロ首脳が一時停戦で合意 捕虜1702人ずつ交換へ ウクライナめぐり電話会談"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "JP"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_24c4dd9598",
+          "titles": [
+            "Moroccan, Tunisian and Libyan Jewish heritage in",
+            "Moroccan, Tunisian and Libyan Jewish heritage in"
+          ],
+          "countries": [
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_25e4b8ee7b",
+          "titles": [
+            "Federal prosecutors seek life sentence for Luigi",
+            "Luigi Mangione: Prosecutors liken killing of Uni"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_23f61ced7a",
+          "titles": [
+            "Adiós a Punch, el pequeño mono japonés que conmo",
+            "Punch, el mono solitario de un zoológico en Japó"
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_ae75d99cca",
+          "titles": [
+            "Colloquio telefonico tra il Papa e la presidente",
+            "El Papa en conversación telefónica con la presid"
+          ],
+          "countries": [
+            "IT",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_872d620923",
+          "titles": [
+            "Catalan separatist Puigdemont returns to Spain a",
+            "Unabhängigkeitsverfechter: Nach neun Jahren im E"
+          ],
+          "countries": [
+            "DE",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_855d5582e5",
+          "titles": [
+            "\"Como se fosse bomba atômica\": O que se sabe sob",
+            "Serbie: que sait-on de Prva Iskra, l'usine d'exp",
+            "Aeronaves avistam possíveis destroços de barco q"
+          ],
+          "countries": [
+            "BR",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_0528bc4e82",
+          "titles": [
+            "Here’s why 14 senators voted ‘no’ on the House-b",
+            "US Senate passes bill to avert government shutdo"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_5f03b14858",
+          "titles": [
+            "PM Modi four-nation tour LIVE: PM Modi describes",
+            "Road closures in place, demonstrations underway "
+          ],
+          "countries": [
+            "CA",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_56eb2dec2c",
+          "titles": [
+            "Massima allerta negli Usa dopo gli spari nella m",
+            "Warning for motorists in South Africa, and South"
+          ],
+          "countries": [
+            "IT",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_fff5cbfda8",
+          "titles": [
+            "Com goleiro herói, Mamelodi Sundowns bate Palmei",
+            "Centenas de visitantes vão a zoológico no Japão ",
+            "Cleitinho anuncia retirada de patrocínio de R$ 1"
+          ],
+          "countries": [
+            "BR",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_5fb562eb61",
+          "titles": [
+            "Acusa EU a México de promover sobreproducción",
+            "EU propone a dirigentes de Cuba exiliarse en Tur",
+            "Emissionshandel in der EU: Italien blockiert Ref"
+          ],
+          "countries": [
+            "DE",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
+        },
+        {
+          "id": "evt_cd4ff71577",
+          "titles": [
+            "Volodimir Zelensky respaldó la tregua navideña p",
+            "Zelensky slams ‘absolutely insane’ Russian bus a"
+          ],
+          "countries": [
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-13"
         }
       ]
     }
