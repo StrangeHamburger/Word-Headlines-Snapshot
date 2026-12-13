@@ -4,10 +4,10 @@
  * 设计文档 §5.8 与 §8.3 规定：这些值禁止在别处就地写字面量。
  * 改任一值都必须升 ALGORITHM_VERSION，否则历史快照的偏移分位与连续天数会静默失真。
  *
- * 当前状态：2026-12-13 用 201 对拉丁语种人工标注完成校准（e5-base + 纯余弦 @0.83）。
- * 2026-12-14 补 78 对日韩↔拉丁标注：跨文字单独用 T_MATCH_CJK=0.80，
- * 并关闭补挂与跨文字「未包含」——合并 P=0.946/R=0.593，拉丁 0.957/0.537，CJK 0.929/0.722。
- * 精确率优先（宁可漏，不可错）。详见 docs/calibration.md 与 docs/cjk-calibration.md。
+ * 当前状态：2026-12-14 用 279 对人工标注校准（e5-base + 纯余弦）。
+ * 同文字 T_MATCH=0.83 → P=0.955/R=0.512；跨文字 T_MATCH_CJK=0.80 → P=0.929/R=0.722。
+ * 补挂关闭，跨文字「未包含」关闭。精确率优先（宁可漏，不可错）。
+ * bge-m3 在标签集上召回更高，但真实合并集审计下来精确率约 0.5，已否决（见 docs/clustering-experiments.md §3.4）。
  */
  
 export const ALGORITHM_VERSION = '1.0.0-dev.4';
@@ -41,8 +41,9 @@ export const DISPLAY_ITEMS = 3;
  * 生产向量模型。换模型必须同时重跑校准并升 ALGORITHM_VERSION：
  * 不同模型的余弦分布不可比，阈值必须重新标定。
  *
- * 2026-12-13：e5-small → e5-base。同一批 201 对人工标注、同一阈值口径下，
- * 簇级精确率 0.80 → 0.86、召回率 0.68 → 0.73（关补挂、T=0.81 时；剔除争议标签后 0.867/0.788）。
+ * 2026-12-14 试过 bge-m3：在 279 对标签上召回 0.780（e5 是 0.512），但把它实际合并的
+ * 57 对跨文字拿去人工审计，25 对新增里只有 6 对同事件，精确率约 0.5。标签集没有覆盖
+ * 新模型的合并集，只看标签会高估精确率。**不换**，详见 docs/clustering-experiments.md §3.4。
  */
 export const EMBED_MODEL = 'Xenova/multilingual-e5-base';
 
@@ -51,7 +52,16 @@ export const EMBED_DIM = {
   'Xenova/multilingual-e5-small': 384,
   'Xenova/multilingual-e5-base': 768,
   'Xenova/multilingual-e5-large': 1024,
+  'Xenova/bge-m3': 1024,
 };
+
+/**
+ * 文本前缀。e5 训练时要求 `query: `；bge-m3 不需要前缀（加了反而掉点）。
+ * 换模型时必须一起确认，否则向量分布会悄悄变。
+ */
+export function embedPrefixFor(model) {
+  return /e5/i.test(model) ? 'query: ' : '';
+}
 
 /**
  * 向量化的批大小。
@@ -91,8 +101,8 @@ export const STAR_SECOND_PASS = false;
 
 /**
  * 事件合并阈值。
- * 2026-12-13 用 201 对人工标注校准（e5-base + 纯余弦）：
- * 簇级精确率 0.926、召回率 0.610。精确率优先，召回缺口靠补标注与重排解决。
+ * 2026-12-14 用 279 对人工标注校准（e5-base + 纯余弦）：
+ * 簇级精确率 0.955、召回率 0.512。规则是"精确率 ≥0.90 的前提下取 F1 最高"。
  * 校准命令：node src/scripts/calibrate.mjs
  */
 export const T_MATCH = 0.83;

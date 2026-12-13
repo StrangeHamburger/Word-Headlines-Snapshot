@@ -20,7 +20,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 import { buildEntityIndex, clusterItems, numbersOf, scorePair } from '../lib/cluster.mjs';
-import { EMBED_MODEL, EMBED_BATCH_SIZE, GATE_COS, STAR_SECOND_PASS } from '../lib/constants.mjs';
+import { EMBED_MODEL, EMBED_BATCH_SIZE, GATE_COS, STAR_SECOND_PASS, embedPrefixFor } from '../lib/constants.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const TARGET_PRECISION = 0.9;
@@ -214,8 +214,9 @@ async function loadE5(model) {
     extractor = await pipeline('feature-extraction', model);
   }
 
+  const prefix = embedPrefixFor(model);
   return async (texts) => {
-    const output = await extractor(texts.map((text) => `query: ${text}`), {
+    const output = await extractor(texts.map((text) => `${prefix}${text}`), {
       pooling: 'mean',
       normalize: true,
     });
@@ -414,8 +415,14 @@ async function main() {
   for (let value = 0.6; value <= 0.9501; value += 0.01) thresholds.push(Number(value.toFixed(2)));
   const { rows: sweepRows } = sweep(scored, thresholds);
 
-  const feasible = sweepRows.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0);
-  const chosen = feasible.length > 0 ? feasible[0] : null;
+  // P>=0.90 前提下 F1 最高。同分时取阈值较低者（召回更宽的一侧），
+  // 但精确率必须达标——不为了召回牺牲验收线。
+  const pickFeasible = (rows) => {
+    const feasible = rows.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0);
+    if (feasible.length === 0) return null;
+    return [...feasible].sort((a, b) => b.f1 - a.f1 || a.threshold - b.threshold)[0];
+  };
+  const chosen = pickFeasible(sweepRows);
   const bestF1 = [...sweepRows].sort((a, b) => b.f1 - a.f1)[0];
 
   // ---------------------------------------------------------------- 簇级复核
@@ -477,8 +484,7 @@ async function main() {
     }
   }
 
-  const clusterFeasible = clusterSweep ? clusterSweep.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0) : [];
-  const clusterChosen = clusterFeasible.length > 0 ? clusterFeasible[0] : null;
+  const clusterChosen = clusterSweep ? pickFeasible(clusterSweep) : null;
   // 生产取簇级结论；没有快照时退回逐对结论。
   const final = clusterChosen || chosen;
 
@@ -493,8 +499,7 @@ async function main() {
 
   if (cjkScored.length > 0) {
     cjkPairSweep = sweep(cjkScored, thresholds).rows;
-    const pairFeasible = cjkPairSweep.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0);
-    cjkChosen = pairFeasible.length > 0 ? pairFeasible[0] : null;
+    cjkChosen = pickFeasible(cjkPairSweep);
 
     if (snapshot && final) {
       const snapshotItems = [];
@@ -562,8 +567,8 @@ async function main() {
         const stats = tally(cjkEvaluated, clusterAt(final.threshold, thresholdCjk));
         cjkClusterSweep.push({ threshold: thresholdCjk, ...stats });
       }
-      const feasibleCjk = cjkClusterSweep.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0);
-      if (feasibleCjk.length > 0) cjkChosen = feasibleCjk[0];
+      const bestCjk = pickFeasible(cjkClusterSweep);
+      if (bestCjk) cjkChosen = bestCjk;
 
       if (cjkChosen) {
         const clusterOf = clusterAt(final.threshold, cjkChosen.threshold);

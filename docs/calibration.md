@@ -1,6 +1,6 @@
 # 聚类阈值校准报告
 
-- 生成时间：2026-12-13T17:05:01.619Z
+- 生成时间：2026-12-13T17:37:45.105Z
 - 标注文件：`tests/fixtures/labeled-pairs.csv`
 - provider：Xenova/multilingual-e5-base (q8)
 - sim 公式：纯余弦（生产公式）

@@ -9,7 +9,7 @@
  * 生产用 e5，其余两种只用于降级与测试。
  */
 
-import { EMBED_MODEL, EMBED_DIM, EMBED_BATCH_SIZE } from './constants.mjs';
+import { EMBED_MODEL, EMBED_DIM, EMBED_BATCH_SIZE, embedPrefixFor } from './constants.mjs';
 
 const DIM = 256;
 
@@ -100,11 +100,12 @@ async function createE5({
 
   return async (texts) => {
     const output = [];
+    const prefix = embedPrefixFor(model);
     for (let start = 0; start < texts.length; start += batchSize) {
       const batch = texts.slice(start, start + batchSize);
-      // e5 训练时文档与前缀绑定；对称相似度两侧都用 query: 是模型卡推荐做法
+      // e5 训练时文档与前缀绑定（两侧都用 query:）；bge-m3 不需要前缀
       const result = await extractor(
-        batch.map((text) => `query: ${text}`),
+        batch.map((text) => `${prefix}${text}`),
         { pooling: 'mean', normalize: true },
       );
       for (let i = 0; i < batch.length; i += 1) {
@@ -129,7 +130,7 @@ export async function createEmbedder(options = {}) {
     const model = options.model || EMBED_MODEL;
     const embed = await createE5({ ...options, model });
     return {
-      name: `e5:${model.replace(/^Xenova\//, '')}:${options.quantized === false ? 'fp32' : 'q8'}`,
+      name: `${model.replace(/^Xenova\//, '')}:${options.quantized === false ? 'fp32' : 'q8'}`,
       dim: EMBED_DIM[model] || 384,
       embed,
     };
