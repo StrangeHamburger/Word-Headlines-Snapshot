@@ -50,7 +50,19 @@ export const EMBED_MODEL = 'Xenova/multilingual-e5-base';
 export const EMBED_DIM = {
   'Xenova/multilingual-e5-small': 384,
   'Xenova/multilingual-e5-base': 768,
+  'Xenova/multilingual-e5-large': 1024,
 };
+
+/**
+ * 向量化的批大小。
+ *
+ * 必须是 1。q8 模型的均值池化没有正确屏蔽 padding，同一标题的向量会随批内
+ * **最长那条**变化：实测同一句在与长标题同批时余弦 0.9925，足以让贴线的对子翻转。
+ * 批大小 1 时每条标题独立计算，结果与"这一批里还有谁"无关——
+ * 否则增删一条无关新闻会悄悄改变其他条目的聚类归属。
+ * 代价很小：250 条标题逐条推理约 3 秒，与批量 16 相差不到 1 秒。
+ */
+export const EMBED_BATCH_SIZE = 1;
 
 /**
  * 配对分数的取法。

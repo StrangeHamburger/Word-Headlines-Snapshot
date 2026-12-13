@@ -20,7 +20,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 import { buildEntityIndex, clusterItems, numbersOf, scorePair } from '../lib/cluster.mjs';
-import { EMBED_MODEL, GATE_COS, STAR_SECOND_PASS } from '../lib/constants.mjs';
+import { EMBED_MODEL, EMBED_BATCH_SIZE, GATE_COS, STAR_SECOND_PASS } from '../lib/constants.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const TARGET_PRECISION = 0.9;
@@ -45,6 +45,7 @@ function parseArgs(argv) {
     model: EMBED_MODEL,
     sim: 'cosine',
     out: 'docs/calibration.md',
+    batchSize: EMBED_BATCH_SIZE,
   };
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -54,6 +55,7 @@ function parseArgs(argv) {
     else if (arg === '--model') opts.model = argv[++i] || opts.model;
     else if (arg === '--sim') opts.sim = (argv[++i] || opts.sim).toLowerCase();
     else if (arg === '--out') opts.out = argv[++i] || opts.out;
+    else if (arg === '--batch-size') opts.batchSize = Number(argv[++i]) || opts.batchSize;
     else if (arg === '--help' || arg === '-h') {
       console.log(`
 用法: node src/scripts/calibrate.mjs [选项]
@@ -64,6 +66,7 @@ function parseArgs(argv) {
   --model <id>       e5 模型 id，默认取 constants.mjs 的 EMBED_MODEL
   --sim <mode>       cosine（生产公式，默认）| weighted（旧的实体/数字加权，仅用于对照）
   --out <file>       报告输出，默认 docs/calibration.md
+  --batch-size <n>   向量化批大小，默认 1（与生产一致；>1 会引入批内串扰，只用于对照）
 `);
       process.exit(0);
     } else {
@@ -352,10 +355,9 @@ async function main() {
     console.log('使用降级 provider：结果不能作为跨语言阈值依据。');
   }
 
-  // 向量化顺序必须与生产一致：q8 量化模型的池化结果对**批内组成**敏感。
-  // 实测同一标题在不同批内的向量余弦 0.991，落到具体一对标题上能差 0.02–0.03——
-  // 足以跨过阈值（KR 米尔沃基枪击：整库批内 0.8388，单独成对 0.8197）。
-  // 生产按快照顺序整批嵌入，所以这里也先排快照标题、再补只出现在 fixture 里的标题。
+  // 生产逐条嵌入（EMBED_BATCH_SIZE=1），所以这里的批大小也必须为 1，
+  // 否则 q8 池化会把"批内最长那条"的影响带进余弦（同一标题可差 0.025）。
+  // 顺序本身不再影响结果；仍先排快照标题，只是让日志与缓存顺序稳定。
   const snapshotPath = path.join(ROOT, 'data/latest.json');
   let snapshot = null;
   try {
@@ -378,7 +380,7 @@ async function main() {
   const vectorByTitle = new Map();
 
   if (opts.provider === 'e5') {
-    const batchSize = 16;
+    const batchSize = opts.batchSize;
     for (let start = 0; start < uniqueTitles.length; start += batchSize) {
       const batch = uniqueTitles.slice(start, start + batchSize);
       const vectors = await embedAll(batch);
@@ -719,7 +721,7 @@ async function main() {
     lines.push(`export const SIM_MODE = '${opts.sim}';`);
     lines.push(`export const STAR_SECOND_PASS = ${STAR_SECOND_PASS};`);
     lines.push(`export const T_MATCH = ${fmt(final.threshold, 2)};`);
-    if (cjkChosen) lines.push(`export const T_MATCH_CJK = ${fmt(cjkChosen.threshold, 2)};`);
+    if (cjkChosen && opts.sim === 'cosine') lines.push(`export const T_MATCH_CJK = ${fmt(cjkChosen.threshold, 2)};`);
     if (opts.sim === 'weighted') {
       lines.push(`export const GATE_COS = ${fmt(GATE_COS, 2)};`);
       lines.push('export const GATE_ENTITY = 0.5;');
@@ -768,6 +770,10 @@ async function main() {
     lines.push('候选集按"每条日韩标题取 top-3 拉丁近邻 + 随机"抽取，正例富集，**不能把这里的精确率外推到真实分布**。');
     lines.push('');
     lines.push(`**选定 \`T_MATCH_CJK = ${fmt(cjkChosen.threshold, 2)}\`**，此时精确率 ${fmt(cjkChosen.precision)}、召回率 ${fmt(cjkChosen.recall)}、F1 ${fmt(cjkChosen.f1)}。`);
+    if (opts.sim !== 'cosine') {
+      lines.push('');
+      lines.push('> 本报告用旧的加权公式，跨文字一节**只作对照**；生产用纯余弦，常量不要照抄。');
+    }
     lines.push('');
     lines.push('| T_MATCH_CJK | 精确率 | 召回率 | F1 | TP | FP | FN |');
     lines.push('|---|---|---|---|---|---|---|');

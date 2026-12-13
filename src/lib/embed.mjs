@@ -9,7 +9,7 @@
  * 生产用 e5，其余两种只用于降级与测试。
  */
 
-import { EMBED_MODEL, EMBED_DIM } from './constants.mjs';
+import { EMBED_MODEL, EMBED_DIM, EMBED_BATCH_SIZE } from './constants.mjs';
 
 const DIM = 256;
 
@@ -78,7 +78,7 @@ function createTfidf(texts) {
 
 async function createE5({
   cacheDir = './.cache',
-  batchSize = 16,
+  batchSize = EMBED_BATCH_SIZE,
   quantized = true,
   remoteHost,
   model = EMBED_MODEL,
