@@ -216,7 +216,7 @@ test('聚类：单条簇不参与共识', () => {
   assert.equal(consensusCounts(clusters).length, 0);
 });
 
-test('star 聚类：默认两遍补挂会让 A≁C 的第三条挂进来（只放开一跳）', () => {
+test('star 聚类：显式打开补挂时，A≁C 的第三条会挂进来（只放开一跳）', () => {
   const items = [
     { id: 'a', country: 'US', lang: 'en', title: 'NATO summit begins' },
     { id: 'b', country: 'DE', lang: 'de', title: 'NATO Gipfel beginnt' },
@@ -226,12 +226,12 @@ test('star 聚类：默认两遍补挂会让 A≁C 的第三条挂进来（只�
   const cosine = tableCosine({ 'a|b': 0.9, 'b|c': 0.9, 'a|c': 0.2 });
   const entitiesOf = () => new Set(['nato']);
 
-  const clusters = clusterItems(items, { cosine, entitiesOf });
+  const clusters = clusterItems(items, { cosine, entitiesOf, secondPass: true });
   assert.equal(clusters.length, 1, '补挂是刻意的：c 与 b 很像，理应进同一簇');
   assert.equal(clusters[0].members.length, 3);
 });
 
-test('star 聚类：关掉补挂后，传递链不再把 A≁C 的三条并成一簇', () => {
+test('star 聚类：默认（补挂已关闭）时，传递链不把 A≁C 的三条并成一簇', () => {
   const items = [
     { id: 'a', country: 'US', lang: 'en', title: 'NATO summit begins' },
     { id: 'b', country: 'DE', lang: 'de', title: 'NATO Gipfel beginnt' },
@@ -240,9 +240,37 @@ test('star 聚类：关掉补挂后，传递链不再把 A≁C 的三条并成�
   const cosine = tableCosine({ 'a|b': 0.9, 'b|c': 0.9, 'a|c': 0.2 });
   const entitiesOf = () => new Set(['nato']);
 
-  const clusters = clusterItems(items, { cosine, entitiesOf, secondPass: false });
+  const clusters = clusterItems(items, { cosine, entitiesOf });
   assert.equal(clusters.length, 2, 'c 不应被 b 拖进 a 的簇');
   assert.equal(clusters[0].members.length, 2);
+});
+
+test('阈值分叉：跨文字 0.82 合并，同文字 0.82 不合并', () => {
+  // 跨文字正例的余弦普遍偏低（人工标注 0.756–0.861），所以单独用 0.80。
+  const cross = [
+    { id: 'en', country: 'US', lang: 'en', title: 'Shooter kills one at Islamic center' },
+    { id: 'ja', country: 'JP', lang: 'ja', title: 'イスラムセンターで銃撃、1人死亡' },
+  ];
+  const same = [
+    { id: 'en2', country: 'US', lang: 'en', title: 'Shooter kills one at Islamic center' },
+    { id: 'de', country: 'DE', lang: 'de', title: 'Schütze tötet einen im islamischen Zentrum' },
+  ];
+  const entitiesOf = () => new Set();
+
+  const crossClusters = clusterItems(cross, { cosine: tableCosine({ 'en|ja': 0.82 }), entitiesOf });
+  assert.equal(crossClusters.length, 1, '跨文字 0.82 应当合并');
+
+  const sameClusters = clusterItems(same, { cosine: tableCosine({ 'de|en2': 0.82 }), entitiesOf });
+  assert.equal(sameClusters.length, 2, '同文字 0.82 仍低于 T_MATCH=0.83');
+});
+
+test('阈值分叉：跨文字 0.79 不合并', () => {
+  const items = [
+    { id: 'en', country: 'US', lang: 'en', title: 'Shooter kills one at Islamic center' },
+    { id: 'ko', country: 'KR', lang: 'ko', title: '이슬람센터 총격으로 1명 사망' },
+  ];
+  const clusters = clusterItems(items, { cosine: tableCosine({ 'en|ko': 0.79 }), entitiesOf: () => new Set() });
+  assert.equal(clusters.length, 2, '0.79 低于跨文字阈值 0.80');
 });
 
 test('cosine 模式：sim 就是余弦，门槛恒通过', () => {

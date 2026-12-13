@@ -15,6 +15,7 @@ import { readFile } from 'node:fs/promises';
 
 import {
   T_MATCH,
+  T_MATCH_CJK,
   SIM_MODE,
   STAR_SECOND_PASS,
   GATE_COS,
@@ -28,6 +29,28 @@ import {
 } from './constants.mjs';
 
 const CJK_RE = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+
+/** 标题是否含 CJK 字符。跨文字对的余弦分布被系统性压低，阈值必须分开定。 */
+export function hasCjk(text) {
+  return CJK_RE.test(String(text ?? ''));
+}
+
+/**
+ * 一对标题是否跨文字系统（一边 CJK、一边不是）。
+ *
+ * 用"含不含 CJK 字符"而不是语言代码：日/韩/中之间也常互译，
+ * 但它们的字符集相同，余弦分布与拉丁语种更接近，不该套用跨文字阈值。
+ */
+export function isCrossScript(a, b) {
+  return hasCjk(a) !== hasCjk(b);
+}
+
+/** 这一对条目该用哪个合并阈值。 */
+export function thresholdFor(a, b, sameScript = T_MATCH, crossScript = T_MATCH_CJK) {
+  const ta = a.title || a.titleOriginal || '';
+  const tb = b.title || b.titleOriginal || '';
+  return isCrossScript(ta, tb) ? crossScript : sameScript;
+}
 
 function normalize(text) {
   return String(text ?? '')
@@ -282,7 +305,7 @@ function groupBySingleLinkage(enriched, ctx) {
       const cos = ctx.cosine(a, b);
       if (Number.isNaN(cos)) continue;
       if (cos < ctx.prefilterCos && !hasEntityOverlap(a, b)) continue;
-      if (isMatch(scorePair(cos, a, b, ctx), ctx.threshold)) uf.union(i, j);
+      if (isMatch(scorePair(cos, a, b, ctx), thresholdFor(a, b, ctx.threshold, ctx.thresholdCjk))) uf.union(i, j);
     }
   }
   const groups = new Map();
@@ -304,11 +327,13 @@ function groupBySingleLinkage(enriched, ctx) {
  * 为什么必须这样：实测 300 条真实数据（e5、T=0.80）用单链会串出一个 108 条的巨簇，
  * 页面就会宣称"20 国都在报同一件事"。这是本产品最不能犯的错。
  *
- * 第二遍补挂（STAR_SECOND_PASS）：第一遍结束后，仍未入簇的单例再和**簇内任一成员**
- * 比一次，够像就挂进去。动机是人工标注里 2026-12-13 发现的漏合并——
- * 两条标题彼此很像，但都不像"代表"（跨国报道常常各写过场人物）。
- * 只放开一跳、且只对单例生效，避免重新引入传递链：实测最大簇 10 → 12，
- * 未出现单链那种几十条的巨簇。
+ * 第二遍补挂（STAR_SECOND_PASS，2026-12-14 起默认关闭）：第一遍结束后，
+ * 仍未入簇的单例再和**簇内任一成员**比一次，够像就挂进去。
+ * 它确实能补 5–7 点拉丁召回，但加入跨文字标注后暴露出副作用：
+ * 跨文字合进来的日韩条目会让只有两条的拉丁簇变成补挂目标，拉丁单例被顺带拉进去，
+ * 精确率 0.926 → 0.865。实现保留，便于用 secondPass: true 复现历史结果。
+ *
+ * 每个比较都用 thresholdFor：跨文字对走 T_MATCH_CJK，同文字走 T_MATCH。
  */
 function groupByStar(enriched, ctx) {
   const clusters = [];
@@ -324,7 +349,7 @@ function groupByStar(enriched, ctx) {
       if (cos < ctx.prefilterCos && !hasEntityOverlap(leader, item)) continue;
 
       const signals = scorePair(cos, leader, item, ctx);
-      if (!isMatch(signals, ctx.threshold)) continue;
+      if (!isMatch(signals, thresholdFor(leader, item, ctx.threshold, ctx.thresholdCjk))) continue;
       if (signals.sim > best) {
         best = signals.sim;
         target = cluster;
@@ -349,7 +374,7 @@ function groupByStar(enriched, ctx) {
           if (Number.isNaN(cos)) continue;
           if (cos < ctx.prefilterCos && !hasEntityOverlap(member, item)) continue;
           const signals = scorePair(cos, member, item, ctx);
-          if (!isMatch(signals, ctx.threshold)) continue;
+          if (!isMatch(signals, thresholdFor(member, item, ctx.threshold, ctx.thresholdCjk))) continue;
           if (signals.sim > best) {
             best = signals.sim;
             target = other;
@@ -410,14 +435,15 @@ function describeCluster(members, ctx) {
  * 跨国家聚类。
  *
  * @param {Array<{id:string, country:string, lang:string, title:string, vector?:number[]}>} items
- * @param {{cosine?: Function, threshold?: number, linkage?: 'star'|'single',
- *          simMode?: 'cosine'|'weighted', secondPass?: boolean,
- *          prefilterCos?: number, entitiesOf?: Function}} options
+ * @param {{cosine?: Function, threshold?: number, thresholdCjk?: number,
+ *          linkage?: 'star'|'single', simMode?: 'cosine'|'weighted',
+ *          secondPass?: boolean, prefilterCos?: number, entitiesOf?: Function}} options
  */
 export function clusterItems(items, options = {}) {
   const ctx = {
     cosine: options.cosine || defaultCosine,
     threshold: options.threshold ?? T_MATCH,
+    thresholdCjk: options.thresholdCjk ?? T_MATCH_CJK,
     prefilterCos: options.prefilterCos ?? PREFILTER_COS,
     simMode: options.simMode ?? SIM_MODE,
     secondPass: options.secondPass ?? STAR_SECOND_PASS,

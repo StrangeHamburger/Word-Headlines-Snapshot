@@ -40,6 +40,7 @@ const STOPWORDS = new Set([
 function parseArgs(argv) {
   const opts = {
     pairs: 'tests/fixtures/labeled-pairs.csv',
+    pairsCjk: 'tests/fixtures/labeled-pairs-cjk.csv',
     provider: 'e5',
     model: EMBED_MODEL,
     sim: 'cosine',
@@ -48,6 +49,7 @@ function parseArgs(argv) {
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--pairs') opts.pairs = argv[++i] || opts.pairs;
+    else if (arg === '--pairs-cjk') opts.pairsCjk = argv[++i] || opts.pairsCjk;
     else if (arg === '--provider') opts.provider = (argv[++i] || 'e5').toLowerCase();
     else if (arg === '--model') opts.model = argv[++i] || opts.model;
     else if (arg === '--sim') opts.sim = (argv[++i] || opts.sim).toLowerCase();
@@ -56,7 +58,8 @@ function parseArgs(argv) {
       console.log(`
 用法: node src/scripts/calibrate.mjs [选项]
 
-  --pairs <file>     标注 CSV，默认 tests/fixtures/labeled-pairs.csv
+  --pairs <file>     同文字标注 CSV，默认 tests/fixtures/labeled-pairs.csv
+  --pairs-cjk <file> 跨文字（CJK↔拉丁）标注 CSV，默认 tests/fixtures/labeled-pairs-cjk.csv
   --provider <name>  e5（多语言向量，推荐）| tfidf（无依赖降级，仅同语言有效）
   --model <id>       e5 模型 id，默认取 constants.mjs 的 EMBED_MODEL
   --sim <mode>       cosine（生产公式，默认）| weighted（旧的实体/数字加权，仅用于对照）
@@ -281,28 +284,46 @@ async function main() {
     }
   }
 
-  const records = [];
-  let unlabeled = 0;
-  for (const row of rows.slice(1)) {
-    const label = parseLabel(row[index.label]);
-    if (label === null) {
-      unlabeled += 1;
-      continue;
+  function readRecords(csvRows) {
+    const headerRow = csvRows[0].map((cell) => cell.trim());
+    const col = Object.fromEntries(headerRow.map((name, position) => [name, position]));
+    const out = [];
+    let skipped = 0;
+    for (const row of csvRows.slice(1)) {
+      const label = parseLabel(row[col.label]);
+      if (label === null) { skipped += 1; continue; }
+      const titleA = row[col.titleA] || '';
+      const titleB = row[col.titleB] || '';
+      if (!titleA || !titleB) continue;
+      out.push({
+        pairId: row[col.pairId] ?? '',
+        stratum: row[col.stratum] ?? '',
+        countryA: row[col.countryA] ?? '',
+        countryB: row[col.countryB] ?? '',
+        langA: row[col.langA] ?? '',
+        langB: row[col.langB] ?? '',
+        titleA,
+        titleB,
+        label,
+      });
     }
-    const titleA = row[index.titleA] || '';
-    const titleB = row[index.titleB] || '';
-    if (!titleA || !titleB) continue;
-    records.push({
-      pairId: row[index.pairId] ?? '',
-      stratum: row[index.stratum] ?? '',
-      countryA: row[index.countryA] ?? '',
-      countryB: row[index.countryB] ?? '',
-      langA: row[index.langA] ?? '',
-      langB: row[index.langB] ?? '',
-      titleA,
-      titleB,
-      label,
-    });
+    return { out, skipped };
+  }
+
+  const { out: records, skipped: unlabeled } = readRecords(rows);
+
+  // 跨文字标注是可选输入：没有这个文件时，报告退回"CJK 未测量"。
+  let cjkRecords = [];
+  let cjkUnlabeled = 0;
+  let hasCjkFixture = false;
+  try {
+    const cjkCsv = parseCsv(await readFile(path.resolve(ROOT, opts.pairsCjk), 'utf8'));
+    const parsed = readRecords(cjkCsv);
+    cjkRecords = parsed.out;
+    cjkUnlabeled = parsed.skipped;
+    hasCjkFixture = true;
+  } catch {
+    hasCjkFixture = false;
   }
 
   console.log(`读入 ${rows.length - 1} 行，已标注 ${records.length} 行，未标注 ${unlabeled} 行。`);
@@ -348,7 +369,7 @@ async function main() {
       for (const item of country.items) snapshotTitles.push(item.titleOriginal);
     }
   }
-  const fixtureTitles = records.flatMap((record) => [record.titleA, record.titleB]);
+  const fixtureTitles = [...records, ...cjkRecords].flatMap((record) => [record.titleA, record.titleB]);
   const uniqueTitles = [...new Set([...snapshotTitles, ...fixtureTitles])];
   const newTitles = uniqueTitles.filter((title) => !snapshotTitles.includes(title));
   if (snapshot && newTitles.length > 0) {
@@ -370,7 +391,7 @@ async function main() {
   await loadEntities();
 
   // 逐对打分
-  const scored = records.map((record) => {
+  const scoreRecords = (list) => list.map((record) => {
     let cosine;
     if (opts.provider === 'e5') {
       cosine = dot(vectorByTitle.get(record.titleA), vectorByTitle.get(record.titleB));
@@ -380,13 +401,12 @@ async function main() {
     const a = { entities: entitiesOf(record.titleA), numbers: numbersOf(record.titleA) };
     const b = { entities: entitiesOf(record.titleB), numbers: numbersOf(record.titleB) };
     const signals = scorePair(cosine, a, b);
-    // 实验对照：只看向量余弦，验证实体/数字加权是否在帮倒忙。默认不动生产公式。
     const sim = opts.sim === 'weighted' ? signals.weightedSim : signals.cosine;
-    // 把"实体/数字单独放行"的结论固定下来：扫 gateCos 时只能改余弦这一路，
-    // 另两路的判定与生产完全一致（否则扫出来的 gate 不是线上那个 gate）。
     const { gate: signalGate } = scorePair(cosine, a, b, { gateCos: Infinity });
     return { ...record, ...signals, sim, signalGate };
   });
+  const scored = scoreRecords(records);
+  const cjkScored = scoreRecords(cjkRecords);
 
   const thresholds = [];
   for (let value = 0.6; value <= 0.9501; value += 0.01) thresholds.push(Number(value.toFixed(2)));
@@ -460,6 +480,100 @@ async function main() {
   // 生产取簇级结论；没有快照时退回逐对结论。
   const final = clusterChosen || chosen;
 
+  // ---------------------------------------------------------------- 跨文字（CJK ↔ 拉丁）
+  //
+  // 跨文字对单独标定：e5 对这类对的余弦被系统性压低，0.83 会漏掉三分之二正例。
+  // 这里只用跨文字标注打分，阈值与同文字分开选，绝不混在一起扫。
+  let cjkPairSweep = null;
+  let cjkClusterSweep = null;
+  let cjkChosen = null;
+  let combined = null;
+
+  if (cjkScored.length > 0) {
+    cjkPairSweep = sweep(cjkScored, thresholds).rows;
+    const pairFeasible = cjkPairSweep.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0);
+    cjkChosen = pairFeasible.length > 0 ? pairFeasible[0] : null;
+
+    if (snapshot && final) {
+      const snapshotItems = [];
+      for (const country of snapshot.countries) {
+        for (const item of country.items) {
+          snapshotItems.push({
+            id: `c-${snapshotItems.length}`,
+            country: country.code,
+            lang: item.lang,
+            title: item.titleOriginal,
+            vector: vectorByTitle.get(item.titleOriginal),
+          });
+        }
+      }
+      const titleToItems = new Map();
+      for (const item of snapshotItems) {
+        if (!titleToItems.has(item.title)) titleToItems.set(item.title, []);
+        titleToItems.get(item.title).push(item);
+      }
+      const mapPairs = (list) => {
+        const out = [];
+        for (const pair of list) {
+          const as = titleToItems.get(pair.titleA) || [];
+          const bs = titleToItems.get(pair.titleB) || [];
+          if (as.length === 0 || bs.length === 0) continue;
+          out.push({ pair, as, bs });
+        }
+        return out;
+      };
+      const cjkEvaluated = mapPairs(cjkScored);
+      const latinEvaluated = mapPairs(scored);
+
+      const tally = (evaluated, clusterOf) => {
+        let tp = 0;
+        let fp = 0;
+        let fn = 0;
+        for (const { pair, as, bs } of evaluated) {
+          const merged = as.some((x) => bs.some((y) => clusterOf.get(x.id) === clusterOf.get(y.id)));
+          if (merged && pair.label === 1) tp += 1;
+          else if (merged && pair.label === 0) fp += 1;
+          else if (!merged && pair.label === 1) fn += 1;
+        }
+        const precision = tp + fp === 0 ? 0 : tp / (tp + fp);
+        const recall = tp + fn === 0 ? 0 : tp / (tp + fn);
+        return { tp, fp, fn, precision, recall, f1: precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall), total: evaluated.length };
+      };
+
+      const clusterAt = (threshold, thresholdCjk) => {
+        const clustered = clusterItems(snapshotItems, {
+          threshold,
+          thresholdCjk,
+          simMode: opts.sim,
+          entitiesOf,
+          secondPass: STAR_SECOND_PASS,
+        });
+        const clusterOf = new Map();
+        clustered.forEach((cluster, index) => {
+          for (const member of cluster.members) clusterOf.set(member.id, index);
+        });
+        return clusterOf;
+      };
+
+      cjkClusterSweep = [];
+      for (const thresholdCjk of thresholds) {
+        const stats = tally(cjkEvaluated, clusterAt(final.threshold, thresholdCjk));
+        cjkClusterSweep.push({ threshold: thresholdCjk, ...stats });
+      }
+      const feasibleCjk = cjkClusterSweep.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0);
+      if (feasibleCjk.length > 0) cjkChosen = feasibleCjk[0];
+
+      if (cjkChosen) {
+        const clusterOf = clusterAt(final.threshold, cjkChosen.threshold);
+        combined = {
+          latin: tally(latinEvaluated, clusterOf),
+          cjk: tally(cjkEvaluated, clusterOf),
+          all: tally([...latinEvaluated, ...cjkEvaluated], clusterOf),
+        };
+      }
+    }
+  }
+
   // 分层结果
   const operatingPoint = final ? final.threshold : bestF1.threshold;
   const strataNames = [...new Set(scored.map((pair) => pair.stratum))].filter(Boolean);
@@ -521,6 +635,38 @@ async function main() {
     console.log('');
   }
 
+  if (cjkPairSweep) {
+    const posCjk = cjkScored.filter((pair) => pair.label === 1).length;
+    console.log(`跨文字（CJK ↔ 拉丁）：${cjkScored.length} 对，正例 ${posCjk}，负例 ${cjkScored.length - posCjk}`);
+    if (cjkClusterSweep) {
+      console.log('阈值（簇级）  精确率   召回率   F1      TP   FP   FN');
+      for (const row of cjkClusterSweep.filter((entry) => Math.abs((entry.threshold * 100) % 2) < 1e-6)) {
+        const marker = cjkChosen && row.threshold === cjkChosen.threshold ? ' ← 选定' : '';
+        console.log(
+          `${fmt(row.threshold, 2)}        ${fmt(row.precision).padEnd(8)} ${fmt(row.recall).padEnd(8)} ${fmt(row.f1).padEnd(6)} ${String(row.tp).padStart(3)}  ${String(row.fp).padStart(3)}  ${String(row.fn).padStart(3)}${marker}`,
+        );
+      }
+    } else {
+      console.log('阈值（逐对）  精确率   召回率   F1      TP   FP   FN');
+      for (const row of cjkPairSweep.filter((entry) => Math.abs((entry.threshold * 100) % 4) < 1e-6)) {
+        const marker = cjkChosen && row.threshold === cjkChosen.threshold ? ' ← 选定' : '';
+        console.log(
+          `${fmt(row.threshold, 2)}        ${fmt(row.precision).padEnd(8)} ${fmt(row.recall).padEnd(8)} ${fmt(row.f1).padEnd(6)} ${String(row.tp).padStart(3)}  ${String(row.fp).padStart(3)}  ${String(row.fn).padStart(3)}${marker}`,
+        );
+      }
+    }
+    console.log('');
+    if (cjkChosen) {
+      console.log(`✓ 选定 T_MATCH_CJK = ${fmt(cjkChosen.threshold, 2)}：精确率 ${fmt(cjkChosen.precision)}，召回率 ${fmt(cjkChosen.recall)}`);
+      if (combined) {
+        console.log(`  合起来（同文字 @${fmt(final.threshold, 2)} + 跨文字 @${fmt(cjkChosen.threshold, 2)}）：P=${fmt(combined.all.precision)} R=${fmt(combined.all.recall)}（同文字 ${fmt(combined.latin.precision)}/${fmt(combined.latin.recall)}，跨文字 ${fmt(combined.cjk.precision)}/${fmt(combined.cjk.recall)}）`);
+      }
+    } else {
+      console.warn('⚠ 跨文字没有任何阈值达到精确率要求，不要对日韩套用同文字阈值。');
+    }
+    console.log('');
+  }
+
   if (final) {
     const where = clusterChosen ? '簇级' : '逐对（无快照，退回逐对结论）';
     console.log(`✓ 选定 T_MATCH = ${fmt(final.threshold, 2)}（${where}）：精确率 ${fmt(final.precision)}，召回率 ${fmt(final.recall)}`);
@@ -545,7 +691,11 @@ async function main() {
   lines.push(`- 标注文件：\`${path.relative(ROOT, csvPath)}\``);
   lines.push(`- provider：${providerLabel}`);
   lines.push(`- sim 公式：${opts.sim === 'weighted' ? '0.78·cos + 0.14·entity + 0.08·number（旧公式，仅对照）' : '纯余弦（生产公式）'}`);
-  lines.push(`- 标注对：${scored.length}（正例 ${positives}，负例 ${scored.length - positives}）`);
+  lines.push(`- 同文字标注对：${scored.length}（正例 ${positives}，负例 ${scored.length - positives}）`);
+  if (cjkScored.length) {
+    const p2 = cjkScored.filter((pair) => pair.label === 1).length;
+    lines.push(`- 跨文字标注对：${cjkScored.length}（正例 ${p2}，负例 ${cjkScored.length - p2}）`);
+  }
   lines.push(`- 目标：精确率 ≥ ${TARGET_PRECISION}，召回率 ≥ ${TARGET_RECALL}（§19.2；宁可漏，不可错）`);
   lines.push('');
   lines.push('## 1. 结论');
@@ -569,6 +719,7 @@ async function main() {
     lines.push(`export const SIM_MODE = '${opts.sim}';`);
     lines.push(`export const STAR_SECOND_PASS = ${STAR_SECOND_PASS};`);
     lines.push(`export const T_MATCH = ${fmt(final.threshold, 2)};`);
+    if (cjkChosen) lines.push(`export const T_MATCH_CJK = ${fmt(cjkChosen.threshold, 2)};`);
     if (opts.sim === 'weighted') {
       lines.push(`export const GATE_COS = ${fmt(GATE_COS, 2)};`);
       lines.push('export const GATE_ENTITY = 0.5;');
@@ -609,6 +760,36 @@ async function main() {
     }
     lines.push('');
   }
+  if (cjkPairSweep && cjkChosen) {
+    const posCjk = cjkScored.filter((pair) => pair.label === 1).length;
+    lines.push('## 2c. 跨文字（CJK ↔ 拉丁）');
+    lines.push('');
+    lines.push(`单独标定：${cjkScored.length} 对（正例 ${posCjk}，负例 ${cjkScored.length - posCjk}）。`);
+    lines.push('候选集按"每条日韩标题取 top-3 拉丁近邻 + 随机"抽取，正例富集，**不能把这里的精确率外推到真实分布**。');
+    lines.push('');
+    lines.push(`**选定 \`T_MATCH_CJK = ${fmt(cjkChosen.threshold, 2)}\`**，此时精确率 ${fmt(cjkChosen.precision)}、召回率 ${fmt(cjkChosen.recall)}、F1 ${fmt(cjkChosen.f1)}。`);
+    lines.push('');
+    lines.push('| T_MATCH_CJK | 精确率 | 召回率 | F1 | TP | FP | FN |');
+    lines.push('|---|---|---|---|---|---|---|');
+    for (const row of (cjkClusterSweep || cjkPairSweep).filter((entry) => Math.abs((entry.threshold * 100) % 2) < 1e-6)) {
+      const marker = row.threshold === cjkChosen.threshold ? ' **←**' : '';
+      lines.push(`| ${fmt(row.threshold, 2)}${marker} | ${fmt(row.precision)} | ${fmt(row.recall)} | ${fmt(row.f1)} | ${row.tp} | ${row.fp} | ${row.fn} |`);
+    }
+    lines.push('');
+    if (combined) {
+      lines.push(`合起来（同文字 @${fmt(final.threshold, 2)} + 跨文字 @${fmt(cjkChosen.threshold, 2)}）：`);
+      lines.push('');
+      lines.push('| 子集 | P | R | TP | FP | FN |');
+      lines.push('|---|---|---|---|---|---|');
+      lines.push(`| 同文字（${combined.latin.total} 对） | ${fmt(combined.latin.precision)} | ${fmt(combined.latin.recall)} | ${combined.latin.tp} | ${combined.latin.fp} | ${combined.latin.fn} |`);
+      lines.push(`| 跨文字（${combined.cjk.total} 对） | ${fmt(combined.cjk.precision)} | ${fmt(combined.cjk.recall)} | ${combined.cjk.tp} | ${combined.cjk.fp} | ${combined.cjk.fn} |`);
+      lines.push(`| 全部（${combined.all.total} 对） | ${fmt(combined.all.precision)} | ${fmt(combined.all.recall)} | ${combined.all.tp} | ${combined.all.fp} | ${combined.all.fn} |`);
+      lines.push('');
+    }
+    lines.push('> 跨文字阈值不能与同文字混用：同一个 0.83 在拉丁语种上是精确率高点，在日韩↔拉丁上只召回 0.28。');
+    lines.push('');
+  }
+
   lines.push('## 3. 分层结果（在选定阈值下）');
   lines.push('');
   lines.push('| 分层 | 对数 | 正例 | P | R | 说明 |');
@@ -647,13 +828,17 @@ async function main() {
   }
   lines.push('## 5. 已知局限');
   lines.push('');
-  lines.push('- **正例全部来自拉丁字母语种**：本批 41 个正例没有一对涉及日/韩/中/阿/俄，CJK 跨语言召回**未被测量**。这是产品的主场景，不能拿本报告的召回率外推。');
+  if (!hasCjkFixture) {
+    lines.push('- **没有跨文字标注**：本报告的阈值只对拉丁字母语种负责，日韩↔拉丁召回**未被测量**，不能外推。补 `tests/fixtures/labeled-pairs-cjk.csv` 后本报告会自动多出一节。');
+  } else {
+    lines.push('- **跨文字单列一节**：§2c 的阈值与 §1 的 `T_MATCH` 不能互换。跨文字标注是"近邻候选 + 随机"抽样，正例富集，精确率不能外推到真实分布。');
+  }
   if (clusterSweep) {
-    lines.push('- **§2 是逐对分数，§2b 才是线上口径**：线上用领导者聚类，只和簇代表比较（并补挂一跳）；同一对分数达标不代表一定合进同一簇，反之亦然。以 §2b 为准。');
+    lines.push('- **§2 是逐对分数，§2b 才是线上口径**：线上用领导者聚类，只和簇代表比较；同一对分数达标不代表一定合进同一簇，反之亦然。以 §2b 为准。');
   } else {
     lines.push('- **这是逐对分数，不是最终簇**：线上用领导者聚类，只和簇代表比较；同一对分数达标不代表一定合进同一簇，反之亦然。找不到 `data/latest.json` 时无法做簇级复核。');
   }
-  lines.push('- **正例分布受分层抽样影响**：41 个正例全部落在 `shared-latin-token` 层，其余四层正例为 0。整体精确率因此偏乐观，而 `cross-lang-random`（真实分布）的召回**完全未测量**——下一轮补标注应优先补它。');
+  lines.push('- **正例分布受分层抽样影响**：正例集中在 `shared-latin-token` 层，其余层接近 0。整体精确率因此偏乐观，`cross-lang-random`（真实分布）的召回仍偏薄——下一轮补标注应优先补它。');
   lines.push('- **标注者口径**：什么算"同一事件"没有唯一定义。标的时候以"读者会认为是同一件事"为准，不要以"主题相同"为准。');
   lines.push('- 若 `provider=tfidf`，结果**不能**用于跨语言阈值，只用于验证流程。');
   lines.push('');

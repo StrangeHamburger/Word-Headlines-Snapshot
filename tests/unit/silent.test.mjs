@@ -74,6 +74,43 @@ test('本国其实报了、只是落在别的簇 —— 撤销指控', () => {
   assert.equal(result.suppressed.length, 1);
 });
 
+test('跨文字：无法判断本国是否报了，就不出「未包含」', () => {
+  const cluster = clusterOf(['Shooter kills 1 person at Milwaukee Islamic center']);
+  const items = [
+    {
+      titleOriginal: 'イスラムセンターで銃撃、1人死亡',
+      vector: vec(1, 0), // 余弦 1，仍不应据此下结论
+    },
+  ];
+
+  const result = pickSilentEvent({
+    countryCode: 'JP',
+    items,
+    clusters: [cluster],
+    tau: 3,
+    entitiesOf,
+    cosine,
+  });
+
+  assert.equal(result.event, null, '跨文字比较不可判，宁可不指控');
+});
+
+test('同文字：本国确实没报，仍正常给出「未包含」', () => {
+  const cluster = clusterOf(['Shooter kills 1 person at Milwaukee Islamic center']);
+  const items = [{ titleOriginal: 'Unrelated market report', vector: vec(0, 1) }];
+
+  const result = pickSilentEvent({
+    countryCode: 'US',
+    items,
+    clusters: [{ ...cluster, reportingCodes: ['GB', 'DE', 'FR', 'IT', 'ES', 'BR'] }],
+    tau: 3,
+    entitiesOf,
+    cosine,
+  });
+
+  assert.ok(result.event, '同文字国家不受跨文字限制');
+});
+
 test('本国条目只是话题相近 —— 仍然算没报', () => {
   const cluster = clusterOf(['Spain train crash kills 30']);
   // 正交向量：cos 0，既过不了余弦门槛也没有共享实体
