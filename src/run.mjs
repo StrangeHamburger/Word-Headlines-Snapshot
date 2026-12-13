@@ -35,7 +35,8 @@ import {
 } from './lib/constants.mjs';
 import { parseRss, tryDecodeOldLink, classifyLink, splitTitleSuffix, LINK_FORM } from './lib/rss.mjs';
 import { createScreen } from './lib/screen.mjs';
-import { buildEntityIndex, clusterItems } from './lib/cluster.mjs';
+import { buildEntityIndex, clusterItems, clustersFromGroups } from './lib/cluster.mjs';
+import { createLlmMatcher } from './lib/match-llm.mjs';
 import { createEmbedder, cosine } from './lib/embed.mjs';
 import { createTranslator } from './lib/translate.mjs';
 import { renderHtml, renderEventHtml, findBannedWords } from './lib/render.mjs';
@@ -60,6 +61,7 @@ function parseArgs(argv) {
     offline: false,
     embed: 'stub',
     embedModel: EMBED_MODEL,
+    match: 'auto',
     translate: 'auto',
     limit: LIMIT_PER_COUNTRY,
     linkConcurrency: 4,
@@ -72,6 +74,7 @@ function parseArgs(argv) {
     else if (arg === '--offline') opts.offline = true;
     else if (arg === '--embed') opts.embed = argv[++i];
     else if (arg === '--embed-model') opts.embedModel = argv[++i] || opts.embedModel;
+    else if (arg === '--match') opts.match = (argv[++i] || opts.match).toLowerCase();
     else if (arg === '--translate') opts.translate = argv[++i];
     else if (arg === '--limit') opts.limit = Number(argv[++i]) || opts.limit;
     else if (arg === '--out') opts.out = argv[++i];
@@ -84,12 +87,17 @@ function parseArgs(argv) {
   --offline         不联网、不解析链接、不下载模型
   --embed <p>       stub | tfidf | e5（默认 stub）
   --embed-model <id> e5 模型 id（默认见 constants.mjs 的 EMBED_MODEL）
+  --match <m>       auto（默认，有 OPENAI_API_KEY 就用 LLM 分组）| llm | vector
   --translate <p>   auto | stub | fake | deepl | openai | workers-ai（默认 auto）
   --limit <n>       每国保留条数（默认 15）
   --out <dir>       输出目录（默认 data）
 `);
       process.exit(0);
     }
+  }
+  if (!['auto', 'llm', 'vector'].includes(opts.match)) {
+    console.error(`--match 只支持 auto / llm / vector，收到 ${opts.match}`);
+    process.exit(1);
   }
   return opts;
 }
@@ -347,11 +355,56 @@ async function main() {
   log(`主题分类完成（${topicModel.topicIds.length} 类，${topicModel.anchorCount} 条锚点）`);
 
   // ---------------------------------------------------------------- 聚类
-  const clusters = clusterItems(allItems, {
-    cosine: (a, b) => cosine(a.vector, b.vector),
-    entitiesOf,
+  //
+  // 默认 auto：配了 OPENAI_API_KEY 就整份标题交给 LLM 分组，否则用向量聚类。
+  // LLM 只负责"谁和谁同组"，凝聚力与代表性标题仍按向量算。
+  // 任何失败（无密钥、超时、输出不合法）都回退向量聚类——发布不能依赖它成功。
+  const matchInfo = { used: 'vector', provider: null, model: null, cached: false };
+  let matchFailed = false;
+  let matchUnavailable = false;
+  const matcher = createLlmMatcher({
+    apiKey: process.env.OPENAI_API_KEY,
+    endpoint: process.env.OPENAI_BASE_URL,
+    model:
+      process.env.MATCH_MODEL
+      || process.env.OPENAI_MODEL
+      || process.env.TRANSLATE_MODEL
+      || 'gpt-4o-mini',
+    cacheDir: path.join(path.resolve(ROOT, opts.out), 'cache', 'match'),
   });
-  log(`聚类完成：${clusters.length} 个簇`);
+  const wantLlm = opts.match === 'llm' || (opts.match === 'auto' && matcher.enabled);
+
+  let clusters = null;
+  if (wantLlm) {
+    if (!matcher.enabled) {
+      matchUnavailable = true;
+      log('LLM 分组：缺少密钥，回退向量聚类');
+    } else {
+      const grouped = await matcher.group(allItems);
+      if (grouped) {
+        clusters = clustersFromGroups(allItems, grouped.groups, {
+          cosine: (a, b) => cosine(a.vector, b.vector),
+          entitiesOf,
+        });
+        matchInfo.used = 'llm';
+        matchInfo.provider = matcher.name;
+        matchInfo.model = matcher.name.replace(/^llm:/, '');
+        matchInfo.cached = grouped.cached;
+        log(`聚类完成：LLM 分组 ${grouped.groups.length} 组 → ${clusters.length} 个簇${grouped.cached ? '（缓存）' : ''}`);
+      } else {
+        matchFailed = true;
+        log('LLM 分组失败（请求或格式不合法），回退向量聚类');
+      }
+    }
+  }
+
+  if (!clusters) {
+    clusters = clusterItems(allItems, {
+      cosine: (a, b) => cosine(a.vector, b.vector),
+      entitiesOf,
+    });
+    log(`聚类完成：${clusters.length} 个簇`);
+  }
 
   // ---------------------------------------------------------------- 簇级筛查（指标之前）
   const droppedClusters = new Set();
@@ -680,11 +733,18 @@ async function main() {
     }
   }
   if (embedder.name === 'stub' || embedder.name === 'tfidf') degradedReasons.push(`embed:${embedder.name}`);
+  if (matchUnavailable) degradedReasons.push('match:llm-unavailable');
+  if (matchFailed) degradedReasons.push('match:llm-failed');
 
   const snapshot = {
     schemaVersion: '1.0',
     algorithmVersion: ALGORITHM_VERSION,
-    model: { name: embedder.name, revision: null, quantized: opts.embed === 'e5' },
+    model: {
+      name: embedder.name,
+      revision: null,
+      quantized: opts.embed === 'e5',
+      match: { used: matchInfo.used, provider: matchInfo.provider, model: matchInfo.model, cached: matchInfo.cached },
+    },
     generatedAt: now.toISOString(),
     slot: slot.toISOString(),
     timezone: 'Asia/Shanghai',

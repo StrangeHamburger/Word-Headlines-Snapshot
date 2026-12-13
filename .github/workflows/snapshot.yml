@@ -81,6 +81,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
+          # 可选：LLM 分组用哪个模型。留空则沿用 TRANSLATE_MODEL（或 gpt-4o-mini）
+          MATCH_MODEL: ${{ vars.MATCH_MODEL }}
           CF_WORKERS_AI_TOKEN: ${{ secrets.CF_WORKERS_AI_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: |

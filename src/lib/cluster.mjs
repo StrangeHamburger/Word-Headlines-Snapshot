@@ -460,7 +460,41 @@ export function clusterItems(items, options = {}) {
   }));
 
   const groups = options.linkage === 'single' ? groupBySingleLinkage(enriched, ctx) : groupByStar(enriched, ctx);
+  return finalizeClusters(enriched, groups, ctx);
+}
 
+/**
+ * 用外部给定的分组（例如 LLM 判定）生成簇。
+ *
+ * 分组的元素是条目的**下标**，必须覆盖每个条目且不重复；这里只负责算凝聚力、
+ * 代表性条目与国家集合，不参与"谁和谁同组"的判定。向量仍然有用：
+ * 凝聚力与 medoid 都基于余弦，低置信标记也照常生效。
+ *
+ * @param {Array} items
+ * @param {number[][]} groups
+ * @param {object} options 与 clusterItems 相同（cosine / entitiesOf）
+ */
+export function clustersFromGroups(items, groups, options = {}) {
+  const ctx = {
+    cosine: options.cosine || defaultCosine,
+    threshold: options.threshold ?? T_MATCH,
+    thresholdCjk: options.thresholdCjk ?? T_MATCH_CJK,
+    prefilterCos: options.prefilterCos ?? PREFILTER_COS,
+    simMode: options.simMode ?? SIM_MODE,
+    secondPass: false,
+  };
+  const entitiesOf = options.entitiesOf || (() => new Set());
+  const enriched = items.map((item) => ({
+    ...item,
+    entities: entitiesOf(item.title),
+    numbers: numbersOf(item.title),
+  }));
+  const members = groups.map((group) => group.map((index) => enriched[index]));
+  return finalizeClusters(enriched, members, ctx);
+}
+
+/** 把成员分组整理成对外簇结构（两个入口共用）。 */
+function finalizeClusters(enriched, groups, ctx) {
   const clusters = groups.map((members) => {
     const { cohesion, medoid, counted } = describeCluster(members, ctx);
     return {
