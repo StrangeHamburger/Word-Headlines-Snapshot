@@ -57,10 +57,11 @@ test('数字提取与年份识别', () => {
 // ---------------------------------------------------------------- §8.3 回归测试
 
 test('回归：双方都有实体但实体不同时，不再需要 cos=1.0 才能匹配', () => {
+  const W = { simMode: 'weighted' };
   const a = { entities: new Set(['trump']), numbers: new Set() };
   const b = { entities: new Set(['putin']), numbers: new Set() };
 
-  const signals = scorePair(1.0, a, b);
+  const signals = scorePair(1.0, a, b, W);
   assert.equal(signals.entityScore, 0);
   // 0.78×1.0 / (0.78+0.14) = 0.8478…
   near(signals.sim, 0.78 / 0.92);
@@ -78,9 +79,10 @@ test('回归：双方都无实体无数字时，不再需要 cos≥0.929', () =>
 });
 
 test('条件权重归一化：sim 恒为可用信号的加权平均', () => {
+  const W = { simMode: 'weighted' };
   const a = { entities: new Set(['nato']), numbers: new Set(['12']) };
   const b = { entities: new Set(['nato']), numbers: new Set(['12']) };
-  const signals = scorePair(0.8, a, b);
+  const signals = scorePair(0.8, a, b, W);
   assert.equal(signals.entityScore, 1);
   assert.equal(signals.numberScore, 1);
   // (0.78×0.8 + 0.14×1 + 0.08×1) / 1.0
@@ -91,17 +93,19 @@ test('条件权重归一化：sim 恒为可用信号的加权平均', () => {
 });
 
 test('门槛：共享实体仍要求余弦不低于 floor', () => {
+  const W = { simMode: 'weighted' };
   const a = { entities: new Set(['nato', 'eu']), numbers: new Set() };
   const b = { entities: new Set(['nato']), numbers: new Set() };
-  assert.equal(scorePair(0.3, a, b).gate, false, 'cos 0.3 再共享实体也不放行');
-  assert.equal(scorePair(0.85, a, b).gate, true, 'cos 够高时实体才起作用');
+  assert.equal(scorePair(0.3, a, b, W).gate, false, 'cos 0.3 再共享实体也不放行');
+  assert.equal(scorePair(0.85, a, b, W).gate, true, 'cos 够高时实体才起作用');
 });
 
 test('门槛：单个共享数字不足以放行（"30 死" vs "判刑 30 年"）', () => {
+  const W = { simMode: 'weighted' };
   const a = { entities: new Set(), numbers: new Set(['30']) };
   const b = { entities: new Set(), numbers: new Set(['30']) };
-  assert.equal(scorePair(0.81, a, b).numberScore, 1, '分数照样是 1');
-  assert.equal(scorePair(0.81, a, b).gate, false, '但只有一个数字，不能放行');
+  assert.equal(scorePair(0.81, a, b, W).numberScore, 1, '分数照样是 1');
+  assert.equal(scorePair(0.81, a, b, W).gate, false, '但只有一个数字，不能放行');
 });
 
 test('门槛：两个不重复数字同时吻合才放行', () => {
@@ -112,9 +116,10 @@ test('门槛：两个不重复数字同时吻合才放行', () => {
 });
 
 test('年份不作为"共享数字"的依据，避免同一年被误连', () => {
+  const W = { simMode: 'weighted' };
   const a = { entities: new Set(), numbers: new Set(['2026']) };
   const b = { entities: new Set(), numbers: new Set(['2026']) };
-  const signals = scorePair(0.5, a, b);
+  const signals = scorePair(0.5, a, b, { simMode: 'weighted' });
   assert.equal(signals.numberScore, 0);
   assert.equal(signals.gate, false, 'cos 0.5 < 0.86 且没有有效实体/数字');
 });
@@ -196,8 +201,8 @@ test('聚类：传递链导致凝聚力偏低时标 lowConfidence（§8.4 硬约
   assert.equal(clusters.length, 1);
   const cluster = clusters[0];
   assert.equal(cluster.members.length, 3);
-  // (0.915 + 0.915 + 0.322) / 3 ≈ 0.717 < 0.72
-  near(cluster.cohesion, 0.717391, 1e-4);
+  // cosine 模式：cohesion = 平均余弦 (0.9 + 0.9 + 0.2) / 3 ≈ 0.667 < 0.72
+  near(cluster.cohesion, 0.666667, 1e-4);
   assert.equal(cluster.lowConfidence, true, '传递链应被标记为低置信');
 });
 
@@ -211,7 +216,7 @@ test('聚类：单条簇不参与共识', () => {
   assert.equal(consensusCounts(clusters).length, 0);
 });
 
-test('默认 star 聚类：传递链不再把 A≁C 的三条并成一簇', () => {
+test('star 聚类：默认两遍补挂会让 A≁C 的第三条挂进来（只放开一跳）', () => {
   const items = [
     { id: 'a', country: 'US', lang: 'en', title: 'NATO summit begins' },
     { id: 'b', country: 'DE', lang: 'de', title: 'NATO Gipfel beginnt' },
@@ -222,8 +227,34 @@ test('默认 star 聚类：传递链不再把 A≁C 的三条并成一簇', () =
   const entitiesOf = () => new Set(['nato']);
 
   const clusters = clusterItems(items, { cosine, entitiesOf });
+  assert.equal(clusters.length, 1, '补挂是刻意的：c 与 b 很像，理应进同一簇');
+  assert.equal(clusters[0].members.length, 3);
+});
+
+test('star 聚类：关掉补挂后，传递链不再把 A≁C 的三条并成一簇', () => {
+  const items = [
+    { id: 'a', country: 'US', lang: 'en', title: 'NATO summit begins' },
+    { id: 'b', country: 'DE', lang: 'de', title: 'NATO Gipfel beginnt' },
+    { id: 'c', country: 'JP', lang: 'ja', title: 'NATO 首脳会議' },
+  ];
+  const cosine = tableCosine({ 'a|b': 0.9, 'b|c': 0.9, 'a|c': 0.2 });
+  const entitiesOf = () => new Set(['nato']);
+
+  const clusters = clusterItems(items, { cosine, entitiesOf, secondPass: false });
   assert.equal(clusters.length, 2, 'c 不应被 b 拖进 a 的簇');
   assert.equal(clusters[0].members.length, 2);
+});
+
+test('cosine 模式：sim 就是余弦，门槛恒通过', () => {
+  const a = { entities: new Set(['trump']), numbers: new Set() };
+  const b = { entities: new Set(['putin']), numbers: new Set() };
+  const signals = scorePair(0.72, a, b);
+  near(signals.sim, 0.72, 1e-9);
+  assert.equal(signals.gate, true);
+  assert.equal(isMatch(signals, 0.83), false);
+  assert.equal(isMatch(signals, 0.70), true);
+  // 加权值仍然算出来，供校准报告对照
+  near(signals.weightedSim, 0.72 * 0.78 / 0.92, 1e-9);
 });
 
 test('consensusCounts 只输出 ≥2 国的簇，并带凝聚力', () => {

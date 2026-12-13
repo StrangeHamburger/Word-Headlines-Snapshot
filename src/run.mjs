@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   ALGORITHM_VERSION,
+  EMBED_MODEL,
   LIMIT_PER_COUNTRY,
   MIN_ITEMS_VALID,
   DENOM_MIN,
@@ -58,6 +59,7 @@ function parseArgs(argv) {
     fromRaw: null,
     offline: false,
     embed: 'stub',
+    embedModel: EMBED_MODEL,
     translate: 'auto',
     limit: LIMIT_PER_COUNTRY,
     linkConcurrency: 4,
@@ -69,6 +71,7 @@ function parseArgs(argv) {
     else if (arg === '--from-raw') opts.fromRaw = argv[++i];
     else if (arg === '--offline') opts.offline = true;
     else if (arg === '--embed') opts.embed = argv[++i];
+    else if (arg === '--embed-model') opts.embedModel = argv[++i] || opts.embedModel;
     else if (arg === '--translate') opts.translate = argv[++i];
     else if (arg === '--limit') opts.limit = Number(argv[++i]) || opts.limit;
     else if (arg === '--out') opts.out = argv[++i];
@@ -80,6 +83,7 @@ function parseArgs(argv) {
   --fixture <dir>   用本地 XML 代替网络抓取（离线自检）
   --offline         不联网、不解析链接、不下载模型
   --embed <p>       stub | tfidf | e5（默认 stub）
+  --embed-model <id> e5 模型 id（默认见 constants.mjs 的 EMBED_MODEL）
   --translate <p>   auto | stub | fake | deepl | openai | workers-ai（默认 auto）
   --limit <n>       每国保留条数（默认 15）
   --out <dir>       输出目录（默认 data）
@@ -323,6 +327,7 @@ async function main() {
   // ---------------------------------------------------------------- 向量化
   const embedder = await createEmbedder({
     provider: opts.embed,
+    model: opts.embedModel,
     corpus: allItems.map((item) => item.titleOriginal),
   });
   const vectors = await embedder.embed(allItems.map((item) => item.titleOriginal));

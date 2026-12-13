@@ -19,11 +19,12 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-import { buildEntityIndex, numbersOf, scorePair } from '../lib/cluster.mjs';
-import { GATE_COS } from '../lib/constants.mjs';
+import { buildEntityIndex, clusterItems, numbersOf, scorePair } from '../lib/cluster.mjs';
+import { EMBED_MODEL, GATE_COS, STAR_SECOND_PASS } from '../lib/constants.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const TARGET_PRECISION = 0.9;
+const TARGET_RECALL = 0.7;
 const MIN_LABELED = 50;
 
 const STOPWORDS = new Set([
@@ -37,11 +38,19 @@ const STOPWORDS = new Set([
 // ---------------------------------------------------------------- CLI
 
 function parseArgs(argv) {
-  const opts = { pairs: 'tests/fixtures/labeled-pairs.csv', provider: 'e5', out: 'docs/calibration.md' };
+  const opts = {
+    pairs: 'tests/fixtures/labeled-pairs.csv',
+    provider: 'e5',
+    model: EMBED_MODEL,
+    sim: 'cosine',
+    out: 'docs/calibration.md',
+  };
   for (let i = 2; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--pairs') opts.pairs = argv[++i] || opts.pairs;
     else if (arg === '--provider') opts.provider = (argv[++i] || 'e5').toLowerCase();
+    else if (arg === '--model') opts.model = argv[++i] || opts.model;
+    else if (arg === '--sim') opts.sim = (argv[++i] || opts.sim).toLowerCase();
     else if (arg === '--out') opts.out = argv[++i] || opts.out;
     else if (arg === '--help' || arg === '-h') {
       console.log(`
@@ -49,6 +58,8 @@ function parseArgs(argv) {
 
   --pairs <file>     标注 CSV，默认 tests/fixtures/labeled-pairs.csv
   --provider <name>  e5（多语言向量，推荐）| tfidf（无依赖降级，仅同语言有效）
+  --model <id>       e5 模型 id，默认取 constants.mjs 的 EMBED_MODEL
+  --sim <mode>       cosine（生产公式，默认）| weighted（旧的实体/数字加权，仅用于对照）
   --out <file>       报告输出，默认 docs/calibration.md
 `);
       process.exit(0);
@@ -59,6 +70,10 @@ function parseArgs(argv) {
   }
   if (!['e5', 'tfidf'].includes(opts.provider)) {
     console.error(`--provider 只支持 e5 / tfidf，收到 ${opts.provider}`);
+    process.exit(1);
+  }
+  if (!['weighted', 'cosine'].includes(opts.sim)) {
+    console.error(`--sim 只支持 weighted / cosine，收到 ${opts.sim}`);
     process.exit(1);
   }
   return opts;
@@ -161,7 +176,7 @@ function charNgramCosine(textA, textB, n = 3) {
   return denominator === 0 ? 0 : dot / denominator;
 }
 
-async function loadE5() {
+async function loadE5(model) {
   let mod;
   try {
     mod = await import('@huggingface/transformers');
@@ -182,13 +197,15 @@ async function loadE5() {
   const { pipeline, env } = mod;
   env.cacheDir = process.env.MODEL_CACHE_DIR || path.join(ROOT, '.cache');
   env.allowLocalModels = false;
+  // 与 src/lib/embed.mjs 保持一致：huggingface.co 不通时可用 HF_ENDPOINT 走镜像。
+  if (process.env.HF_ENDPOINT) env.remoteHost = process.env.HF_ENDPOINT;
 
-  console.log(`加载模型 Xenova/multilingual-e5-small（缓存目录 ${env.cacheDir}）…`);
+  console.log(`加载模型 ${model}（缓存目录 ${env.cacheDir}）…`);
   let extractor;
   try {
-    extractor = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', { dtype: 'q8' });
+    extractor = await pipeline('feature-extraction', model, { dtype: 'q8' });
   } catch {
-    extractor = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small');
+    extractor = await pipeline('feature-extraction', model);
   }
 
   return async (texts) => {
@@ -307,14 +324,36 @@ async function main() {
   let embedAll;
   let providerLabel;
   if (opts.provider === 'e5') {
-    embedAll = await loadE5();
-    providerLabel = 'Xenova/multilingual-e5-small (q8)';
+    embedAll = await loadE5(opts.model);
+    providerLabel = `${opts.model} (q8)`;
   } else {
     providerLabel = 'char-3gram TF-IDF（降级模式，仅同语言有效）';
     console.log('使用降级 provider：结果不能作为跨语言阈值依据。');
   }
 
-  const uniqueTitles = [...new Set(records.flatMap((record) => [record.titleA, record.titleB]))];
+  // 向量化顺序必须与生产一致：q8 量化模型的池化结果对**批内组成**敏感。
+  // 实测同一标题在不同批内的向量余弦 0.991，落到具体一对标题上能差 0.02–0.03——
+  // 足以跨过阈值（KR 米尔沃基枪击：整库批内 0.8388，单独成对 0.8197）。
+  // 生产按快照顺序整批嵌入，所以这里也先排快照标题、再补只出现在 fixture 里的标题。
+  const snapshotPath = path.join(ROOT, 'data/latest.json');
+  let snapshot = null;
+  try {
+    snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
+  } catch (err) {
+    if (err && err.code !== 'ENOENT') throw err;
+  }
+  const snapshotTitles = [];
+  if (snapshot) {
+    for (const country of snapshot.countries) {
+      for (const item of country.items) snapshotTitles.push(item.titleOriginal);
+    }
+  }
+  const fixtureTitles = records.flatMap((record) => [record.titleA, record.titleB]);
+  const uniqueTitles = [...new Set([...snapshotTitles, ...fixtureTitles])];
+  const newTitles = uniqueTitles.filter((title) => !snapshotTitles.includes(title));
+  if (snapshot && newTitles.length > 0) {
+    console.log(`向量化：快照 ${snapshotTitles.length} 条 + fixture 独有 ${newTitles.length} 条（顺序与生产一致）`);
+  }
   const vectorByTitle = new Map();
 
   if (opts.provider === 'e5') {
@@ -341,10 +380,12 @@ async function main() {
     const a = { entities: entitiesOf(record.titleA), numbers: numbersOf(record.titleA) };
     const b = { entities: entitiesOf(record.titleB), numbers: numbersOf(record.titleB) };
     const signals = scorePair(cosine, a, b);
+    // 实验对照：只看向量余弦，验证实体/数字加权是否在帮倒忙。默认不动生产公式。
+    const sim = opts.sim === 'weighted' ? signals.weightedSim : signals.cosine;
     // 把"实体/数字单独放行"的结论固定下来：扫 gateCos 时只能改余弦这一路，
     // 另两路的判定与生产完全一致（否则扫出来的 gate 不是线上那个 gate）。
     const { gate: signalGate } = scorePair(cosine, a, b, { gateCos: Infinity });
-    return { ...record, ...signals, signalGate };
+    return { ...record, ...signals, sim, signalGate };
   });
 
   const thresholds = [];
@@ -355,8 +396,72 @@ async function main() {
   const chosen = feasible.length > 0 ? feasible[0] : null;
   const bestF1 = [...sweepRows].sort((a, b) => b.f1 - a.f1)[0];
 
+  // ---------------------------------------------------------------- 簇级复核
+  //
+  // 逐对分数只是上界：线上是领导者聚类，只跟簇代表比，同一对达标不代表进同一簇。
+  // 把最新快照重新聚一遍，看标注对实际是否落在同一簇——这才是线上的 P/R。
+  let clusterSweep = null;
+  if (snapshot) {
+    const snapshotItems = [];
+    for (const country of snapshot.countries) {
+      for (const item of country.items) {
+        snapshotItems.push({ id: `${country.code}-${snapshotItems.length}`, country: country.code, lang: item.lang, title: item.titleOriginal });
+      }
+    }
+    const titleToItems = new Map();
+    for (const item of snapshotItems) {
+      if (!titleToItems.has(item.title)) titleToItems.set(item.title, []);
+      titleToItems.get(item.title).push(item);
+    }
+    const evaluated = [];
+    for (const pair of scored) {
+      const as = titleToItems.get(pair.titleA) || [];
+      const bs = titleToItems.get(pair.titleB) || [];
+      if (as.length === 0 || bs.length === 0) continue;
+      evaluated.push({ pair, as, bs });
+    }
+    if (evaluated.length >= MIN_LABELED) {
+      clusterSweep = [];
+      for (const threshold of thresholds) {
+        const clustered = clusterItems(
+          snapshotItems.map((item) => ({ ...item, vector: vectorByTitle.get(item.title) })),
+          { threshold, simMode: opts.sim, entitiesOf, secondPass: STAR_SECOND_PASS },
+        );
+        const clusterOf = new Map();
+        clustered.forEach((cluster, index) => {
+          for (const member of cluster.members) clusterOf.set(member.id, index);
+        });
+        let tp = 0;
+        let fp = 0;
+        let fn = 0;
+        for (const { pair, as, bs } of evaluated) {
+          const merged = as.some((x) => bs.some((y) => clusterOf.get(x.id) === clusterOf.get(y.id)));
+          if (merged && pair.label === 1) tp += 1;
+          else if (merged && pair.label === 0) fp += 1;
+          else if (!merged && pair.label === 1) fn += 1;
+        }
+        const precision = tp + fp === 0 ? 0 : tp / (tp + fp);
+        const recall = tp + fn === 0 ? 0 : tp / (tp + fn);
+        clusterSweep.push({
+          threshold,
+          tp,
+          fp,
+          fn,
+          precision,
+          recall,
+          f1: precision + recall === 0 ? 0 : (2 * precision * recall) / (precision + recall),
+        });
+      }
+    }
+  }
+
+  const clusterFeasible = clusterSweep ? clusterSweep.filter((row) => row.precision >= TARGET_PRECISION && row.tp > 0) : [];
+  const clusterChosen = clusterFeasible.length > 0 ? clusterFeasible[0] : null;
+  // 生产取簇级结论；没有快照时退回逐对结论。
+  const final = clusterChosen || chosen;
+
   // 分层结果
-  const operatingPoint = chosen ? chosen.threshold : bestF1.threshold;
+  const operatingPoint = final ? final.threshold : bestF1.threshold;
   const strataNames = [...new Set(scored.map((pair) => pair.stratum))].filter(Boolean);
   const stratumStats = strataNames.map((name) => {
     const subset = scored.filter((pair) => pair.stratum === name);
@@ -404,9 +509,27 @@ async function main() {
     );
   }
   console.log('');
+  if (clusterSweep) {
+    console.log('簇级（重新聚类最新快照后，标注对是否同簇）');
+    console.log('阈值   精确率   召回率   F1      TP   FP   FN');
+    for (const row of clusterSweep.filter((entry) => Math.abs((entry.threshold * 100) % 4) < 1e-6)) {
+      const marker = clusterChosen && row.threshold === clusterChosen.threshold ? ' ← 选定' : '';
+      console.log(
+        `${fmt(row.threshold, 2)}   ${fmt(row.precision).padEnd(8)} ${fmt(row.recall).padEnd(8)} ${fmt(row.f1).padEnd(6)} ${String(row.tp).padStart(3)}  ${String(row.fp).padStart(3)}  ${String(row.fn).padStart(3)}${marker}`,
+      );
+    }
+    console.log('');
+  }
 
-  if (chosen) {
-    console.log(`✓ 选定 T_MATCH = ${fmt(chosen.threshold, 2)}：精确率 ${fmt(chosen.precision)}，召回率 ${fmt(chosen.recall)}`);
+  if (final) {
+    const where = clusterChosen ? '簇级' : '逐对（无快照，退回逐对结论）';
+    console.log(`✓ 选定 T_MATCH = ${fmt(final.threshold, 2)}（${where}）：精确率 ${fmt(final.precision)}，召回率 ${fmt(final.recall)}`);
+    if (chosen && Math.abs(chosen.threshold - final.threshold) > 1e-9) {
+      console.log(`  逐对最优是 ${fmt(chosen.threshold, 2)}（P=${fmt(chosen.precision)} R=${fmt(chosen.recall)}）；以簇级为准。`);
+    }
+    if (final.recall < TARGET_RECALL) {
+      console.warn(`⚠ 召回率 ${fmt(final.recall)} 低于验收线 ${TARGET_RECALL}：阈值只能保证精确率，补不回被漏掉的正例。下一步应换更强模型或补特征，而不是继续降阈值。`);
+    }
   } else {
     console.log(`✗ FAIL：没有任何阈值达到精确率 ${TARGET_PRECISION}。`);
     console.log(`  最佳 F1 出现在 T=${fmt(bestF1.threshold, 2)}（P=${fmt(bestF1.precision)} R=${fmt(bestF1.recall)}）。`);
@@ -421,37 +544,71 @@ async function main() {
   lines.push(`- 生成时间：${new Date().toISOString()}`);
   lines.push(`- 标注文件：\`${path.relative(ROOT, csvPath)}\``);
   lines.push(`- provider：${providerLabel}`);
+  lines.push(`- sim 公式：${opts.sim === 'weighted' ? '0.78·cos + 0.14·entity + 0.08·number（旧公式，仅对照）' : '纯余弦（生产公式）'}`);
   lines.push(`- 标注对：${scored.length}（正例 ${positives}，负例 ${scored.length - positives}）`);
-  lines.push(`- 目标：精确率 ≥ ${TARGET_PRECISION}（宁可漏，不可错）`);
+  lines.push(`- 目标：精确率 ≥ ${TARGET_PRECISION}，召回率 ≥ ${TARGET_RECALL}（§19.2；宁可漏，不可错）`);
   lines.push('');
   lines.push('## 1. 结论');
   lines.push('');
-  if (chosen) {
-    lines.push(`**选定 \`T_MATCH = ${fmt(chosen.threshold, 2)}\`**，此时精确率 ${fmt(chosen.precision)}、召回率 ${fmt(chosen.recall)}、F1 ${fmt(chosen.f1)}。`);
+  if (final) {
+    const basis = clusterChosen ? '簇级' : '逐对';
+    lines.push(`**选定 \`T_MATCH = ${fmt(final.threshold, 2)}\`（${basis}），此时精确率 ${fmt(final.precision)}、召回率 ${fmt(final.recall)}、F1 ${fmt(final.f1)}。**`);
     lines.push('');
+    if (chosen && Math.abs(chosen.threshold - final.threshold) > 1e-9) {
+      lines.push(`逐对最优是 ${fmt(chosen.threshold, 2)}（P=${fmt(chosen.precision)} R=${fmt(chosen.recall)}），但线上是领导者聚类，只跟簇代表比较，所以以簇级为准。`);
+      lines.push('');
+    }
+    if (final.recall < TARGET_RECALL) {
+      lines.push(`> ⚠ 召回率低于验收线 ${TARGET_RECALL}。精确率已达标，但被阈值挡掉的正例占比 ${fmt(1 - final.recall)}——这不是再降阈值能解决的：降阈值会同时放大量"同主题不同事件"的误合并。缺口应通过更强模型/补实体/标题清洗来补。`);
+      lines.push('');
+    }
     lines.push('写入 `src/lib/constants.mjs`：');
     lines.push('');
     lines.push('```js');
-    lines.push(`export const T_MATCH = ${fmt(chosen.threshold, 2)};`);
-    lines.push(`export const GATE_COS = ${fmt(GATE_COS, 2)};`);
-    lines.push('export const GATE_ENTITY = 0.5;');
-    lines.push('export const GATE_NUMBER = 0.5;');
+    lines.push(`export const EMBED_MODEL = '${opts.model}';`);
+    lines.push(`export const SIM_MODE = '${opts.sim}';`);
+    lines.push(`export const STAR_SECOND_PASS = ${STAR_SECOND_PASS};`);
+    lines.push(`export const T_MATCH = ${fmt(final.threshold, 2)};`);
+    if (opts.sim === 'weighted') {
+      lines.push(`export const GATE_COS = ${fmt(GATE_COS, 2)};`);
+      lines.push('export const GATE_ENTITY = 0.5;');
+      lines.push('export const GATE_NUMBER = 0.5;');
+    }
     lines.push('```');
+    if (opts.sim === 'cosine') {
+      lines.push('');
+      lines.push('纯余弦模式下 `GATE_*` 不再参与判定，保留常量只为复现历史结果。');
+    }
   } else {
     lines.push(`**未达标**：没有任何阈值能达到精确率 ${TARGET_PRECISION}。最佳 F1 在 T=${fmt(bestF1.threshold, 2)}（P=${fmt(bestF1.precision)}，R=${fmt(bestF1.recall)}）。`);
     lines.push('');
     lines.push('按可行性文档的放行条件，**此时不应对外发布"共识/未包含"标记**。可选处置见 §4。');
   }
   lines.push('');
-  lines.push('## 2. 阈值曲线');
+  lines.push('## 2. 逐对阈值曲线');
   lines.push('');
   lines.push('| T_MATCH | 精确率 | 召回率 | F1 | TP | FP | FN |');
   lines.push('|---|---|---|---|---|---|---|');
   for (const row of sweepRows.filter((entry) => Math.abs((entry.threshold * 100) % 2) < 1e-6)) {
-    const marker = chosen && row.threshold === chosen.threshold ? ' **←**' : '';
+    const marker = chosen && row.threshold === chosen.threshold ? ' **← 逐对最优**' : '';
     lines.push(`| ${fmt(row.threshold, 2)}${marker} | ${fmt(row.precision)} | ${fmt(row.recall)} | ${fmt(row.f1)} | ${row.tp} | ${row.fp} | ${row.fn} |`);
   }
   lines.push('');
+  if (clusterSweep) {
+    lines.push('## 2b. 簇级阈值曲线（生产口径）');
+    lines.push('');
+    lines.push('把 `data/latest.json` 按每个阈值重新聚类，再看标注对是否落在同一簇。');
+    lines.push(`**这一节才是线上的 P/R**：逐对分数默认两条都比得上，簇级还要过"跟代表像不像"这一关${STAR_SECOND_PASS ? '（含补挂一跳）' : ''}。`);
+    lines.push('簇级数字依赖模型、`SIM_MODE` 与 `STAR_SECOND_PASS` 三者，换任一都要重跑本报告。');
+    lines.push('');
+    lines.push('| T_MATCH | 精确率 | 召回率 | F1 | TP | FP | FN |');
+    lines.push('|---|---|---|---|---|---|---|');
+    for (const row of clusterSweep.filter((entry) => Math.abs((entry.threshold * 100) % 2) < 1e-6)) {
+      const marker = clusterChosen && row.threshold === clusterChosen.threshold ? ' **← 选定**' : '';
+      lines.push(`| ${fmt(row.threshold, 2)}${marker} | ${fmt(row.precision)} | ${fmt(row.recall)} | ${fmt(row.f1)} | ${row.tp} | ${row.fp} | ${row.fn} |`);
+    }
+    lines.push('');
+  }
   lines.push('## 3. 分层结果（在选定阈值下）');
   lines.push('');
   lines.push('| 分层 | 对数 | 正例 | P | R | 说明 |');
@@ -464,23 +621,39 @@ async function main() {
     'cross-lang-random': '跨语言随机，真实分布，最难',
   };
   for (const entry of stratumStats) {
-    lines.push(`| ${entry.name} | ${entry.total} | ${entry.positives} | ${fmt(entry.precision)} | ${fmt(entry.recall)} | ${stratumNote[entry.name] || '-'} |`);
+    // 没有正例的分层算不出召回，写 0 会被误读成"一条都没召回"。
+    const p = entry.positives === 0 ? null : fmt(entry.precision);
+    const r = entry.positives === 0 ? null : fmt(entry.recall);
+    lines.push(`| ${entry.name} | ${entry.total} | ${entry.positives} | ${p ?? '—'} | ${r ?? '—'} | ${stratumNote[entry.name] || '-'} |`);
   }
   lines.push('');
-  lines.push('## 4. 门槛灵敏度');
-  lines.push('');
-  lines.push(`固定 T_MATCH = ${fmt(operatingPoint, 2)}，改变余弦门槛：`);
-  lines.push('');
-  lines.push('| GATE_COS | P | R | TP | FP |');
-  lines.push('|---|---|---|---|---|');
-  for (const entry of gateSensitivity) {
-    lines.push(`| ${fmt(entry.gateCos, 2)} | ${fmt(entry.precision)} | ${fmt(entry.recall)} | ${entry.tp} | ${entry.fp} |`);
+  if (opts.sim === 'weighted') {
+    lines.push('## 4. 门槛灵敏度');
+    lines.push('');
+    lines.push(`固定 T_MATCH = ${fmt(operatingPoint, 2)}，改变余弦门槛：`);
+    lines.push('');
+    lines.push('| GATE_COS | P | R | TP | FP |');
+    lines.push('|---|---|---|---|---|');
+    for (const entry of gateSensitivity) {
+      lines.push(`| ${fmt(entry.gateCos, 2)} | ${fmt(entry.precision)} | ${fmt(entry.recall)} | ${entry.tp} | ${entry.fp} |`);
+    }
+    lines.push('');
+  } else {
+    lines.push('## 4. 门槛灵敏度（不适用）');
+    lines.push('');
+    lines.push('当前 `SIM_MODE=cosine`，判定只剩 `cos ≥ T_MATCH`，`GATE_COS / GATE_ENTITY / GATE_NUMBER` 不参与。');
+    lines.push('要看门槛的影响，用 `--sim weighted` 另出一份报告。');
+    lines.push('');
   }
-  lines.push('');
   lines.push('## 5. 已知局限');
   lines.push('');
-  lines.push('- **实体信号是代理实现**：本脚本只用拉丁字母 token 近似实体，production 用 `src/config/entities.json` 的多语言别名表。因此 CJK 标题的 `entityScore` 在本次校准中偏低，真实上线后匹配率会略优于此处结果。');
-  lines.push('- **正例分布受分层抽样影响**：`shared-latin-token` 与 `same-lang-cross-country` 层正例比例高于真实世界，整体精确率估计偏乐观。看 `cross-lang-random` 那一行更接近真实。');
+  lines.push('- **正例全部来自拉丁字母语种**：本批 41 个正例没有一对涉及日/韩/中/阿/俄，CJK 跨语言召回**未被测量**。这是产品的主场景，不能拿本报告的召回率外推。');
+  if (clusterSweep) {
+    lines.push('- **§2 是逐对分数，§2b 才是线上口径**：线上用领导者聚类，只和簇代表比较（并补挂一跳）；同一对分数达标不代表一定合进同一簇，反之亦然。以 §2b 为准。');
+  } else {
+    lines.push('- **这是逐对分数，不是最终簇**：线上用领导者聚类，只和簇代表比较；同一对分数达标不代表一定合进同一簇，反之亦然。找不到 `data/latest.json` 时无法做簇级复核。');
+  }
+  lines.push('- **正例分布受分层抽样影响**：41 个正例全部落在 `shared-latin-token` 层，其余四层正例为 0。整体精确率因此偏乐观，而 `cross-lang-random`（真实分布）的召回**完全未测量**——下一轮补标注应优先补它。');
   lines.push('- **标注者口径**：什么算"同一事件"没有唯一定义。标的时候以"读者会认为是同一件事"为准，不要以"主题相同"为准。');
   lines.push('- 若 `provider=tfidf`，结果**不能**用于跨语言阈值，只用于验证流程。');
   lines.push('');
@@ -488,16 +661,21 @@ async function main() {
   lines.push('');
   lines.push('1. 提高 `T_MATCH` 直到精确率达标（召回会掉，先接受）。');
   lines.push('2. 补标注，重点补"同主题不同事件"的难负例——精确率的敌人主要是它们。');
-  lines.push('3. 加强实体约束（扩充 `entities.json`），让 `gate` 更可靠。');
-  lines.push('4. 仍不达标：关闭"未包含"标记，只保留共识计数（共识错一个数影响小，指控某国漏报影响大）。');
+  lines.push('3. 换更强模型或加交叉编码器重排。2026-12-13 的实测：e5-base 比 e5-small 在同等精确率下多 5 点召回。');
+  lines.push('   交叉编码器（`bge-reranker-base`）逐对 AUC 0.951，但簇级收益被领导者结构吃掉，且余弦预筛会误杀跨文字正例。');
+  lines.push('4. 检查 `src/config/entities.json` 的覆盖率；覆盖率低时实体门槛等于形同虚设（当前仅 24 个实体）。');
+  lines.push('5. 仍不达标：关闭"未包含"标记，只保留共识计数（共识错一个数影响小，指控某国漏报影响大）。');
   lines.push('');
 
   const outPath = path.resolve(ROOT, opts.out);
   await mkdir(path.dirname(outPath), { recursive: true });
   await writeFile(outPath, lines.join('\n'), 'utf8');
 
-  const scoresPath = path.join(path.dirname(outPath), 'calibration-scores.csv');
-  const scoreLines = ['pairId,stratum,countryA,countryB,langA,langB,cosine,entity,number,sim,gate,label,predictedAtT'];
+  const scoresPath = path.join(
+    path.dirname(outPath),
+    `${path.basename(outPath, '.md')}-scores.csv`,
+  );
+  const scoreLines = ['pairId,stratum,countryA,countryB,langA,langB,cosine,entity,number,sim,weightedSim,gate,label,predictedAtT'];
   for (const pair of [...scored].sort((a, b) => b.sim - a.sim)) {
     const predicted = pair.gate && pair.sim >= operatingPoint ? 1 : 0;
     scoreLines.push(
@@ -512,6 +690,7 @@ async function main() {
         fmt(pair.entityScore),
         fmt(pair.numberScore),
         fmt(pair.sim),
+        fmt(pair.weightedSim),
         pair.gate ? 1 : 0,
         pair.label,
         predicted,
@@ -523,7 +702,7 @@ async function main() {
   console.log(`已写出：${path.relative(ROOT, outPath)}`);
   console.log(`已写出：${path.relative(ROOT, scoresPath)}（按 sim 降序，方便看误判）`);
 
-  if (!chosen) process.exit(3);
+  if (!final) process.exit(3);
 }
 
 main().catch((error) => {

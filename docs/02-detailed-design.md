@@ -234,7 +234,7 @@ world-headlines-snapshot/
 │  ├─ fixtures/
 │  │  ├─ feeds/                  # 15 份真实 RSS 响应
 │  │  ├─ snapshots/              # 3 天合成快照
-│  │  └─ labeled-pairs.jsonl     # 300 对人工标注相似度
+│  │  └─ labeled-pairs.csv       # 标注对（人工标签；.ai.csv 为模型草稿）
 │  ├─ unit/*.test.mjs
 │  ├─ render/*.test.mjs
 │  └─ e2e/*.spec.mjs
@@ -338,7 +338,7 @@ world-headlines-snapshot/
 {
   "schemaVersion": "1.0",
   "algorithmVersion": "1.0.0",
-  "model": { "name": "Xenova/multilingual-e5-small", "revision": "sha256:...", "quantized": true },
+  "model": { "name": "Xenova/multilingual-e5-base", "revision": "sha256:...", "quantized": true },
   "generatedAt": "2026-10-28T06:03:21.000Z",
   "slot": "2026-10-28T06:00:00.000Z",
   "timezone": "Asia/Shanghai",
@@ -558,7 +558,10 @@ v1.0 草稿里同一件事出现了三个门槛（§9.2 写 12、§10.2 写 15�
 | `MIN_ITEMS_FULL` | 12 | 输出"未包含"的最低条数 | `silentEvent = null` |
 | `TAU_RATIO` / `TAU_MIN` | 0.4 / 6 | 未包含所需在报国家数 | `tau = max(6, ceil(0.4 × denominator))` |
 | `COHESION_MIN` | 0.72 | 簇凝聚力下限 | 不输出"未包含"，共识计数标低置信 |
-| `T_MATCH` | 0.80（待校准） | 事件合并阈值 | 见 §8.3 / §16.2 |
+| `T_MATCH` | 0.83 | 事件合并阈值（e5-base + 纯余弦，2026-12-13 校准） | 见 §8.3 / §16.2 |
+| `SIM_MODE` | `cosine` | 配对分数取余弦；`weighted` 为旧公式，仅复现历史 | §8.3 |
+| `STAR_SECOND_PASS` | `true` | 领导者聚类后给单例补挂一跳 | §8.4 |
+| `GUARD_T_MATCH` | 0.78 | "未包含"守卫阈值，故意低于 `T_MATCH` | 低于此值仍算"本国已报道"，不输出"未包含" |
 | `LINEAGE_SIM` | 0.85 | 跨快照簇继承相似度 | 分配新 `eventId` |
 | `LINEAGE_JACCARD` | 0.5 | 跨快照国家集合重合度 | 分配新 `eventId` |
 | `SHIFT_SET` | 0.70 | 突变的事件集合差异 | 不标突变 |
@@ -885,7 +888,7 @@ translateAll(texts):
 
 | 项 | 取值 |
 |---|---|
-| 模型 | `Xenova/multilingual-e5-small`（量化） |
+| 模型 | `Xenova/multilingual-e5-base`（q8，768 维；2026-12-13 由 e5-small 升级） |
 | 运行时 | `@huggingface/transformers` v3（原 `@xenova/transformers` v2 已更名，锁新版） |
 | 输入 | `query: ${cleanTitle}`（e5 系列要求 `query:`/`passage:` 前缀；这里是对称比较，全部用 `query:`），单条上限 128 token |
 | 池化 | mean pooling + L2 归一化 |
@@ -966,43 +969,41 @@ sim = Σ wᵢ·sᵢ / Σ wᵢ                        // 按可用信号归一化
 
 同样的余弦，在三种情形下结论完全相反。后果是"有实体但不重合"的条目对被硬性互斥，体育、天气、文化这类无实体标题几乎无法匹配——而这恰恰是最可能出现全球共识的一类新闻。
 
-**修正**：改为条件权重归一化，`sim` 恒为可用信号的加权平均，语义稳定；实体约束不再混在分数里，而是用显式门槛表达：
+**2026-12-13 修正（人工标注驱动）**：实体/数字加权在真实数据上把排序做反了——
+"同一事件、不同人物"的正例因 `entityScore=0` 被压到阈值以下，
+"同一人物、不同事件"的负例因实体全中被抬到阈值以上。因此生产改为：
 
 ```
-gate(a, b) =
-     cos >= 0.86          // 高余弦可直接匹配
-  || entityScore >= 0.5   // 或共享半数以上实体
-  || numberScore >= 0.5   // 或共享关键数字
-
-match(a, b) = gate(a, b) && sim(a, b) >= T_MATCH
+sim(a, b) = cosine(a, b)
+match(a, b) = sim >= T_MATCH
 ```
 
-- `T_MATCH` 初值 0.80，由 §16.2 校准，目标 P ≥ 0.90 不变。
-- 门槛常量 `0.86 / 0.5 / 0.5` 与 `T_MATCH` 一并放进 `constants.mjs`，同样参与校准。
-- 缺实体/缺数字不再被惩罚，只降低该信号的话语权。
-- `sim ∈ [0, 1]`，且同一对标题不会因信号组合不同而语义反转。
+- `T_MATCH = 0.83`，由 §16.2 用 201 对人工标注按**簇级**口径校准（P=0.926 / R=0.610）。
+- `GATE_COS / GATE_ENTITY / GATE_NUMBER` 保留在 `constants.mjs`，只在 `SIM_MODE='weighted'` 时参与判定。
+- 旧公式 `0.78·cos + 0.14·entity + 0.08·number` 仍可算出来（`weightedSim`），供校准报告对照。
+- 纯余弦下 `sim ∈ [0, 1]` 且单调，不会因实体命中与否让同一对标题语义反转。
 
 ### 8.4 聚类流程
 
 ```
 1. 仅取 stats.countriesValid 中的条目
-2. 生成 国家对 × 条目对 的候选（约 2.5 万对）
-3. 预筛：余弦 < 0.55 且 entityScore < 0.5 直接跳过（省算力，同时不误杀"实体相同但措辞不同"的配对）
-4. 计算 gate 与完整 sim
-5. match(a, b) 为真（§8.3）→ union(a, b)
-6. 生成簇；同国多条只保留与簇质心最相似的一条参与计数
-7. 计算簇凝聚力 cohesion = 成员两两 sim 均值
-8. 单条簇视为独立事件
+2. 领导者聚类：每条依次与已有簇的代表比，够像（match 为真）就加入，否则自成一簇
+3. 预筛：余弦 < 0.55 且无实体重叠直接跳过（省算力，同时不误杀"实体相同但措辞不同"的配对）
+4. 补挂（STAR_SECOND_PASS）：仍未入簇的单例，再与已有簇的任意成员比一次，够像就挂进去
+5. 生成簇；同国多条只保留与簇质心最相似的一条参与计数
+6. 计算簇凝聚力 cohesion = 成员两两 sim 均值
+7. 单条簇视为独立事件
 ```
 
 **硬约束**：
 
-- 合并必须通过 §8.3 的 `gate()`：不得仅因主题相同而合并。
+- **不得改用单链聚类**：实测 300 条真实数据会串出 108 条巨簇。
+- 补挂只放开一跳且只对单例生效；实测最大簇 10 → 12，未出现失控。
 - 簇内国家数 ≥ 2 才参与共识展示；否则 `consensusCount = 1`。
 - `cohesion < 0.72` 的簇不输出"未包含"标记（仍可显示共识计数，但标记为低置信）。
 - 同一国家在一个簇中最多计 1 次。
 
-**阈值**：`T_MATCH` 初始 0.80，必须用 `tests/fixtures/labeled-pairs.jsonl` 校准；校准后写入 `algorithmVersion` 对应的常量表，不散落在代码里。
+**阈值**：`T_MATCH` 必须用 `tests/fixtures/labeled-pairs.csv` 校准；校准后写入 `algorithmVersion` 对应的常量表，不散落在代码里。
 
 ### 8.5 代表性标题
 
@@ -1573,11 +1574,18 @@ Cloudflare Pages 不需要服务端路由；生成 `status.html`，并在 `_redi
 
 ### 16.2 校准（`npm run calibrate`）
 
-- 输入：`tests/fixtures/labeled-pairs.jsonl`，至少 300 对，覆盖 10 种语言。
-- 每行：`{"a":"...","b":"...","langA":"ja","langB":"de","label":1}`。
-- 输出：阈值 0.70–0.90 的 Precision / Recall / F1 表。
-- 选择规则：**Precision ≥ 0.90 的最低阈值**；若无法达到，CI 失败并提示补充样本。
-- 结果写入 `docs/calibration.md`（生成文件，人工审阅后提交）。
+- 输入：`tests/fixtures/labeled-pairs.csv`（人工标签为唯一真值，模型草稿存 `labeled-pairs.ai.csv`）。
+  当前 201 对已标 / 99 对留空，覆盖 15 国。**正例全部是拉丁字母语种，CJK 召回未测量。**
+- 每行带 `pairId,stratum,titleA,titleB,langA,langB,label`；`label` 取 1 / 0 / 空。
+- 输出两份曲线：
+  1. **逐对**：阈值扫描的 Precision / Recall / F1；
+  2. **簇级（生产口径）**：把 `data/latest.json` 按每个阈值重新聚类，看标注对是否同簇。
+  选择规则以簇级为准——线上是领导者聚类，逐对分数只是上界。
+- 选择规则：**簇级 Precision ≥ 0.90 的最低阈值**；达不到脚本以退出码 3 失败。
+  召回 ≥ 0.70 未达标时只告警（2026-12-13 的实际结论是 0.926 / 0.610，刻意取精度一侧）。
+- 结果写入 `docs/calibration.md` + `docs/calibration-scores.csv`（生成文件，人工审阅后提交）。
+- 复现要求：`batchSize=16`，且先按快照顺序嵌入全部标题——q8 池化对批内组成敏感，
+  换批组成会让贴线对子翻转（§23.13）。
 
 ### 16.3 渲染与契约
 
@@ -1697,7 +1705,7 @@ jobs:
 |---|---|
 | 某国连续失败 | 查 `/status` → 本地 `probe-feeds.mjs --country XX` → 换 fallback → 提交 |
 | 换国家 | 改 `feeds.json` 一项 → 本地跑 `probe` → 跑一次 `run` → 提交 |
-| 阈值误报 | 收集误报样本 → 加入 `labeled-pairs.jsonl` → `calibrate` → 升 `algorithmVersion` |
+| 阈值误报 | 收集误报样本 → 加入 `labeled-pairs.csv` → `calibrate` → 升 `algorithmVersion` |
 | Pages 构建失败 | 查构建日志；本地 `npm run build`；回滚到上一提交 |
 | 模型下载失败 | 检查 cache key；必要时临时关闭聚类（环境变量）并发布降级快照 |
 | 版权/内容投诉 | 在 `overrides.json` 隐藏对应条目或国家 → 重新渲染 |
@@ -1879,7 +1887,7 @@ v1.0 列出的 7 个阻塞项**已全部决议**，实现不再等待答复。�
 1. 15 个 `ceid` 是否全部有效、每国实际返回条数（尤其 `BR:pt-419`、`MX:es-419`）。
 2. Google News RSS 链接的新旧两种格式比例，以及旧格式离线解码率、`HEAD` 跳转成功率。**v1.3 起这是发布阻断项**——决定要不要写 `links-new.mjs`。
    **2026-10-28 已闭环**：20 国 / 695 条全部 HTTP 200、每国 26–38 条（都 ≥15，**备用池一个都不用动**）；695 条**全部是 `CBMi` 包装 + 内嵌 `AU_` token，明文解码 0%**。`links-new.mjs` 因此是必做项，已实现并实测：`batchexecute` 逐条 POST **8/8 成功**（详见 §6.4.1）。
-3. `@huggingface/transformers` 与 `Xenova/multilingual-e5-small` 在当前 Node 20 下的加载耗时与内存峰值。
+3. `@huggingface/transformers` 与 `Xenova/multilingual-e5-base` 在当前 Node 20 下的加载耗时与内存峰值。
 4. 翻译质量与配额：DeepL Free → 中文的实际可读性，以及按 §7.5 口径的月消耗。
 5. **大陆可达性实测**（v1.3 新增）：自定义域名在大陆三大运营商下的打开率与首屏时间；这一项无法由构建环境代测，只能由真实用户在多点实测。
 
@@ -1969,7 +1977,7 @@ v1.0 列出的 7 个阻塞项**已全部决议**，实现不再等待答复。�
 
 - `T_MATCH=0.80` 下同语种同话题标题仍会过度合并（如"巴西大选周边"合成一簇）。
 - 跨语言真对可能低到 0.80（西班牙火车事故的法语版 sim 仅 0.804），与假对（0.803–0.83）**区间重叠**——说明单靠阈值分离不了，可能需要更强的模型或 reranker。
-- 这是 §8 的核心质量风险，**必须用 `tests/fixtures/labeled-pairs.jsonl` 定量评估**。
+- 这是 §8 的核心质量风险，**必须用 `tests/fixtures/labeled-pairs.csv` 定量评估**（2026-12-13 完成，见 §23.13）。
 
 新增工具：`src/scripts/diag-sim.mjs`（逐对打印 cos / entity / number / sim / gate，回答"是模型觉得像还是门槛太松"）、`src/run.mjs --from-raw`（无需网络复现任意一次真实快照）。
 ### 23.8 v1.7：主题分类与议程偏移（实测驱动）
@@ -2052,3 +2060,30 @@ v1.0 列出的 7 个阻塞项**已全部决议**，实现不再等待答复。�
 测试同步到 152 条（新增：元信息、徽标、同 slot 不比较、事件档案页 head）；`data/index.html`、`data/event.html`、`data/status.html`、`data/about.html` 由同一份 `latest.json` / `status.json` 重新渲染，不是手工改的产物。
 
 顺带核对了 README 里两个过时的数字：链接解析不是 45/45，2026-12-10 这份快照是 **42/45 展示项**（93%），低于 §19.3 的 95% 红线；事件档案页对没解析到原文的条目显示「未取到原文链接」，不伪装成可点。README 已改。
+### 23.13 v1.12：用人工标注重做聚类校准（模型 + 公式 + 阈值）
+
+首轮 201 对人工标注（41 正例 / 160 负例）完成后，把 §8.3 的三件事一次改掉。这是本项目第一次有**人工**真值，此前 fixture 里的标签是模型草稿。
+
+**评估口径先改对**。逐对打分只是上界：线上是领导者聚类，两条都够像才落一簇，而"跟代表像不像"是额外的关卡。所以 `calibrate.mjs` 现在会拿 `data/latest.json` 按每个阈值重新聚一遍，检查标注对是否真的同簇——这一节的 P/R 才是线上的。同一份标签下，逐对 0.905/0.463 对应簇级 0.913/0.512，差 5 点召回。
+
+**批量形状必须与生产一致**。q8 量化模型的均值池化对批内组成敏感：同一标题在不同批里的向量余弦约 0.991，落到一对标题上可差 0.02–0.03，足以跨过阈值（实测 KR 的密尔沃基枪击：整库 16 条一批时 0.8388，单独成对时 0.8197，前者合并、后者不合并）。召回能因此差 5–15 个点。`calibrate.mjs` 因此按快照顺序先嵌入全部快照标题、再补 fixture 独有标题，而不是只嵌入标注文件里出现的标题。任何后续实验也必须这样对齐，否则结论不可复现。
+
+**三处改动**：
+
+| 改动 | 证据 | 落点 |
+|---|---|---|
+| e5-small → e5-base（q8，768 维） | 同一批标签下簇级 P 0.80→0.86、R 0.68→0.73（纯余弦 @0.81） | `EMBED_MODEL` |
+| 实体/数字加权 → 纯余弦 | 密尔沃基枪击四条跨语言报道余弦 0.91+，却因各自命中不同实体（`United States` vs `Milwaukee`）`entityScore=0`，被压到 sim≈0.78 全部漏掉；反向"同一人物、不同事件"因实体全中被抬到 0.86。**排序是反的**，阈值怎么调都两头不讨好 | `SIM_MODE='cosine'` |
+| 领导者聚类后补挂一跳 | 跨国报道常各写过场人物，两条彼此很像却都不像代表。只对单例放开一跳，实测最大簇 10→12，未出现单链那种巨簇 | `STAR_SECOND_PASS` |
+
+**最终配置**：e5-base + 纯余弦 `T_MATCH=0.83` + 补挂 → 簇级 **P=0.926 / R=0.610**。精确率达标，召回低于 0.70 验收线——这是刻意的取舍：`T=0.80` 能到 R=0.73 但 P 只有 0.63，`T=0.84` 到 P=0.913/R=0.512。降阈值换召回在真实数据上换不来，因为"同一政治故事的不同侧面"与"同一事件"在模型眼里几乎同距。
+
+**回滚方式**：`SIM_MODE='weighted'` + `EMBED_MODEL='Xenova/multilingual-e5-small'` + `T_MATCH=0.80` + `STAR_SECOND_PASS=false` 可完整复现旧行为；`scorePair` 仍在返回值里附带 `weightedSim`，校准报告可对照。
+
+**仍未解决，写在这里防止被当成已解决**：
+
+1. **CJK 没有证据**。201 对里 47 对涉及日韩，**正例 0 条**——41 个正例全是拉丁字母语种之间。用 21 对跨文字探针测得 e5-small 正例余弦 0.809–0.881 / 负例 0.709–0.843，e5-base 正例 0.721–0.858 / 负例 0.694–0.816：**区间大幅重叠**，任何单一余弦阈值都分不开。在拉丁语种上标出的 0.83 搬到 CJK 会挡掉约四分之一的正例。交叉编码器（`bge-reranker-base`）在同一批探针上几乎完全可分（正例 ≥0.013、负例 ≤0.0011），但它贵，且用余弦预筛会先误杀跨文字正例——所以要么按文字系统分设门限，要么跨文字对不走余弦预筛。两条路都等 CJK 标注到位再定。
+2. **"同一政治故事的不同侧面"与"同一事件"的分歧**是当前精确率的天花板来源，不是阈值噪声。标注口径是"读者会不会认为这是同一件事、同一事件的直接后续也算"。
+3. `GUARD_T_MATCH=0.78` 与合并阈值解耦保留：守卫误判"本国已报道"只是少一个标记，误判"本国没报道"是对一个国家的公开指控，代价不对称。
+
+标注页与实验脚本在 `data/tmp/`（不进仓库），实验记录见 `docs/clustering-experiments.md`；校准报告与逐对得分见 `docs/calibration.md`、`docs/calibration-scores.csv`。测试 154 条。

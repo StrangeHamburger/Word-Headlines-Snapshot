@@ -1,13 +1,15 @@
 /**
  * 向量化（§8.1）。三种 provider，接口一致，便于离线测试与降级。
  *
- *   e5     Xenova/multilingual-e5-small（q8，约 120 MB），真跨语言
+ *   e5     Xenova/multilingual-e5-*（q8），真跨语言；模型 id 见 EMBED_MODEL
  *   tfidf  语料内 TF-IDF，同语种有效，跨语种无效——降级用
  *   stub   确定性哈希词袋，只为在没有模型时跑通管线与测试
  *
- * 为什么把 provider 做成可注入：校准、单测、CI 自检都不该依赖 120 MB 模型下载。
+ * 为什么把 provider 做成可注入：校准、单测、CI 自检都不该依赖模型下载。
  * 生产用 e5，其余两种只用于降级与测试。
  */
+
+import { EMBED_MODEL, EMBED_DIM } from './constants.mjs';
 
 const DIM = 256;
 
@@ -74,10 +76,16 @@ function createTfidf(texts) {
   };
 }
 
-async function createE5({ cacheDir = './.cache', batchSize = 16, quantized = true, remoteHost } = {}) {
+async function createE5({
+  cacheDir = './.cache',
+  batchSize = 16,
+  quantized = true,
+  remoteHost,
+  model = EMBED_MODEL,
+} = {}) {
   // 动态 import：没装依赖时不能让整个模块加载失败
   const { pipeline, env } = await import('@huggingface/transformers');
-  // 缓存进仓库工作目录，CI 才能用 actions/cache 命中，不至于每次重下 120 MB
+  // 缓存进仓库工作目录，CI 才能用 actions/cache 命中，不至于每次重下模型
   env.cacheDir = cacheDir;
   env.allowLocalModels = false;
 
@@ -86,7 +94,7 @@ async function createE5({ cacheDir = './.cache', batchSize = 16, quantized = tru
   const host = remoteHost || process.env.HF_ENDPOINT;
   if (host) env.remoteHost = host;
 
-  const extractor = await pipeline('feature-extraction', 'Xenova/multilingual-e5-small', {
+  const extractor = await pipeline('feature-extraction', model, {
     dtype: quantized ? 'q8' : 'fp32',
   });
 
@@ -110,16 +118,21 @@ async function createE5({ cacheDir = './.cache', batchSize = 16, quantized = tru
 /**
  * 创建 embedder。
  *
- * @param {{provider?: 'e5'|'tfidf'|'stub', cacheDir?: string, corpus?: string[]}} options
- *        tfidf 需要 corpus（通常是本次全部标题）。
+ * @param {{provider?: 'e5'|'tfidf'|'stub', cacheDir?: string, corpus?: string[], model?: string}} options
+ *        tfidf 需要 corpus（通常是本次全部标题）。model 只在 provider=e5 时生效。
  * @returns {Promise<{name: string, dim: number, embed: (texts: string[]) => Promise<Float32Array[]>}>}
  */
 export async function createEmbedder(options = {}) {
   const provider = options.provider || 'stub';
 
   if (provider === 'e5') {
-    const embed = await createE5(options);
-    return { name: `e5:${options.quantized === false ? 'fp32' : 'q8'}`, dim: 384, embed };
+    const model = options.model || EMBED_MODEL;
+    const embed = await createE5({ ...options, model });
+    return {
+      name: `e5:${model.replace(/^Xenova\//, '')}:${options.quantized === false ? 'fp32' : 'q8'}`,
+      dim: EMBED_DIM[model] || 384,
+      embed,
+    };
   }
 
   if (provider === 'tfidf') {

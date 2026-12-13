@@ -16,6 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 import { createEmbedder, cosine } from '../lib/embed.mjs';
 import { buildEntityIndex, numbersOf, scorePair } from '../lib/cluster.mjs';
+import { T_MATCH } from '../lib/constants.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -75,8 +76,9 @@ async function main() {
   const vectors = await embedder.embed(flat);
 
   console.log(`provider=${embedder.name}\n`);
-  console.log('cos     entity  number  sim     gate  判定   A ↔ B');
-  console.log('------  ------  ------  ------  -----  ----   ------------------------------');
+  console.log('cos     entity  number  加权sim  判定   A ↔ B');
+  console.log('------  ------  ------  -------  ----   ------------------------------');
+  console.log(`阈值 T_MATCH=${T_MATCH}，sim 取纯余弦（加权值仅供参考）\n`);
 
   pairs.forEach(([a, b], index) => {
     const va = vectors[index * 2];
@@ -87,14 +89,13 @@ async function main() {
       { entities: entitiesOf(a), numbers: numbersOf(a) },
       { entities: entitiesOf(b), numbers: numbersOf(b) },
     );
-    const verdict = signals.gate && signals.sim >= 0.8 ? '合并' : '分开';
+    const verdict = signals.sim >= T_MATCH ? '合并' : '分开';
     const line = [
       cos.toFixed(3).padEnd(6),
       signals.entityScore.toFixed(2).padEnd(8),
       signals.numberScore.toFixed(2).padEnd(8),
-      signals.sim.toFixed(3).padEnd(8),
-      String(signals.gate).padEnd(6),
-      verdict.padEnd(5),
+      signals.weightedSim.toFixed(3).padEnd(7),
+      verdict.padEnd(4),
       `${a.slice(0, 34)} ↔ ${b.slice(0, 34)}`,
     ].join('  ');
     console.log(line);

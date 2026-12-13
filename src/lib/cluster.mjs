@@ -15,6 +15,8 @@ import { readFile } from 'node:fs/promises';
 
 import {
   T_MATCH,
+  SIM_MODE,
+  STAR_SECOND_PASS,
   GATE_COS,
   GATE_ENTITY,
   GATE_NUMBER,
@@ -126,11 +128,18 @@ export function numbersOf(title) {
 /**
  * 计算一对条目的相似度与门槛。
  *
+ * `simMode` 决定 `sim` 用哪一路分数：
+ *   cosine   直接取余弦。生产默认——2026-12-13 的 201 对人工标注显示，
+ *            实体/数字加权会把"同一事件、不同人物"的正例压到阈值以下，
+ *            同时把"同一人物、不同事件"的负例抬到阈值以上，排序是反的。
+ *   weighted 旧的 0.78·cos + 0.14·entity + 0.08·number 加权，保留用于对照与回归。
+ *
  * @param {number} cosine 已 L2 归一化向量的余弦，0..1
  * @param {{entities: Set<string>, numbers: Set<string>}} a
  * @param {{entities: Set<string>, numbers: Set<string>}} b
  */
 export function scorePair(cosine, a, b, options = {}) {
+  const simMode = options.simMode ?? SIM_MODE;
   const gateCos = options.gateCos ?? GATE_COS;
   const gateEntity = options.gateEntity ?? GATE_ENTITY;
   const gateNumber = options.gateNumber ?? GATE_NUMBER;
@@ -176,7 +185,7 @@ export function scorePair(cosine, a, b, options = {}) {
     weighted += 0.08 * numberScore;
   }
 
-  const sim = weight > 0 ? weighted / weight : 0;
+  const weightedSim = weight > 0 ? weighted / weight : 0;
 
   // 门槛分三路，但共享实体/数字都不能单独无视余弦：
   // 实体还要求余弦不低于 floor，数字还要求至少两个不重复的数字同时吻合。
@@ -184,7 +193,12 @@ export function scorePair(cosine, a, b, options = {}) {
   const numberGate = bothNumbers && sharedNonYear >= gateNumberMinShared && numberScore >= gateNumber;
   const gate = cosine >= gateCos || entityGate || numberGate;
 
-  return { cosine, entityScore, numberScore, sim, gate };
+  if (simMode === 'cosine') {
+    // sim 就是余弦，门槛恒真：判定退化为 cosine ≥ T_MATCH 一个条件。
+    return { cosine, entityScore, numberScore, sim: cosine, weightedSim, gate: true };
+  }
+
+  return { cosine, entityScore, numberScore, sim: weightedSim, weightedSim, gate };
 }
 
 /** 是否达到合并条件（§8.3）：gate && sim ≥ T_MATCH。 */
@@ -289,6 +303,12 @@ function groupBySingleLinkage(enriched, ctx) {
  *
  * 为什么必须这样：实测 300 条真实数据（e5、T=0.80）用单链会串出一个 108 条的巨簇，
  * 页面就会宣称"20 国都在报同一件事"。这是本产品最不能犯的错。
+ *
+ * 第二遍补挂（STAR_SECOND_PASS）：第一遍结束后，仍未入簇的单例再和**簇内任一成员**
+ * 比一次，够像就挂进去。动机是人工标注里 2026-12-13 发现的漏合并——
+ * 两条标题彼此很像，但都不像"代表"（跨国报道常常各写过场人物）。
+ * 只放开一跳、且只对单例生效，避免重新引入传递链：实测最大簇 10 → 12，
+ * 未出现单链那种几十条的巨簇。
  */
 function groupByStar(enriched, ctx) {
   const clusters = [];
@@ -315,7 +335,36 @@ function groupByStar(enriched, ctx) {
     else clusters.push({ members: [item] });
   }
 
-  return clusters.map((cluster) => cluster.members);
+  if (ctx.secondPass) {
+    for (const cluster of clusters) {
+      if (cluster.members.length !== 1) continue;
+      const item = cluster.members[0];
+      let target = null;
+      let best = -1;
+
+      for (const other of clusters) {
+        if (other === cluster || other.members.length < 2) continue;
+        for (const member of other.members) {
+          const cos = ctx.cosine(member, item);
+          if (Number.isNaN(cos)) continue;
+          if (cos < ctx.prefilterCos && !hasEntityOverlap(member, item)) continue;
+          const signals = scorePair(cos, member, item, ctx);
+          if (!isMatch(signals, ctx.threshold)) continue;
+          if (signals.sim > best) {
+            best = signals.sim;
+            target = other;
+          }
+        }
+      }
+
+      if (target) {
+        target.members.push(item);
+        cluster.members = [];
+      }
+    }
+  }
+
+  return clusters.filter((cluster) => cluster.members.length > 0).map((cluster) => cluster.members);
 }
 
 /** 用簇内真实两两相似度算凝聚力与 medoid。 */
@@ -361,13 +410,17 @@ function describeCluster(members, ctx) {
  * 跨国家聚类。
  *
  * @param {Array<{id:string, country:string, lang:string, title:string, vector?:number[]}>} items
- * @param {{cosine?: Function, threshold?: number, linkage?: 'star'|'single'}} options
+ * @param {{cosine?: Function, threshold?: number, linkage?: 'star'|'single',
+ *          simMode?: 'cosine'|'weighted', secondPass?: boolean,
+ *          prefilterCos?: number, entitiesOf?: Function}} options
  */
 export function clusterItems(items, options = {}) {
   const ctx = {
     cosine: options.cosine || defaultCosine,
     threshold: options.threshold ?? T_MATCH,
     prefilterCos: options.prefilterCos ?? PREFILTER_COS,
+    simMode: options.simMode ?? SIM_MODE,
+    secondPass: options.secondPass ?? STAR_SECOND_PASS,
     gateCos: options.gateCos,
     gateEntity: options.gateEntity,
     gateNumber: options.gateNumber,

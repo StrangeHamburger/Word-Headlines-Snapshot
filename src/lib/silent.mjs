@@ -9,7 +9,7 @@
  * 就没有资格说它没报，宁可这个标记不出。
  */
 
-import { T_MATCH } from './constants.mjs';
+import { GUARD_T_MATCH } from './constants.mjs';
 import { isMatch, numbersOf, scorePair } from './cluster.mjs';
 
 /**
@@ -26,7 +26,7 @@ export function countryCoversCluster(items, cluster, options = {}) {
 
   const cosine = options.cosine;
   const entitiesOf = options.entitiesOf || (() => new Set());
-  const threshold = options.threshold ?? T_MATCH;
+  const threshold = options.threshold ?? GUARD_T_MATCH;
 
   // 缓存到条目上：一趟运行里每个国家对 × 每个簇都会问到同一个条目
   const leaderEntities = leader.entities || (leader.entities = entitiesOf(leader.title || leader.titleOriginal));
