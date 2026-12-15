@@ -88,6 +88,7 @@ test('摘要器：调用模型并取回概括', async () => {
     const request = requests[0];
     assert.equal(request.model, 'mock-model');
     assert.ok(request.messages[0].content.includes('简体中文'));
+    assert.ok(request.messages[0].content.includes('200 字'));
     assert.ok(request.messages[1].content.includes('西班牙火车相撞'));
   } finally {
     await new Promise((resolve) => server.close(resolve));

@@ -63,9 +63,10 @@ export function extractMainText(html) {
 }
 
 const SYSTEM_PROMPT = [
-  '你是新闻编辑。用简体中文把给定报道概括成一到两句，不超过 60 字。',
-  '只陈述报道中的事实，不加评论、不猜测、不补充背景。',
-  '只输出概括本身，不要前缀、不要引号、不要解释。',
+  '你是新闻编辑。用简体中文把给定报道概括成二到四句，约 120 到 200 字，不少于 80 字，不超过 240 字。',
+  '交代清楚谁、做了什么、结果如何、关键数字或影响，覆盖报道的主要信息。',
+  '只陈述报道中的事实，不加评论、不猜测、不补充报道之外的背景。',
+  '只输出概括本身，不要标题、不要前缀、不要引号、不要解释。',
 ].join('\n');
 
 /**
@@ -99,7 +100,7 @@ export function createSummarizer(options = {}) {
     const content = (json.choices?.[0]?.message?.content || '').trim();
 
     // 过长的回答多半是模型没听话，整条作废比截断安全
-    if (!content || content.length > 160) return null;
+    if (!content || content.length > 260) return null;
 
     charsUsed += text.length;
     return content.replace(/^["'「『]|["'」』]$/g, '').trim();
