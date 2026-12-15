@@ -10,6 +10,8 @@
  * 这里的做法是去掉导航/脚本/页脚后，取段落文本最长的那一段连续区域。
  */
 
+import { USER_AGENT } from './constants.mjs';
+
 /** 一次抓取最多取多少字符正文送模型。够概括，也不至于把上下文塞爆。 */
 const MAX_INPUT_CHARS = 3000;
 
@@ -120,7 +122,7 @@ async function fetchText(url, timeoutMs) {
   const response = await fetch(url, {
     headers: {
       // 表明身份，方便对方站点识别与联系
-      'user-agent': 'WorldHeadlinesSnapshot/1.0 (+https://github.com/StrangeHamburger/Word-Headlines-Snapshot)',
+      'user-agent': USER_AGENT,
       accept: 'text/html,application/xhtml+xml',
     },
     signal: AbortSignal.timeout(timeoutMs),

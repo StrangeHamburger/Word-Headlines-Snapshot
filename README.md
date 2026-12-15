@@ -13,19 +13,20 @@
 | 解析 / 去重（同国 + 同事件） | ✅ |
 | 向量化（e5-base q8，768 维） | ✅ |
 | 跨语言聚类（领导者聚类，跨文字单独定阈） | ⚠️ 同文字 P=0.955 / R=0.512；跨文字 P=0.929 / R=0.722 |
-| LLM 直接分组（可选，配 key 即用） | ✅ 一次请求；失败自动回退向量 |
-| 内容筛查（簇级，默认 review） | ✅ `hard` 整簇剔除，`soft` 只记录 |
+| LLM 直接分组（可选，配 key 即用） | ✅ 一次请求；失败自动回退向量；密钥已配置，待人工审计实际簇（`npm run audit:groups`） |
+| 内容筛查（簇级，默认 record） | ✅ `hard` 自动整簇剔除，`soft` 只记录并发布；超出上限在状态页告警 |
 | 共识计数 | ✅ |
 | 本期未包含（带诚实性守卫） | ✅ 真实数据上撤销过假指控；**日韩不出标记**（跨文字不可判） |
 | 议程偏移（主题分布 JSD） | ✅ |
 | 时间变化（事件血缘 + 较上次突变） | ✅ 突变徽标已上页；**连续天数待历史积累** |
 | 链接解析（batchexecute 逐条） | ✅ 45/45 展示项（100%，目标 ≥95%；12-10 快照曾 42/45） |
-| 翻译（DeepL / OpenAI 兼容 / Workers AI） | ✅ 代码就绪，**未配密钥** |
+| 翻译（DeepL / OpenAI 兼容 / Workers AI） | ✅ 代码就绪；已接入 DeepSeek 兼容接口（缺密钥自动降级） |
 | 状态页 / 关于页 | ✅ |
 | 生产渲染（沉浸式三维地球首页 + 分档纹理） | ✅ 已接入 |
 | 事件档案页（同一事件各国怎么报） | ✅ |
 | 页面元信息（og / favicon / theme-color） | ✅ |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
+| 联系邮箱 / 版权请求 | ✅ `qqstrangehamburger@gmail.com`（关于页 `mailto:`，抓取 UA 同步） |
 | 部署（Cloudflare Pages + 自定义域名） | ⬜ `_headers` / `_redirects` 就绪；待账号凭据与域名 |
 | 阈值校准 | ⚠️ 拉丁 201 对 + 日韩 78 对完成；召回仍未达 0.70 |
 
@@ -109,13 +110,22 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 174 个单元测试，不需要网络
+npm test                                     # 180 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 npm run qa:home                              # 真实浏览器冒烟（需 Chrome / Edge / Chromium）
 ```
 
 `npm run qa:home` 会自启本地静态服务与无头浏览器，检查桌面总览、国家切换、播放本期、移动端 1K 档、无 JS 降级、事件档案、同源请求与控制台错误。可用 `CHROME_BIN=/path/to/chrome` 指定浏览器路径。
+
+配好 LLM 密钥并跑出一份 `model.match.used = "llm"` 的快照后，生成人工审计页：
+
+```bash
+npm run audit:groups                         # 读 data/latest.json，写 data/review/llm-audit.html
+node src/scripts/audit-groups.mjs --limit 30 # 只看前 30 个多国簇
+```
+
+审计页离线可用：逐簇标记“同一事件 / 不同事件 / 拿不准”并写备注，页面实时算已判定簇的精确率，导出 JSON 留档（判定只存在本机 localStorage）。验收线是已判定簇精确率 ≥ 0.90，并人工确认召回明显优于向量路径的 0.512 / 0.722。
 
 ---
 
@@ -132,9 +142,9 @@ npm run qa:home                              # 真实浏览器冒烟（需 Chrom
 发布前检查敏感话题，按**事件簇**处理，`hard` 与 `soft` 两条路的待遇不同：
 
 - **`hard` 命中：整簇剔除**，自动执行、不经人工；剔除后从 rank 16 起回补，保持每国样本 15 条
-- **`soft` 命中：只记录、不剔除**，页面照常发布，命中数写进 `status.json` 与状态页
+- **`soft` 命中：只记录、不剔除**，页面照常发布，命中数写进 `status.json` 与状态页；超过 `MAX_SOFT_HITS`（5）在状态页提示规则可能过宽
 
-设计 §19.1 原本要求「`review` 模式有命中就不发布、等人工确认」——这一条**尚未实现**，当前的 review 是「记录并发布」。改不改要单独决定：真按文档执行，任何一次 soft 命中都会让定时快照停摆。记录见 §23.12。
+设计 §19.1 原本要求「有 soft 命中就不发布、等人工确认」。2026-12-15 已正式撤销该阻断语义、统一为 `SCREEN_MODE=record`：定时任务无人值守，soft 命中在真实数据里几乎每轮都有，等人工确认会让快照停更；同时修掉了旧 `auto` 分支误把 soft 整簇剔除的 bug。`/about` 与 `/status` 都披露筛查口径与数量。记录见 §23.17。
 
 ```bash
 node src/scripts/screen-preview.mjs --check   # 先看规则清单，确认没有乱写的 hard 规则
@@ -174,9 +184,10 @@ node src/run.mjs --embed e5 --match auto             # auto: 有 key 就用，�
   失败时进 `stats.degradedReasons`（`match:llm-failed` / `match:llm-unavailable`）。
 - 成本：200 条标题约 6k 输入 token、1k 输出，一天两次约每月几美分到几十美分。
 
-**尚未验证**：这份实现只用 mock 测过接线与回退，还没有用真实 key 跑过人工审计。
-配好 key 后先跑一轮，把 LLM 分出来的簇拿 20–30 条人工核对，再决定是否把 `--match auto`
-留在生产。默认行为不变（没有 key 就是现在的向量聚类）。
+**验证状态**：密钥已配置，但还没有用真实 key 跑过人工审计。下一次定时或手动快照会切到
+LLM 分组；先确认 `data/latest.json` 里 `model.match.used = "llm"`，再运行
+`npm run audit:groups` 生成多国簇审计页，拿 20–30 个簇人工核对后，再决定是否把
+`--match auto` 留在生产。没有 key、请求失败或格式不合法时仍自动回退向量聚类。
 
 ## 校准（两轮完成，召回未达标）
 
@@ -262,8 +273,9 @@ src/
     make-pairs.mjs         生成标注候选
     calibrate.mjs          阈值校准
     screen-preview.mjs     筛查预检
+    audit-groups.mjs       多国簇人工审计页（LLM 分组验证）
     diag-sim.mjs           逐对打印相似度与门槛判定
-tests/unit/                174 个测试
+tests/unit/                180 个测试
 data/                      产物（latest/previous/index.html/event.html/status/about/state/history + assets/immersive/）
 docs/                      设计文档、可行性评审、校准报告与交接记录
 ```

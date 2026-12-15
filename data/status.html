@@ -37,6 +37,9 @@
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
   .note { color:var(--muted); }
   .res { font-size:.85rem; color:var(--muted); }
+  .screening { margin-top:28px; }
+  .screening .top { margin-top:10px; }
+  .alert { margin:12px 0 0; padding:10px 14px; border-left:3px solid #b3462f; background:var(--card); font-size:.85rem; }
   footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); }
   a { color:inherit; }
 </style>
@@ -209,6 +212,18 @@
       </tr>
     </tbody>
   </table>
+
+  <section class="screening">
+    <h2>内容筛查</h2>
+    <div class="top">
+      <div>模式<b>记录并发布（soft 不剔除，hard 整簇剔除）</b></div>
+      <div>hard 命中<b>0</b></div>
+      <div>soft 命中<b>0</b></div>
+      <div>剔除簇 / 条目<b>0 / 0</b></div>
+    </div>
+
+    <p class="res">hard 命中在指标计算前按事件簇整簇剔除并回补样本；soft 只记录、不剔除。筛查只降低内容级风险，不改变站点性质，也不等于备案合规。</p>
+  </section>
 
   <h2>关于这张表</h2>
   <p class="res">绿点只代表本次抓取成功，不代表内容质量。连续失败次数从上一次状态累积；某国失败时页面会显示它的旧数据并标注。</p>

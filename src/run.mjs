@@ -31,6 +31,8 @@ import {
   TAU_MIN,
   DISPLAY_ITEMS,
   SCREEN_MODE,
+  MAX_SOFT_HITS,
+  USER_AGENT,
   tauFor,
 } from './lib/constants.mjs';
 import { parseRss, tryDecodeOldLink, classifyLink, splitTitleSuffix, LINK_FORM } from './lib/rss.mjs';
@@ -163,7 +165,7 @@ async function loadFeed(country, opts) {
   const started = Date.now();
   try {
     const response = await fetch(url, {
-      headers: { 'user-agent': 'world-headlines-snapshot/1.0 (+https://github.com/StrangeHamburger/Word-Headlines-Snapshot)' },
+      headers: { 'user-agent': USER_AGENT },
       signal: AbortSignal.timeout(15000),
     });
     const xml = response.ok ? await response.text() : null;
@@ -420,8 +422,12 @@ async function main() {
       log(`筛查剔除一簇（hard）：${cluster.members[0]?.titleOriginal?.slice(0, 40)}…`);
     } else {
       softHits += 1;
-      if (SCREEN_MODE === 'auto') droppedClusters.add(cluster);
+      // soft 只记录，不剔除；是否发布交由运营者在规则稳定前人工调整规则。
     }
+  }
+  const softAlert = softHits > MAX_SOFT_HITS;
+  if (softAlert) {
+    log(`筛查告警：soft 命中 ${softHits} 簇，超过上限 ${MAX_SOFT_HITS}，规则可能过宽（仍照常发布，仅记录）`);
   }
 
   const keptClusters = clusters.filter((cluster) => !droppedClusters.has(cluster));
@@ -764,6 +770,8 @@ async function main() {
         hardHits,
         excludedClusters: droppedClusters.size,
         excludedItems: [...droppedClusters].reduce((sum, cluster) => sum + cluster.members.length, 0),
+        softLimit: MAX_SOFT_HITS,
+        softAlert,
       },
       silentSuppressed: suppressedClaims,
       denominator,

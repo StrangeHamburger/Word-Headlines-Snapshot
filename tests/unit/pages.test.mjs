@@ -165,6 +165,34 @@ test('状态页：说明绿点不代表内容质量', () => {
   assert.ok(html.includes('不代表内容质量'));
 });
 
+test('状态页：展示内容筛查模式、命中与告警', () => {
+  const status = {
+    ...sampleStatus(),
+    screening: {
+      mode: 'record',
+      softHits: 7,
+      hardHits: 1,
+      excludedClusters: 1,
+      excludedItems: 3,
+      softLimit: 5,
+      softAlert: true,
+    },
+  };
+  const html = renderStatusHtml(status);
+  assert.ok(html.includes('内容筛查'));
+  assert.ok(html.includes('记录并发布'));
+  assert.ok(html.includes('7 / 告警线 5'));
+  assert.ok(html.includes('1 / 3'));
+  assert.ok(html.includes('规则可能过宽'));
+  assert.deepEqual(findBannedWords(html), []);
+});
+
+test('内容筛查默认只记录 soft，不会自动剔除', async () => {
+  const { SCREEN_MODE, MAX_SOFT_HITS } = await import('../../src/lib/constants.mjs');
+  assert.equal(SCREEN_MODE, 'record');
+  assert.ok(MAX_SOFT_HITS > 0);
+});
+
 test('关于页：包含设计要求的每一条声明', () => {
   const html = renderAboutHtml({ snapshot: { slot: NOW.toISOString(), stats: {} }, status: sampleStatus() });
   const required = [
@@ -176,10 +204,21 @@ test('关于页：包含设计要求的每一条声明', () => {
     '站内的事件档案',           // 标题进站内档案，来源才出站
     '算法排序结果',             // 样本不是头版
     '不是新闻阅读器',
+    '内容筛查',                 // §7.6.6 披露筛查
+    'hard',                     // hard 整簇剔除
+    'soft',                     // soft 只记录
   ];
   for (const phrase of required) {
     assert.ok(html.includes(phrase), `关于页缺少必需表述：${phrase}`);
   }
+});
+
+test('关于页：联系邮箱是真实可达地址，版权与反馈入口都能点', () => {
+  const html = renderAboutHtml({ snapshot: { stats: {} }, status: sampleStatus() });
+  assert.ok(html.includes('qqstrangehamburger@gmail.com'));
+  assert.ok(html.includes('href="mailto:qqstrangehamburger@gmail.com"'));
+  assert.ok(!html.includes('example.com'));
+  assert.ok(!html.includes('CONTACT_URL') && !html.includes('${CONTACT_EMAIL}'));
 });
 
 test('关于页保留三维地球素材署名与许可（CC BY 4.0）', () => {

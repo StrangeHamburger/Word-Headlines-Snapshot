@@ -30,9 +30,10 @@ import {
   normalizeTitle,
   LINK_FORM,
 } from '../lib/rss.mjs';
+import { USER_AGENT } from '../lib/constants.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const UA = 'WorldHeadlinesSnapshot-Probe/1.0 (+https://example.com/about)';
+const UA = USER_AGENT.replace('WorldHeadlinesSnapshot/1.0', 'WorldHeadlinesSnapshot-Probe/1.0');
 const TIMEOUT_MS = 15_000;
 
 // ---------------------------------------------------------------- CLI

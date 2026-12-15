@@ -147,6 +147,23 @@ export function renderStatusHtml(status) {
     .join('\n');
 
   const r = status.resources;
+  const screening = status.screening || null;
+  const screeningModeLabel = screening
+    ? ({ record: '记录并发布（soft 不剔除，hard 整簇剔除）', review: '记录并发布（soft 不剔除，hard 整簇剔除）', auto: '记录并发布（soft 不剔除，hard 整簇剔除）' }[screening.mode] || screening.mode)
+    : null;
+  const screeningHtml = screening
+    ? `<section class="screening">
+    <h2>内容筛查</h2>
+    <div class="top">
+      <div>模式<b>${escapeHtml(screeningModeLabel)}</b></div>
+      <div>hard 命中<b>${Number(screening.hardHits || 0)}</b></div>
+      <div>soft 命中<b>${Number(screening.softHits || 0)}${screening.softLimit ? ` / 告警线 ${Number(screening.softLimit)}` : ''}</b></div>
+      <div>剔除簇 / 条目<b>${Number(screening.excludedClusters || 0)} / ${Number(screening.excludedItems || 0)}</b></div>
+    </div>
+    ${screening.softAlert ? '<p class="alert">soft 命中数超过告警线：规则可能过宽，请复核本地规则，页面仍照常发布。</p>' : ''}
+    <p class="res">hard 命中在指标计算前按事件簇整簇剔除并回补样本；soft 只记录、不剔除。筛查只降低内容级风险，不改变站点性质，也不等于备案合规。</p>
+  </section>`
+    : '';
 
   return `<!doctype html>
 <html lang="zh-CN">
@@ -183,6 +200,9 @@ ${headMeta({
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
   .note { color:var(--muted); }
   .res { font-size:.85rem; color:var(--muted); }
+  .screening { margin-top:28px; }
+  .screening .top { margin-top:10px; }
+  .alert { margin:12px 0 0; padding:10px 14px; border-left:3px solid #b3462f; background:var(--card); font-size:.85rem; }
   footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); }
   a { color:inherit; }
 </style>
@@ -206,6 +226,8 @@ ${headMeta({
 ${rows}
     </tbody>
   </table>
+
+  ${screeningHtml}
 
   <h2>关于这张表</h2>
   <p class="res">绿点只代表本次抓取成功，不代表内容质量。连续失败次数从上一次状态累积；某国失败时页面会显示它的旧数据并标注。</p>

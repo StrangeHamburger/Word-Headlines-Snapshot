@@ -209,17 +209,25 @@ export const RETENTION_SLOTS = 14;
 /** 单次运行 soft 命中数上限，超出告警"规则可能过宽"。 */
 export const MAX_SOFT_HITS = 5;
 
-/** review（默认）| auto。非法值按 review 处理。 */
-export const SCREEN_MODE = ['review', 'auto'].includes(process.env.SCREEN_MODE)
-  ? process.env.SCREEN_MODE
-  : 'review';
+/**
+ * 内容筛查模式：`record` = soft 只记录并照常发布，hard 自动整簇剔除。
+ *
+ * 2026-12-15 撤销了原设计里的 `review` 阻断语义：定时任务无人值守，soft 命中
+ * 在真实数据里几乎每轮都有，等人工确认会让快照停更。历史上 `review` / `auto`
+ * 两个环境变量值仍然被接受，但都归一为 `record`；尤其 `auto` 以前会误把 soft
+ * 命中的整簇剔除（与文档相反），已删除该分支。
+ */
+export const SCREEN_MODE = 'record';
 
 /** 计算 tau：未包含所需的最小在报国家数。 */
 export function tauFor(denominator) {
   return Math.max(TAU_MIN, Math.ceil(TAU_RATIO * denominator));
 }
-/**
- * 对外联系地址（关于页、版权请求用）。
- * 上线前必须换成真实可达的地址——写一个收不到信的信箱比不写更糟。
- */
-export const CONTACT_URL = 'https://github.com/StrangeHamburger/Word-Headlines-Snapshot/issues';
+/** 对外联系邮箱（关于页、版权请求、抓取 UA 用）。 */
+export const CONTACT_EMAIL = 'qqstrangehamburger@gmail.com';
+
+/** 对外联系地址（mailto 链接）。 */
+export const CONTACT_URL = `mailto:${CONTACT_EMAIL}`;
+
+/** 抓取与正文摘要请求使用的 User-Agent，带真实联系方式。 */
+export const USER_AGENT = `WorldHeadlinesSnapshot/1.0 (+https://github.com/StrangeHamburger/Word-Headlines-Snapshot; ${CONTACT_EMAIL})`;
