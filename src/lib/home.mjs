@@ -11,6 +11,7 @@ import { SITE_NAME, headMeta } from './site.mjs';
 import { HOME_CSS } from './home-css.mjs';
 import { HOME_JS } from './home-js.mjs';
 import { escapeHtml, formatSlot, hostOf, jsJson } from './render-utils.mjs';
+import { resolvePlace } from './place.mjs';
 
 const REGION_LABEL = {
   americas: '美洲', europe: '欧洲', asia: '亚洲', oceania: '大洋洲', africa: '非洲', others: '其他',
@@ -38,36 +39,29 @@ function displayItemsOf(country) {
   return list.slice(0, DISPLAY_ITEMS);
 }
 
-function isTranslated(item) {
-  return Boolean(item.titleDisplay) && item.titleDisplay !== item.titleOriginal;
-}
-
-function itemHead(item) {
-  const translated = isTranslated(item);
-  return {
-    head: translated ? item.titleDisplay : item.titleOriginal,
-    original: translated ? item.titleOriginal : null,
-    lang: translated ? 'zh-CN' : item.lang || '',
-    translated,
-  };
-}
-
-function itemSwapAttrs(item, includeClass) {
-  if (!isTranslated(item)) return '';
-  return ` data-zh="${escapeHtml(item.titleDisplay)}" data-orig="${escapeHtml(item.titleOriginal)}" data-lang="${escapeHtml(item.lang || '')}"`;
+/**
+ * 标题的双语呈现：主标题始终保留原语言标题；有中文译文时放在下方 `.translation`。
+ * 生产管线（translate.mjs）翻译成功时 titleDisplay 为中文译文、titleOriginal 为原文；
+ * 未配置翻译或翻译失败时两者相同，此时不渲染译文行。
+ */
+function itemTitles(item) {
+  const original = item.titleOriginal || item.titleDisplay || '';
+  const display = item.titleDisplay || '';
+  const translation = display && display !== original ? display : '';
+  return { original, translation, lang: item.lang || '' };
 }
 
 function renderHeadline(country, item, index, eventLinks) {
-  const { head, original, lang, translated } = itemHead(item);
+  const { original, translation, lang } = itemTitles(item);
   const eventId = item.eventId || '';
   const eventHref = eventId ? `event.html?e=${encodeURIComponent(eventId)}` : '';
   const titleStart = eventHref ? `<a class="headline-link" href="${escapeHtml(eventHref)}">` : '<div class="headline-link">';
   const titleEnd = eventHref ? '</a>' : '</div>';
-  const swap = itemSwapAttrs(item);
-  const originalHtml = original
-    ? `<span class="original" lang="${escapeHtml(item.lang || '')}">${escapeHtml(original)}</span>`
+  const translationHtml = translation
+    ? `<span class="translation" lang="zh-CN">${escapeHtml(translation)}</span>`
     : '';
   const summaryHtml = item.summary ? `<span class="summary">${escapeHtml(item.summary)}</span>` : '';
+  const place = resolvePlace(item, country);
   const url = item.url || '';
   const external = item.linkDecoded === true && /^https?:\/\//.test(url);
   const publisher = item.publisher || hostOf(url) || '';
@@ -89,10 +83,10 @@ function renderHeadline(country, item, index, eventLinks) {
   const rank = item.rank || index + 1;
 
   return `
-<li class="headline" data-event="${escapeHtml(eventId)}">
+<li class="headline" data-event="${escapeHtml(eventId)}" data-place="${escapeHtml(place.label)}" data-lon="${escapeHtml(place.lon)}" data-lat="${escapeHtml(place.lat)}">
   <span class="rank" aria-label="本国第 ${escapeHtml(rank)} 条">${escapeHtml(rank)}</span>
   <div class="story">
-    ${titleStart}<span class="headline-title" lang="${escapeHtml(lang)}"${swap}>${escapeHtml(head)}</span>${originalHtml}${summaryHtml}${titleEnd}
+    ${titleStart}<span class="headline-title" lang="${escapeHtml(lang)}">${escapeHtml(original)}</span>${translationHtml}${summaryHtml}${titleEnd}
     <div class="source-line">${source}${domainHtml}${publishedHtml}${streakHtml}</div>
     ${relatedHtml}
   </div>
@@ -147,8 +141,11 @@ function buildEventLinks(countries) {
     for (const item of country.items || []) {
       const eventId = item.eventId;
       if (!eventId || (item.consensusCount || 0) < 2) continue;
+      const titles = itemTitles(item);
       const event = eventLinks[eventId] || {
-        label: item.titleDisplay || item.titleOriginal || '',
+        label: titles.translation || titles.original,
+        original: titles.original,
+        translation: titles.translation,
         count: 0,
         codes: [],
       };
@@ -174,7 +171,11 @@ export function renderHtml(snapshot, options = {}) {
     const codes = (event.codes || []).filter((code) => countryNames[code]);
     const names = codes.map((code) => countryNames[code]).join('、');
     const lead = index === 0 ? ' is-lead' : '';
-    return `<li class="overview-event${lead}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(event.label)}</span><span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
+    const mainTitle = event.original || event.label;
+    const translationHtml = event.translation
+      ? `<span class="overview-event-translation" lang="zh-CN">${escapeHtml(event.translation)}</span>`
+      : '';
+    return `<li class="overview-event${lead}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${translationHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
   });
 
   const overviewCountryRows = countries.map((country) => {
@@ -182,9 +183,11 @@ export function renderHtml(snapshot, options = {}) {
     const items = displayItemsOf(country);
     let titleHtml;
     if (items.length > 0) {
-      const { head, lang } = itemHead(items[0]);
-      const swap = itemSwapAttrs(items[0]);
-      titleHtml = `<span class="overview-country-title" lang="${escapeHtml(lang)}"${swap}>${escapeHtml(head)}</span>`;
+      const { original, translation, lang } = itemTitles(items[0]);
+      const translationHtml = translation
+        ? `<span class="overview-country-translation" lang="zh-CN">${escapeHtml(translation)}</span>`
+        : '';
+      titleHtml = `<span class="overview-country-title" lang="${escapeHtml(lang)}">${escapeHtml(original)}</span>${translationHtml}`;
     } else {
       const emptyText = country.status?.ok === false ? '本期未取到数据' : '本期没有可展示的条目';
       titleHtml = `<span class="overview-country-title empty">${emptyText}</span>`;
@@ -217,17 +220,16 @@ export function renderHtml(snapshot, options = {}) {
     ? `<p class="consensus"><strong>本期共识</strong><span>${escapeHtml(consensus.labelZh || consensus.label || '')}</span><span>${escapeHtml(consensus.reportingCountries)} 国样本在报</span></p>`
     : '';
 
-  const hasTranslations = countries.some((country) =>
-    displayItemsOf(country).some((item) => isTranslated(item)),
-  );
-  const langHtml = hasTranslations
-    ? '<button class="text-button" id="language" type="button" aria-pressed="true" title="切换译文与原文">译文</button>'
-    : '';
-
+  let previousRegion = null;
   const choices = countries
-    .map((country, index) => {
+    .map((country) => {
       const code = escapeHtml(country.code);
-      return `<a class="country-choice" href="#${code}" data-code="${code}" aria-current="false"><span class="choice-index">${String(index + 1).padStart(2, '0')}</span><span>${escapeHtml(country.name)}</span></a>`;
+      const region = regionOf(country);
+      const divider = previousRegion !== null && region !== previousRegion
+        ? '<i class="choice-divider" aria-hidden="true"></i>'
+        : '';
+      previousRegion = region;
+      return `${divider}<a class="country-choice" href="#${code}" data-code="${code}" aria-current="false"><span>${escapeHtml(country.name)}</span></a>`;
     })
     .join('');
 
@@ -260,9 +262,9 @@ ${meta}
 <div id="grain" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true"><span>世界头条切片</span><small>${escapeHtml(slotLabel)}</small><i></i></div>
 <header class="topbar">
-  <a class="brand" id="brand" href="index.html" title="返回世界视图">世界头条切片</a>
+  <a class="brand" id="brand" href="index.html" title="返回世界视图"><span class="brand-zh">世界头条切片</span><span class="brand-en">World Headlines</span></a>
   <div class="snapshot"><span>本次快照</span><time>${escapeHtml(slotLabel)}</time><small>${valid} / ${total} 国样本</small></div>
-  <nav class="header-links" aria-label="站点">${langHtml}<button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
+  <nav class="header-links" aria-label="站点"><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
 </header>
 ${consensusHtml}
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
@@ -270,7 +272,7 @@ ${consensusHtml}
   <section class="story-panel" aria-label="国家头条">${overviewHtml}${articles}</section>
   <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
   <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
-  <dialog class="story-dialog" id="story-dialog" aria-labelledby="story-dialog-title">
+  <aside class="summary-drawer" id="story-dialog" aria-labelledby="story-dialog-title" aria-hidden="true">
     <div class="story-dialog-top">
       <span class="story-dialog-kicker" id="story-dialog-kicker"></span>
       <button class="story-dialog-close" id="story-dialog-close" type="button" aria-label="关闭摘要">×</button>
@@ -289,7 +291,7 @@ ${consensusHtml}
       <button class="story-dialog-dismiss" id="story-dialog-dismiss" type="button">关闭</button>
     </div>
     <p class="story-dialog-note">摘要由机器生成，可能不准确；原文以来源页面为准。</p>
-  </dialog>
+  </aside>
   <div class="hover-label" id="hover-label" aria-hidden="true"></div>
   <div id="gesture-hint" class="gesture-hint" aria-hidden="true"><span class="hint-desktop"><span class="dot"></span>拖动旋转<span class="sep">·</span>滚轮缩放<span class="sep">·</span>点击国家</span><span class="hint-mobile"><span class="dot"></span>拖动旋转<span class="sep">·</span>双指缩放<span class="sep">·</span>点按国家</span></div>
   <div class="playback" id="playback" aria-label="本期导览" hidden>
@@ -310,6 +312,7 @@ ${consensusHtml}
 <script src="${ASSET_BASE}three.min.js"></script>
 <script src="${ASSET_BASE}OrbitControls.js"></script>
 <script src="${ASSET_BASE}country-arcs.js"></script>
+<script src="${ASSET_BASE}country-shapes.js"></script>
 <script>
 var POINTS=${jsJson(points)};
 var EVENT_LINKS=${jsJson(eventLinks)};

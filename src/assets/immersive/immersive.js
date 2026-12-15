@@ -7,7 +7,7 @@ var articles=$$('.country'),choices=$$('.country-choice');
 var storyPanel=$('.story-panel'),countryIndex=$('.country-index'),labelLayer=$('#globe-labels');
 var hoverLabel=$('#hover-label'),eventSummary=$('#event-summary'),locationReadout=$('#location-readout');
 var worldViewButton=$('#world-view'),hint=$('#gesture-hint'),globeToggle=$('#globe-toggle');
-var storyDialog=$('#story-dialog');
+var summaryDrawer=$('#story-dialog');
 var playButton=$('#play-snapshot'),playbackBar=$('#playback'),playbackTitle=$('#playback-title'),playbackKicker=$('#playback-kicker'),playbackToggle=$('#playback-toggle'),playbackChapters=$('#playback-chapters');
 var POINTS_DATA=(typeof POINTS!=='undefined'&&POINTS)?POINTS:[];
 var EVENTS=(typeof EVENT_LINKS!=='undefined'&&EVENT_LINKS)?EVENT_LINKS:{};
@@ -18,7 +18,7 @@ var COUNTRY_TOTAL=(typeof VALID_COUNTRIES!=='undefined')?VALID_COUNTRIES:POINTS_
 var REGIONS={US:['americas','#55A7FF'],CA:['americas','#55A7FF'],MX:['americas','#55A7FF'],BR:['americas','#55A7FF'],GB:['europe','#B69CFF'],DE:['europe','#B69CFF'],FR:['europe','#B69CFF'],IT:['europe','#B69CFF'],ES:['europe','#B69CFF'],JP:['asia','#FFC35A'],KR:['asia','#FFC35A'],IN:['asia','#FFC35A'],ID:['asia','#FFC35A'],AU:['oceania','#42D6C5'],ZA:['africa','#E8A754']};
 var BY_CODE={};POINTS_DATA.forEach(function(p){BY_CODE[p.code]=p});
 var hashCode=location.hash.replace('#','').toUpperCase();
-var activeCode=BY_CODE[hashCode]?hashCode:null;
+var activeCode=null;
 var activeEvent=null,pinnedEvent=null,selectionToken=0,hovered=null,cameraTween=null,lastPointer={x:0,y:0,moved:0};
 var playback={active:false,paused:false,manual:false,index:0,events:[],stops:[],nextAt:0,remaining:9000,duration:9000};
 var eventView=null,eventShotCache={};
@@ -31,8 +31,35 @@ var ui={panel:null,nav:null,topbar:null,location:null,summary:null};
 var labelLayerReady=false;
 var lastInteraction=performance.now();
 var lastNow=0,viewOffsetX=0,viewOffsetY=0,viewOffsetTargetX=0,viewOffsetTargetY=0,viewApplied=false;
-var worldDistance=3.4,countryDistance=2.42;
+var MOBILE_VIEW=window.innerWidth<=760;
+var worldDistance=MOBILE_VIEW?6.9:3.4,countryDistance=MOBILE_VIEW?6.6:2.42;
 var sunDirection=null;
+/* 摘要侧栏 + 3D→平面（设计稿） */
+var summaryState={open:false,progress:0,target:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null};
+var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
+var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,JP:1.04,KR:1.12};
+var MOBILE_SPAN={US:60,CA:75,BR:48,MX:38,GB:22,DE:20,FR:26,IT:22,ES:26,JP:26,KR:14,IN:30,ID:46,AU:44,ZA:28};
+var suppressHoverEvent=false;
+var countryIntroEl=null;
+var REGION_ZH={americas:'美洲',europe:'欧洲',asia:'亚洲',oceania:'大洋洲',africa:'非洲',others:'其他'};
+var COUNTRY_INTRO={
+  US:'联邦制国家，媒体以全国性大报、商业电视网与公共广播为主，联邦政治与司法议题常年占据头条。',
+  BR:'南美洲人口最多的联邦共和国，媒体高度集中于圣保罗与里约，亚马孙环境与原住民议题备受关注。',
+  CA:'北美议会制联邦国家，与美国共享漫长边境和紧密贸易联系，公共广播与全国性报纸影响广泛。',
+  MX:'拉丁美洲重要经济体，与美国在贸易、移民和安全议题上高度交织，首都墨西哥城是全国舆论中心。',
+  GB:'议会制君主立宪国家，伦敦是全球重要舆论中心，全国性报纸与公共广播构成主要新闻生态。',
+  DE:'欧盟最大经济体，联邦制议会民主国家，公共广播与全国性严肃报纸并重，州级政治同样受关注。',
+  FR:'半总统制共和国，外交与国内政治议题并重，巴黎集中了主要全国性媒体与舆论资源。',
+  IT:'议会制共和国，地中海沿岸的欧盟创始成员国，全国性报纸与电视新闻共同塑造公共议程。',
+  ES:'议会制君主国，与拉丁美洲保持紧密语言文化联系，马德里与巴塞罗那是两大舆论中心。',
+  JP:'东亚议会制君主国，新闻业以全国性大报和通信社为核心，东京集中了主要媒体与政治机构。',
+  KR:'东亚总统制共和国，媒体高度关注宪政、司法与朝野政治，首尔是全国新闻中心。',
+  IN:'南亚人口最多的联邦议会制国家，英语媒体发达，新德里与孟买是全国舆论与商业中心。',
+  ID:'东南亚最大群岛国家，全球穆斯林人口最多，雅加达是全国政治与媒体中心，地方议题多元。',
+  AU:'南半球议会制联邦国家，气候、能源与亚太安全议题突出，悉尼与堪培拉是主要新闻中心。',
+  ZA:'非洲最南端的宪政民主国家，金砖与 G20 重要成员，约翰内斯堡与比勒陀利亚是舆论与政治中心。'
+};
+var flatRoot=null,flatSharp=null,flatSoft=null,focusEl=null,summaryEdgeEl=null,summaryTrigger=null,summaryInited=false;
 
 function latLon(lon,lat,r){var phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta))}
 function point(code){return BY_CODE[code]}
@@ -55,6 +82,7 @@ function createLabels(){
   });
 }
 function updateViewTarget(){
+  if(summaryActive()){var sf=summaryFocal();viewOffsetTargetX=Math.max(0,Math.round(window.innerWidth/2-sf.x));viewOffsetTargetY=Math.max(0,Math.round(window.innerHeight/2-sf.y));return;}
   if(!camera||body.classList.contains('is-globe-mode')||(playback.active&&window.innerWidth<=760)){viewOffsetTargetX=0;viewOffsetTargetY=0;return}
   var w=window.innerWidth,h=window.innerHeight;
   if(w<=760){
@@ -82,15 +110,16 @@ function showLabel(el){if(el&&!el._shown){el._shown=true;el.classList.add('is-vi
 function hitsSafeArea(r){
   if(ui.nav&&r.bottom>ui.nav.top-8)return true;
   if(ui.topbar&&r.top<ui.topbar.bottom+6)return true;
-  if(ui.panel&&r.right>ui.panel.left-12)return true;
+  if(ui.panel){if(window.innerWidth<=760){if(r.bottom>ui.panel.top-10)return true;}else if(r.right>ui.panel.left-12)return true;}
   if(ui.location&&rectsOverlap(r,ui.location))return true;
   if(ui.summary&&rectsOverlap(r,ui.summary))return true;
   return false;
 }
 function updateLabels(){
   if(!sceneAvailable||!labelLayer)return;
+  if(summaryActive()){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});return}
   var mobile=window.innerWidth<=760,globeMode=body.classList.contains('is-globe-mode');
-  if(mobile&&!globeMode){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});return}
+  if(mobile&&!globeMode&&!activeEvent){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});return}
   var relatedCodes=(activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes)?EVENTS[activeEvent].codes:[];
   var zoomed=camera.position.length()<2.65;
   var showAll=!mobile&&(zoomed||globeMode);
@@ -143,7 +172,7 @@ function rippleTexture(){
   var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.translate(64,64);x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=4;x.beginPath();x.arc(0,0,50,0,Math.PI*2);x.stroke();x.globalAlpha=.35;x.lineWidth=12;x.beginPath();x.arc(0,0,50,0,Math.PI*2);x.stroke();return new THREE.CanvasTexture(c)
 }
 function spawnRipple(p){
-  if(reduce||!sceneAvailable||!rippleMap||!p||!p.v)return;
+  if(reduce||!sceneAvailable||!rippleMap||!p||!p.v||summaryActive())return;
   var mat=new THREE.SpriteMaterial({map:rippleMap,color:0xF3F6F8,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
   var sprite=new THREE.Sprite(mat);sprite.position.copy(p.v);sprite.renderOrder=7;scene.add(sprite);
   ripples.push({sprite:sprite,born:performance.now(),duration:820});
@@ -166,6 +195,7 @@ function starTexture(){
 
 function updateMarkers(now){
   if(!sceneAvailable||!camera)return;
+  if(summaryActive()){POINTS_DATA.forEach(function(p){if(p.marker){p.marker.visible=false;p.ring.visible=false;p.halo.visible=false}});return}
   var pixelScale=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);
   var world=!activeCode;
   POINTS_DATA.forEach(function(p){
@@ -185,14 +215,15 @@ function updateMarkers(now){
     var target=worldPixel*corePx/.008;
     var k=reduce?1:.18;
     p.marker.scale.lerp(new THREE.Vector3(target,target,target),k);
-    var ringPx=active?28:(hot?24:20),pulse=active&&!reduce?1+.06*Math.sin((now||0)/470):1;
+    var mobileEvt=window.innerWidth<=760&&activeEvent;
+    var ringPx=active?28:(hot?24:(related?(mobileEvt?25:20):20)),pulse=active&&!reduce?1+.06*Math.sin((now||0)/470):1;
     var ringScale=worldPixel*ringPx*pulse;
     p.ring.scale.set(ringScale,ringScale,1);
     p.ring.material.rotation=active&&!reduce?(now||0)*.00035:0;
     p.ring.material.opacity=active?.95:.78;
-    var haloScale=worldPixel*(active?60:(hot?44:(world?24:36)));
+    var haloScale=worldPixel*(active?60:(hot?44:(related?(mobileEvt?46:36):(world?24:36))));
     p.halo.scale.set(haloScale,haloScale,1);
-    p.halo.material.opacity=active?.3:(related?.24:(world?.1:.17));
+    p.halo.material.opacity=active?.3:(related?(mobileEvt?.36:.24):(world?.1:.17));
   });
 }
 
@@ -276,13 +307,13 @@ function renderEvent(){
       summary.textContent='';
       var strong=document.createElement('strong');strong.textContent=event.label||'';summary.appendChild(strong);
       var count=document.createElement('span');count.className='event-count';
-      count.appendChild(document.createTextNode((event.count||(event.codes||[]).length)+' 国样本同报：'));
+      count.appendChild(document.createTextNode((event.count||(event.codes||[]).length)+' 国样本同报 '));
       var codes=(event.codes||[]).slice();codes.forEach(function(code,index){
         var p=BY_CODE[code];if(!p)return;
-        if(index)count.appendChild(document.createTextNode('、'));
-        var btn=document.createElement('button');btn.type='button';btn.className='event-country';btn.textContent=p.name;
+        var btn=document.createElement('button');btn.type='button';btn.className='event-country';btn.textContent=p.name;btn.title=p.name;btn.setAttribute('aria-label',p.name+'，切换国家');
         btn.addEventListener('click',function(ev){ev.stopPropagation();var id=activeEvent;selectCountry(code,true,true);if(id)pinEvent(id)});
         count.appendChild(btn);
+        if(index<codes.length-1)count.appendChild(document.createTextNode('、'));
       });
       summary.appendChild(count);
       var close=document.createElement('button');close.type='button';close.className='event-close';close.setAttribute('aria-label','关闭同报提示');close.textContent='×';
@@ -298,6 +329,7 @@ function renderEvent(){
 }
 function setEvent(id,pin){
   if(!id||!EVENTS[id])return;
+  if(!pin&&(suppressHoverEvent||summaryActive()))return;
   markInteraction();hideHint();
   if(pin){pinnedEvent=pinnedEvent===id?null:id;activeEvent=pinnedEvent}
   else if(pinnedEvent)return;
@@ -442,14 +474,18 @@ function showWorldOverview(){
 }
 function selectCountry(code,zoom,keepEvent){
   if(!point(code))return;
+  closeStoryDialog(true);
   if(playback.active)stopPlayback(true);
   body.classList.remove('is-world-view');
   swapCountry(code,keepEvent,false);
   if(sceneAvailable)body.classList.toggle('is-zoomed',zoom!==false);
   if(sceneAvailable&&sceneStarted)flyTo(code,zoom===false);
   spawnRipple(point(code));
+  if(body.classList.contains('is-globe-mode'))showCountryIntro(code);else hideCountryIntro();
 }
 function worldView(){
+  closeStoryDialog(true);
+  hideCountryIntro();
   if(playback.active)stopPlayback(true);
   clearHover();
   showWorldOverview();
@@ -457,6 +493,8 @@ function worldView(){
 }
 function toggleGlobeMode(){
   if(!sceneAvailable||!globeToggle)return;
+  closeStoryDialog(true);
+  hideCountryIntro();
   var on=!body.classList.contains('is-globe-mode');
   body.classList.toggle('is-globe-mode',on);
   globeToggle.textContent=on?'返回阅读':'专注地球';
@@ -508,7 +546,9 @@ function computeEventShot(codes){
   });
   if(!best)best=dirs[0];
   var fit=Math.min(1.31,bestAngle+.14);
-  return{codes:codes.slice(),dir:best,distance:Math.max(3.05,Math.min(5.35,1/Math.cos(fit))),angle:bestAngle};
+  var dist=Math.max(3.05,Math.min(5.35,1/Math.cos(fit)));
+  if(MOBILE_VIEW)dist*=worldDistance/3.4;
+  return{codes:codes.slice(),dir:best,distance:dist,angle:bestAngle};
 }
 function fitShotToScreen(shot){
   if(!camera||!shot.dir||!shot.codes.length)return shot;
@@ -533,7 +573,10 @@ function fitShotToScreen(shot){
   var probe=camera.clone();
   if(Math.abs(viewOffsetTargetX)>.01||Math.abs(viewOffsetTargetY)>.01)probe.setViewOffset(w,h,viewOffsetTargetX,viewOffsetTargetY,w,h);
   else probe.clearViewOffset();
-  var distances=[];[shot.distance,3.4,3.8,4.2,4.6,5.0,5.55].forEach(function(d){if(distances.indexOf(d)===-1)distances.push(d)});distances.sort(function(a,b){return a-b});
+  var distances=[],baseD=MOBILE_VIEW?worldDistance:3.4;
+  [1,1.12,1.24,1.36,1.48,1.62].forEach(function(r){var d=Math.round(baseD*r*100)/100;if(distances.indexOf(d)===-1)distances.push(d)});
+  if(shot.distance){var sd=Math.round(Math.min(MOBILE_VIEW?11.5:5.55,Math.max(MOBILE_VIEW?4:2.6,shot.distance))*100)/100;if(distances.indexOf(sd)===-1)distances.push(sd);}
+  distances.sort(function(a,b){return a-b});
   var angles=[0,.16,-.16,.32,-.32,.48,-.48],best=null,fallback=null;
   for(var ai=0;ai<angles.length;ai++)for(var bi=0;bi<angles.length;bi++){
     var dir=base.clone().applyAxisAngle(axisA,angles[ai]).applyAxisAngle(axisB,angles[bi]).normalize();
@@ -599,7 +642,7 @@ function initScene(){
   camera.position.set(0,0,5);
   controls=new THREE.OrbitControls(camera,canvas);
   controls.enableDamping=!reduce;controls.dampingFactor=.065;controls.enablePan=false;controls.rotateSpeed=.5;controls.zoomSpeed=.82;
-  controls.minDistance=1.95;controls.maxDistance=5.6;controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;controls.autoRotate=false;
+  controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:5.6;controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;controls.autoRotate=false;
   raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
   var maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());
   function configureTexture(t,srgb){if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;return t}
@@ -807,6 +850,7 @@ function startScene(){
   var intro=$('#intro');if(reduce){if(intro)intro.remove()}else setTimeout(function(){if(intro)intro.remove()},1000);
   setTimeout(hideHint,12000);
   if(scheduleUpgrade)setTimeout(scheduleUpgrade,1400);
+  setTimeout(loadLandMask,350);
   animate(performance.now());
   if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
   else if(playback.active&&pinnedEvent)frameEvent(pinnedEvent,0);
@@ -824,10 +868,19 @@ function failScene(message){
 
 function onResize(){
   clearHover();
+  var wasMobile=MOBILE_VIEW;
+  MOBILE_VIEW=window.innerWidth<=760;
+  worldDistance=MOBILE_VIEW?6.9:3.4;countryDistance=MOBILE_VIEW?6.6:2.42;
+  if(controls){controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:5.6;}
+  if(wasMobile!==MOBILE_VIEW&&sceneStarted&&sceneAvailable&&camera&&controls&&!summaryActive()){
+    if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
+    else if(!playback.active)flyTo(null,true);
+  }
   if(sceneAvailable&&renderer&&camera){
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<=760?1.5:2));renderer.setSize(innerWidth,innerHeight);
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   }
+  if(summaryActive()){summaryState.mapKey='';summaryLayout();bakeFlatMap();}
   moveNavCursor();measureUi();eventShotCache={};
   if(pinnedEvent&&eventView)frameEvent(eventView.id,eventView.index);
 }
@@ -837,7 +890,7 @@ function animate(now){
   if(document.hidden){lastNow=now;return}
   var dt=lastNow?Math.min(.05,(now-lastNow)/1000):0;lastNow=now;
   var near=camera.position.length()<2.65;
-  controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
+  controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   controls.autoRotateSpeed=.28;
   controls.update();
   if(cameraTween){
@@ -878,22 +931,414 @@ function animate(now){
   }
   if(borderMat){var bf=1-smoothstep(2.05,2.9,distNow);borderMat.opacity=bf*.55;borderLines.visible=bf>.002}
   updateMarkers(now);updateArcs(now);updateRipples(now);updateLabels();
+  if(summaryActive()||summaryState.progress>0)updateSummary(now,dt);
   renderer.render(scene,camera);
 }
 
 
-function closeStoryDialog(){
-  if(!storyDialog||!storyDialog.open)return;
-  if(typeof storyDialog.close==='function')storyDialog.close();else storyDialog.removeAttribute('open');
+/* ─────────────── 摘要侧栏 + 3D 地球推近换面 ─────────────── */
+function summaryActive(){return summaryState.open||summaryState.progress>0;}
+function smooth01(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+function easeInOut(t){t=Math.max(0,Math.min(1,t));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+function easeInOutQuart(t){t=Math.max(0,Math.min(1,t));return t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2;}
+function hashed(x,y){var n=Math.sin(x*12.9898+y*78.233)*43758.5453;return n-Math.floor(n);}
+function hexRgb(hex){var h=(hex||'#8FC7FF').replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function summaryFocal(){var w=window.innerWidth,h=window.innerHeight;if(w<=760)return{x:w*.5,y:h*.235};return{x:w*.30,y:h*.47};}
+function summaryCenter(code,place){
+  var pt=point(code)||{lon:0,lat:0};
+  if(place&&typeof place.lon==='number'&&typeof place.lat==='number'&&!isNaN(place.lon)&&!isNaN(place.lat))return {lon:place.lon,lat:place.lat};
+  return {lon:pt.lon,lat:pt.lat};
+}
+function summaryMapKey(code,place){
+  var c=summaryCenter(code,place);
+  return code+'|'+Math.round(c.lon*20)+','+Math.round(c.lat*20)+'|'+window.innerWidth+'|'+window.innerHeight+'|'+(window.devicePixelRatio||1);
+}
+function summaryLayout(codeOverride,placeOverride){
+  var w=window.innerWidth,h=window.innerHeight,f=summaryFocal(),code=codeOverride||summaryState.code;
+  var c=summaryCenter(code,placeOverride||summaryState.place);
+  summaryState.centerLon=c.lon;summaryState.centerLat=c.lat;
+  summaryState.focalX=f.x;summaryState.focalY=f.y;
+  var fpx=(h/2)/Math.tan((camera&&camera.fov?camera.fov:38)*Math.PI/360);
+  var ppd;
+  if(w<=760)ppd=w*.62/(MOBILE_SPAN[code]||26);
+  else ppd=(fpx*Math.PI/180/1.05)*(DESKTOP_FIT[code]||1);
+  summaryState.pxPerDeg=Math.max(2.5,ppd);
+  summaryState.pushedDist=1+(fpx*Math.PI/180)/summaryState.pxPerDeg;
+}
+function createSummaryDom(){
+  if(summaryInited)return;summaryInited=true;
+  flatRoot=document.createElement('div');flatRoot.id='flatmap';flatRoot.setAttribute('aria-hidden','true');
+  flatSharp=document.createElement('canvas');flatSharp.id='flatmap-sharp';
+  flatSoft=document.createElement('canvas');flatSoft.id='flatmap-soft';
+  flatRoot.appendChild(flatSharp);flatRoot.appendChild(flatSoft);
+  var grain=document.getElementById('grain');
+  if(grain&&grain.parentNode)grain.parentNode.insertBefore(flatRoot,grain.nextSibling);else document.body.appendChild(flatRoot);
+  focusEl=document.createElement('div');focusEl.className='map-focus';focusEl.id='map-focus';focusEl.setAttribute('aria-hidden','true');
+  focusEl.innerHTML='<i class="map-focus-halo"></i><i class="map-focus-ring"></i><i class="map-focus-ring is-late"></i><i class="map-focus-core"></i><span class="map-focus-label"></span>';
+  document.body.appendChild(focusEl);
+  summaryEdgeEl=document.createElement('div');summaryEdgeEl.className='summary-edge';summaryEdgeEl.setAttribute('aria-hidden','true');document.body.appendChild(summaryEdgeEl);
+  createCountryIntroDom();
+}
+function createCountryIntroDom(){
+  if(countryIntroEl)return;
+  countryIntroEl=document.createElement('aside');countryIntroEl.className='country-intro';countryIntroEl.id='country-intro';countryIntroEl.setAttribute('aria-hidden','true');
+  countryIntroEl.innerHTML='<button class="country-intro-close" id="country-intro-close" type="button" aria-label="关闭国家简介">×</button>'+
+    '<span class="country-intro-kicker">专注地球 · 国家简介</span>'+
+    '<div class="country-intro-head"><h2 id="country-intro-name"></h2><span id="country-intro-code"></span></div>'+
+    '<p class="country-intro-meta" id="country-intro-meta"></p>'+
+    '<p class="country-intro-text" id="country-intro-text"></p>'+
+    '<p class="country-intro-focus" id="country-intro-focus"></p>'+
+    '<div class="country-intro-foot"><span class="country-intro-count" id="country-intro-count"></span><button class="country-intro-enter" id="country-intro-enter" type="button">阅读本国头条 <span aria-hidden="true">→</span></button></div>';
+  document.body.appendChild(countryIntroEl);
+  countryIntroEl.querySelector('#country-intro-close').addEventListener('click',function(){hideCountryIntro();});
+  countryIntroEl.querySelector('#country-intro-enter').addEventListener('click',function(){hideCountryIntro();if(body.classList.contains('is-globe-mode'))toggleGlobeMode();});
+}
+function showCountryIntro(code){
+  var p=point(code);if(!p||!countryIntroEl)return;
+  var reg=(REGIONS[code]||[])[0]||'others';
+  $('#country-intro-name').textContent=p.name;
+  $('#country-intro-code').textContent=code;
+  $('#country-intro-meta').textContent=(REGION_ZH[reg]||'')+' · '+Math.abs(p.lat).toFixed(0)+'°'+(p.lat>=0?'N':'S')+'　'+Math.abs(p.lon).toFixed(0)+'°'+(p.lon>=0?'E':'W');
+  $('#country-intro-text').textContent=COUNTRY_INTRO[code]||'';
+  var focusEl=document.getElementById('country-intro-focus');
+  if(focusEl){
+    var art=document.querySelector('.country[data-code="'+code+'"] .headline');
+    var tr=art&&art.querySelector('.translation');
+    var title=art&&art.querySelector('.headline-title');
+    var focusText=tr?tr.textContent.trim():(title?title.textContent.trim():'');
+    focusEl.textContent=focusText?('本期聚焦 · '+focusText):'';
+    focusEl.hidden=!focusText;
+  }
+  var n=COUNTS[code]||0;
+  $('#country-intro-count').textContent='本期收录 '+(n||3)+' 条头条样本';
+  countryIntroEl.classList.add('is-open');countryIntroEl.setAttribute('aria-hidden','false');
+  body.classList.add('has-intro');
+}
+function hideCountryIntro(){
+  if(!countryIntroEl)return;
+  countryIntroEl.classList.remove('is-open');countryIntroEl.setAttribute('aria-hidden','true');
+  body.classList.remove('has-intro');
+}
+function texLum(img,w,h){
+  var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+  var d=x.getImageData(0,0,w,h).data,out=new Uint8Array(w*h);
+  for(var i=0,j=0;j<out.length;i+=4,j++)out[j]=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)|0;
+  return out;
+}
+function loadLandMask(cb){
+  var fn=typeof cb==='function'?cb:null;
+  if(summaryState.landData){if(fn)fn();return;}
+  if(fn)summaryState.landCbs.push(fn);
+  if(summaryState.landLoading)return;
+  summaryState.landLoading=true;
+  var base=(typeof IMMERSIVE_ASSET_BASE!=='undefined'&&IMMERSIVE_ASSET_BASE)?IMMERSIVE_ASSET_BASE:'assets/immersive/';
+  var names=['earth-specular-1k.jpg','earth-day-1k.jpg','earth-night-1k.jpg'],imgs=[],done=0;
+  function finish(){
+    summaryState.landLoading=false;
+    var cbs=summaryState.landCbs;summaryState.landCbs=[];
+    cbs.forEach(function(fn){try{fn()}catch(err){console.error(err)}});
+  }
+  names.forEach(function(name,idx){
+    var img=new Image();
+    img.onload=function(){
+      imgs[idx]=img;done++;
+      if(done<names.length)return;
+      try{
+        var spec=imgs[0],c=document.createElement('canvas');c.width=1024;c.height=512;var x=c.getContext('2d');x.drawImage(spec,0,0,1024,512);
+        var md=x.getImageData(0,0,1024,512).data;
+        var lum=new Float32Array(1024*512);
+        for(var i=0,j=0;i<md.length;i+=4,j++)lum[j]=md[i]*.299+md[i+1]*.587+md[i+2]*.114;
+        // 3x3 平滑后的海陆查找表
+        var land=new Uint8Array(1024*512);
+        for(var yy=0;yy<512;yy++)for(var xx=0;xx<1024;xx++){
+          var s=0,n=0;
+          for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){
+            var X=xx+dx,Y=yy+dy;if(X<0||X>1023||Y<0||Y>511)continue;
+            s+=lum[Y*1024+X];n++;
+          }
+          land[yy*1024+xx]=s/n<125?1:0;
+        }
+        summaryState.landData=land;
+        // 陆地淡底色（柔化）
+        var tc=document.createElement('canvas');tc.width=1024;tc.height=512;var tctx=tc.getContext('2d');
+        var out=tctx.createImageData(1024,512);
+        for(var k=0;k<land.length;k++){if(land[k]){var o=k*4;out.data[o]=150;out.data[o+1]=190;out.data[o+2]=240;out.data[o+3]=255;}}
+        tctx.putImageData(out,0,0);
+        var soft=document.createElement('canvas');soft.width=315;soft.height=157;
+        var sx=soft.getContext('2d');sx.imageSmoothingEnabled=true;sx.drawImage(tc,0,0,315,157);
+        var tc2=document.createElement('canvas');tc2.width=1024;tc2.height=512;var tx2=tc2.getContext('2d');tx2.imageSmoothingEnabled=true;tx2.drawImage(soft,0,0,1024,512);
+        summaryState.landTint=tc2;
+        summaryState.landDay=texLum(imgs[1],512,256);
+        summaryState.landNight=texLum(imgs[2],512,256);
+      }catch(err){console.warn('land mask unavailable',err);}
+      finish();
+    };
+    img.onerror=function(){done++;if(done>=names.length)finish();console.warn('map texture failed',name);};
+    img.src=base+'textures/'+name;
+  });
+}
+function maskLandAt(lon,lat){
+  var land=summaryState.landData;if(!land)return false;
+  var x=Math.round((lon+180)/360*1023),y=Math.round((90-lat)/180*511);
+  if(x<0||x>1023||y<0||y>511)return false;
+  return land[y*1024+x]===1;
+}
+function sampleLum(arr,w,h,lon,lat){
+  if(!arr)return 0;
+  var x=Math.round((lon+180)/360*(w-1)),y=Math.round((90-lat)/180*(h-1));
+  if(x<0||x>w-1||y<0||y>h-1)return 0;
+  return arr[y*w+x]/255;
+}
+function headlinePlaceOf(item,code){
+  var p=point(code)||{lon:0,lat:0,name:''};
+  if(!item||!item.dataset)return {label:p.name,lon:p.lon,lat:p.lat};
+  var lon=parseFloat(item.dataset.lon),lat=parseFloat(item.dataset.lat);
+  if(isNaN(lon)||isNaN(lat))return {label:p.name,lon:p.lon,lat:p.lat};
+  return {label:item.dataset.place||p.name,lon:lon,lat:lat};
+}
+function prebakeCountry(code){
+  if(!flatSharp||!code||summaryState.open)return;
+  if(!summaryState.landData){loadLandMask(function(){if(!summaryState.open&&!summaryState.target)prebakeCountry(code)});return;}
+  bakeFlatMap(code,summaryState.place||null);
+}
+function prebakeHeadline(item){
+  if(!item||summaryState.open)return;
+  var country=item.closest?item.closest('.country'):null;
+  var code=country?country.dataset.code:'';
+  if(!code||!point(code))return;
+  var place=headlinePlaceOf(item,code);
+  if(!summaryState.landData){loadLandMask(function(){if(!summaryState.open)prebakeHeadline(item)});return;}
+  bakeFlatMap(code,place);
+}
+function bakeFlatMap(codeOverride,placeOverride){
+  var code=codeOverride||summaryState.code;
+  if(!flatSharp||!code)return;
+  var p=point(code);if(!p)return;
+  var place=placeOverride||summaryState.place||null;
+  var c=summaryCenter(code,place);
+  var cLon=c.lon,cLat=c.lat;
+  summaryLayout(code,place);
+  var key=summaryMapKey(code,place);
+  if(summaryState.mapKey===key&&summaryState.mapCode===code)return;
+  if(!summaryState.landData){loadLandMask(function(){bakeFlatMap(code,place)});return;}
+  var __t0=performance.now();
+  var w=window.innerWidth,h=window.innerHeight;
+  var fx=summaryState.focalX,fy=summaryState.focalY,ppd=summaryState.pxPerDeg;
+  var mobile=w<=760;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var pxW=Math.max(1,Math.round(w*dpr)),pxH=Math.max(1,Math.round(h*dpr));
+  flatSharp.width=pxW;flatSharp.height=pxH;flatSoft.width=pxW;flatSoft.height=pxH;
+  var ctx=flatSharp.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  // 海洋底色
+  var bg=ctx.createRadialGradient(fx,fy,0,fx,fy,Math.max(w,h)*.92);
+  bg.addColorStop(0,'#08203a');bg.addColorStop(.42,'#041527');bg.addColorStop(1,'#020811');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  // 陆地淡底色
+  if(summaryState.landTint){
+    var wx=fx+(-180-cLon)*ppd,wy=fy-(90-cLat)*ppd,ww=360*ppd,wh=180*ppd;
+    ctx.save();
+    ctx.globalAlpha=mobile?.08:.105;
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(summaryState.landTint,wx,wy,ww,wh);
+    ctx.restore();
+  }
+  var rgb=hexRgb(FOCUS_COLORS[code]||'#8FC7FF'),rc=rgb[0],gc=rgb[1],bc=rgb[2];
+  var focusR=mobile?w*.36:Math.min(320,w*.20);
+  function toLon(sx){return cLon+(sx-fx)/ppd;}
+  function toLat(sy){return cLat-(sy-fy)/ppd;}
+  function dotColor(sx,sy,alpha,warm){
+    var dx=sx-fx,dy=sy-fy,d=Math.sqrt(dx*dx+dy*dy);
+    var wgt=Math.max(0,1-d/focusR);wgt=wgt*wgt*(3-2*wgt)*.62;
+    var baseR=198+57*warm,baseG=221+4*warm,baseB=247-65*warm;
+    var r=Math.round(baseR+(rc-baseR)*wgt),g=Math.round(baseG+(gc-baseG)*wgt),b=Math.round(baseB+(bc-baseB)*wgt);
+    return 'rgba('+r+','+g+','+b+','+Math.min(1,alpha*(1+wgt*.28)).toFixed(3)+')';
+  }
+  var oceanSp=mobile?11:13;
+  ctx.fillStyle='#5b8cc0';
+  for(var row=0,y=-oceanSp;y<h+oceanSp;y+=oceanSp*.866,row++){
+    for(var x=(row&1?oceanSp*.5:0)-oceanSp*1.5;x<w+oceanSp;x+=oceanSp){
+      var jx=x+(hashed(x,y)-.5)*oceanSp*.55,jy=y+(hashed(y,x)-.5)*oceanSp*.55;
+      if(jx<0||jx>w||jy<0||jy>h)continue;
+      var lon=toLon(jx),lat=toLat(jy);
+      if(lon<-180||lon>180||lat>90||lat<-90)continue;
+      if(maskLandAt(lon,lat))continue;
+      var orad=.42+hashed(jx*1.3,jy*1.7)*.32;
+      ctx.globalAlpha=.14+hashed(jx*2.1,jy*.7)*.14;
+      ctx.beginPath();ctx.arc(jx,jy,orad,0,6.2832);ctx.fill();
+    }
+  }
+  var landSp=mobile?4.9:5.4,lastFill='';
+  for(var row2=0,y2=-landSp;y2<h+landSp;y2+=landSp*.866,row2++){
+    for(var x2=(row2&1?landSp*.5:0)-landSp*1.5;x2<w+landSp;x2+=landSp){
+      var px2=x2+(hashed(x2*1.1,y2*1.3)-.5)*landSp*.66,py2=y2+(hashed(y2*.9,x2*1.7)-.5)*landSp*.66;
+      if(px2<0||px2>w||py2<0||py2>h)continue;
+      var lon2=toLon(px2),lat2=toLat(py2);
+      if(lon2<-180||lon2>180||lat2>90||lat2<-90)continue;
+      if(!maskLandAt(lon2,lat2))continue;
+      var day=sampleLum(summaryState.landDay,512,256,lon2,lat2);
+      var night=sampleLum(summaryState.landNight,512,256,lon2,lat2);
+      night=Math.max(0,night-.05)/.95;var nightI=night*night*Math.min(1,night*1.7+.25);
+      var h1=hashed(px2*.7,py2*1.9),h2=hashed(px2*1.7,py2*.3);
+      var lrad=(.5+h1*.44)*(mobile?.94:1)*(0.82+.32*day+.58*nightI);
+      lrad=Math.max(.34,Math.min(1.45,lrad));
+      var lalpha=Math.min(.98,(.44+.4*day+.55*nightI)*(.76+.24*h2));
+      var fill=dotColor(px2,py2,lalpha,Math.min(1,nightI*.9));
+      if(fill!==lastFill){ctx.fillStyle=fill;lastFill=fill;}
+      ctx.globalAlpha=1;
+      ctx.beginPath();ctx.arc(px2,py2,lrad,0,6.2832);ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+  // 国界与海岸线
+  ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.strokeStyle='rgba(172,204,240,0.34)';
+  ctx.lineWidth=mobile?.55:.65;
+  ctx.beginPath();
+  (ARCS.arcs||[]).forEach(function(arc){
+    for(var i=0;i+3<arc.length;i+=2){
+      if(Math.abs(arc[i+2]-arc[i])>120)continue;
+      var ax=fx+(arc[i]-cLon)*ppd,ay=fy-(arc[i+1]-cLat)*ppd;
+      var bx=fx+(arc[i+2]-cLon)*ppd,by=fy-(arc[i+3]-cLat)*ppd;
+      if((ax<-40&&bx<-40)||(ax>w+40&&bx>w+40)||(ay<-40&&by<-40)||(ay>h+40&&by>h+40))continue;
+      ctx.moveTo(ax,ay);ctx.lineTo(bx,by);
+    }
+  });
+  ctx.stroke();
+  // 边缘压暗
+  var vg=ctx.createRadialGradient(fx,fy,Math.min(w,h)*.26,fx,fy,Math.max(w,h)*.82);
+  vg.addColorStop(0,'rgba(2,8,17,0)');vg.addColorStop(1,'rgba(2,8,17,.55)');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+  // 选中国家：区域色描边 + 柔光
+  var shapes=(typeof COUNTRY_SHAPES!=='undefined'&&COUNTRY_SHAPES&&COUNTRY_SHAPES.countries)?COUNTRY_SHAPES.countries[code]:null;
+  if(shapes&&shapes.rings&&shapes.rings.length){
+    ctx.save();
+    ctx.beginPath();
+    shapes.rings.forEach(function(ring){
+      if(ring.length<3)return;
+      for(var k=0;k<ring.length;k++){
+        var rx=fx+(ring[k][0]-cLon)*ppd,ry=fy-(ring[k][1]-cLat)*ppd;
+        if(k===0)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+      }
+      ctx.closePath();
+    });
+    ctx.fillStyle='rgba('+rc+','+gc+','+bc+',0.105)';ctx.fill();
+    ctx.shadowColor='rgba('+rc+','+gc+','+bc+',0.8)';ctx.shadowBlur=14;
+    ctx.strokeStyle='rgba('+rc+','+gc+','+bc+',0.95)';ctx.lineWidth=mobile?1.05:1.25;ctx.stroke();
+    ctx.restore();
+  }
+  // 烘焙柔焦层（一次性 canvas 模糊，避免动画期间 CSS filter 抖动）
+  var sctx=flatSoft.getContext('2d');
+  sctx.setTransform(1,0,0,1,0,0);sctx.clearRect(0,0,pxW,pxH);
+  try{sctx.filter='blur('+(mobile?6:9)+'px)';}catch(_){}
+  sctx.drawImage(flatSharp,0,0);
+  try{sctx.filter='none';}catch(_){}
+  summaryState.mapKey=key;summaryState.mapCode=code;summaryState.bakeMs=performance.now()-__t0;
+}
+function updateSummary(now,dt){
+  if(!summaryState.open&&summaryState.progress<=0){if(flatRoot)flatRoot.style.opacity='0';return;}
+  var p=summaryState.progress;
+  if(reduce){p=summaryState.target;summaryState.progress=p;}
+  else if(p<summaryState.target){p=Math.min(summaryState.target,p+dt*1000/1650);summaryState.progress=p;}
+  else if(p>summaryState.target){p=Math.max(summaryState.target,p-dt*1000/1250);summaryState.progress=p;}
+  // 先推近到与平面同尺度（0–.52），短暂停顿（.52–.56），再慢慢叠化成平面（.56–.88）
+  var pushT=easeInOutQuart(smooth01(p/0.52));
+  var flatT=smooth01((p-0.56)/0.32);
+  var flatMix=flatT;
+  var focusOp=smooth01((p-0.84)/0.16);
+  var endDir=summaryState.targetDir;
+  if(endDir&&camera&&controls){
+    var startDir=summaryState.startDir||endDir;
+    var startDist=summaryState.startDist||countryDistance;
+    var dir=endDir;
+    if(summaryState.slerpQuat){var q=new THREE.Quaternion().slerp(summaryState.slerpQuat,pushT);dir=startDir.clone().applyQuaternion(q);}
+    var dist=startDist+(summaryState.pushedDist-startDist)*pushT;
+    camera.position.copy(dir.multiplyScalar(dist));camera.lookAt(0,0,0);
+  }
+  var expectedKey=summaryState.code?summaryMapKey(summaryState.code,summaryState.place):'';
+  if(expectedKey&&summaryState.mapKey!==expectedKey&&(p>=0.12||reduce))bakeFlatMap(summaryState.code,summaryState.place);
+  if(flatRoot){
+    flatRoot.style.opacity=flatMix.toFixed(3);
+    var settle=1.022-0.022*flatT;
+    flatRoot.style.transformOrigin=summaryState.focalX.toFixed(1)+'px '+summaryState.focalY.toFixed(1)+'px';
+    flatRoot.style.transform='translateZ(0) scale('+settle.toFixed(4)+')';
+  }
+  if(focusEl){
+    focusEl.style.opacity=focusOp.toFixed(3);
+    focusEl.style.setProperty('--focus-color',FOCUS_COLORS[summaryState.code]||'#8FC7FF');
+    focusEl.style.transform='translate3d('+summaryState.focalX.toFixed(1)+'px,'+summaryState.focalY.toFixed(1)+'px,0) scale('+(0.78+0.22*focusOp).toFixed(3)+')';
+    var fl=focusEl.querySelector('.map-focus-label'),lt=summaryState.place&&summaryState.place.label?('新闻位置 · '+summaryState.place.label):'';
+    if(fl&&fl.textContent!==lt)fl.textContent=lt;
+  }
+  if(p<=0&&summaryState.target<=0&&!summaryState.open)finalizeSummary();
+}
+function finalizeSummary(){
+  summaryState.progress=0;summaryState.open=false;summaryState.target=0;
+  body.classList.remove('has-summary','is-summary-open');
+  if(flatRoot)flatRoot.style.opacity='0';
+  if(focusEl)focusEl.style.opacity='0';
+  if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','true');
+  var pt=summaryState.code?point(summaryState.code):null;
+  if(pt&&pt.v&&camera){camera.position.copy(pt.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);}
+  if(controls){controls.enabled=true;controls.update();}
+  if(activeEvent||pinnedEvent)clearEvent();
+  clearHover();hideHint();
+  suppressHoverEvent=true;
+  var release=function(){suppressHoverEvent=false;document.removeEventListener('pointermove',release);};
+  document.addEventListener('pointermove',release,{passive:true});
+  summaryState.code=null;summaryState.place=null;summaryState.targetDir=null;
+  if(summaryTrigger&&summaryTrigger.focus){try{summaryTrigger.focus({preventScroll:true});}catch(_){}}
+  summaryTrigger=null;
+  measureUi();
+}
+function openSummaryDrawer(code,place){
+  var pt=point(code);
+  place=place||{label:pt?pt.name:'',lon:pt?pt.lon:0,lat:pt?pt.lat:0};
+  if(summaryState.open&&summaryState.progress>0){summaryState.code=code;summaryState.place=place;summaryLayout(code,place);bakeFlatMap(code,place);return;}
+  if(playback.active)stopPlayback(true);
+  if(activeEvent||pinnedEvent)clearEvent();
+  clearHover();hideHint();
+  suppressHoverEvent=true;
+  summaryState.open=true;summaryState.target=1;summaryState.code=code||null;summaryState.place=place;
+  summaryState.progress=reduce?1:0;
+  summaryState.startDir=camera?camera.position.clone().normalize():null;
+  summaryState.startDist=camera?camera.position.length():countryDistance;
+  summaryState.targetDir=latLon(place.lon,place.lat,1.009).normalize();
+  summaryState.slerpQuat=null;
+  if(camera&&summaryState.startDir){
+    var qdot=Math.max(-1,Math.min(1,summaryState.startDir.dot(summaryState.targetDir)));
+    if(qdot<.9999)summaryState.slerpQuat=new THREE.Quaternion().setFromUnitVectors(summaryState.startDir,summaryState.targetDir);
+  }
+  if(cameraTween)cameraTween=null;
+  if(controls){controls.enabled=false;controls.autoRotate=false;}
+  if(body.classList.contains('is-globe-mode')){body.classList.remove('is-globe-mode');if(globeToggle){globeToggle.textContent='专注地球';globeToggle.setAttribute('aria-pressed','false');}}
+  body.classList.add('has-summary','is-summary-open');
+  if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','false');
+  summaryLayout(code,place);
+  updateViewTarget();
+  if(flatRoot)flatRoot.style.opacity='0';
+  if(focusEl)focusEl.style.opacity='0';
+  // 地图若命中 hover/focus 预烘焙则直接复用；否则在推近阶段（updateSummary p>=.12）再烘焙，避免点击瞬间掉帧
+  if(reduce)updateSummary(performance.now(),16);
+  var closeBtn=document.getElementById('story-dialog-close');if(closeBtn){try{closeBtn.focus({preventScroll:true});}catch(_){}}
+}
+function closeStoryDialog(instant){
+  if(!summaryState.open&&summaryState.progress<=0)return;
+  summaryState.open=false;summaryState.target=0;
+  body.classList.remove('is-summary-open');
+  if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','true');
+  if(instant||reduce)finalizeSummary();
 }
 function openStoryDialog(link){
-  if(!storyDialog||!link)return;
+  if(!summaryDrawer||!link)return;
   var item=link.closest?link.closest('.headline'):null;if(!item)return;
   var country=item.closest?item.closest('.country'):null;
   var code=country?country.dataset.code:'';
   var countryNameEl=country?country.querySelector('.country-name h2'):null;
   var countryName=countryNameEl?countryNameEl.textContent.trim():code;
   var titleEl=item.querySelector('.headline-title');
+  var translationEl=item.querySelector('.translation');
   var originalEl=item.querySelector('.original');
   var summaryEl=item.querySelector('.summary');
   var rankEl=item.querySelector('.rank');
@@ -909,9 +1354,12 @@ function openStoryDialog(link){
   }
   var kicker=(countryName?countryName+' · ':'')+'新闻摘要';
   $('#story-dialog-kicker').textContent=kicker;
-  $('#story-dialog-title').textContent=titleEl?titleEl.textContent.trim():'';
-  var originalText=originalEl?originalEl.textContent.trim():'';
-  if(!originalText&&titleEl&&titleEl.dataset&&titleEl.dataset.orig&&titleEl.dataset.orig!==titleEl.textContent.trim())originalText=titleEl.dataset.orig;
+  var origTitle=titleEl?titleEl.textContent.trim():'';
+  var zhTitle=translationEl?translationEl.textContent.trim():'';
+  $('#story-dialog-title').textContent=zhTitle||origTitle;
+  var originalText=zhTitle?origTitle:(originalEl?originalEl.textContent.trim():'');
+  if(!originalText&&!zhTitle&&titleEl&&titleEl.dataset&&titleEl.dataset.orig&&titleEl.dataset.orig!==origTitle)originalText=titleEl.dataset.orig;
+  if(zhTitle&&originalEl){var extraOrig=originalEl.textContent.trim();if(extraOrig&&extraOrig!==origTitle)originalText=origTitle+' / '+extraOrig;}
   var originalNode=$('#story-dialog-original');
   originalNode.textContent=originalText;originalNode.hidden=!originalText;
   var summaryText=summaryEl?summaryEl.textContent.trim():'';
@@ -926,7 +1374,8 @@ function openStoryDialog(link){
   var sourceBtn=$('#story-dialog-source');
   if(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||'')){sourceBtn.href=sourceLink.getAttribute('href');sourceBtn.hidden=false}else{sourceBtn.hidden=true;sourceBtn.removeAttribute('href')}
   if(playback.active)pausePlayback(true);
-  if(typeof storyDialog.showModal==='function'){if(!storyDialog.open)storyDialog.showModal()}else storyDialog.setAttribute('open','')
+  summaryTrigger=link;
+  openSummaryDrawer(code,headlinePlaceOf(item,code));
 }
 
 function bindSurface(){
@@ -939,14 +1388,9 @@ function bindSurface(){
   if($('#playback-prev'))$('#playback-prev').addEventListener('click',function(){enterPlaybackChapter(playback.index-1);if(!reduce)playback.paused=false;updatePlaybackToggle()});
   if($('#playback-next'))$('#playback-next').addEventListener('click',function(){enterPlaybackChapter(playback.index+1);if(!reduce)playback.paused=false;updatePlaybackToggle()});
   if($('#playback-close'))$('#playback-close').addEventListener('click',function(){stopPlayback(false)});
-  if(storyDialog){
-    if($('#story-dialog-close'))$('#story-dialog-close').addEventListener('click',closeStoryDialog);
-    if($('#story-dialog-dismiss'))$('#story-dialog-dismiss').addEventListener('click',closeStoryDialog);
-    storyDialog.addEventListener('click',function(event){
-      if(event.target!==storyDialog)return;
-      var rect=storyDialog.getBoundingClientRect();
-      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeStoryDialog();
-    });
+  if(summaryDrawer){
+    if($('#story-dialog-close'))$('#story-dialog-close').addEventListener('click',function(){closeStoryDialog()});
+    if($('#story-dialog-dismiss'))$('#story-dialog-dismiss').addEventListener('click',function(){closeStoryDialog()});
   }
   $$('.headline-link').forEach(function(link){
     link.addEventListener('click',function(event){
@@ -956,7 +1400,7 @@ function bindSurface(){
   });
   document.addEventListener('keydown',function(event){
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
-    if(storyDialog&&storyDialog.open){if(event.key==='Escape'){event.preventDefault();closeStoryDialog()}return}
+    if(summaryState.open||summaryState.progress>0){if(event.key==='Escape'){event.preventDefault();closeStoryDialog()}return}
     var target=event.target;if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
     if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(pinnedEvent)clearEvent();else worldView();return}
     if(event.key==='['||event.key===']'){
@@ -992,16 +1436,20 @@ function bindSurface(){
     item.addEventListener('focusout',function(){if(!item.contains(document.activeElement))clearHoverEvent()});
   });
   $$('.related').forEach(function(button){button.addEventListener('click',function(){setEvent(button.dataset.event,true)})});
-  var language=document.getElementById('language');
-  if(language){var showingZh=true;language.addEventListener('click',function(){showingZh=!showingZh;closeStoryDialog();$$('.headline-title[data-zh],.overview-country-title[data-zh]').forEach(function(el){el.textContent=showingZh?el.dataset.zh:el.dataset.orig;el.setAttribute('lang',showingZh?'zh-CN':(el.dataset.lang||''))});language.textContent=showingZh?'译文':'原文';language.setAttribute('aria-pressed',String(showingZh))})}
-  if(storyPanel)storyPanel.addEventListener('scroll',hideHint,{passive:true});
+  $$('.headline').forEach(function(item){
+    item.addEventListener('mouseenter',function(){prebakeHeadline(item);});
+    item.addEventListener('focusin',function(){prebakeHeadline(item);});
+  });
+  if(storyPanel)storyPanel.addEventListener('scroll',function(){if(!pinnedEvent)clearHoverEvent();hideHint();},{passive:true});
   window.addEventListener('resize',onResize);
+  window.addEventListener('blur',function(){if(!pinnedEvent)clearHoverEvent();});
+  document.addEventListener('pointerleave',function(){if(!pinnedEvent)clearHoverEvent();clearHover();},{passive:true});
   document.addEventListener('pointerdown',function(){if(sceneAvailable)hideHint()},{passive:true});
   setTimeout(function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureUi)},0);
 }
 
 function initialize(){
-  createLabels();bindSurface();
+  createLabels();createSummaryDom();bindSurface();
   if(activeCode){
     body.classList.remove('is-world-view');
     swapCountry(activeCode,false,true);

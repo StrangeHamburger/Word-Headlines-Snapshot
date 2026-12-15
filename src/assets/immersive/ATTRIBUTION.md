@@ -20,6 +20,7 @@
 - 文件：`country-arcs.js`
 - 来源：[world-atlas@2.0.2 countries-50m.json](https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json)，底层为 [Natural Earth](https://www.naturalearthdata.com/) 公有领域数据。
 - 由 world-atlas `countries-50m.json` 解码并简化，包装为同源脚本 `window.COUNTRY_ARCS=...`。
+- 文件：`country-shapes.js`（摘要侧栏平面图用：15 国简化多边形，供选中国家高亮描边与淡填充；与国界数据同源、同一许可）。
 
 ## Three.js
 

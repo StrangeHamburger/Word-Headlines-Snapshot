@@ -121,12 +121,12 @@ test('翻译与原文字段同时保留，便于核对', () => {
   assert.ok(html.includes('Opposition gewinnt knapp'));
 });
 
-test('没有 translation 字段的旧快照也能显示译文', () => {
+test('没有 translation 字段的旧快照也能在原文下方显示中文译文', () => {
   const snapshot = makeSnapshot();
   assert.equal(snapshot.countries[0].items[0].translation, undefined);
   const html = renderHtml(snapshot);
-  assert.ok(html.includes('data-zh="反对党以微弱优势获胜"'), '译文要能就地切回原文');
-  assert.ok(html.includes('lang="zh-CN"'));
+  assert.ok(html.includes('class="translation" lang="zh-CN">反对党以微弱优势获胜</span>'), '译文放在原文标题下方');
+  assert.ok(html.includes('Opposition gewinnt knapp'), '原文标题保留');
 });
 
 test('渲染结果不含指控性词（D27）', () => {
@@ -312,7 +312,7 @@ test('标题里的 </script> 作为文本转义，页面只留两个脚本块', 
   assert.ok(!html.includes('<script>alert(1)'), '原始字符串不能出现在页面里');
   assert.ok(html.includes('&lt;/script&gt;'), '标题按实体转义');
   assert.equal((html.match(/<script\b/g) || []).length, (html.match(/<\/script>/g) || []).length, 'script 开合标签数量一致');
-  assert.equal((html.match(/<\/script>/g) || []).length, 5, '只允许 1 个内联引导 + 3 个同源脚本 + 1 个主脚本');
+  assert.equal((html.match(/<\/script>/g) || []).length, 6, '只允许 1 个内联引导 + 4 个同源脚本 + 1 个主脚本');
 });
 
 // ---------------------------------------------------------------- 事件档案页
