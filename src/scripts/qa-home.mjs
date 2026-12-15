@@ -195,7 +195,7 @@ async function main() {
     const waitReady = async (timeout = 15000) => {
       const until = Date.now() + timeout;
       while (Date.now() < until) {
-        const state = await cdp.evaluate(`({ ready: document.body.classList.contains('is-ready'), noWebgl: document.body.classList.contains('is-no-webgl') })`);
+        const state = await cdp.evaluate(`document.body ? ({ ready: document.body.classList.contains('is-ready'), noWebgl: document.body.classList.contains('is-no-webgl') }) : ({ ready: false, noWebgl: false })`);
         if (state.ready) return state;
         await sleep(150);
       }
@@ -244,11 +244,26 @@ async function main() {
       document.querySelector('.overview-country[data-code="JP"]').click();
       await sleep(900);
       const result = { hash: location.hash, code: document.querySelector('.country.is-current')?.dataset.code, headlines: document.querySelectorAll('.country.is-current .headline').length };
+      document.querySelector('.country.is-current .headline-link').click();
+      await sleep(150);
+      const dialog = document.querySelector('#story-dialog');
+      result.dialog = {
+        open: dialog.open,
+        title: dialog.querySelector('#story-dialog-title').textContent.trim(),
+        archive: dialog.querySelector('#story-dialog-archive').getAttribute('href'),
+        sourceVisible: !dialog.querySelector('#story-dialog-source').hidden,
+        hasSummaryOrEmpty: !dialog.querySelector('#story-dialog-summary').hidden || !dialog.querySelector('#story-dialog-empty').hidden,
+        hashAfterOpen: location.hash,
+      };
+      dialog.querySelector('#story-dialog-dismiss').click();
+      await sleep(100);
+      result.dialogClosed = !dialog.open;
       document.querySelector('#brand').click();
       await sleep(700);
       return { ...result, backToWorld: document.body.classList.contains('is-world-view') && location.hash === '' };
     })()`);
-    check('交互：进入日本并返回世界总览', country.code === 'JP' && country.hash === '#JP' && country.headlines === 3 && country.backToWorld, JSON.stringify(country));
+    check('交互：进入日本并返回世界总览', country.code === 'JP' && country.hash === '#JP' && country.headlines === 3 && country.backToWorld, JSON.stringify({ code: country.code, hash: country.hash, headlines: country.headlines }));
+    check('交互：点击标题就地弹出摘要层', country.dialog.open && country.dialog.title.length > 0 && country.dialog.archive.startsWith('event.html?e=') && country.dialog.hashAfterOpen === '#JP' && country.dialog.hasSummaryOrEmpty && country.dialogClosed, JSON.stringify(country.dialog));
 
     const playback = await cdp.evaluate(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -273,6 +288,23 @@ async function main() {
     const mobileTextures = mobileResources.filter((u) => /textures\//.test(u));
     check('移动端：1K 纹理档且不加载 2K/4K', mobileTextures.length > 0 && mobileTextures.every((u) => /-1k\.jpg/.test(u)), mobileTextures.map((u) => u.split('/').pop()).join(','));
     check('移动端：无横向溢出且 15 国索引可用', mobileMetrics.overflowX <= 0 && mobileMetrics.overviewVisible && mobileMetrics.overviewCountries === 15, `overflowX=${mobileMetrics.overflowX}, countries=${mobileMetrics.overviewCountries}`);
+    const mobileDialog = await cdp.evaluate(`(async () => {
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      document.querySelector('.overview-country[data-code="DE"]').click();
+      await sleep(900);
+      document.querySelector('.country.is-current .headline-link').click();
+      await sleep(150);
+      const dialog = document.querySelector('#story-dialog');
+      const rect = dialog.getBoundingClientRect();
+      const result = { open: dialog.open, fits: rect.left >= 0 && rect.right <= innerWidth + 1 && rect.top >= 0 && rect.bottom <= innerHeight + 1 };
+      dialog.querySelector('#story-dialog-close').click();
+      await sleep(100);
+      result.closed = !dialog.open;
+      document.querySelector('#brand').click();
+      await sleep(500);
+      return result;
+    })()`);
+    check('移动端：摘要弹层完整落在视口内', mobileDialog.open && mobileDialog.fits && mobileDialog.closed, JSON.stringify(mobileDialog));
 
     // ---------------------------------------------------------------- 无 JS
     await cdp.send('Emulation.setScriptExecutionDisabled', { value: true });

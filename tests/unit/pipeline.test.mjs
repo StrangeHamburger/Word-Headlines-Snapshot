@@ -207,6 +207,18 @@ test('关于页与状态页的入口留在页面上', () => {
   assert.ok(html.includes('href="about.html#credits"'), '首页提供素材署名入口');
 });
 
+test('首页包含就地摘要弹层，标题仍保留事件档案链接', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries[0].items[0].summary = '德国基民盟与社民党席位接近。';
+  const html = renderHtml(snapshot);
+  assert.ok(html.includes('id="story-dialog"'));
+  assert.ok(html.includes('id="story-dialog-summary"'));
+  assert.ok(html.includes('id="story-dialog-archive"'));
+  assert.ok(html.includes('查看事件档案'));
+  assert.ok(html.includes('class="summary">德国基民盟与社民党席位接近。'));
+  assert.ok(html.includes('event.html?e=evt_1'));
+});
+
 test('生产首页使用 event.html 事件档案，不残留设计稿链接', () => {
   const html = renderHtml(makeSnapshot());
   assert.ok(html.includes('event.html?e=evt_1'));

@@ -7,6 +7,7 @@ var articles=$$('.country'),choices=$$('.country-choice');
 var storyPanel=$('.story-panel'),countryIndex=$('.country-index'),labelLayer=$('#globe-labels');
 var hoverLabel=$('#hover-label'),eventSummary=$('#event-summary'),locationReadout=$('#location-readout');
 var worldViewButton=$('#world-view'),hint=$('#gesture-hint'),globeToggle=$('#globe-toggle');
+var storyDialog=$('#story-dialog');
 var playButton=$('#play-snapshot'),playbackBar=$('#playback'),playbackTitle=$('#playback-title'),playbackKicker=$('#playback-kicker'),playbackToggle=$('#playback-toggle'),playbackChapters=$('#playback-chapters');
 var POINTS_DATA=(typeof POINTS!=='undefined'&&POINTS)?POINTS:[];
 var EVENTS=(typeof EVENT_LINKS!=='undefined'&&EVENT_LINKS)?EVENT_LINKS:{};
@@ -880,6 +881,54 @@ function animate(now){
   renderer.render(scene,camera);
 }
 
+
+function closeStoryDialog(){
+  if(!storyDialog||!storyDialog.open)return;
+  if(typeof storyDialog.close==='function')storyDialog.close();else storyDialog.removeAttribute('open');
+}
+function openStoryDialog(link){
+  if(!storyDialog||!link)return;
+  var item=link.closest?link.closest('.headline'):null;if(!item)return;
+  var country=item.closest?item.closest('.country'):null;
+  var code=country?country.dataset.code:'';
+  var countryNameEl=country?country.querySelector('.country-name h2'):null;
+  var countryName=countryNameEl?countryNameEl.textContent.trim():code;
+  var titleEl=item.querySelector('.headline-title');
+  var originalEl=item.querySelector('.original');
+  var summaryEl=item.querySelector('.summary');
+  var rankEl=item.querySelector('.rank');
+  var sourceLink=item.querySelector('a.source[href]');
+  var metaBits=[];
+  if(countryName)metaBits.push(countryName+(code?' '+code:''));
+  if(rankEl&&rankEl.textContent.trim())metaBits.push('本国第 '+rankEl.textContent.trim()+' 条');
+  item.querySelectorAll('.source-line span').forEach(function(el){var text=el.textContent.trim();if(text)metaBits.push(text.replace(/^·\s*/,''))});
+  var eventId=item.dataset.event||'';
+  if(eventId&&EVENTS[eventId]){
+    var ev=EVENTS[eventId];
+    metaBits.push((ev.count||(ev.codes&&ev.codes.length)||0)+' 国样本同报');
+  }
+  var kicker=(countryName?countryName+' · ':'')+'新闻摘要';
+  $('#story-dialog-kicker').textContent=kicker;
+  $('#story-dialog-title').textContent=titleEl?titleEl.textContent.trim():'';
+  var originalText=originalEl?originalEl.textContent.trim():'';
+  if(!originalText&&titleEl&&titleEl.dataset&&titleEl.dataset.orig&&titleEl.dataset.orig!==titleEl.textContent.trim())originalText=titleEl.dataset.orig;
+  var originalNode=$('#story-dialog-original');
+  originalNode.textContent=originalText;originalNode.hidden=!originalText;
+  var summaryText=summaryEl?summaryEl.textContent.trim():'';
+  var summaryBox=$('#story-dialog-summary'),emptyNode=$('#story-dialog-empty');
+  summaryBox.hidden=!summaryText;emptyNode.hidden=Boolean(summaryText);
+  $('#story-dialog-summary-text').textContent=summaryText;
+  var hasSource=Boolean(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||''));
+  emptyNode.textContent=hasSource?'这条标题暂无摘要，可查看事件档案或读原文。':'这条标题暂无摘要，可查看事件档案。';
+  $('#story-dialog-meta').textContent=metaBits.join(' · ');
+  var archive=$('#story-dialog-archive');
+  archive.href=eventId?'event.html?e='+encodeURIComponent(eventId):'event.html';
+  var sourceBtn=$('#story-dialog-source');
+  if(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||'')){sourceBtn.href=sourceLink.getAttribute('href');sourceBtn.hidden=false}else{sourceBtn.hidden=true;sourceBtn.removeAttribute('href')}
+  if(playback.active)pausePlayback(true);
+  if(typeof storyDialog.showModal==='function'){if(!storyDialog.open)storyDialog.showModal()}else storyDialog.setAttribute('open','')
+}
+
 function bindSurface(){
   choices.forEach(function(a){a.addEventListener('click',function(event){event.preventDefault();selectCountry(a.dataset.code,true)})});
   if($('#brand'))$('#brand').addEventListener('click',function(event){event.preventDefault();worldView()});
@@ -890,8 +939,24 @@ function bindSurface(){
   if($('#playback-prev'))$('#playback-prev').addEventListener('click',function(){enterPlaybackChapter(playback.index-1);if(!reduce)playback.paused=false;updatePlaybackToggle()});
   if($('#playback-next'))$('#playback-next').addEventListener('click',function(){enterPlaybackChapter(playback.index+1);if(!reduce)playback.paused=false;updatePlaybackToggle()});
   if($('#playback-close'))$('#playback-close').addEventListener('click',function(){stopPlayback(false)});
+  if(storyDialog){
+    if($('#story-dialog-close'))$('#story-dialog-close').addEventListener('click',closeStoryDialog);
+    if($('#story-dialog-dismiss'))$('#story-dialog-dismiss').addEventListener('click',closeStoryDialog);
+    storyDialog.addEventListener('click',function(event){
+      if(event.target!==storyDialog)return;
+      var rect=storyDialog.getBoundingClientRect();
+      if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeStoryDialog();
+    });
+  }
+  $$('.headline-link').forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      event.preventDefault();markInteraction();hideHint();openStoryDialog(link);
+    });
+  });
   document.addEventListener('keydown',function(event){
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
+    if(storyDialog&&storyDialog.open){if(event.key==='Escape'){event.preventDefault();closeStoryDialog()}return}
     var target=event.target;if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
     if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(pinnedEvent)clearEvent();else worldView();return}
     if(event.key==='['||event.key===']'){
@@ -928,7 +993,7 @@ function bindSurface(){
   });
   $$('.related').forEach(function(button){button.addEventListener('click',function(){setEvent(button.dataset.event,true)})});
   var language=document.getElementById('language');
-  if(language){var showingZh=true;language.addEventListener('click',function(){showingZh=!showingZh;$$('.headline-title[data-zh],.overview-country-title[data-zh]').forEach(function(el){el.textContent=showingZh?el.dataset.zh:el.dataset.orig;el.setAttribute('lang',showingZh?'zh-CN':(el.dataset.lang||''))});language.textContent=showingZh?'译文':'原文';language.setAttribute('aria-pressed',String(showingZh))})}
+  if(language){var showingZh=true;language.addEventListener('click',function(){showingZh=!showingZh;closeStoryDialog();$$('.headline-title[data-zh],.overview-country-title[data-zh]').forEach(function(el){el.textContent=showingZh?el.dataset.zh:el.dataset.orig;el.setAttribute('lang',showingZh?'zh-CN':(el.dataset.lang||''))});language.textContent=showingZh?'译文':'原文';language.setAttribute('aria-pressed',String(showingZh))})}
   if(storyPanel)storyPanel.addEventListener('scroll',hideHint,{passive:true});
   window.addEventListener('resize',onResize);
   document.addEventListener('pointerdown',function(){if(sceneAvailable)hideHint()},{passive:true});

@@ -41,7 +41,7 @@ CI 每 12 小时生成一次，就是现在真正会发布的东西：
 - **国家视图**：点击地球国家、国家标签、底部国家条或总览索引进入，镜头沿球面飞入；`[` / `]` 换国，深链 `#JP` 直接进入对应国家
 - **同事件构图**：点击「N 国样本同报」后按真实屏幕投影自动选择镜头，绘制金色大圆事件弧线；悬停只显示事件，不移动相机
 - **播放本期**：手动启动 5 章导览（每章 9 秒），支持暂停、上下条、章节跳转、`Esc` 退出；拖动、缩放或选择国家会暂停并交由用户接管
-- 每国 3 条标题：**标题进站内事件档案**，来源单独外链（D25：解不出真实域名就只显示来源名、不给链接）
+- 每国 3 条标题：**点击标题就地弹出摘要卡片**（标题、原文、机器摘要（若有）、来源、同事件国家、查看事件档案 / 读原文）；保留标题链接进站内事件档案，来源单独外链（D25：解不出真实域名就只显示来源名、不给链接）
 - 国家注记：`本期未包含`、`议程偏移`、`较上次突变`；失败国家明确显示“本期未取到数据”
 - 共识事件仅在达标时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**（D18）
 - 另生成 `event.html`（见下）、`status.html`（数据健康）与 `about.html`（方法与免责 + 素材署名）
@@ -107,7 +107,7 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 173 个单元测试，不需要网络
+npm test                                     # 174 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 npm run qa:home                              # 真实浏览器冒烟（需 Chrome / Edge / Chromium）
@@ -261,7 +261,7 @@ src/
     calibrate.mjs          阈值校准
     screen-preview.mjs     筛查预检
     diag-sim.mjs           逐对打印相似度与门槛判定
-tests/unit/                173 个测试
+tests/unit/                174 个测试
 data/                      产物（latest/previous/index.html/event.html/status/about/state/history + assets/immersive/）
 docs/                      设计文档、可行性评审、校准报告与交接记录
 ```

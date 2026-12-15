@@ -270,6 +270,26 @@ ${consensusHtml}
   <section class="story-panel" aria-label="国家头条">${overviewHtml}${articles}</section>
   <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
   <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
+  <dialog class="story-dialog" id="story-dialog" aria-labelledby="story-dialog-title">
+    <div class="story-dialog-top">
+      <span class="story-dialog-kicker" id="story-dialog-kicker"></span>
+      <button class="story-dialog-close" id="story-dialog-close" type="button" aria-label="关闭摘要">×</button>
+    </div>
+    <h2 class="story-dialog-title" id="story-dialog-title"></h2>
+    <p class="story-dialog-original" id="story-dialog-original" hidden></p>
+    <section class="story-dialog-summary" id="story-dialog-summary" hidden>
+      <span class="story-dialog-label">机器摘要</span>
+      <p id="story-dialog-summary-text"></p>
+    </section>
+    <p class="story-dialog-empty" id="story-dialog-empty" hidden>这条标题暂无摘要，可查看事件档案或读原文。</p>
+    <p class="story-dialog-meta" id="story-dialog-meta"></p>
+    <div class="story-dialog-actions">
+      <a class="story-dialog-primary" id="story-dialog-archive" href="event.html">查看事件档案</a>
+      <a class="story-dialog-secondary" id="story-dialog-source" href="#" target="_blank" rel="noopener noreferrer" hidden>读原文</a>
+      <button class="story-dialog-dismiss" id="story-dialog-dismiss" type="button">关闭</button>
+    </div>
+    <p class="story-dialog-note">摘要由机器生成，可能不准确；原文以来源页面为准。</p>
+  </dialog>
   <div class="hover-label" id="hover-label" aria-hidden="true"></div>
   <div id="gesture-hint" class="gesture-hint" aria-hidden="true"><span class="hint-desktop"><span class="dot"></span>拖动旋转<span class="sep">·</span>滚轮缩放<span class="sep">·</span>点击国家</span><span class="hint-mobile"><span class="dot"></span>拖动旋转<span class="sep">·</span>双指缩放<span class="sep">·</span>点按国家</span></div>
   <div class="playback" id="playback" aria-label="本期导览" hidden>
