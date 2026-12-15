@@ -17,7 +17,8 @@
     "test": "node --test tests/unit/*.test.mjs",
     "run": "node src/run.mjs",
     "diag": "node src/scripts/diag-sim.mjs",
-    "links": "node src/scripts/check-links.mjs"
+    "links": "node src/scripts/check-links.mjs",
+    "qa:home": "node src/scripts/qa-home.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^3.8.1"

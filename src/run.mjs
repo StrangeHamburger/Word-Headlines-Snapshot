@@ -846,6 +846,27 @@ async function main() {
     ['/about /about.html 200', '/status /status.html 200', '/about/ /about.html 200', '/status/ /status.html 200', ''].join('\n'),
     'utf8',
   );
+  // 同源静态资源的缓存策略：HTML 每次校验，纹理长缓存，脚本/国界日缓存。
+  await writeFile(
+    path.join(outDir, '_headers'),
+    [
+      '/*',
+      '  X-Content-Type-Options: nosniff',
+      '  Referrer-Policy: strict-origin-when-cross-origin',
+      '  X-Frame-Options: SAMEORIGIN',
+      '',
+      '/*.html',
+      '  Cache-Control: public, max-age=0, must-revalidate',
+      '',
+      '/assets/immersive/textures/*',
+      '  Cache-Control: public, max-age=604800, stale-while-revalidate=86400',
+      '',
+      '/assets/immersive/*',
+      '  Cache-Control: public, max-age=86400',
+      '',
+    ].join('\n'),
+    'utf8',
+  );
 
   log(`状态：${status.overall}（${status.countries.filter((entry) => entry.ok).length}/${status.countries.length} 正常）`);
 

@@ -26,7 +26,7 @@
 | 事件档案页（同一事件各国怎么报） | ✅ |
 | 页面元信息（og / favicon / theme-color） | ✅ |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
-| 部署（Cloudflare Pages + 自定义域名） | ⬜ 未做 |
+| 部署（Cloudflare Pages + 自定义域名） | ⬜ `_headers` / `_redirects` 就绪；待账号凭据与域名 |
 | 阈值校准 | ⚠️ 拉丁 201 对 + 日韩 78 对完成；召回仍未达 0.70 |
 
 ---
@@ -110,7 +110,18 @@ TRANSLATE_MODEL=deepseek-chat
 npm test                                     # 173 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
+npm run qa:home                              # 真实浏览器冒烟（需 Chrome / Edge / Chromium）
 ```
+
+`npm run qa:home` 会自启本地静态服务与无头浏览器，检查桌面总览、国家切换、播放本期、移动端 1K 档、无 JS 降级、事件档案、同源请求与控制台错误。可用 `CHROME_BIN=/path/to/chrome` 指定浏览器路径。
+
+---
+
+## 部署（Cloudflare Pages）
+
+- **发布目录**：`data/`（仓库根目录 `data`）；构建命令留空，直接发布仓库内产物。
+- **重写与缓存**：`run.mjs` 每次生成 `data/_redirects`（`/about`、`/status`）与 `data/_headers`（HTML 每次校验；纹理缓存 7 天；同源脚本与国界缓存 1 天；附带 `nosniff` / `Referrer-Policy` / `X-Frame-Options`）。
+- **待办**：当前环境没有 Cloudflare 凭据与自定义域名，远端部署尚未执行；接入后在真实域名上复测一次 `npm run qa:home`。
 
 ---
 
