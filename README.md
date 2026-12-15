@@ -102,6 +102,8 @@ TRANSLATE_MODEL=deepseek-chat
 
 配在 GitHub 里就是 Settings → Secrets/Variables。不配也能跑，只是标题保留原文。
 
+当前 `snapshot.yml` 已默认使用 DeepSeek 兼容端点（`https://api.deepseek.com/v1` + `deepseek-chat`）；只需在仓库 Secrets 里添加 `OPENAI_API_KEY`，翻译、摘要与 LLM 分组都会启用。要换供应商或模型，再添加对应的 Variables 覆盖。
+
 ---
 
 ## 自测

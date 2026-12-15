@@ -32,3 +32,6 @@ Thumbs.db
 
 # 本地预览截图（产物本身不入库）
 data/preview.png
+# 本地密钥文件
+.env
+.env.*
