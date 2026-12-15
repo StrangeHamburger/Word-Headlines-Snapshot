@@ -5,861 +5,1637 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>世界头条切片 · 15 国头条样本 12/15 08:00</title>
 <meta name="description" content="15 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。更新于 12/15 08:00（北京时间）。">
-<meta name="theme-color" content="#05060A">
+<meta name="theme-color" content="#020811">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="世界头条切片">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="世界头条切片 · 15 国头条样本 12/15 08:00">
 <meta property="og:description" content="15 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。更新于 12/15 08:00（北京时间）。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2305060A%22%2F%3E%3Cpath%20d%3D%22M11.2%203%204.8%2013%22%20stroke%3D%22%23E8562F%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E">
-<!-- 分享图与固定域名暂时都没有：宁缺不假，不写占位值 -->
 <script>document.documentElement.classList.add('js')</script>
-<style>
-  :root{
-    --bg:#05060A; --ink:#EDEAE4; --muted:#79808C; --line:rgba(255,255,255,.08);
-    --accent:#E8562F; --amber:#F2A03D;
-  }
-  *{box-sizing:border-box}
-  /* 只给屏幕阅读器的地区标题；视觉上的地区名由标签页承担 */
-  .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
-    clip-path:inset(50%);white-space:nowrap;border:0}
-  html,body{height:100%;margin:0;overflow:hidden}
-  body{background:var(--bg);color:var(--ink);line-height:1.6;
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased}
+<style>:root{--night:#020811;--paper:#F3F6F8;--muted:#AAB9C8;--signal:#8FC7FF;--sun:#E8B34B;--sans:"Avenir Next","Noto Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--night);scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--night);color:var(--paper);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}a{color:inherit}button{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid var(--signal);outline-offset:5px}canvas:focus-visible{outline:2px solid var(--signal);outline-offset:-4px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
-  #bgmap{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.14;pointer-events:none}
-  .app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+#universe{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 45% 45%,rgba(13,34,64,.7),#020811 64%)}#universe canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}#universe canvas:active{cursor:grabbing}
+#globe-labels{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.globe-label{position:absolute;left:0;top:0;display:inline-flex;box-shadow:0 4px 16px rgba(0,0,0,.28);align-items:center;min-height:24px;padding:4px 8px;border:1px solid rgba(143,199,255,.24);border-radius:999px;background:rgba(2,8,17,.78);color:rgba(243,246,248,.78);font-size:12px;line-height:1.2;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .18s ease,color .2s,border-color .2s,background .2s;will-change:transform,opacity}.globe-label::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:10px;background:linear-gradient(180deg,rgba(143,199,255,.6),rgba(143,199,255,0));transform:translateX(-50%);opacity:0;transition:opacity .18s ease}.globe-label.is-visible::after{opacity:.55}.globe-label.is-active::after{opacity:.9}.globe-label.is-related::after{background:linear-gradient(180deg,rgba(232,179,75,.6),rgba(232,179,75,0))}
+.globe-label.is-visible{opacity:1;visibility:visible}
+.globe-label.is-active{color:var(--paper);border-color:rgba(143,199,255,.62);background:rgba(2,8,17,.92)}
+.globe-label.is-related{color:var(--sun);border-color:rgba(232,179,75,.46)}
+.globe-label.is-hover{color:var(--paper);border-color:var(--paper);background:rgba(2,8,17,.94)}
 
-  .bar{display:flex;align-items:center;gap:24px;padding:16px 26px;
-    border-bottom:1px solid var(--line);flex:0 0 auto}
-  .brand{font-size:12px;letter-spacing:.26em;opacity:.8;white-space:nowrap;
-    color:var(--ink);text-decoration:none}
-  .tabs{display:flex;align-items:baseline;gap:0;margin-left:10px;overflow-x:auto;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{background:none;border:0;color:var(--muted);font-size:12px;letter-spacing:.16em;
-    padding:2px 16px;cursor:pointer;white-space:nowrap;position:relative;transition:color .2s}
-  .tab + .tab::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:1px;background:var(--line)}
-  .tab:hover{color:var(--ink)}
-  .tab.is-on{color:var(--amber)}
-  .tab.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:-2px;height:1px;background:var(--amber)}
-  .lang{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);
-    font-size:11px;line-height:1;padding:5px 9px;border-radius:4px;cursor:pointer;letter-spacing:.08em;
-    transition:color .18s,border-color .18s}
-  .lang:hover{color:var(--ink);border-color:var(--muted)}
-  .lang.is-off{opacity:.4;cursor:not-allowed}
-  body.orig-mode .o{display:none}
-  .lnk{font-size:11px;color:var(--muted);text-decoration:none;white-space:nowrap;
-    border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
-  .lnk:hover{color:var(--ink);border-bottom-color:var(--line)}
-  @media (max-width:760px){.meta{display:none}}
-  .meta{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .live{width:6px;height:6px;border-radius:50%;background:#3FA06A;display:inline-block;
-    margin-right:7px;animation:beat 2.6s ease-out infinite}
-  @keyframes beat{0%{box-shadow:0 0 0 0 rgba(63,160,106,.45)}
-    70%{box-shadow:0 0 0 7px rgba(63,160,106,0)}100%{box-shadow:0 0 0 0 rgba(63,160,106,0)}}
+#scrim{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(2,8,17,.8)0%,rgba(2,8,17,.28)13%,transparent 25%),linear-gradient(270deg,rgba(2,8,17,.98)0%,rgba(2,8,17,.93)31%,rgba(2,8,17,.76)45%,rgba(2,8,17,.36)60%,rgba(2,8,17,.05)80%),linear-gradient(0deg,rgba(2,8,17,.8)0%,transparent 28%);transition:opacity .45s ease}
+body.is-globe-mode #scrim{background:linear-gradient(180deg,rgba(2,8,17,.62)0%,transparent 20%),linear-gradient(0deg,rgba(2,8,17,.8)0%,transparent 34%),radial-gradient(circle at 50% 47%,transparent 42%,rgba(2,8,17,.24)100%)}
+#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.055;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E")}
 
-  .stage{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:0}
-  @media (max-width:900px){.stage{grid-template-columns:1fr;grid-template-rows:40vh 1fr}}
+.topbar{position:fixed;z-index:6;left:0;right:0;top:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:26px;padding:27px clamp(24px,3.4vw,54px);pointer-events:none;background:linear-gradient(180deg,rgba(2,8,17,.95)0%,rgba(2,8,17,.82)56%,rgba(2,8,17,.3)84%,transparent 100%);text-shadow:0 1px 14px rgba(0,0,0,.7)}.topbar>*{pointer-events:auto}
+.brand{border:0;background:none;color:var(--paper);padding:6px 0;font-size:17px;font-weight:700;letter-spacing:-.02em;cursor:pointer;text-decoration:none}.brand:hover{color:var(--signal)}
+.snapshot{justify-self:center;display:flex;gap:13px;align-items:baseline;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}.snapshot time{color:var(--paper);font-weight:600}.snapshot small{font-size:12px}
+.header-links{display:flex;align-items:center;gap:20px;font-size:13px}.header-links a,.text-button{color:var(--muted);text-decoration:none;border:0;background:none;padding:8px 0;cursor:pointer}.header-links a:hover,.text-button:hover{color:var(--paper);text-decoration:underline;text-underline-offset:5px}.text-button[aria-pressed="true"]{color:var(--paper)}
+.consensus{position:fixed;z-index:5;top:82px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;margin:0;color:var(--muted);font-size:13px;white-space:nowrap}.consensus strong{color:var(--paper);font-weight:600}.consensus span:last-child{font-size:12px}
 
-  .globe-pane{position:relative;min-height:0;border-right:1px solid var(--line)}
-  @media (max-width:900px){.globe-pane{border-right:none;border-bottom:1px solid var(--line)}}
-  #globe{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
-  #globe:active{cursor:grabbing}
-  .globe-cap{position:absolute;left:26px;right:26px;bottom:52px;font-size:12px;
-    display:flex;flex-direction:column;gap:2px;pointer-events:none}
-  .cap-k{font-size:10px;letter-spacing:.2em;color:var(--accent)}
-  .cap-t{color:var(--ink);opacity:.9;line-height:1.4}
-  .globe-hint{position:absolute;left:26px;bottom:22px;margin:0;font-size:10px;
-    letter-spacing:.16em;color:var(--muted);opacity:.55}
+.story-panel{position:fixed;z-index:4;right:0;top:0;bottom:0;width:min(47%,720px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(132px,16vh,180px) clamp(30px,3.7vw,60px) 200px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;transition:opacity .42s ease,transform .42s ease,visibility .42s ease;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 120px,#000 calc(100% - 150px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 120px,#000 calc(100% - 150px),transparent 100%)}
+body.is-globe-mode .story-panel{opacity:0;visibility:hidden;transform:translateX(18px);pointer-events:none}
+.js .country{display:none}.js .country.is-current{display:block}.country.is-leaving{animation:storyOut .2s ease both}
+.country-header{margin-bottom:46px}.country-name{display:flex;align-items:baseline;gap:17px}.country-name h2{margin:0;font-size:clamp(54px,5.4vw,82px);font-weight:570;line-height:.98;letter-spacing:-.06em;text-shadow:0 3px 30px rgba(0,0,0,.3)}.country-code{color:var(--muted);font-size:13px;letter-spacing:.08em}.country-context{margin:16px 0 0;color:var(--muted);font-size:14px}
+.headlines{list-style:none;margin:0;padding:0}.headline{display:grid;grid-template-columns:24px minmax(0,1fr);gap:17px;margin:0 0 38px}.rank{padding-top:6px;color:rgba(243,246,248,.5);font-size:14px;font-variant-numeric:tabular-nums}.story{min-width:0}.headline-link{display:block;text-decoration:none}.headline-title{display:block;font-size:clamp(23px,2.05vw,31px);font-weight:520;line-height:1.33;letter-spacing:-.018em;overflow-wrap:break-word;text-shadow:0 2px 18px rgba(0,0,0,.28)}.headline-link:hover .headline-title{color:var(--signal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}.original,.summary{display:block;margin-top:11px;color:var(--muted);font-size:15px;line-height:1.6}.source-line{display:flex;flex-wrap:wrap;gap:3px 13px;margin-top:14px;color:rgba(243,246,248,.57);font-size:12px}.source{font-weight:600;color:rgba(243,246,248,.9);text-decoration:none}a.source:hover{color:var(--signal);text-decoration:underline;text-underline-offset:4px}.domain{overflow-wrap:anywhere}.related{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin-top:7px;padding:6px 0;border:0;background:none;color:var(--sun);font-size:13px;cursor:pointer}.related::before{content:"";width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}.related:hover,.related[aria-pressed="true"]{color:#FFE1A1;text-decoration:underline;text-underline-offset:4px}.related[aria-pressed="true"]::before{background:currentColor}
 
-  .panel-pane{position:relative;min-height:0;overflow:hidden}
-  .panel{position:absolute;inset:0;overflow-y:auto;padding:34px 40px 48px;
-    opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
-  .panel.is-on{opacity:1;transform:none;pointer-events:auto}
-  .panel::-webkit-scrollbar{width:8px}
-  .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px}
-  .p-body{max-width:640px}
-  @media (max-width:900px){.p-body{max-width:none}}
+.sample-notes{margin-top:42px;color:rgba(243,246,248,.6);font-size:13px;line-height:1.75}.sample-notes summary{display:inline-flex;align-items:center;gap:9px;min-height:36px;list-style:none;color:rgba(243,246,248,.78);font-size:13px;font-weight:600;cursor:pointer;outline-offset:4px}.sample-notes summary::-webkit-details-marker{display:none}.sample-notes summary::before{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg);transition:transform .2s}.sample-notes[open] summary::before{transform:rotate(45deg)}.sample-notes summary:hover{color:var(--paper)}.notes-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border:1px solid rgba(243,246,248,.22);border-radius:999px;color:var(--muted);font-size:10px;font-weight:500;line-height:1}.notes-body{padding-top:8px}.sample-notes p{margin:0 0 13px}.sample-notes strong{color:rgba(243,246,248,.88);font-weight:550}.notes-body span{display:block;font-size:12px}.empty{color:var(--muted)}
 
-  .country{padding:22px 0 20px;border-bottom:1px solid rgba(255,255,255,.055);
-    padding-left:12px;padding-right:10px;border-radius:6px;
-    transition:background .25s ease,color .2s}
-  .country:hover{background:linear-gradient(90deg,rgba(232,86,47,.07),transparent 70%)}
-  .country:hover .c-head h3{color:var(--accent)}
-  .country.is-hot .c-head h3{color:var(--accent)}
-  @keyframes flashHit{0%{background:rgba(232,86,47,.22)}100%{background:rgba(232,86,47,0)}}
-  .country.is-flash{animation:flashHit 1.4s ease-out both}
+.overview-panel{display:none}body.is-world-view .overview-panel{display:block}
+.overview-header{margin-bottom:38px}
+.overview-section{margin:0 0 36px}.overview-section:last-child{margin-bottom:0}
+.overview-section-title{margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.12em}
+.overview-events{list-style:none;margin:0;padding:0}
+.overview-event{margin:0 0 22px}.overview-event:last-child{margin-bottom:0}
+.overview-event-link{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.overview-rank{padding-top:4px;color:rgba(243,246,248,.45);font-size:13px;font-variant-numeric:tabular-nums}
+.overview-event-title{display:block;font-size:clamp(18px,1.55vw,23px);font-weight:520;line-height:1.35;letter-spacing:-.012em;overflow-wrap:break-word;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.overview-event-link:hover .overview-event-title,.overview-event-link:focus-visible .overview-event-title{color:var(--signal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.overview-event-meta{display:block;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.6}.overview-event-meta strong{color:var(--sun);font-weight:600}
+.overview-countries{list-style:none;margin:0;padding:0}
+.overview-country{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(255,255,255,.07);text-decoration:none;color:inherit}.overview-country:first-child{border-top:0;padding-top:0}
+.overview-country-name{color:var(--paper);font-size:13px;font-weight:550}
+.overview-country-title{color:rgba(243,246,248,.68);font-size:14px;line-height:1.5;overflow-wrap:break-word}.overview-country:hover .overview-country-title,.overview-country:focus-visible .overview-country-title{color:var(--signal)}
+body.is-world-view .overview-header{animation:headerIn .72s cubic-bezier(.16,1,.3,1) both}
+body.is-world-view .overview-event,body.is-world-view .overview-country{animation:storyIn .62s cubic-bezier(.16,1,.3,1) both}
+body.is-world-view .location-readout{display:none}
+body.is-world-view .nav-cursor{opacity:0}
+.country.is-current .country-header{animation:headerIn .72s cubic-bezier(.16,1,.3,1) both}.country.is-current .headline{animation:storyIn .62s cubic-bezier(.16,1,.3,1) both}.country.is-current .headline:nth-child(2){animation-delay:.08s}.country.is-current .headline:nth-child(3){animation-delay:.16s}.country.is-current .sample-notes{animation:storyIn .62s .24s cubic-bezier(.16,1,.3,1) both}
+@keyframes headerIn{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes storyIn{from{opacity:0;transform:translateY(22px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}@keyframes storyOut{to{opacity:0;transform:translateY(-10px);filter:blur(4px)}}
+.country-index{position:fixed;z-index:7;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:0;padding:18px 28px 14px;overflow-x:auto;background:linear-gradient(0deg,#020811 0%,#020811 60%,rgba(2,8,17,.96) 78%,rgba(2,8,17,.74) 92%,transparent 100%);scrollbar-width:none;-webkit-overflow-scrolling:touch}.country-index::-webkit-scrollbar{display:none}.country-index::before{content:"";position:absolute;left:28px;right:28px;bottom:10px;height:1px;background:rgba(255,255,255,.08);pointer-events:none}.country-choice{position:relative;flex:0 0 auto;min-height:46px;padding:12px 12px 14px;color:rgba(243,246,248,.55);font-size:13px;text-decoration:none;white-space:nowrap;transition:color .25s}.country-choice:hover{color:var(--paper)}.country-choice.is-on{color:var(--paper)}.nav-cursor{position:absolute;left:0;bottom:9px;height:2px;width:24px;background:var(--signal);box-shadow:0 0 14px var(--signal);transition:transform .48s cubic-bezier(.16,1,.3,1),width .48s cubic-bezier(.16,1,.3,1),background .4s,opacity .2s;pointer-events:none}
 
-  .c-head{display:flex;align-items:baseline;gap:9px;margin-bottom:10px}
-  .c-head h3{font-size:17px;font-weight:600;margin:0;letter-spacing:-.01em;transition:color .2s}
-  .c-code{font-size:9.5px;color:var(--muted);letter-spacing:.14em}
-  .c-shift{font-size:9px;letter-spacing:.1em;color:var(--amber);padding:1px 5px;border-radius:3px;
-    border:1px solid rgba(242,160,61,.4);white-space:nowrap}
-  .c-flag{font-size:11px}
+.location-readout{position:fixed;z-index:5;left:clamp(24px,3.4vw,54px);bottom:106px;text-align:left;pointer-events:none;transition:opacity .35s;padding:8px 32px 8px 12px;border-radius:4px;background:linear-gradient(270deg,transparent 0%,rgba(2,8,17,.5) 38%,rgba(2,8,17,.74) 100%);text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.75)}.location-name{display:block;font-size:clamp(22px,2vw,30px);font-weight:500;letter-spacing:-.03em}.location-coordinates{display:block;margin-top:4px;color:var(--muted);font-size:11px;letter-spacing:.08em}.location-readout.is-changing{animation:locationIn .55s cubic-bezier(.16,1,.3,1)}@keyframes locationIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.world-view{display:none;margin-top:10px;padding:6px 11px;border:1px solid rgba(143,199,255,.34);border-radius:999px;background:rgba(2,8,17,.7);color:var(--paper);font-size:12px;cursor:pointer;pointer-events:auto}.world-view:hover{color:var(--signal);border-color:var(--signal)}body.is-zoomed .world-view{display:inline-block}
+.hover-label{position:fixed;z-index:8;left:0;top:0;padding:6px 9px;border:1px solid rgba(143,199,255,.22);background:rgba(2,8,17,.86);box-shadow:0 8px 24px rgba(0,0,0,.36);color:var(--paper);font-size:12px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}.hover-label.is-visible{opacity:1}
+.event-summary{position:fixed;z-index:5;left:clamp(24px,3.4vw,54px);top:122px;width:min(330px,32vw);margin:0;padding:12px 42px 12px 15px;border-right:2px solid var(--sun);background:#020811;box-shadow:0 16px 42px rgba(0,0,0,.4);color:var(--muted);font-size:12px;line-height:1.65;animation:storyIn .35s ease both}.event-summary strong{display:block;margin-bottom:5px;color:var(--paper);font-size:13px;font-weight:550}.event-summary .event-close{position:absolute;right:4px;top:4px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;cursor:pointer}.event-summary .event-close:hover{color:var(--paper)}.event-count{display:block;margin-top:5px}.event-country{display:inline;padding:2px 1px;border:0;background:none;color:var(--paper);font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}.event-country:hover{color:var(--signal)}body.is-globe-mode .event-summary{display:none!important}
 
-  .items{list-style:none;margin:0;padding:0}
-  .item{padding:8px 0;border-top:1px solid rgba(255,255,255,.045)}
-  .item:first-child{border-top:none}
-  .hit{display:block;text-decoration:none;color:inherit}
-  .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-    font-size:13.5px;line-height:1.5;transition:color .16s}
-  .hit:hover .t{color:var(--amber)}
-  .o{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
-    font-size:10.5px;color:var(--muted);margin-top:2px}
-  .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-    font-size:11px;line-height:1.55;color:rgba(237,234,228,.62);margin-top:4px}
-  .m{display:block;font-size:9.5px;color:var(--muted);margin-top:4px;opacity:.75}
-  .m b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600}
-  .m .src{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.18)}
-  .m .src:hover{color:var(--amber)}
+.gesture-hint{position:fixed;z-index:5;left:calc(50% - min(23.5%,360px));bottom:92px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid rgba(143,199,255,.16);border-radius:999px;background:rgba(2,8,17,.64);color:rgba(243,246,248,.66);font-size:11px;letter-spacing:.02em;white-space:nowrap;pointer-events:none;transition:opacity .5s ease,transform .5s ease}.hint-desktop,.hint-mobile{display:inline-flex;align-items:center;gap:7px}.hint-mobile{display:none}.gesture-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal);opacity:.8}.gesture-hint .sep{opacity:.4}.gesture-hint.is-hidden{opacity:0;transform:translate(-50%,8px)}body.is-zoomed .gesture-hint{opacity:0}body.is-globe-mode .gesture-hint{opacity:0;visibility:hidden}
 
-  .empty{font-size:12px;color:var(--muted);margin:8px 0 0}
-  .nojs{margin:0;padding:10px 26px;font-size:12px;color:var(--muted);
-    border-bottom:1px solid var(--line)}
-  .country.is-failed{opacity:.5}
-  .country.is-failed .c-head h3{color:var(--muted)}
-  .silent{font-size:10.5px;color:var(--muted);margin:12px 0 0;padding-left:11px;
-    border-left:1px solid var(--accent);line-height:1.5}
-  .silent span{margin-left:8px;opacity:.7}
-  .offset{font-size:10px;color:var(--muted);margin:8px 0 0;opacity:.7}
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#071426 0%,#020811 62%);transition:opacity .8s ease,visibility .8s}#intro::before{content:"";position:absolute;width:min(62vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(64,126,196,.15),transparent 62%);filter:blur(18px)}#intro span:first-child{position:relative;font-size:20px;font-weight:600;letter-spacing:-.02em}#intro small{position:relative;margin-top:10px;color:var(--muted);font-size:12px}#intro i{position:relative;display:block;width:130px;height:1px;margin-top:28px;background:linear-gradient(90deg,transparent,var(--signal),transparent);animation:introLine 1.3s ease-in-out infinite}@keyframes introLine{0%,100%{transform:scaleX(.25);opacity:.25}50%{transform:scaleX(1);opacity:1}}body.is-ready #intro{opacity:0;visibility:hidden;pointer-events:none}
 
-  @keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  @keyframes appIn{from{opacity:0}to{opacity:1}}
-  .js .app{animation:appIn .5s ease both}
-  .js .panel.is-on .p-body .country{animation:riseIn .46s cubic-bezier(.2,.7,.2,1) both}
-  .js .panel.is-on .p-body .country:nth-child(1){animation-delay:.02s}
-  .js .panel.is-on .p-body .country:nth-child(2){animation-delay:.06s}
-  .js .panel.is-on .p-body .country:nth-child(3){animation-delay:.10s}
-  .js .panel.is-on .p-body .country:nth-child(4){animation-delay:.14s}
-  .js .panel.is-on .p-body .country:nth-child(5){animation-delay:.18s}
+.nojs-note{position:relative;z-index:8;padding:100px 24px 20px;color:var(--muted)}
+html:not(.js) body{overflow:auto;min-height:0}html:not(.js) #universe,html:not(.js) #globe-labels,html:not(.js) #intro,html:not(.js) #gesture-hint,html:not(.js) #globe-toggle,html:not(.js) #language,html:not(.js) #world-view,html:not(.js) .location-readout,html:not(.js) .event-summary,html:not(.js) .hover-label{display:none}html:not(.js) .topbar{position:relative;padding-top:20px;background:none;text-shadow:none}html:not(.js) .story-panel{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-width:850px;min-height:0;padding:30px 24px 80px;overflow:visible;-webkit-mask-image:none;mask-image:none}html:not(.js) .country{display:block;margin-bottom:70px}html:not(.js) .country-index{position:relative;flex-wrap:wrap;justify-content:flex-start;padding:16px 24px}html:not(.js) .nav-cursor,html:not(.js) .related{display:none}html:not(.js) .scrim,html:not(.js) #scrim{display:none}
 
-  /* 没有脚本：面板回到正常流，所有地区依次排开；地球与标签无从交互，让位 */
-  html:not(.js) .stage{display:block;overflow-y:auto}
-  html:not(.js) .globe-pane{display:none}
-  html:not(.js) .tabs,html:not(.js) .lang,html:not(.js) .live{display:none}
-  html:not(.js) .panel-pane{overflow:visible}
-  html:not(.js) .panel{position:static;opacity:1;transform:none;pointer-events:auto;
-    padding:26px 22px 10px}
-  html:not(.js) .panel + .panel{border-top:1px solid var(--line)}
-  /* 没有脚本时地区标签页也消失，让 .sr 标题直接显示出来，免得读者失去分区线索 */
-  html:not(.js) .panel .sr{position:static;width:auto;height:auto;margin:0 0 10px;clip-path:none;
-    overflow:visible;white-space:normal;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.is-no-webgl #universe,.is-no-webgl #globe-labels{display:none}.is-no-webgl{background:radial-gradient(circle at 58% 45%,rgba(16,40,73,.75),#020811 64%)}.is-no-webgl #scrim{background:linear-gradient(180deg,rgba(2,8,17,.64)0%,transparent 22%),linear-gradient(270deg,rgba(2,8,17,.98)0%,rgba(2,8,17,.86)34%,rgba(2,8,17,.38)58%,rgba(2,8,17,.04)82%),linear-gradient(0deg,rgba(2,8,17,.9)0%,transparent 38%)}.is-no-webgl #gesture-hint{opacity:1;border-color:rgba(232,179,75,.28);color:rgba(243,246,248,.74)}
 
-  @media (prefers-reduced-motion:reduce){
-    .panel,.country,.tab{transition:none}
-    .js .app,.js .panel.is-on .p-body .country,.country.is-flash,.live{animation:none}
-  }
+/* Orbital refinement */
+::selection{background:rgba(143,199,255,.22);color:var(--paper)}
+.topbar{box-shadow:0 1px 0 rgba(143,199,255,.055)}
+.brand{letter-spacing:.01em}.snapshot{font-feature-settings:"tnum";letter-spacing:.015em}.snapshot time{font-weight:550}
+.story-panel{scrollbar-width:thin;scrollbar-color:rgba(143,199,255,.24) transparent}
+.overview-header{position:relative;margin-bottom:44px}.overview-header .country-name h2{font-size:clamp(48px,4.5vw,70px);letter-spacing:-.055em}
+.overview-header .country-code{font-size:11px;letter-spacing:.18em;color:rgba(170,185,200,.72)}
+.overview-header .country-context{font-size:12px;letter-spacing:.035em;color:rgba(170,185,200,.82)}
+.play-snapshot{display:inline-flex;align-items:center;gap:10px;min-height:40px;margin-top:24px;padding:9px 17px 9px 14px;border:1px solid rgba(143,199,255,.38);border-radius:999px;background:rgba(2,8,17,.28);color:var(--paper);font-size:12px;letter-spacing:.06em;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.play-snapshot:hover{border-color:var(--signal);background:rgba(143,199,255,.08);transform:translateY(-1px)}
+.play-icon{width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid var(--signal);filter:drop-shadow(0 0 5px rgba(143,199,255,.55))}
+.overview-section-title{display:flex;align-items:center;gap:12px;color:rgba(170,185,200,.78);letter-spacing:.16em}.overview-section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(143,199,255,.14),transparent)}
+.overview-event{position:relative;padding-left:0;transition:opacity .25s}.overview-event-link{grid-template-columns:30px minmax(0,1fr);gap:15px}
+.overview-rank{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:11px;letter-spacing:.06em;color:rgba(143,199,255,.48)}
+.overview-event.is-lead{margin-bottom:30px;padding-bottom:28px;border-bottom:1px solid rgba(143,199,255,.12)}
+.overview-event.is-lead .overview-event-title{font-size:clamp(25px,2.15vw,33px);line-height:1.28;letter-spacing:-.022em}
+.overview-event.is-lead .overview-rank{padding-top:8px;color:var(--sun);font-size:13px}
+.overview-event:not(.is-lead) .overview-event-title{font-size:clamp(17px,1.35vw,20px);line-height:1.42;color:rgba(243,246,248,.88)}
+.overview-event-meta{font-size:11px;letter-spacing:.015em;color:rgba(170,185,200,.78)}
+.overview-event.is-playing .overview-event-title{color:var(--sun)}
+.overview-event.is-playing .overview-rank{color:var(--sun);text-shadow:0 0 12px rgba(232,179,75,.55)}
+.overview-country{grid-template-columns:58px minmax(0,1fr);padding:12px 0;transition:padding-left .25s,border-color .25s}
+.overview-country:hover{padding-left:5px;border-color:rgba(143,199,255,.22)}
+.overview-country-name{font-size:12px;letter-spacing:.03em}.overview-country-title{font-size:13px;color:rgba(243,246,248,.62)}
+.country-choice{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:54px;padding-top:9px;padding-bottom:11px;letter-spacing:.025em}
+.choice-index{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:9px;line-height:1.4;letter-spacing:.1em;color:rgba(170,185,200,.34);transition:color .25s}
+.country-choice.is-on .choice-index{color:var(--signal)}
+.country-index::after{content:"";position:absolute;left:28px;right:28px;top:7px;height:1px;background:linear-gradient(90deg,transparent,rgba(143,199,255,.08),transparent);pointer-events:none}
+.country-name h2{text-shadow:0 5px 36px rgba(0,0,0,.42)}
+.headline-title,.overview-event-title{text-wrap:pretty}
+.country.is-current .headline-title{animation:titleReveal .76s cubic-bezier(.16,1,.3,1) both}
+.country.is-current .headline:nth-child(2) .headline-title{animation-delay:.08s}.country.is-current .headline:nth-child(3) .headline-title{animation-delay:.16s}
+body.is-world-view .overview-event-title{animation:titleReveal .72s cubic-bezier(.16,1,.3,1) both}
+body.is-world-view .overview-event:nth-child(2) .overview-event-title{animation-delay:.06s}body.is-world-view .overview-event:nth-child(3) .overview-event-title{animation-delay:.12s}body.is-world-view .overview-event:nth-child(4) .overview-event-title{animation-delay:.18s}body.is-world-view .overview-event:nth-child(5) .overview-event-title{animation-delay:.24s}
+@keyframes titleReveal{from{opacity:0;transform:translateY(18px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+.playback{position:fixed;z-index:9;left:clamp(24px,3.4vw,54px);bottom:104px;width:min(530px,43vw);padding:14px 16px 12px;border:1px solid rgba(143,199,255,.2);background:rgba(2,8,17,.92);box-shadow:0 18px 55px rgba(0,0,0,.42);backdrop-filter:blur(12px);animation:playbackIn .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes playbackIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.playback-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:13px}
+.playback-toggle{min-width:48px;min-height:32px;padding:5px 10px;border:1px solid rgba(143,199,255,.35);border-radius:999px;background:none;color:var(--signal);font-size:11px;cursor:pointer}.playback-toggle:hover{border-color:var(--signal)}
+.playback-status{min-width:0}.playback-status span{display:block;color:rgba(170,185,200,.66);font-family:"SFMono-Regular",Consolas,monospace;font-size:9px;letter-spacing:.16em}.playback-status strong{display:block;margin-top:3px;overflow:hidden;color:var(--paper);font-size:12px;font-weight:500;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.playback-controls{display:flex;gap:2px}.playback-controls button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}.playback-controls button:hover{color:var(--paper)}
+.playback-chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+.playback-chapter{position:relative;height:18px;padding:0;border:0;background:none;cursor:pointer}.playback-chapter::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:rgba(143,199,255,.14)}.playback-chapter i{position:absolute;left:0;top:8px;width:100%;height:2px;background:var(--sun);box-shadow:0 0 9px rgba(232,179,75,.45);transform:scaleX(0);transform-origin:left}
+.playback-chapter.is-done i{transform:scaleX(1);background:rgba(143,199,255,.45);box-shadow:none}.playback-chapter:hover::before{background:rgba(143,199,255,.35)}
+body.is-playing .gesture-hint{opacity:0;visibility:hidden}body.is-playing .location-readout{display:none}
+@media(max-width:1050px){.story-panel{width:52%}.headline-title{font-size:25px}.country-name h2{font-size:60px}.event-summary{width:300px}.location-readout{bottom:104px}.country-choice{padding-left:10px;padding-right:10px}.playback{width:42vw}}
+@media(max-width:760px){
+  :root{--sheet-top:48svh;--nav-h:78px}
+  body{overflow:hidden}
+  #scrim{background:linear-gradient(180deg,rgba(2,8,17,.9)0%,rgba(2,8,17,.48)12%,transparent 27%),linear-gradient(180deg,rgba(2,8,17,.02)0%,rgba(2,8,17,.12)23%,rgba(2,8,17,.92)48%,rgba(2,8,17,.99)75%),linear-gradient(0deg,rgba(2,8,17,.86),transparent 60%)}
+  body.is-globe-mode{overflow:hidden}
+  body.is-globe-mode .story-panel{display:none}
+  body.is-playing .story-panel{opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none}
+  body.is-playing .event-summary{top:118px;bottom:auto;max-height:30svh}
+  .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:19px 20px}.brand{display:inline-flex;align-items:center;min-height:44px;font-size:16px}.header-links a,.header-links .text-button{display:inline-flex;align-items:center;min-height:44px}.snapshot{order:3;flex:1 0 100%;justify-self:start;font-size:12px}.header-links{margin-left:auto;gap:14px;font-size:12px}.consensus{position:relative;top:auto;left:auto;transform:none;padding:10px 20px;white-space:normal}
+  .story-panel{position:fixed;left:0;right:0;top:var(--sheet-top);bottom:var(--nav-h);width:auto;min-height:0;padding:22px 21px 64px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 28px),transparent 100%)}.story-panel::-webkit-scrollbar{display:none}.country-header{margin-bottom:34px}.country-name h2{font-size:52px}.headline-title{font-size:23px}.headline{margin-bottom:32px}.sample-notes{margin-top:38px}
+  .world-view{min-height:36px}body.is-zoomed .world-view{display:inline-flex;align-items:center}
+  .country-index{justify-content:flex-start;padding:18px 12px 13px;background:linear-gradient(0deg,#020811 0%,#020811 68%,rgba(2,8,17,.96) 84%,rgba(2,8,17,.76) 95%,transparent 100%)}.country-choice{min-height:48px;padding-left:11px;padding-right:11px}.nav-cursor{bottom:9px}.location-readout{top:118px;bottom:auto;left:auto;right:20px;text-align:right;padding:8px 12px 8px 32px;background:linear-gradient(90deg,transparent 0%,rgba(2,8,17,.5) 38%,rgba(2,8,17,.74) 100%)}.location-name{font-size:19px}.location-coordinates{font-size:10px}.world-view{font-size:11px}
+  .gesture-hint{left:50%}
+  .event-summary{top:auto;bottom:calc(100svh - var(--sheet-top) + 12px);left:20px;right:20px;width:auto;max-height:calc(100svh - var(--sheet-top) - 130px);overflow-y:auto;padding:10px 42px 10px 12px;background:#020811;border-right-width:2px}.gesture-hint{top:auto;bottom:calc(100svh - var(--sheet-top) + 12px)}.hint-desktop{display:none}.hint-mobile{display:inline-flex}.hover-label{display:none}.globe-label{font-size:11px;min-height:22px;padding:3px 7px}
+  .overview-header .country-name h2{font-size:44px}.overview-header{margin-bottom:34px}.overview-event.is-lead .overview-event-title{font-size:24px}.overview-event:not(.is-lead) .overview-event-title{font-size:18px}.overview-country-title{font-size:13px}
+  .play-snapshot{min-height:44px;margin-top:20px}.country-choice{min-width:50px;padding-top:8px;padding-bottom:10px}.choice-index{font-size:8px}
+  .playback{left:16px;right:16px;bottom:calc(var(--nav-h) + 10px);width:auto;padding:12px 12px 10px}.playback-main{gap:9px}.playback-status strong{font-size:11px}.playback-controls button{width:30px;height:34px}.playback-toggle{min-width:44px;min-height:34px}.playback-chapters{margin-top:9px}
+}
+@media(max-width:390px){:root{--sheet-top:45svh}.country-name h2{font-size:47px}.headline-title{font-size:22px}.source-line{font-size:12px}.location-readout{top:108px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none}}
 </style>
 </head>
 <body>
-<canvas id="bgmap" aria-hidden="true"></canvas>
-<div class="app">
-  <header class="bar">
-    <a class="brand" href="index.html">世界头条切片</a>
-    <nav class="tabs" aria-label="地区"><button class="tab is-on" type="button" data-region="americas"
-      aria-pressed="true">美洲</button><button class="tab" type="button" data-region="europe"
-      aria-pressed="false">欧洲</button><button class="tab" type="button" data-region="asia"
-      aria-pressed="false">亚洲</button><button class="tab" type="button" data-region="oceania"
-      aria-pressed="false">大洋洲</button><button class="tab" type="button" data-region="africa"
-      aria-pressed="false">非洲</button></nav>
-    <button class="lang" id="lang" type="button" title="切换译文／原文" aria-label="切换译文与原文">中</button>
-    <span class="meta"><i class="live" aria-hidden="true"></i><span id="clock">09:03</span> 北京 · 15/15 国</span>
-    <a class="lnk" href="about.html">关于</a>
-    <a class="lnk" href="status.html">状态</a>
+<div id="universe" role="region" aria-label="本次快照的三维地球"></div>
+<div id="globe-labels" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><span>世界头条切片</span><small>12/15 08:00</small><i></i></div>
+<header class="topbar">
+  <a class="brand" id="brand" href="index.html" title="返回世界视图">世界头条切片</a>
+  <div class="snapshot"><span>本次快照</span><time>12/15 08:00</time><small>15 / 15 国样本</small></div>
+  <nav class="header-links" aria-label="站点"><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
+</header>
+<p class="consensus"><strong>本期共识</strong><span>European leaders at G20 summit confront Vladimir Putin over Ukraine</span><span>14 国样本在报</span></p>
+<noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
+<main id="main">
+  <section class="story-panel" aria-label="国家头条"><section class="overview-panel" id="overview-panel" aria-labelledby="overview-title">
+  <header class="country-header overview-header">
+    <div class="country-name"><h2 id="overview-title">世界总览</h2><span class="country-code">WORLD</span></div>
+    <p class="country-context">15 国样本 · 45 条头条 · 12 件多国同报</p>
+    <button class="play-snapshot" id="play-snapshot" type="button"><span class="play-icon" aria-hidden="true"></span>播放本期</button>
   </header>
+  <section class="overview-section" aria-labelledby="overview-events-title">
+    <h3 class="overview-section-title" id="overview-events-title">多国同报</h3>
+    <ol class="overview-events"><li class="overview-event is-lead" data-event="evt_23dd6c5fd0"><button class="overview-event-link" type="button" data-event="evt_23dd6c5fd0"><span class="overview-rank">14</span><span class="overview-event-body"><span class="overview-event-title">G20 Summit Live Updates: Putin and Trump Spark Divisions Over Ukraine</span><span class="overview-event-meta"><strong>14 国样本同报</strong>　美国、巴西、加拿大、墨西哥、英国、德国、法国、意大利、日本、韩国、印度、印尼、澳大利亚、南非</span></span></button></li><li class="overview-event" data-event="evt_f6d018cc10"><button class="overview-event-link" type="button" data-event="evt_f6d018cc10"><span class="overview-rank">06</span><span class="overview-event-body"><span class="overview-event-title">Raoni Metuktire, Amazonian Chief Who Defended Indigenous Rights, Has Died</span><span class="overview-event-meta"><strong>6 国样本同报</strong>　美国、墨西哥、德国、法国、意大利、西班牙</span></span></button></li><li class="overview-event" data-event="evt_e9e7440222"><button class="overview-event-link" type="button" data-event="evt_e9e7440222"><span class="overview-rank">05</span><span class="overview-event-body"><span class="overview-event-title">Israel&#39;s new government approves powerful state inquiry into failures around the Oct. 7 attack</span><span class="overview-event-meta"><strong>5 国样本同报</strong>　美国、法国、意大利、韩国、印度</span></span></button></li><li class="overview-event" data-event="evt_7081b8edb2"><button class="overview-event-link" type="button" data-event="evt_7081b8edb2"><span class="overview-rank">05</span><span class="overview-event-body"><span class="overview-event-title">Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack</span><span class="overview-event-meta"><strong>5 国样本同报</strong>　美国、巴西、英国、德国、日本</span></span></button></li><li class="overview-event" data-event="evt_150e297cde"><button class="overview-event-link" type="button" data-event="evt_150e297cde"><span class="overview-rank">04</span><span class="overview-event-body"><span class="overview-event-title">Earthquake in northwest China kills at least 62, damages thousands of houses</span><span class="overview-event-meta"><strong>4 国样本同报</strong>　美国、墨西哥、日本、韩国</span></span></button></li></ol>
+  </section>
+  <section class="overview-section" aria-labelledby="overview-countries-title">
+    <h3 class="overview-section-title" id="overview-countries-title">各国头条</h3>
+    <ul class="overview-countries"><li><a class="overview-country" href="#US" data-code="US"><span class="overview-country-name">美国</span><span class="overview-country-title" lang="en">Federal charges accusing James Comey of leaking to media are dismissed</span></a></li><li><a class="overview-country" href="#BR" data-code="BR"><span class="overview-country-name">巴西</span><span class="overview-country-title" lang="pt">Corpo de cacique Raoni será velado em MT e levado para aldeia onde haverá ritual tradicional Kayapó</span></a></li><li><a class="overview-country" href="#CA" data-code="CA"><span class="overview-country-name">加拿大</span><span class="overview-country-title" lang="en">Carney calls for ‘fiscal discipline,’ AI guardrails at G20 summit in Miami</span></a></li><li><a class="overview-country" href="#MX" data-code="MX"><span class="overview-country-name">墨西哥</span><span class="overview-country-title" lang="es">Sheinbaum descarta que México y Estados Unidos lleguen a un acuerdo sobre aranceles en el G-20</span></a></li><li><a class="overview-country" href="#GB" data-code="GB"><span class="overview-country-name">英国</span><span class="overview-country-title" lang="en">European leaders at G20 summit confront Vladimir Putin over Ukraine</span></a></li><li><a class="overview-country" href="#DE" data-code="DE"><span class="overview-country-name">德国</span><span class="overview-country-title" lang="de">G20‐Treffen in Miami Merz wirft Putin mangelnde Verhandlungsbereitschaft vor – und attackiert Lawrow</span></a></li><li><a class="overview-country" href="#FR" data-code="FR"><span class="overview-country-name">法国</span><span class="overview-country-title" lang="fr">EN DIRECT, guerre en Ukraine : Giorgia Meloni appelle Vladimir Poutine à « venir enfin à la table des négociations »</span></a></li><li><a class="overview-country" href="#IT" data-code="IT"><span class="overview-country-name">意大利</span><span class="overview-country-title" lang="it">Ucraina, Putin in video a G20: “Non è invasione&quot;. Meloni: &quot;Lo è, noi con Kiev&quot;</span></a></li><li><a class="overview-country" href="#ES" data-code="ES"><span class="overview-country-name">西班牙</span><span class="overview-country-title" lang="es">Pedro Sánchez mantiene un encuentro con Alberto Núñez Feijóo en La Moncloa</span></a></li><li><a class="overview-country" href="#JP" data-code="JP"><span class="overview-country-name">日本</span><span class="overview-country-title" lang="ja">自衛隊員ら私的訓練「格闘技イベントで死亡」、防衛相に最初の報告時...詳細把握なら「別の対応あり得た」</span></a></li><li><a class="overview-country" href="#KR" data-code="KR"><span class="overview-country-name">韩国</span><span class="overview-country-title" lang="ko">헌재 ‘조희대 탄핵심판’ 수명재판관에 진보·보수 재판관 1명씩</span></a></li><li><a class="overview-country" href="#IN" data-code="IN"><span class="overview-country-name">印度</span><span class="overview-country-title" lang="en">US and India Sign Trade Deal But Offer Scant Details on Terms</span></a></li><li><a class="overview-country" href="#ID" data-code="ID"><span class="overview-country-name">印尼</span><span class="overview-country-title" lang="id">Di Hadapan Trump, Prabowo Tegaskan Solusi Dua Negara Satu-satunya Jalan Damai Palestina</span></a></li><li><a class="overview-country" href="#AU" data-code="AU"><span class="overview-country-name">澳大利亚</span><span class="overview-country-title" lang="en">‘It needs to end now’: Albanese joins chorus of G20 leaders demanding Putin stop Ukraine war</span></a></li><li><a class="overview-country" href="#ZA" data-code="ZA"><span class="overview-country-name">南非</span><span class="overview-country-title" lang="en">IDAC problems were individual, not organisational, says Mothibi | Madlanga Commission</span></a></li></ul>
+  </section>
+</section>
+<article class="country" data-code="US" data-country="US" data-region="americas" aria-labelledby="country-US">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-US">美国</h2><span class="country-code">US</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_4e4fd99658">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_4e4fd99658"><span class="headline-title" lang="en">Federal charges accusing James Comey of leaking to media are dismissed</span></a>
+    <div class="source-line"><a class="source" href="https://www.washingtonpost.com/national-security/2026/12/14/federal-charges-accusing-james-comey-leaking-media-are-dismissed/" target="_blank" rel="noopener noreferrer">The Washington Post</a><span class="domain">washingtonpost.com</span></div>
+    <button class="related" type="button" data-event="evt_4e4fd99658" aria-pressed="false">2 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="en">G20 Summit Live Updates: Putin and Trump Spark Divisions Over Ukraine</span></a>
+    <div class="source-line"><a class="source" href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener noreferrer">The New York Times</a><span class="domain">nytimes.com</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_7081b8edb2">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_7081b8edb2"><span class="headline-title" lang="en">Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack</span></a>
+    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cjlyd4pxkg47o" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
+    <button class="related" type="button" data-event="evt_7081b8edb2" aria-pressed="false">5 国样本同报</button>
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　更关注政治与治理</p></div></details>
+</article>
+<article class="country" data-code="BR" data-country="BR" data-region="americas" aria-labelledby="country-BR">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-BR">巴西</h2><span class="country-code">BR</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_16af37c445">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_16af37c445"><span class="headline-title" lang="pt">Corpo de cacique Raoni será velado em MT e levado para aldeia onde haverá ritual tradicional Kayapó</span></a>
+    <div class="source-line"><a class="source" href="https://g1.globo.com/mt/mato-grosso/noticia/2026/12/14/corpo-de-cacique-raoni-sera-velado-em-mt-e-levado-para-aldeia-onde-havera-ritual-tradicional-kayapo.ghtml" target="_blank" rel="noopener noreferrer">G1</a><span class="domain">g1.globo.com</span></div>
 
-  <main class="stage">
-    <noscript><p class="nojs">地区切换与地球需要 JavaScript；内容本身不需要——下面按地区依次排开。</p></noscript>
-    <section class="globe-pane">
-      <canvas id="globe" aria-label="可拖动的地球，点击国家切换到该地区"></canvas>
-      <div class="globe-cap">
-        <span class="cap-k">14 国同报</span><span class="cap-t">European leaders at G20 summit confront Vladi…</span>
+  </div>
+</li>
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="pt">No G20, Lula contrapõe Trump e chama tarifaço de arma comercial</span></a>
+    <div class="source-line"><a class="source" href="https://www.poder360.com.br/poder-governo/no-g20-lula-contrapoe-trump-e-chama-tarifaco-de-arma-comercial/" target="_blank" rel="noopener noreferrer">Poder360</a><span class="domain">poder360.com.br</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_6d4cdd6c6c">
+  <span class="rank" aria-label="本国第 4 条">4</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_6d4cdd6c6c"><span class="headline-title" lang="pt">Centenas de passageiros caminham pelos trilhos e lotam estação após falha na Linha 9-Esmeralda da ViaMobilidade</span></a>
+    <div class="source-line"><a class="source" href="https://g1.globo.com/sp/sao-paulo/noticia/2026/12/14/centenas-de-passageiros-caminham-pelos-trilhos-e-lotam-estacao-apos-falha-na-linha-9-esmeralda-da-viamobilidade.ghtml" target="_blank" rel="noopener noreferrer">G1</a><span class="domain">g1.globo.com</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="CA" data-country="CA" data-region="americas" aria-labelledby="country-CA">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-CA">加拿大</h2><span class="country-code">CA</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_c29101ece2">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_c29101ece2"><span class="headline-title" lang="en">Carney calls for ‘fiscal discipline,’ AI guardrails at G20 summit in Miami</span></a>
+    <div class="source-line"><span class="source">CTV News</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="en">Putin tells G20 his war against Ukraine is not an invasion</span></a>
+    <div class="source-line"><a class="source" href="https://www.cbc.ca/news/world/g20-summit-trump-putin-russia-ukraine-war-invasion-9.7461020" target="_blank" rel="noopener noreferrer">CBC</a><span class="domain">cbc.ca</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_8d1fc9cefd">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_8d1fc9cefd"><span class="headline-title" lang="en">‘This terrible tragedy was completely avoidable’: Family mourns Okotoks fatal crash victim</span></a>
+    <div class="source-line"><a class="source" href="https://calgaryherald.com/news/family-mourns-okotoks-fatal-crash-victim-fundraiser/" target="_blank" rel="noopener noreferrer">Calgary Herald</a><span class="domain">calgaryherald.com</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="MX" data-country="MX" data-region="americas" aria-labelledby="country-MX">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-MX">墨西哥</h2><span class="country-code">MX</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_c6cd01c4e8">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_c6cd01c4e8"><span class="headline-title" lang="es">Sheinbaum descarta que México y Estados Unidos lleguen a un acuerdo sobre aranceles en el G-20</span></a>
+    <div class="source-line"><a class="source" href="https://elpais.com/mexico/economia/2026-12-14/sheinbaum-descarta-que-mexico-y-estados-unidos-lleguen-a-un-acuerdo-sobre-los-aranceles-en-el-g-20.html" target="_blank" rel="noopener noreferrer">EL PAÍS</a><span class="domain">elpais.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_6b078eb88a">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_6b078eb88a"><span class="headline-title" lang="es">Solicitud de ASF para congelar cuentas de Samuel García no obedece a intenciones electorales: Rosa Icela Rodríguez</span></a>
+    <div class="source-line"><a class="source" href="https://www.jornada.com.mx/noticia/2026/12/14/politica/solicitud-para-congelar-cuentas-de-samuel-garcia-no-obedece-a-intenciones-electorales-rosa-icela-rodriguez" target="_blank" rel="noopener noreferrer">La Jornada</a><span class="domain">jornada.com.mx</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_bef4bd755a">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_bef4bd755a"><span class="headline-title" lang="es">¿Por qué el precio del jitomate se disparó hasta los 100 pesos por kilo? Banxico explica las causas</span></a>
+    <div class="source-line"><a class="source" href="https://www.elfinanciero.com.mx/economia/2026/12/14/por-que-el-precio-del-jitomate-se-disparo-hasta-los-100-pesos-por-kilo-banxico-explica-las-causas/" target="_blank" rel="noopener noreferrer">El Financiero</a><span class="domain">elfinanciero.com.mx</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="GB" data-country="GB" data-region="europe" aria-labelledby="country-GB">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-GB">英国</h2><span class="country-code">GB</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="en">European leaders at G20 summit confront Vladimir Putin over Ukraine</span></a>
+    <div class="source-line"><a class="source" href="https://www.theguardian.com/world/2026/dec/14/european-leaders-at-g20-summit-confront-vladimir-putin-over-ukraine" target="_blank" rel="noopener noreferrer">The Guardian</a><span class="domain">theguardian.com</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_cba494efaa">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_cba494efaa"><span class="headline-title" lang="en">&#39;We&#39;ve lived the same stories,&#39; Gisèle Pelicot tells Joanne Young as they meet for the first time</span></a>
+    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cqrkgv6787k1o" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_eccc4f58d6">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_eccc4f58d6"><span class="headline-title" lang="en">UK military chief warns of weakness as NATO ordered to prepare for war</span></a>
+    <div class="source-line"><a class="source" href="https://news.sky.com/story/uk-military-chief-warns-of-weakness-as-nato-ordered-to-prepare-for-war-13623833" target="_blank" rel="noopener noreferrer">Sky News</a><span class="domain">news.sky.com</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="DE" data-country="DE" data-region="europe" aria-labelledby="country-DE">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-DE">德国</h2><span class="country-code">DE</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="de">G20‐Treffen in Miami Merz wirft Putin mangelnde Verhandlungsbereitschaft vor – und attackiert Lawrow</span></a>
+    <div class="source-line"><a class="source" href="https://www.tagesspiegel.de/internationales/merz-wirft-putin-mangelnde-verhandlungsbereitschaft-vor--und-attackiert-lawrow-16408186.html" target="_blank" rel="noopener noreferrer">Tagesspiegel</a><span class="domain">tagesspiegel.de</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_21acea5ee3">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_21acea5ee3"><span class="headline-title" lang="de">Was sich im Mietrecht ändern soll - und was nicht</span></a>
+    <div class="source-line"><a class="source" href="https://www.tagesschau.de/inland/innenpolitik/mieten-mietrecht-vorschlaege-expertenkommission-102.html" target="_blank" rel="noopener noreferrer">tagesschau.de</a><span class="domain">tagesschau.de</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_4eb83be1f1">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_4eb83be1f1"><span class="headline-title" lang="de">Sachsen-Anhalt - BSW will Antrag der AfD auf Kündigung der Medienstaatsverträge zustimmen</span></a>
+    <div class="source-line"><a class="source" href="https://www.deutschlandfunk.de/bsw-will-antrag-der-afd-auf-kuendigung-der-medienstaatsvertraege-zustimmen-102.html" target="_blank" rel="noopener noreferrer">Deutschlandfunk</a><span class="domain">deutschlandfunk.de</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="FR" data-country="FR" data-region="europe" aria-labelledby="country-FR">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-FR">法国</h2><span class="country-code">FR</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="fr">EN DIRECT, guerre en Ukraine : Giorgia Meloni appelle Vladimir Poutine à « venir enfin à la table des négociations »</span></a>
+    <div class="source-line"><a class="source" href="https://www.lemonde.fr/international/live/2026/12/14/en-direct-guerre-en-ukraine-giorgia-meloni-appelle-vladimir-poutine-a-venir-enfin-a-la-table-des-negociations_6821338_3210.html" target="_blank" rel="noopener noreferrer">Le Monde.fr</a><span class="domain">lemonde.fr</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_75e5e9193b">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_75e5e9193b"><span class="headline-title" lang="fr">Gabriel Attal à l’heure du choix : « J’ai toutes les raisons de me battre jusqu’au bout pour notre projet »</span></a>
+    <div class="source-line"><a class="source" href="https://www.lefigaro.fr/elections/presidentielles/gabriel-attal-a-l-heure-du-choix-j-ai-toutes-les-raisons-de-me-battre-jusqu-au-bout-pour-notre-projet-20261214" target="_blank" rel="noopener noreferrer">Le Figaro</a><span class="domain">lefigaro.fr</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_4150ffa4e6">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_4150ffa4e6"><span class="headline-title" lang="fr">La famille de Ginette Kolinka envisage de ne pas assister à l’hommage national si le RN est présent</span></a>
+    <div class="source-line"><a class="source" href="https://www.huffingtonpost.fr/politique/article/la-famille-de-ginette-kolinka-s-oppose-a-la-presence-de-representants-du-rn-lors-de-l-hommage-national_374420.html" target="_blank" rel="noopener noreferrer">Le HuffPost</a><span class="domain">huffingtonpost.fr</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　</p></div></details>
+</article>
+<article class="country" data-code="IT" data-country="IT" data-region="europe" aria-labelledby="country-IT">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-IT">意大利</h2><span class="country-code">IT</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="it">Ucraina, Putin in video a G20: “Non è invasione&quot;. Meloni: &quot;Lo è, noi con Kiev&quot;</span></a>
+    <div class="source-line"><span class="source">Sky TG24</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_e2b4a945df">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_e2b4a945df"><span class="headline-title" lang="it">Incontro Schlein-Conte alla Camera: «Volontà di andare avanti insieme». Ma l’intesa sull’Ucraina non c’è</span></a>
+    <div class="source-line"><span class="source">Il Sole 24 ORE</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_8f126de177">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_8f126de177"><span class="headline-title" lang="it">Qualità della vita 2026, Lecco la provincia in cui si vive meglio, seguita da Bolzano e Trento: ultima Reggio Calabria</span></a>
+    <div class="source-line"><a class="source" href="https://www.corriere.it/economia/consumi/26_dicembre_14/qualita-della-vita-2026-lecco-la-provincia-in-cui-si-vive-meglio-seguita-da-bolzano-e-trento-ultima-reggio-calabria-b2d4bb32-9278-45f5-a600-85bde0a56xlk.shtml" target="_blank" rel="noopener noreferrer">Corriere della Sera</a><span class="domain">corriere.it</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　更关注气候与能源</p></div></details>
+</article>
+<article class="country" data-code="ES" data-country="ES" data-region="europe" aria-labelledby="country-ES">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-ES">西班牙</h2><span class="country-code">ES</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_b373f8686c">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_b373f8686c"><span class="headline-title" lang="es">Pedro Sánchez mantiene un encuentro con Alberto Núñez Feijóo en La Moncloa</span></a>
+    <div class="source-line"><a class="source" href="https://www.lamoncloa.gob.es/presidente/actividades/paginas/2026/141226-sanchez-reuni-n-feijoo.aspx" target="_blank" rel="noopener noreferrer">La Moncloa. Gobierno de España</a><span class="domain">lamoncloa.gob.es</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_78e88a8a85">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_78e88a8a85"><span class="headline-title" lang="es">El Govern decreta cuatro días de luto oficial por la muerte de Pasqual Maragall</span></a>
+    <div class="source-line"><a class="source" href="https://www.eldiario.es/catalunya/govern-decreta-cuatro-dias-luto-oficial-muerte-pasqual-maragall_1_13733875.html" target="_blank" rel="noopener noreferrer">elDiario.es</a><span class="domain">eldiario.es</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_c0cbd5bbdb">
+  <span class="rank" aria-label="本国第 4 条">4</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_c0cbd5bbdb"><span class="headline-title" lang="es">Pájaros y ríos para los nuevos billetes de euro</span></a>
+    <div class="source-line"><a class="source" href="https://www.lavozdegalicia.es/noticia/economia/2026/12/14/nuevos-billetes-euro-tendra-diseno-pajaros-rios/00031797263753353354718.htm" target="_blank" rel="noopener noreferrer">La Voz de Galicia</a><span class="domain">lavozdegalicia.es</span></div>
+    <button class="related" type="button" data-event="evt_c0cbd5bbdb" aria-pressed="false">4 国样本同报</button>
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="JP" data-country="JP" data-region="asia" aria-labelledby="country-JP">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-JP">日本</h2><span class="country-code">JP</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_ee01661873">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_ee01661873"><span class="headline-title" lang="ja">自衛隊員ら私的訓練「格闘技イベントで死亡」、防衛相に最初の報告時...詳細把握なら「別の対応あり得た」</span></a>
+    <div class="source-line"><span class="source">読売新聞</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_2b584cd19e">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_2b584cd19e"><span class="headline-title" lang="ja">メローニ伊首相もプーチン氏を批判「世界の成長・平和に大きな打撃与えた」「不当な侵略だ」...ウクライナ支持強調</span></a>
+    <div class="source-line"><a class="source" href="https://news.yahoo.co.jp/articles/b6179d379518fdc3b6fa660a79b05de838301fb3" target="_blank" rel="noopener noreferrer">Yahoo!ニュース</a><span class="domain">news.yahoo.co.jp</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_150e297cde">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_150e297cde"><span class="headline-title" lang="ja">中国北西部でM5.8の地震、少なくとも61人死亡=国営メディア</span></a>
+    <div class="source-line"><a class="source" href="https://www.bbc.com/japanese/articles/cm0ev39gglzvo" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
+    <button class="related" type="button" data-event="evt_150e297cde" aria-pressed="false">4 国样本同报</button>
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="KR" data-country="KR" data-region="asia" aria-labelledby="country-KR">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-KR">韩国</h2><span class="country-code">KR</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_e5f7f7fd8e">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_e5f7f7fd8e"><span class="headline-title" lang="ko">헌재 ‘조희대 탄핵심판’ 수명재판관에 진보·보수 재판관 1명씩</span></a>
+    <div class="source-line"><a class="source" href="https://www.hani.co.kr/arti/society/society_general/1292000.html" target="_blank" rel="noopener noreferrer">한겨레</a><span class="domain">hani.co.kr</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_5f5f1c852f">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_5f5f1c852f"><span class="headline-title" lang="ko">[속보] 한준호 “국민 생명·안전 지키며 더 겸허하게 최선”... 공식업무 돌입</span></a>
+    <div class="source-line"><span class="source">서울신문</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_d5185f283d">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_d5185f283d"><span class="headline-title" lang="ko">이상민 대법서 징역 9년 확정...내란혐의 첫 확정판결</span></a>
+    <div class="source-line"><a class="source" href="https://www.donga.com/news/Society/article/all/20261214/135194976/1" target="_blank" rel="noopener noreferrer">동아일보</a><span class="domain">donga.com</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="IN" data-country="IN" data-region="asia" aria-labelledby="country-IN">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-IN">印度</h2><span class="country-code">IN</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_121b8b97c9">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_121b8b97c9"><span class="headline-title" lang="en">US and India Sign Trade Deal But Offer Scant Details on Terms</span></a>
+    <div class="source-line"><span class="source">Bloomberg.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_319d310938">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_319d310938"><span class="headline-title" lang="en">&quot;If He Runs Again, I Endorse Him&quot;: Trump Backs A 4th Term For PM Modi</span></a>
+    <div class="source-line"><a class="source" href="https://www.ndtv.com/india-news/if-he-runs-again-i-endorse-him-trump-backs-a-4th-term-for-pm-modi-12464559" target="_blank" rel="noopener noreferrer">NDTV</a><span class="domain">ndtv.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="en">At G20 gathering, Trump says he will meet with leaders of France, Italy, Saudi defense minister</span></a>
+    <div class="source-line"><a class="source" href="https://www.reuters.com/world/europe/g20-gathering-trump-says-he-will-meet-with-leaders-france-italy-saudi-defense-2026-12-13/" target="_blank" rel="noopener noreferrer">Reuters</a><span class="domain">reuters.com</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程明显不同</strong>　更关注经济与市场</p></div></details>
+</article>
+<article class="country" data-code="ID" data-country="ID" data-region="asia" aria-labelledby="country-ID">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-ID">印尼</h2><span class="country-code">ID</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_331c9019c4">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_331c9019c4"><span class="headline-title" lang="id">Di Hadapan Trump, Prabowo Tegaskan Solusi Dua Negara Satu-satunya Jalan Damai Palestina</span></a>
+    <div class="source-line"><a class="source" href="https://nasional.kompas.com/read/2026/12/15/05134871/di-hadapan-trump-prabowo-tegaskan-solusi-dua-negara-satu-satunya-jalan-damai" target="_blank" rel="noopener noreferrer">Kompas.com</a><span class="domain">nasional.kompas.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_6100dcc62b">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_6100dcc62b"><span class="headline-title" lang="id">8 Fakta &#39;Maboy&#39; Bos Kartel Samarinda, Adly Fairuz Ikut Jadi Tersangka</span></a>
+    <div class="source-line"><a class="source" href="https://news.detik.com/berita/d-8798434/8-fakta-maboy-bos-kartel-samarinda-adly-fairuz-ikut-jadi-tersangka" target="_blank" rel="noopener noreferrer">detikNews</a><span class="domain">news.detik.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_2e2efdca52">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_2e2efdca52"><span class="headline-title" lang="id">19 Polisi Terluka Saat Tangani Aksi Massa Depan Kantor PBB Jakarta</span></a>
+    <div class="source-line"><a class="source" href="https://news.detik.com/berita/d-8798342/19-polisi-terluka-saat-tangani-aksi-massa-depan-kantor-pbb-jakarta" target="_blank" rel="noopener noreferrer">detikNews</a><span class="domain">news.detik.com</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">2</span></summary><div class="notes-body"><p><strong>本期未包含</strong>　Muere el cacique Raoni Metuktire, voz de la Amazonia y líder histórico de la causa indígena<span>6 国在报 · 仅指本国前 12 条样本，样本不完整</span></p><p><strong>议程略有差异</strong>　</p></div></details>
+</article>
+<article class="country" data-code="AU" data-country="AU" data-region="oceania" aria-labelledby="country-AU">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-AU">澳大利亚</h2><span class="country-code">AU</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="en">‘It needs to end now’: Albanese joins chorus of G20 leaders demanding Putin stop Ukraine war</span></a>
+    <div class="source-line"><a class="source" href="https://www.theguardian.com/australia-news/2026/dec/15/it-needs-to-end-now-albanese-joins-chorus-of-g20-leaders-demanding-putin-stop-ukraine-war" target="_blank" rel="noopener noreferrer">The Guardian</a><span class="domain">theguardian.com</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_5aa6e594cb">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_5aa6e594cb"><span class="headline-title" lang="en">Australian temperature records being smashed and extreme heat days now ‘relatively common’, report finds</span></a>
+    <div class="source-line"><a class="source" href="https://www.theguardian.com/environment/2026/dec/15/australian-temperature-records-being-smashed-and-extreme-heat-days-now-relatively-common-report-finds" target="_blank" rel="noopener noreferrer">The Guardian</a><span class="domain">theguardian.com</span></div>
+    <button class="related" type="button" data-event="evt_5aa6e594cb" aria-pressed="false">2 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_46acbbe71f">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_46acbbe71f"><span class="headline-title" lang="en">The top students in every HSC subject revealed</span></a>
+    <div class="source-line"><span class="source">SMH.com.au</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article>
+<article class="country" data-code="ZA" data-country="ZA" data-region="africa" aria-labelledby="country-ZA">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-ZA">南非</h2><span class="country-code">ZA</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_4bd2898f9d">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_4bd2898f9d"><span class="headline-title" lang="en">IDAC problems were individual, not organisational, says Mothibi | Madlanga Commission</span></a>
+    <div class="source-line"><a class="source" href="https://iol.co.za/news/crime-and-courts/2026-12-14-idac-problems-were-individual-not-organisational-says-mothibi-madlanga-commission/" target="_blank" rel="noopener noreferrer">IOL</a><span class="domain">iol.co.za</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_23dd6c5fd0">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_23dd6c5fd0"><span class="headline-title" lang="en">Trump has &#39;no regrets&#39; snubbing SA as US hosts its G20 meeting</span></a>
+    <div class="source-line"><a class="source" href="https://www.enca.com/news/trump-has-no-regrets-snubbing-sa-us-hosts-its-g20-meeting" target="_blank" rel="noopener noreferrer">eNCA</a><span class="domain">enca.com</span></div>
+    <button class="related" type="button" data-event="evt_23dd6c5fd0" aria-pressed="false">14 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_5cc0d71b71">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_5cc0d71b71"><span class="headline-title" lang="en">‘Our big problem is money’ — Manamela warns of 2027 student funding crisis</span></a>
+    <div class="source-line"><a class="source" href="https://www.dailymaverick.co.za/article/2026-12-14-our-big-problem-is-money-manamela-warns-of-2027-student-funding-crisis/" target="_blank" rel="noopener noreferrer">Daily Maverick</a><span class="domain">dailymaverick.co.za</span></div>
+
+  </div>
+</li></ol>
+  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+</article></section>
+  <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
+  <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
+  <div class="hover-label" id="hover-label" aria-hidden="true"></div>
+  <div id="gesture-hint" class="gesture-hint" aria-hidden="true"><span class="hint-desktop"><span class="dot"></span>拖动旋转<span class="sep">·</span>滚轮缩放<span class="sep">·</span>点击国家</span><span class="hint-mobile"><span class="dot"></span>拖动旋转<span class="sep">·</span>双指缩放<span class="sep">·</span>点按国家</span></div>
+  <div class="playback" id="playback" aria-label="本期导览" hidden>
+    <div class="playback-main">
+      <button class="playback-toggle" id="playback-toggle" type="button" aria-label="暂停导览">暂停</button>
+      <div class="playback-status"><span id="playback-kicker">本期导览</span><strong id="playback-title"></strong></div>
+      <div class="playback-controls">
+        <button id="playback-prev" type="button" aria-label="上一条事件">‹</button>
+        <button id="playback-next" type="button" aria-label="下一条事件">›</button>
+        <button id="playback-close" type="button" aria-label="退出导览">×</button>
       </div>
-      <p class="globe-hint">拖动旋转 · 悬停光点转到正面 · 点击切地区</p>
-    </section>
-
-    <section class="panel-pane"><section class="panel is-on" data-region="americas">
-      <h2 class="sr">美洲</h2>
-      <div class="p-body"><article class="country" data-country="US">
-    <header class="c-head">
-      <span class="c-flag">🇺🇸</span>
-      <h3>美国</h3>
-      <span class="c-code">US</span>
-    </header>
-    <ol class="items"><li class="item" data-country="US"><a class="hit" href="event.html?e=evt_4e4fd99658"><span class="t" lang="en">Federal charges accusing James Comey of leaking to media are dismissed</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.washingtonpost.com/national-security/2026/12/14/federal-charges-accusing-james-comey-leaking-media-are-dismissed/" target="_blank" rel="noopener noreferrer">The Washington Post</a> · <b>2</b> 国</span></li><li class="item" data-country="US"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="en">G20 Summit Live Updates: Putin and Trump Spark Divisions Over Ukraine</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit" target="_blank" rel="noopener noreferrer">The New York Times</a> · <b>14</b> 国</span></li><li class="item" data-country="US"><a class="hit" href="event.html?e=evt_7081b8edb2"><span class="t" lang="en">Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.bbc.com/news/articles/cjlyd4pxkg47o" target="_blank" rel="noopener noreferrer">BBC</a> · <b>5</b> 国</span></li></ol>
-    
-    <p class="offset">议程略有差异 · 更关注政治与治理</p>
-  </article><article class="country" data-country="BR">
-    <header class="c-head">
-      <span class="c-flag">🇧🇷</span>
-      <h3>巴西</h3>
-      <span class="c-code">BR</span>
-    </header>
-    <ol class="items"><li class="item" data-country="BR"><a class="hit" href="event.html?e=evt_16af37c445"><span class="t" lang="pt">Corpo de cacique Raoni será velado em MT e levado para aldeia onde haverá ritual tradicional Kayapó</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://g1.globo.com/mt/mato-grosso/noticia/2026/12/14/corpo-de-cacique-raoni-sera-velado-em-mt-e-levado-para-aldeia-onde-havera-ritual-tradicional-kayapo.ghtml" target="_blank" rel="noopener noreferrer">G1</a></span></li><li class="item" data-country="BR"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="pt">No G20, Lula contrapõe Trump e chama tarifaço de arma comercial</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.poder360.com.br/poder-governo/no-g20-lula-contrapoe-trump-e-chama-tarifaco-de-arma-comercial/" target="_blank" rel="noopener noreferrer">Poder360</a> · <b>14</b> 国</span></li><li class="item" data-country="BR"><a class="hit" href="event.html?e=evt_6d4cdd6c6c"><span class="t" lang="pt">Centenas de passageiros caminham pelos trilhos e lotam estação após falha na Linha 9-Esmeralda da ViaMobilidade</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://g1.globo.com/sp/sao-paulo/noticia/2026/12/14/centenas-de-passageiros-caminham-pelos-trilhos-e-lotam-estacao-apos-falha-na-linha-9-esmeralda-da-viamobilidade.ghtml" target="_blank" rel="noopener noreferrer">G1</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article><article class="country" data-country="CA">
-    <header class="c-head">
-      <span class="c-flag">🇨🇦</span>
-      <h3>加拿大</h3>
-      <span class="c-code">CA</span>
-    </header>
-    <ol class="items"><li class="item" data-country="CA"><a class="hit" href="event.html?e=evt_c29101ece2"><span class="t" lang="en">Carney calls for ‘fiscal discipline,’ AI guardrails at G20 summit in Miami</span>
-        
-        </a>
-      <span class="m">CTV News</span></li><li class="item" data-country="CA"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="en">Putin tells G20 his war against Ukraine is not an invasion</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.cbc.ca/news/world/g20-summit-trump-putin-russia-ukraine-war-invasion-9.7461020" target="_blank" rel="noopener noreferrer">CBC</a> · <b>14</b> 国</span></li><li class="item" data-country="CA"><a class="hit" href="event.html?e=evt_8d1fc9cefd"><span class="t" lang="en">‘This terrible tragedy was completely avoidable’: Family mourns Okotoks fatal crash victim</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://calgaryherald.com/news/family-mourns-okotoks-fatal-crash-victim-fundraiser/" target="_blank" rel="noopener noreferrer">Calgary Herald</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article><article class="country" data-country="MX">
-    <header class="c-head">
-      <span class="c-flag">🇲🇽</span>
-      <h3>墨西哥</h3>
-      <span class="c-code">MX</span>
-    </header>
-    <ol class="items"><li class="item" data-country="MX"><a class="hit" href="event.html?e=evt_c6cd01c4e8"><span class="t" lang="es">Sheinbaum descarta que México y Estados Unidos lleguen a un acuerdo sobre aranceles en el G-20</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://elpais.com/mexico/economia/2026-12-14/sheinbaum-descarta-que-mexico-y-estados-unidos-lleguen-a-un-acuerdo-sobre-los-aranceles-en-el-g-20.html" target="_blank" rel="noopener noreferrer">EL PAÍS</a></span></li><li class="item" data-country="MX"><a class="hit" href="event.html?e=evt_6b078eb88a"><span class="t" lang="es">Solicitud de ASF para congelar cuentas de Samuel García no obedece a intenciones electorales: Rosa Icela Rodríguez</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.jornada.com.mx/noticia/2026/12/14/politica/solicitud-para-congelar-cuentas-de-samuel-garcia-no-obedece-a-intenciones-electorales-rosa-icela-rodriguez" target="_blank" rel="noopener noreferrer">La Jornada</a></span></li><li class="item" data-country="MX"><a class="hit" href="event.html?e=evt_bef4bd755a"><span class="t" lang="es">¿Por qué el precio del jitomate se disparó hasta los 100 pesos por kilo? Banxico explica las causas</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.elfinanciero.com.mx/economia/2026/12/14/por-que-el-precio-del-jitomate-se-disparo-hasta-los-100-pesos-por-kilo-banxico-explica-las-causas/" target="_blank" rel="noopener noreferrer">El Financiero</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article></div>
-    </section><section class="panel" data-region="europe">
-      <h2 class="sr">欧洲</h2>
-      <div class="p-body"><article class="country" data-country="GB">
-    <header class="c-head">
-      <span class="c-flag">🇬🇧</span>
-      <h3>英国</h3>
-      <span class="c-code">GB</span>
-    </header>
-    <ol class="items"><li class="item" data-country="GB"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="en">European leaders at G20 summit confront Vladimir Putin over Ukraine</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.theguardian.com/world/2026/dec/14/european-leaders-at-g20-summit-confront-vladimir-putin-over-ukraine" target="_blank" rel="noopener noreferrer">The Guardian</a> · <b>14</b> 国</span></li><li class="item" data-country="GB"><a class="hit" href="event.html?e=evt_cba494efaa"><span class="t" lang="en">&#39;We&#39;ve lived the same stories,&#39; Gisèle Pelicot tells Joanne Young as they meet for the first time</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.bbc.com/news/articles/cqrkgv6787k1o" target="_blank" rel="noopener noreferrer">BBC</a></span></li><li class="item" data-country="GB"><a class="hit" href="event.html?e=evt_eccc4f58d6"><span class="t" lang="en">UK military chief warns of weakness as NATO ordered to prepare for war</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://news.sky.com/story/uk-military-chief-warns-of-weakness-as-nato-ordered-to-prepare-for-war-13623833" target="_blank" rel="noopener noreferrer">Sky News</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article><article class="country" data-country="DE">
-    <header class="c-head">
-      <span class="c-flag">🇩🇪</span>
-      <h3>德国</h3>
-      <span class="c-code">DE</span>
-    </header>
-    <ol class="items"><li class="item" data-country="DE"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="de">G20‐Treffen in Miami Merz wirft Putin mangelnde Verhandlungsbereitschaft vor – und attackiert Lawrow</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.tagesspiegel.de/internationales/merz-wirft-putin-mangelnde-verhandlungsbereitschaft-vor--und-attackiert-lawrow-16408186.html" target="_blank" rel="noopener noreferrer">Tagesspiegel</a> · <b>14</b> 国</span></li><li class="item" data-country="DE"><a class="hit" href="event.html?e=evt_21acea5ee3"><span class="t" lang="de">Was sich im Mietrecht ändern soll - und was nicht</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.tagesschau.de/inland/innenpolitik/mieten-mietrecht-vorschlaege-expertenkommission-102.html" target="_blank" rel="noopener noreferrer">tagesschau.de</a></span></li><li class="item" data-country="DE"><a class="hit" href="event.html?e=evt_4eb83be1f1"><span class="t" lang="de">Sachsen-Anhalt - BSW will Antrag der AfD auf Kündigung der Medienstaatsverträge zustimmen</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.deutschlandfunk.de/bsw-will-antrag-der-afd-auf-kuendigung-der-medienstaatsvertraege-zustimmen-102.html" target="_blank" rel="noopener noreferrer">Deutschlandfunk</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article><article class="country" data-country="FR">
-    <header class="c-head">
-      <span class="c-flag">🇫🇷</span>
-      <h3>法国</h3>
-      <span class="c-code">FR</span>
-    </header>
-    <ol class="items"><li class="item" data-country="FR"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="fr">EN DIRECT, guerre en Ukraine : Giorgia Meloni appelle Vladimir Poutine à « venir enfin à la table des négociations »</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.lemonde.fr/international/live/2026/12/14/en-direct-guerre-en-ukraine-giorgia-meloni-appelle-vladimir-poutine-a-venir-enfin-a-la-table-des-negociations_6821338_3210.html" target="_blank" rel="noopener noreferrer">Le Monde.fr</a> · <b>14</b> 国</span></li><li class="item" data-country="FR"><a class="hit" href="event.html?e=evt_75e5e9193b"><span class="t" lang="fr">Gabriel Attal à l’heure du choix : « J’ai toutes les raisons de me battre jusqu’au bout pour notre projet »</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.lefigaro.fr/elections/presidentielles/gabriel-attal-a-l-heure-du-choix-j-ai-toutes-les-raisons-de-me-battre-jusqu-au-bout-pour-notre-projet-20261214" target="_blank" rel="noopener noreferrer">Le Figaro</a></span></li><li class="item" data-country="FR"><a class="hit" href="event.html?e=evt_4150ffa4e6"><span class="t" lang="fr">La famille de Ginette Kolinka envisage de ne pas assister à l’hommage national si le RN est présent</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.huffingtonpost.fr/politique/article/la-famille-de-ginette-kolinka-s-oppose-a-la-presence-de-representants-du-rn-lors-de-l-hommage-national_374420.html" target="_blank" rel="noopener noreferrer">Le HuffPost</a></span></li></ol>
-    
-    <p class="offset">议程略有差异</p>
-  </article><article class="country" data-country="IT">
-    <header class="c-head">
-      <span class="c-flag">🇮🇹</span>
-      <h3>意大利</h3>
-      <span class="c-code">IT</span>
-    </header>
-    <ol class="items"><li class="item" data-country="IT"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="it">Ucraina, Putin in video a G20: “Non è invasione&quot;. Meloni: &quot;Lo è, noi con Kiev&quot;</span>
-        
-        </a>
-      <span class="m">Sky TG24 · <b>14</b> 国</span></li><li class="item" data-country="IT"><a class="hit" href="event.html?e=evt_e2b4a945df"><span class="t" lang="it">Incontro Schlein-Conte alla Camera: «Volontà di andare avanti insieme». Ma l’intesa sull’Ucraina non c’è</span>
-        
-        </a>
-      <span class="m">Il Sole 24 ORE</span></li><li class="item" data-country="IT"><a class="hit" href="event.html?e=evt_8f126de177"><span class="t" lang="it">Qualità della vita 2026, Lecco la provincia in cui si vive meglio, seguita da Bolzano e Trento: ultima Reggio Calabria</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.corriere.it/economia/consumi/26_dicembre_14/qualita-della-vita-2026-lecco-la-provincia-in-cui-si-vive-meglio-seguita-da-bolzano-e-trento-ultima-reggio-calabria-b2d4bb32-9278-45f5-a600-85bde0a56xlk.shtml" target="_blank" rel="noopener noreferrer">Corriere della Sera</a></span></li></ol>
-    
-    <p class="offset">议程略有差异 · 更关注气候与能源</p>
-  </article><article class="country" data-country="ES">
-    <header class="c-head">
-      <span class="c-flag">🇪🇸</span>
-      <h3>西班牙</h3>
-      <span class="c-code">ES</span>
-    </header>
-    <ol class="items"><li class="item" data-country="ES"><a class="hit" href="event.html?e=evt_b373f8686c"><span class="t" lang="es">Pedro Sánchez mantiene un encuentro con Alberto Núñez Feijóo en La Moncloa</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.lamoncloa.gob.es/presidente/actividades/paginas/2026/141226-sanchez-reuni-n-feijoo.aspx" target="_blank" rel="noopener noreferrer">La Moncloa. Gobierno de España</a></span></li><li class="item" data-country="ES"><a class="hit" href="event.html?e=evt_78e88a8a85"><span class="t" lang="es">El Govern decreta cuatro días de luto oficial por la muerte de Pasqual Maragall</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.eldiario.es/catalunya/govern-decreta-cuatro-dias-luto-oficial-muerte-pasqual-maragall_1_13733875.html" target="_blank" rel="noopener noreferrer">elDiario.es</a></span></li><li class="item" data-country="ES"><a class="hit" href="event.html?e=evt_c0cbd5bbdb"><span class="t" lang="es">Pájaros y ríos para los nuevos billetes de euro</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.lavozdegalicia.es/noticia/economia/2026/12/14/nuevos-billetes-euro-tendra-diseno-pajaros-rios/00031797263753353354718.htm" target="_blank" rel="noopener noreferrer">La Voz de Galicia</a> · <b>4</b> 国</span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article></div>
-    </section><section class="panel" data-region="asia">
-      <h2 class="sr">亚洲</h2>
-      <div class="p-body"><article class="country" data-country="JP">
-    <header class="c-head">
-      <span class="c-flag">🇯🇵</span>
-      <h3>日本</h3>
-      <span class="c-code">JP</span>
-    </header>
-    <ol class="items"><li class="item" data-country="JP"><a class="hit" href="event.html?e=evt_ee01661873"><span class="t" lang="ja">自衛隊員ら私的訓練「格闘技イベントで死亡」、防衛相に最初の報告時...詳細把握なら「別の対応あり得た」</span>
-        
-        </a>
-      <span class="m">読売新聞</span></li><li class="item" data-country="JP"><a class="hit" href="event.html?e=evt_2b584cd19e"><span class="t" lang="ja">メローニ伊首相もプーチン氏を批判「世界の成長・平和に大きな打撃与えた」「不当な侵略だ」...ウクライナ支持強調</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://news.yahoo.co.jp/articles/b6179d379518fdc3b6fa660a79b05de838301fb3" target="_blank" rel="noopener noreferrer">Yahoo!ニュース</a></span></li><li class="item" data-country="JP"><a class="hit" href="event.html?e=evt_150e297cde"><span class="t" lang="ja">中国北西部でM5.8の地震、少なくとも61人死亡=国営メディア</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.bbc.com/japanese/articles/cm0ev39gglzvo" target="_blank" rel="noopener noreferrer">BBC</a> · <b>4</b> 国</span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article><article class="country" data-country="KR">
-    <header class="c-head">
-      <span class="c-flag">🇰🇷</span>
-      <h3>韩国</h3>
-      <span class="c-code">KR</span>
-    </header>
-    <ol class="items"><li class="item" data-country="KR"><a class="hit" href="event.html?e=evt_e5f7f7fd8e"><span class="t" lang="ko">헌재 ‘조희대 탄핵심판’ 수명재판관에 진보·보수 재판관 1명씩</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.hani.co.kr/arti/society/society_general/1292000.html" target="_blank" rel="noopener noreferrer">한겨레</a></span></li><li class="item" data-country="KR"><a class="hit" href="event.html?e=evt_5f5f1c852f"><span class="t" lang="ko">[속보] 한준호 “국민 생명·안전 지키며 더 겸허하게 최선”... 공식업무 돌입</span>
-        
-        </a>
-      <span class="m">서울신문</span></li><li class="item" data-country="KR"><a class="hit" href="event.html?e=evt_d5185f283d"><span class="t" lang="ko">이상민 대법서 징역 9년 확정...내란혐의 첫 확정판결</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.donga.com/news/Society/article/all/20261214/135194976/1" target="_blank" rel="noopener noreferrer">동아일보</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article><article class="country" data-country="IN">
-    <header class="c-head">
-      <span class="c-flag">🇮🇳</span>
-      <h3>印度</h3>
-      <span class="c-code">IN</span>
-    </header>
-    <ol class="items"><li class="item" data-country="IN"><a class="hit" href="event.html?e=evt_121b8b97c9"><span class="t" lang="en">US and India Sign Trade Deal But Offer Scant Details on Terms</span>
-        
-        </a>
-      <span class="m">Bloomberg.com</span></li><li class="item" data-country="IN"><a class="hit" href="event.html?e=evt_319d310938"><span class="t" lang="en">&quot;If He Runs Again, I Endorse Him&quot;: Trump Backs A 4th Term For PM Modi</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.ndtv.com/india-news/if-he-runs-again-i-endorse-him-trump-backs-a-4th-term-for-pm-modi-12464559" target="_blank" rel="noopener noreferrer">NDTV</a></span></li><li class="item" data-country="IN"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="en">At G20 gathering, Trump says he will meet with leaders of France, Italy, Saudi defense minister</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.reuters.com/world/europe/g20-gathering-trump-says-he-will-meet-with-leaders-france-italy-saudi-defense-2026-12-13/" target="_blank" rel="noopener noreferrer">Reuters</a> · <b>14</b> 国</span></li></ol>
-    
-    <p class="offset">议程明显不同 · 更关注经济与市场</p>
-  </article><article class="country" data-country="ID">
-    <header class="c-head">
-      <span class="c-flag">🇮🇩</span>
-      <h3>印尼</h3>
-      <span class="c-code">ID</span>
-    </header>
-    <ol class="items"><li class="item" data-country="ID"><a class="hit" href="event.html?e=evt_331c9019c4"><span class="t" lang="id">Di Hadapan Trump, Prabowo Tegaskan Solusi Dua Negara Satu-satunya Jalan Damai Palestina</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://nasional.kompas.com/read/2026/12/15/05134871/di-hadapan-trump-prabowo-tegaskan-solusi-dua-negara-satu-satunya-jalan-damai" target="_blank" rel="noopener noreferrer">Kompas.com</a></span></li><li class="item" data-country="ID"><a class="hit" href="event.html?e=evt_6100dcc62b"><span class="t" lang="id">8 Fakta &#39;Maboy&#39; Bos Kartel Samarinda, Adly Fairuz Ikut Jadi Tersangka</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://news.detik.com/berita/d-8798434/8-fakta-maboy-bos-kartel-samarinda-adly-fairuz-ikut-jadi-tersangka" target="_blank" rel="noopener noreferrer">detikNews</a></span></li><li class="item" data-country="ID"><a class="hit" href="event.html?e=evt_2e2efdca52"><span class="t" lang="id">19 Polisi Terluka Saat Tangani Aksi Massa Depan Kantor PBB Jakarta</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://news.detik.com/berita/d-8798342/19-polisi-terluka-saat-tangani-aksi-massa-depan-kantor-pbb-jakarta" target="_blank" rel="noopener noreferrer">detikNews</a></span></li></ol>
-    <p class="silent">本期未包含 Muere el cacique Raoni Metuktire, voz de la Amazonia y líder histórico de la causa indígena<span>6 国在报</span></p>
-    <p class="offset">议程略有差异</p>
-  </article></div>
-    </section><section class="panel" data-region="oceania">
-      <h2 class="sr">大洋洲</h2>
-      <div class="p-body"><article class="country" data-country="AU">
-    <header class="c-head">
-      <span class="c-flag">🇦🇺</span>
-      <h3>澳大利亚</h3>
-      <span class="c-code">AU</span>
-    </header>
-    <ol class="items"><li class="item" data-country="AU"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="en">‘It needs to end now’: Albanese joins chorus of G20 leaders demanding Putin stop Ukraine war</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.theguardian.com/australia-news/2026/dec/15/it-needs-to-end-now-albanese-joins-chorus-of-g20-leaders-demanding-putin-stop-ukraine-war" target="_blank" rel="noopener noreferrer">The Guardian</a> · <b>14</b> 国</span></li><li class="item" data-country="AU"><a class="hit" href="event.html?e=evt_5aa6e594cb"><span class="t" lang="en">Australian temperature records being smashed and extreme heat days now ‘relatively common’, report finds</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.theguardian.com/environment/2026/dec/15/australian-temperature-records-being-smashed-and-extreme-heat-days-now-relatively-common-report-finds" target="_blank" rel="noopener noreferrer">The Guardian</a> · <b>2</b> 国</span></li><li class="item" data-country="AU"><a class="hit" href="event.html?e=evt_46acbbe71f"><span class="t" lang="en">The top students in every HSC subject revealed</span>
-        
-        </a>
-      <span class="m">SMH.com.au</span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article></div>
-    </section><section class="panel" data-region="africa">
-      <h2 class="sr">非洲</h2>
-      <div class="p-body"><article class="country" data-country="ZA">
-    <header class="c-head">
-      <span class="c-flag">🇿🇦</span>
-      <h3>南非</h3>
-      <span class="c-code">ZA</span>
-    </header>
-    <ol class="items"><li class="item" data-country="ZA"><a class="hit" href="event.html?e=evt_4bd2898f9d"><span class="t" lang="en">IDAC problems were individual, not organisational, says Mothibi | Madlanga Commission</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://iol.co.za/news/crime-and-courts/2026-12-14-idac-problems-were-individual-not-organisational-says-mothibi-madlanga-commission/" target="_blank" rel="noopener noreferrer">IOL</a></span></li><li class="item" data-country="ZA"><a class="hit" href="event.html?e=evt_23dd6c5fd0"><span class="t" lang="en">Trump has &#39;no regrets&#39; snubbing SA as US hosts its G20 meeting</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.enca.com/news/trump-has-no-regrets-snubbing-sa-us-hosts-its-g20-meeting" target="_blank" rel="noopener noreferrer">eNCA</a> · <b>14</b> 国</span></li><li class="item" data-country="ZA"><a class="hit" href="event.html?e=evt_5cc0d71b71"><span class="t" lang="en">‘Our big problem is money’ — Manamela warns of 2027 student funding crisis</span>
-        
-        </a>
-      <span class="m"><a class="src" href="https://www.dailymaverick.co.za/article/2026-12-14-our-big-problem-is-money-manamela-warns-of-2027-student-funding-crisis/" target="_blank" rel="noopener noreferrer">Daily Maverick</a></span></li></ol>
-    
-    <p class="offset">议程与多数国家接近</p>
-  </article></div>
-    </section></section>
-  </main>
-</div>
-
+    </div>
+    <div class="playback-chapters" id="playback-chapters"></div>
+  </div>
+  <p class="sr-only" id="scene-description" aria-live="polite"></p>
+</main>
+<nav class="country-index" aria-label="选择国家"><a class="country-choice" href="#US" data-code="US" aria-current="false"><span class="choice-index">01</span><span>美国</span></a><a class="country-choice" href="#BR" data-code="BR" aria-current="false"><span class="choice-index">02</span><span>巴西</span></a><a class="country-choice" href="#CA" data-code="CA" aria-current="false"><span class="choice-index">03</span><span>加拿大</span></a><a class="country-choice" href="#MX" data-code="MX" aria-current="false"><span class="choice-index">04</span><span>墨西哥</span></a><a class="country-choice" href="#GB" data-code="GB" aria-current="false"><span class="choice-index">05</span><span>英国</span></a><a class="country-choice" href="#DE" data-code="DE" aria-current="false"><span class="choice-index">06</span><span>德国</span></a><a class="country-choice" href="#FR" data-code="FR" aria-current="false"><span class="choice-index">07</span><span>法国</span></a><a class="country-choice" href="#IT" data-code="IT" aria-current="false"><span class="choice-index">08</span><span>意大利</span></a><a class="country-choice" href="#ES" data-code="ES" aria-current="false"><span class="choice-index">09</span><span>西班牙</span></a><a class="country-choice" href="#JP" data-code="JP" aria-current="false"><span class="choice-index">10</span><span>日本</span></a><a class="country-choice" href="#KR" data-code="KR" aria-current="false"><span class="choice-index">11</span><span>韩国</span></a><a class="country-choice" href="#IN" data-code="IN" aria-current="false"><span class="choice-index">12</span><span>印度</span></a><a class="country-choice" href="#ID" data-code="ID" aria-current="false"><span class="choice-index">13</span><span>印尼</span></a><a class="country-choice" href="#AU" data-code="AU" aria-current="false"><span class="choice-index">14</span><span>澳大利亚</span></a><a class="country-choice" href="#ZA" data-code="ZA" aria-current="false"><span class="choice-index">15</span><span>南非</span></a><i class="nav-cursor" aria-hidden="true"></i></nav>
+<script src="assets/immersive/three.min.js"></script>
+<script src="assets/immersive/OrbitControls.js"></script>
+<script src="assets/immersive/country-arcs.js"></script>
 <script>
-var POINTS = [{"code":"US","name":"美国","region":"americas","lon":-98,"lat":39,"top":14},{"code":"BR","name":"巴西","region":"americas","lon":-51,"lat":-10,"top":14},{"code":"CA","name":"加拿大","region":"americas","lon":-106,"lat":56,"top":14},{"code":"MX","name":"墨西哥","region":"americas","lon":-102,"lat":23,"top":14},{"code":"GB","name":"英国","region":"europe","lon":-2,"lat":54,"top":14},{"code":"DE","name":"德国","region":"europe","lon":10,"lat":51,"top":14},{"code":"FR","name":"法国","region":"europe","lon":2,"lat":47,"top":14},{"code":"IT","name":"意大利","region":"europe","lon":12,"lat":42,"top":14},{"code":"ES","name":"西班牙","region":"europe","lon":-4,"lat":40,"top":6},{"code":"JP","name":"日本","region":"asia","lon":138,"lat":36,"top":14},{"code":"KR","name":"韩国","region":"asia","lon":128,"lat":36,"top":14},{"code":"IN","name":"印度","region":"asia","lon":78,"lat":22,"top":14},{"code":"ID","name":"印尼","region":"asia","lon":113,"lat":-2,"top":14},{"code":"AU","name":"澳大利亚","region":"oceania","lon":133,"lat":-25,"top":14},{"code":"ZA","name":"南非","region":"africa","lon":24,"lat":-29,"top":14}];
-var LAND = {"width":360,"height":180,"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADf//8AAf///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB////D//////n/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gf/x////////wAAAAAbgAAB4AAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAf//8A///////+AAAAB/ngAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAcH3Hv/5////////8AAAAA/gAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAcIAAQP/AH///////+AAAAAPCAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAADwDAc+f+AP///////4AAAAAAAAAAAAAB4AAAAB/8AAAAAAAAAAAAAAAAAAAAAH9wc374AAAf/////8AAAAAAAAAAAAH4AAAA////AAAB/gAAAAAAAAAAAAAAAAwAAA/QAAAH/////8AAAAAAAAAAAAOAAAAP///wAAAAAAAAAAAAAAAAAAAAP8AYe+c3AAAD/////4AAAAAAAAAAAA4AAAH////++HgAOAAAAAAAAAAAAAAAfv+4+w/4gAAB/////wAAAAAAAAAAADwAHgH///////4AfgAAAAAgAAAAAAAAPf/4O4//9AAB/////wAAAAAAAAAAADwAPb////////4m//gAAAAAAAf+AAAAAA/+A8f//4AB////8gAAAAAAA/gAAAAAfv/////////////8AAAAAB///+H//H/+PeDwf+AA3////AAAAAAA//4AAAA8fv///////////////P8gAf////////A4CPz4H8AAP///wAAAAAAD///wADH/n3/////////////////8AD////////////34Z/wA///4AAAAAAAP///+M////n/////////////////+4E/////////////gD/8Af//gAAAAAAAf//5+P////f/////////////////fw/////////////6AD8YAf/wAAf8AAAA/8f+D///////////////////////AgEf///////////zw7/AAP/gAAP4AAAB/4/+f//////////////////////8AMAf//////////+DIA/gAH/gAAAAAAAH/z/////////////////////////+AAH///////////8AwgOAAD+AAAAAAAA//H/////////////////////////6AAP///////////wAA/AAAB+AAAAAAAB/+H//////////////////////nP+AAAH//z////////wAA/wAAAOAAAAAAAB//D/////////////////////+A/4AAAA/zAD///////gAA/4wAAAAAAAAAAB//Ab///////////////////+eDgAAAAABwAA///////4AA/94AAAAAAAAAYA5+A///////////////////4AAHAAAAAADcAAD//////4AAf/8AAAAAAAAA8AC+C///////////////////wAAfgAAAAAMAAAA///////wAf/8AAAAAAAAA4AO8H///////////////////AAA/gAAAABgAAAA///////8A///AAAAAAAAA8ANwH//////////////////8AAB/AAAAAEAAAAAf///////z///4AAAAAAAHOAEDv//////////////////+AAA+AAAAAAAAAABH///////x///8AAAAAAAHHAf/////////////////////6AA8AAAAAAAAAAAD///////x///8AAAAAAAGPz//////////////////////6AAwAAAAAAAAAAAD///////9///6AAAAAAAAPj//////////////////////6AAQAAAAAAAAAAAC///////////MAAAAAAAAYf//////////////////////7AAAAAAAAAAAAAABv////////+MNAAAAAAAAD///////////////////////zAAAAAAAAAAAAAAAH////////7gfgAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAL/////////gCgAAAAAAAH///////////////////////iAAAAAAAAAAAAAAAP/////////pAAAAAAAAAD/////uP/x//////////////DAAAAAAAAAAAAAAAP/////////+AAAAAAAAAB//v//Gf/B/////////////+AAAAAAAAAAAAAAAAP////////8wAAAAAAAAAB//H/+AP+P/////////////8CAAAAAAAAAAAAAAAP////////wAAAAAAAAADj/jz/8AD/H/////////////4HgAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4Bw/8AA/B////////////+APAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/wA8f8Ph/g////////////8AAAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/gMHfJ///x///////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/AMCOP///h//////////+JwAMAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH/AAAHH///g//////////8BwAIAAAAAAAAAAAAAAAH///////wAAAAAAAAAAH+AAYGH///w//////////+w4A4AAAAAAAAAAAAAAAD///////wAAAAAAAAAAAgf+ACBs//////////////g4D4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAAj/+AAAA//////////////AYf4AAAAAAAAAAAAAAAA///////gAAAAAAAAAAB//8AAAA//////////////Ah2AAAAAAAAAAAAAAAAAP/////+AAAAAAAAAAAD//+AAAB//////////////gDwAAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAH///4GAB//////////////gDAAAAAAAAAAAAAAAAAAG/////4AAAAAAAAAAAP///8P4h//////////////wCAAAAAAAAAAAAAAAAAACf////4AAAAAAAAAAAP////v////////////////gAAAAAAAAAAAAAAAAAAABP//hgYAAAAAAAAAAAP//////3//P///////////wAAAAAAAAAAAAAAAAAAAAv//AAYAAAAAAAAAAAf//////9//H///////////wAAAAAAAAAAAAAAAAAAAB3/+AAcAAAAAAAAAAB///////4//h///////////gAAAAAAAAAAAAAAAAAAAAR/+AANAAAAAAAAAAD///////8//wH//////////AAAAAAAAAAAAAAAAAAAAAJ/+AAEAAAAAAAAAAH///////+f/0B/////////+AAAAAAAAAAAAAAAAAAAAAI/8AAAAAAAAAAAAAH///////+f/44Af///////+QAAAAAAAAAAAAAAAAAAAAAf8AAAAAAAAAAAAAP////////H//+AP///////4gAAAAAAAAAAAAAAAAAAAAAP8AAuAAAAAAAAAAP////////H///AD///v///ggAAAAAAAAAAAAAAAAAAAAAH+AABgAAAAAAAAAf////////n//+AD//4P//YAAAAAAAAAAAAAAAAAAAAAAAP+A4AYAAAAAAAAAP////////j//+AAf/4H/+AAAAAAAAAAAAAAAAgAAAAAAAH/B4ABwAAAAAAAAP////////h//8AAf/gD/8YAAAAAAAAAAAAAAAAAAAAAAAD/nwAD9AAAAAAAAP////////x//4AAf/AD/8QAAAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAP////////4//gAAf+AD/+AAwAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAf////////4f+AAAf8AD//AAwAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAf////////8f8AAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf////////+fgAAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAf/////////eAAAAHwAAP/gAMAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAf/////////gAAAAHwAAM/gACAAAAAAAAAAAAAAAAAAAAAAAADABAAAAAAAAAP/////////gYAAADwAAEfgAJAAAAAAAAAAAAAAAAAAAAAAAADgPfKAAAAAAAH/////////34AAADwAAIOABAAAAAAAAAAAAAAAAAAAAAAAAAAyPf+AAAAAAAD//////////4AAADoAAIEACBAAAAAAAAAAAAAAAAAAAAAAAAA8///AAAAAAAB//////////wAAABIAAMAAAFAAAAAAAAAAAAAAAAAAAAAAAAAE///gAAAAAAB//////////wAAAAMAAEAAALgAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAf/////////gAAAAMAADAAMCAAAAAAAAAAAAAAAAAAAAAAAAAA////gAAAAAAP/B///////gAAAAAAADgAOAAAAAAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAACAA///////AAAAAAAAxgA+AAAAAAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAD/////+AAAAAAAAZgB4AAAAAAAAAAAAAAAAAAAAAAAAAAB////4AAAAAAAAAD/////8AAAAAAAAMwH8AAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAH/////4AAAAAAAAHQf8AIAAAAAAAAAAAAAAAAAAAAAAAAD////8AAAAAAAAAH/////gAAAAAAAAHgf88IAAAAAAAAAAAAAAAAAAAAAAAAD////+AAAAAAAAAH/////AAAAAAAAADwf8AAgAAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAAH/////AAAAAAAAABwP5wBwAAAAAAAAAAAAAAAAAAAAAAAH/////6AAAAAAAAD////+AAAAAAAAAB8P5wATwAAAAAAAAAAAAAAAAAAAAAAD//////4AAAAAAAB////8AAAAAAAAAA8AxQif+AAAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAB////4AAAAAAAAAAcAAIAD/gAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMAAIAI/ywAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAADgAAAI/8BAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAB+AAAA/4AIAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///4AAAAAAAAAAAAmogAOMAAAAAAAAAAAAAAAAAAAAAB///////AAAAAAAAf///8AAAAAAAAAAAABCAAAGADAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///8AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAP///8AAAAAAAAAAAAAAAgCAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///+AQAAAAAAAAAAAAB+CAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAAf///+AQAAAAAAAAAAAAD8DAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+AwAAAAAAAAAAAA38DgAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAA////8BwAAAAAAAAAAAD/8DgAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////8PwAAAAAAAAAAAD//HwAABABAAAAAAAAAAAAAAAAAAf////4AAAAAAAA////wPgAAAAAAAAAAAP//3wAAAACAAAAAAAAAAAAAAAAAAP////wAAAAAAAA////APgAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAAf///4AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAD////+AAIAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf////+AAEAAAAAAAAAAAAAAAAAAAAP////AAAAAAAAAP///AfAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAP//+APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAH//+AOAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAD//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///4AAAAAAAAAAA//AAAAAAAAAAAAAAP/////4AAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAA/+AAAAAAAAAAAAAAP/AP//wAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA/4AAAAAAAAAAAAAAf8AG//gAAAAAAAAAAAAAAAAAAAAAA//3AAAAAAAAAAAAYAAAAAAAAAAAAAAAOAAF//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAABAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAgAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAQAAAAAAAAAAAAAAAAAB//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAcAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAADQAAAAAAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAOAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4BwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAH4AAAAAAB4HgAD8AAAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAA//AAAD//////////wAAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAf///4Af///////////AAAAAAAAAAAAAAAAAAAAAAAz4AAAAAAAAAAAAAAAPz////8B/////////////wAAAAAAAAAAAAAAAAAAAAA78AAAAAAAAAAA8/8///////wf/////////////+AAAAAAAAAAAAAAAAAAAAH9+AAAAAAAAZ////////////w////////////////4AAAAAAAAAAAAAAAAAAAB+AAAAAAAB//////////////////////////////4AAAAAAAAABmAAB8f+HB/+AAAAAAAP//////////////////////////////gAAAAAAAAP/c/oAf/////4AAAAAAAP/////////////////////////////8AAAAAAAD/////////////gAAAAAAB//////////////////////////////wAAAAAAAD////////////wAAAAAAP///////////////////////////////wAAAAAD/////////////4AAAAAAD////////////////////////////////wAAAADh/////////////AAAAB8A/////////////////////////////////+AAAAA4Af///////////gAAAH+AA///////////////////////////////+AAAAAAAAH///////////+A/A/wAA///////////////////////////////8AAAAAAAf//////////////gAAAf////////////////////////////////+AAAAAAAH///////////////h////////////////////////////////////wAAAAAAP/////////////////////////////////////////////////////gA+/gAAH/////////////////////////////////////////////////////8/////v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"};
-var REGION_CENTER = {"americas":{"lon":-100,"lat":12,"span":150},"europe":{"lon":14,"lat":50,"span":70},"asia":{"lon":96,"lat":28,"span":130},"oceania":{"lon":146,"lat":-25,"span":72},"africa":{"lon":18,"lat":2,"span":72}};
+var POINTS=[{"code":"US","name":"美国","lon":-98,"lat":39},{"code":"BR","name":"巴西","lon":-51,"lat":-10},{"code":"CA","name":"加拿大","lon":-106,"lat":56},{"code":"MX","name":"墨西哥","lon":-102,"lat":23},{"code":"GB","name":"英国","lon":-2,"lat":54},{"code":"DE","name":"德国","lon":10,"lat":51},{"code":"FR","name":"法国","lon":2,"lat":47},{"code":"IT","name":"意大利","lon":12,"lat":42},{"code":"ES","name":"西班牙","lon":-4,"lat":40},{"code":"JP","name":"日本","lon":138,"lat":36},{"code":"KR","name":"韩国","lon":128,"lat":36},{"code":"IN","name":"印度","lon":78,"lat":22},{"code":"ID","name":"印尼","lon":113,"lat":-2},{"code":"AU","name":"澳大利亚","lon":133,"lat":-25},{"code":"ZA","name":"南非","lon":24,"lat":-29}];
+var EVENT_LINKS={"evt_4e4fd99658":{"label":"Federal charges accusing James Comey of leaking to media are dismissed","count":2,"codes":["US","CA"]},"evt_23dd6c5fd0":{"label":"G20 Summit Live Updates: Putin and Trump Spark Divisions Over Ukraine","count":14,"codes":["US","BR","CA","MX","GB","DE","FR","IT","JP","KR","IN","ID","AU","ZA"]},"evt_7081b8edb2":{"label":"Teenager pleads not guilty to murder of Liang Jie Cai in New York subway attack","count":5,"codes":["US","BR","GB","DE","JP"]},"evt_150e297cde":{"label":"Earthquake in northwest China kills at least 62, damages thousands of houses","count":4,"codes":["US","MX","JP","KR"]},"evt_f6d018cc10":{"label":"Raoni Metuktire, Amazonian Chief Who Defended Indigenous Rights, Has Died","count":6,"codes":["US","MX","DE","FR","IT","ES"]},"evt_9c669c4229":{"label":"U.K. Accuses Russia of Cyberattack Against Energy Sector","count":2,"codes":["US","GB"]},"evt_e9e7440222":{"label":"Israel's new government approves powerful state inquiry into failures around the Oct. 7 attack","count":5,"codes":["US","FR","IT","KR","IN"]},"evt_ee18c91448":{"label":"Cumbre del G20: Cómo Trump convirtió a Miami en el centro de la política mundial","count":2,"codes":["MX","ES"]},"evt_c57c52700d":{"label":"EU calls for ‘terrorism’ probe into Serbia arms factory blast","count":2,"codes":["GB","IN"]},"evt_e129c2b7a0":{"label":"West Bengal: More than 50 workers trapped after coal mine explosion in Paschim Bardhaman district","count":2,"codes":["GB","IN"]},"evt_c0cbd5bbdb":{"label":"Vögel zieren künftig Euro-Geldscheine – so sehen die neuen Banknoten aus","count":4,"codes":["DE","FR","IT","ES"]},"evt_5aa6e594cb":{"label":"Australian temperature records being smashed and extreme heat days now ‘relatively common’, report finds","count":2,"codes":["AU","ZA"]}};
+var SNAPSHOT_SLOT="2026-12-15T00:00:00.000Z";
+var COUNTRY_COUNTS={"US":3,"BR":3,"CA":3,"MX":3,"GB":3,"DE":3,"FR":3,"IT":3,"ES":3,"JP":3,"KR":3,"IN":3,"ID":3,"AU":3,"ZA":3};
+var VALID_COUNTRIES=15;
+var IMMERSIVE_ASSET_BASE="assets/immersive/";
+(function(){
+'use strict';
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var body=document.body;
+var articles=$$('.country'),choices=$$('.country-choice');
+var storyPanel=$('.story-panel'),countryIndex=$('.country-index'),labelLayer=$('#globe-labels');
+var hoverLabel=$('#hover-label'),eventSummary=$('#event-summary'),locationReadout=$('#location-readout');
+var worldViewButton=$('#world-view'),hint=$('#gesture-hint'),globeToggle=$('#globe-toggle');
+var playButton=$('#play-snapshot'),playbackBar=$('#playback'),playbackTitle=$('#playback-title'),playbackKicker=$('#playback-kicker'),playbackToggle=$('#playback-toggle'),playbackChapters=$('#playback-chapters');
+var POINTS_DATA=(typeof POINTS!=='undefined'&&POINTS)?POINTS:[];
+var EVENTS=(typeof EVENT_LINKS!=='undefined'&&EVENT_LINKS)?EVENT_LINKS:{};
+var COUNTS=(typeof COUNTRY_COUNTS!=='undefined'&&COUNTRY_COUNTS)?COUNTRY_COUNTS:{};
+var ARCS=(typeof COUNTRY_ARCS!=='undefined'&&COUNTRY_ARCS)?COUNTRY_ARCS:{arcs:[]};
+var SNAPSHOT=(typeof SNAPSHOT_SLOT!=='undefined'&&SNAPSHOT_SLOT)?SNAPSHOT_SLOT:'';
+var COUNTRY_TOTAL=(typeof VALID_COUNTRIES!=='undefined')?VALID_COUNTRIES:POINTS_DATA.length;
+var REGIONS={US:['americas','#55A7FF'],CA:['americas','#55A7FF'],MX:['americas','#55A7FF'],BR:['americas','#55A7FF'],GB:['europe','#B69CFF'],DE:['europe','#B69CFF'],FR:['europe','#B69CFF'],IT:['europe','#B69CFF'],ES:['europe','#B69CFF'],JP:['asia','#FFC35A'],KR:['asia','#FFC35A'],IN:['asia','#FFC35A'],ID:['asia','#FFC35A'],AU:['oceania','#42D6C5'],ZA:['africa','#E8A754']};
+var BY_CODE={};POINTS_DATA.forEach(function(p){BY_CODE[p.code]=p});
+var hashCode=location.hash.replace('#','').toUpperCase();
+var activeCode=BY_CODE[hashCode]?hashCode:null;
+var activeEvent=null,pinnedEvent=null,selectionToken=0,hovered=null,cameraTween=null,lastPointer={x:0,y:0,moved:0};
+var playback={active:false,paused:false,manual:false,index:0,events:[],stops:[],nextAt:0,remaining:9000,duration:9000};
+var eventView=null,eventShotCache={};
+var scene=null,camera=null,renderer=null,controls=null,loader=null,manager=null,raycaster=null,pointer=null;
+var scheduleUpgrade=null;
+var earth=null,cloudMesh=null,atmosphere=null,atmosphereGlow=null,galaxy=null,stars=null,starMat=null,borderLines=null,borderMat=null,arcGroup=null,rippleMap=null;
+var markerMeshes=[],hitMeshes=[],ripples=[];
+var sceneAvailable=false,sceneStarted=false,sceneFailed=false,hasGeo=true;
+var ui={panel:null,nav:null,topbar:null,location:null,summary:null};
+var labelLayerReady=false;
+var lastInteraction=performance.now();
+var lastNow=0,viewOffsetX=0,viewOffsetY=0,viewOffsetTargetX=0,viewOffsetTargetY=0,viewApplied=false;
+var worldDistance=3.4,countryDistance=2.42;
+var sunDirection=null;
 
-(function () {
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var TWO_PI = Math.PI * 2;
+function latLon(lon,lat,r){var phi=(90-lat)*Math.PI/180,theta=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta))}
+function point(code){return BY_CODE[code]}
+function smoothstep(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
+function markInteraction(){lastInteraction=performance.now()}
+function hideHint(){if(hint){hint.classList.add('is-hidden')}}
+function clearHover(){
+  hovered=null;if(hoverLabel)hoverLabel.classList.remove('is-visible');
+  if(renderer&&renderer.domElement)renderer.domElement.style.cursor='grab';
+  if(sceneAvailable)updateMarkers(performance.now());
+}
+function getRect(el){if(!el)return null;var r=el.getBoundingClientRect();return{left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height}}
+function rectsOverlap(a,b){if(!a||!b)return false;return a.left<b.right+6&&a.right>b.left-6&&a.top<b.bottom+6&&a.bottom>b.top-6}
 
-  var canvas = document.getElementById('globe');
-  var ctx = canvas.getContext('2d');
-  var dpr = Math.min(1.75, window.devicePixelRatio || 1);
+function createLabels(){
+  if(labelLayerReady||!labelLayer)return;
+  labelLayerReady=true;
+  POINTS_DATA.forEach(function(p){
+    var el=document.createElement('span');el.className='globe-label';el.dataset.code=p.code;el.textContent=p.name;el.setAttribute('aria-hidden','true');labelLayer.appendChild(el);p.label=el;
+  });
+}
+function updateViewTarget(){
+  if(!camera||body.classList.contains('is-globe-mode')||(playback.active&&window.innerWidth<=760)){viewOffsetTargetX=0;viewOffsetTargetY=0;return}
+  var w=window.innerWidth,h=window.innerHeight;
+  if(w<=760){
+    if(!ui.panel){viewOffsetTargetX=0;viewOffsetTargetY=0;return}
+    var top=ui.topbar?ui.topbar.bottom:0,desired=(top+ui.panel.top)/2;
+    viewOffsetTargetX=0;viewOffsetTargetY=Math.max(0,h/2-desired);
+    return;
+  }
+  var desiredX=ui.panel?Math.max(w*.3,ui.panel.left*.6):w*.5;
+  viewOffsetTargetX=Math.max(0,Math.round(w/2-desiredX));viewOffsetTargetY=0;
+}
+function measureUi(){
+  if(!storyPanel)return;
+  ui.nav=getRect(countryIndex);
+  if(countryIndex)document.documentElement.style.setProperty('--nav-h',countryIndex.offsetHeight+'px');
+  ui.topbar=getRect($('.topbar'));
+  ui.location=getRect(locationReadout);
+  ui.summary=(eventSummary&&!eventSummary.hidden)?getRect(eventSummary):null;
+  ui.panel=(body.classList.contains('is-globe-mode')||(playback.active&&window.innerWidth<=760))?null:getRect(storyPanel);
+  POINTS_DATA.forEach(function(p){if(p.label){p.label._w=p.label.offsetWidth;p.label._h=p.label.offsetHeight}});
+  updateViewTarget();
+}
+function hideLabel(el){if(!el)return;if(el._shown){el._shown=false;el.classList.remove('is-visible','is-active','is-related','is-hover')}el._want=false}
+function showLabel(el){if(el&&!el._shown){el._shown=true;el.classList.add('is-visible')}}
+function hitsSafeArea(r){
+  if(ui.nav&&r.bottom>ui.nav.top-8)return true;
+  if(ui.topbar&&r.top<ui.topbar.bottom+6)return true;
+  if(ui.panel&&r.right>ui.panel.left-12)return true;
+  if(ui.location&&rectsOverlap(r,ui.location))return true;
+  if(ui.summary&&rectsOverlap(r,ui.summary))return true;
+  return false;
+}
+function updateLabels(){
+  if(!sceneAvailable||!labelLayer)return;
+  var mobile=window.innerWidth<=760,globeMode=body.classList.contains('is-globe-mode');
+  if(mobile&&!globeMode){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});return}
+  var relatedCodes=(activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes)?EVENTS[activeEvent].codes:[];
+  var zoomed=camera.position.length()<2.65;
+  var showAll=!mobile&&(zoomed||globeMode);
+  var items=[];
+  POINTS_DATA.forEach(function(p){
+    if(!p.label||!p.marker){return}
+    p.label._want=false;
+    var isActive=p.code===activeCode,isRelated=relatedCodes.indexOf(p.code)!==-1,isHover=p===hovered;
+    var show=front(p)&&(isActive||isRelated||isHover||showAll);
+    if(isHover)show=false;
+    if(!show)return;
+    var v=p.marker.position.clone().project(camera);
+    if(v.z<-1||v.z>1)return;
+    var x=(v.x*.5+.5)*window.innerWidth,y=(-v.y*.5+.5)*window.innerHeight;
+    var w=p.label._w||60,h=p.label._h||24;
+    var rect={left:x-w/2,right:x+w/2,top:y-h*1.4,bottom:y-h*.4};
+    if(rect.right<0||rect.left>window.innerWidth||rect.bottom<0||rect.top>window.innerHeight)return;
+    items.push({p:p,x:x,y:y,rect:rect,priority:isActive?0:(isHover?1:(isRelated?2:3))});
+  });
+  items.sort(function(a,b){return a.priority-b.priority});
+  var placed=[];
+  items.forEach(function(item){
+    if(hitsSafeArea(item.rect))return;
+    for(var i=0;i<placed.length;i++){if(rectsOverlap(item.rect,placed[i]))return}
+    placed.push(item.rect);
+    var el=item.p.label;
+    el._want=true;
+    showLabel(el);
+    el.classList.toggle('is-active',item.p.code===activeCode);
+    el.classList.toggle('is-related',relatedCodes.indexOf(item.p.code)!==-1);
+    el.classList.toggle('is-hover',false);
+    el.style.transform='translate3d('+item.x.toFixed(1)+'px,'+item.y.toFixed(1)+'px,0) translate(-50%,-140%)';
+  });
+  POINTS_DATA.forEach(function(p){if(p.label&&!p.label._want)hideLabel(p.label)});
+}
 
-  var rotY = 0, rotX = 0.12, targetRotY = 0, targetRotX = 0.12;
-  var focusCode = null, dragging = false, moved = 0, lastX = 0, lastY = 0;
-  var w = 0, h = 0, cx = 0, cy = 0, R = 0, needsDraw = true;
+function front(p){return p.marker.position.clone().normalize().dot(camera.position.clone().normalize())>.06}
 
-  // 背景地图的视角：跟地球分开，随地区平移缩放
-  var view = { lon: 0, lat: 12, span: 350 };
-  var targetView = { lon: 0, lat: 12, span: 350 };
+function ringTexture(){
+  var c=document.createElement('canvas');c.width=c.height=96;var x=c.getContext('2d');x.translate(48,48);x.strokeStyle='#fff';x.lineWidth=5;x.lineCap='round';
+  for(var i=0;i<12;i++){x.beginPath();x.arc(0,0,31,i*Math.PI/6,i*Math.PI/6+Math.PI/9);x.stroke()}
+  return new THREE.CanvasTexture(c)
+}
+function haloTexture(){
+  var c=document.createElement('canvas');c.width=c.height=96;var x=c.getContext('2d'),g=x.createRadialGradient(48,48,0,48,48,48);
+  g.addColorStop(0,'rgba(255,255,255,.82)');g.addColorStop(.22,'rgba(255,255,255,.28)');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.fillRect(0,0,96,96);return new THREE.CanvasTexture(c)
+}
+function rippleTexture(){
+  var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.translate(64,64);x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=4;x.beginPath();x.arc(0,0,50,0,Math.PI*2);x.stroke();x.globalAlpha=.35;x.lineWidth=12;x.beginPath();x.arc(0,0,50,0,Math.PI*2);x.stroke();return new THREE.CanvasTexture(c)
+}
+function spawnRipple(p){
+  if(reduce||!sceneAvailable||!rippleMap||!p||!p.v)return;
+  var mat=new THREE.SpriteMaterial({map:rippleMap,color:0xF3F6F8,transparent:true,opacity:.9,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
+  var sprite=new THREE.Sprite(mat);sprite.position.copy(p.v);sprite.renderOrder=7;scene.add(sprite);
+  ripples.push({sprite:sprite,born:performance.now(),duration:820});
+}
+function updateRipples(now){
+  if(!ripples.length||!camera)return;
+  var pixelScale=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);
+  for(var i=ripples.length-1;i>=0;i--){
+    var r=ripples[i],t=(now-r.born)/r.duration;
+    if(t>=1){if(r.sprite.parent)scene.remove(r.sprite);r.sprite.material.dispose();ripples.splice(i,1);continue}
+    var ease=1-Math.pow(1-t,3),d=camera.position.distanceTo(r.sprite.position),s=d*pixelScale*(8+ease*76);
+    r.sprite.scale.set(s,s,1);r.sprite.material.opacity=Math.max(0,1-t)*.85;
+  }
+}
+function starTexture(){
+  var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.65)');g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)
+}
 
-  var LW = LAND.width, LH = LAND.height;
-  var bytes = (function () {
-    var bin = atob(LAND.data);
-    var out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
-    return out;
-  })();
+function updateMarkers(now){
+  if(!sceneAvailable||!camera)return;
+  var pixelScale=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);
+  var world=!activeCode;
+  POINTS_DATA.forEach(function(p){
+    if(!p.marker)return;
+    var active=p.code===activeCode;
+    var related=activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes.indexOf(p.code)!==-1;
+    var hot=p===hovered;
+    var accent=(REGIONS[p.code]||[])[1]||'#8FC7FF';
+    var visible=front(p)&&(active||related||hot||world);
+    var decorated=active||related||hot;
+    p.ring.visible=visible&&decorated;p.halo.visible=visible&&decorated;p.marker.visible=visible;
+    p.marker.material.color.set(active?accent:(related?'#E8B34B':(hot?'#F3F6F8':'#EEF6FF')));
+    p.ring.material.color.set(active?accent:(related?'#E8B34B':'#EEF6FF'));
+    p.halo.material.color.set(active?accent:(related?'#E8B34B':'#EEF6FF'));
+    var distance=camera.position.distanceTo(p.marker.position),worldPixel=distance*pixelScale;
+    var corePx=active?1.0:(hot?.85:(related?.75:(world?.32:.6)));
+    var target=worldPixel*corePx/.008;
+    var k=reduce?1:.18;
+    p.marker.scale.lerp(new THREE.Vector3(target,target,target),k);
+    var ringPx=active?28:(hot?24:20),pulse=active&&!reduce?1+.06*Math.sin((now||0)/470):1;
+    var ringScale=worldPixel*ringPx*pulse;
+    p.ring.scale.set(ringScale,ringScale,1);
+    p.ring.material.rotation=active&&!reduce?(now||0)*.00035:0;
+    p.ring.material.opacity=active?.95:.78;
+    var haloScale=worldPixel*(active?60:(hot?44:(world?24:36)));
+    p.halo.scale.set(haloScale,haloScale,1);
+    p.halo.material.opacity=active?.3:(related?.24:(world?.1:.17));
+  });
+}
 
-  var land = [], landLL = [];
-  for (var gy = 0; gy < LH; gy += 1) {
-    var la = (90 - (gy + 0.5)) * Math.PI / 180;
-    var cla = Math.cos(la), sla = Math.sin(la);
-    for (var gx = 0; gx < LW; gx += 1) {
-      var idx = gy * LW + gx;
-      if (!(bytes[idx >> 3] & (1 << (7 - (idx & 7))))) continue;
-      var lo = (-180 + (gx + 0.5)) * Math.PI / 180;
-      land.push(cla * Math.sin(lo), sla, cla * Math.cos(lo));
-      landLL.push(-180 + (gx + 0.5), 90 - (gy + 0.5));
+function clearArcs(){
+  if(!arcGroup)return;
+  arcGroup.children.slice().forEach(function(obj){arcGroup.remove(obj);if(obj.geometry)obj.geometry.dispose();if(obj.material)obj.material.dispose()});
+}
+function makeEventCurve(a,b){
+  var start=a.clone().normalize(),end=b.clone().normalize();
+  var omega=Math.acos(Math.max(-1,Math.min(1,start.dot(end)))),sinOmega=Math.sin(omega);
+  var height=.055+omega*.18;
+  return{getPoint:function(t){
+    var dir;
+    if(omega<.0001)dir=start.clone();
+    else if(Math.abs(sinOmega)<.0001){
+      var up=Math.abs(start.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);
+      var axis=new THREE.Vector3().crossVectors(start,up).normalize();
+      dir=start.clone().applyAxisAngle(axis,omega*t);
+    }else{
+      dir=start.clone().multiplyScalar(Math.sin((1-t)*omega)/sinOmega).add(end.clone().multiplyScalar(Math.sin(t*omega)/sinOmega)).normalize();
+    }
+    return dir.multiplyScalar(1.012+Math.sin(Math.PI*t)*height);
+  }};
+}
+function buildArcs(id){
+  clearArcs();if(!id||!EVENTS[id])return;
+  var codes=(EVENTS[id].codes||[]).filter(function(code){return !!BY_CODE[code]&&BY_CODE[code].v});
+  if(codes.length<2)return;
+  var anchor=BY_CODE[codes[0]];
+  var a=anchor.v.clone().normalize().multiplyScalar(1.012);
+  var born=performance.now()+(cameraTween?Math.min(650,cameraTween.duration*.45):0);
+  for(var j=1;j<Math.min(codes.length,8);j++){
+    var target=BY_CODE[codes[j]];if(!target)continue;
+    var b=target.v.clone().normalize().multiplyScalar(1.012);
+    var curve=makeEventCurve(a,b),points=[];
+    for(var i=0;i<=72;i++)points.push(curve.getPoint(i/72));
+    var geometry=new THREE.BufferGeometry().setFromPoints(points);
+    var material=new THREE.LineBasicMaterial({color:0xE8B34B,transparent:true,opacity:.86,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+    var line=new THREE.Line(geometry,material);
+    line.userData={born:born+j*90,curve:curve,pulses:[]};
+    line.renderOrder=4;
+    geometry.setDrawRange(0,reduce?73:0);
+    arcGroup.add(line);
+    if(!reduce){
+      for(var k=0;k<2;k++){
+        var pulse=new THREE.Mesh(new THREE.SphereGeometry(.007,8,8),new THREE.MeshBasicMaterial({color:0xE8B34B,depthWrite:false,toneMapped:false}));
+        pulse.userData.offset=j*.17+k*.5;pulse.renderOrder=5;arcGroup.add(pulse);line.userData.pulses.push(pulse);
+      }
     }
   }
+}
+function updateArcs(now){
+  if(!arcGroup)return;
+  var pixelScale=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);
+  arcGroup.children.forEach(function(obj){
+    if(obj.type!=='Line')return;
+    var t=reduce?1:Math.max(0,Math.min(1,(now-obj.userData.born)/620));
+    var progress=reduce?1:1-Math.pow(1-t,3);
+    obj.geometry.setDrawRange(0,Math.max(2,Math.floor(progress*73)));
+    if(obj.userData.pulses){
+      obj.userData.pulses.forEach(function(pulse){
+        var p=progress?((now/1800+pulse.userData.offset)%1):0;
+        pulse.position.copy(obj.userData.curve.getPoint(p));
+        var d=camera.position.distanceTo(pulse.position),s=d*pixelScale*5.5/.014;
+        pulse.scale.set(s,s,s);pulse.visible=progress===1;
+      });
+    }
+  });
+}
+function clearEvent(){
+  activeEvent=null;pinnedEvent=null;eventView=null;
+  $$('.related').forEach(function(b){b.setAttribute('aria-pressed','false')});
+  if(eventSummary){eventSummary.hidden=true;eventSummary.textContent=''}
+  clearArcs();updateMarkers(performance.now());measureUi();
+}
+function renderEvent(){
+  $$('.related').forEach(function(b){b.setAttribute('aria-pressed',String(Boolean(pinnedEvent)&&b.dataset.event===pinnedEvent))});
+  if(activeEvent&&EVENTS[activeEvent]){
+    var event=EVENTS[activeEvent],summary=eventSummary;
+    if(summary){
+      summary.textContent='';
+      var strong=document.createElement('strong');strong.textContent=event.label||'';summary.appendChild(strong);
+      var count=document.createElement('span');count.className='event-count';
+      count.appendChild(document.createTextNode((event.count||(event.codes||[]).length)+' 国样本同报：'));
+      var codes=(event.codes||[]).slice();codes.forEach(function(code,index){
+        var p=BY_CODE[code];if(!p)return;
+        if(index)count.appendChild(document.createTextNode('、'));
+        var btn=document.createElement('button');btn.type='button';btn.className='event-country';btn.textContent=p.name;
+        btn.addEventListener('click',function(ev){ev.stopPropagation();var id=activeEvent;selectCountry(code,true,true);if(id)pinEvent(id)});
+        count.appendChild(btn);
+      });
+      summary.appendChild(count);
+      var close=document.createElement('button');close.type='button';close.className='event-close';close.setAttribute('aria-label','关闭同报提示');close.textContent='×';
+      close.addEventListener('click',function(ev){ev.stopPropagation();if(playback.active)pausePlayback(true);clearEvent()});summary.appendChild(close);
+      summary.hidden=false;
+    }
+    buildArcs(activeEvent);
+  }else{
+    if(eventSummary){eventSummary.hidden=true;eventSummary.textContent=''}
+    clearArcs();
+  }
+  updateMarkers(performance.now());measureUi();
+}
+function setEvent(id,pin){
+  if(!id||!EVENTS[id])return;
+  markInteraction();hideHint();
+  if(pin){pinnedEvent=pinnedEvent===id?null:id;activeEvent=pinnedEvent}
+  else if(pinnedEvent)return;
+  else activeEvent=id;
+  eventView=null;renderEvent();
+  if(pin&&pinnedEvent){measureUi();eventShotCache={};frameEvent(pinnedEvent,0)}
+  if(pin&&!pinnedEvent){
+    if(activeCode)flyTo(activeCode,false);
+    else flyTo(null,true);
+  }
+}
+function pinEvent(id){if(!id||!EVENTS[id])return;pinnedEvent=id;activeEvent=id;var shots=buildEventShots(id);eventView={id:id,shots:shots,index:0};renderEvent()}
+function clearHoverEvent(){if(pinnedEvent)return;activeEvent=null;eventView=null;if(eventSummary)eventSummary.hidden=true;clearArcs();updateMarkers(performance.now());measureUi()}
 
-  // 太阳直射点：此刻哪半边是白天，就亮哪半边
-  var now = new Date();
-  var utcHours = now.getUTCHours() + now.getUTCMinutes() / 60;
-  var sunLon = 180 - utcHours * 15;
-  var dayOfYear = Math.floor((now - new Date(Date.UTC(now.getUTCFullYear(), 0, 0))) / 86400000);
-  var decl = -23.44 * Math.cos((TWO_PI / 365) * (dayOfYear + 10));
-  var sun = {
-    x: Math.cos(decl * Math.PI / 180) * Math.sin(sunLon * Math.PI / 180),
-    y: Math.sin(decl * Math.PI / 180),
-    z: Math.cos(decl * Math.PI / 180) * Math.cos(sunLon * Math.PI / 180)
+function updatePlaybackToggle(){
+  if(!playbackToggle)return;
+  playbackToggle.textContent=playback.paused?'继续':'暂停';
+  playbackToggle.setAttribute('aria-label',playback.paused?'继续导览':'暂停导览');
+}
+function buildPlaybackChapters(){
+  if(!playbackChapters)return;
+  playbackChapters.textContent='';
+  playback.stops.forEach(function(stop,index){
+    var button=document.createElement('button');button.type='button';button.className='playback-chapter';
+    button.setAttribute('aria-label','第 '+(index+1)+' 个镜头：'+(EVENTS[stop.id].label||'')+(stop.shotCount>1?'，视角 '+(stop.shotIndex+1)+' / '+stop.shotCount:''));
+    button.appendChild(document.createElement('i'));
+    button.addEventListener('click',function(){enterPlaybackChapter(index);if(!reduce)playback.paused=false;updatePlaybackToggle()});
+    playbackChapters.appendChild(button);
+  });
+}
+function updatePlaybackUI(){
+  var stop=playback.stops[playback.index];if(!stop)return;
+  var id=stop.id,event=EVENTS[id],eventIndex=playback.events.indexOf(id);
+  if(playbackTitle&&event)playbackTitle.textContent=event.label||'';
+  if(playbackKicker)playbackKicker.textContent='本期导览 · 事件 '+String(eventIndex+1).padStart(2,'0')+' / '+String(playback.events.length).padStart(2,'0')+(stop.shotCount>1?' · 视角 '+(stop.shotIndex+1)+' / '+stop.shotCount:'')+(playback.manual?' · 已接管':'');
+  $$('.overview-event').forEach(function(row){row.classList.toggle('is-playing',row.dataset.event===id)});
+  if(playbackChapters)Array.prototype.forEach.call(playbackChapters.children,function(chapter,index){
+    chapter.classList.toggle('is-done',index<playback.index);
+    var bar=chapter.querySelector('i');if(bar)bar.style.transform='scaleX('+(index<playback.index?1:0)+')';
+  });
+  updatePlaybackToggle();
+}
+function enterPlaybackChapter(index){
+  if(!playback.stops.length)return;
+  playback.index=(index+playback.stops.length)%playback.stops.length;
+  var stop=playback.stops[playback.index],id=stop.id;
+  playback.duration=stop.shotCount>1?6500:9000;
+  pinnedEvent=id;activeEvent=id;eventView=null;
+  renderEvent();measureUi();eventShotCache={};frameEvent(id,stop.shotIndex);updatePlaybackUI();
+  playback.remaining=playback.duration;
+  playback.nextAt=performance.now()+playback.duration;
+}
+function startPlayback(){
+  playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){return !!EVENTS[id]});
+  if(!playback.events.length||!playbackBar)return;
+  playback.active=true;playback.paused=reduce;playback.manual=false;
+  body.classList.add('is-playing');playbackBar.hidden=false;measureUi();eventShotCache={};
+  playback.stops=[];
+  playback.events.forEach(function(id){buildEventShots(id).forEach(function(shot,shotIndex){playback.stops.push({id:id,shotIndex:shotIndex,shotCount:buildEventShots(id).length})})});
+  if(playbackChapters)playbackChapters.style.gridTemplateColumns='repeat('+playback.stops.length+',minmax(0,1fr))';
+  buildPlaybackChapters();enterPlaybackChapter(0);updatePlaybackToggle();
+}
+function pausePlayback(manual){
+  if(!playback.active)return;
+  if(!playback.paused)playback.remaining=Math.max(0,playback.nextAt-performance.now());
+  playback.paused=true;playback.manual=manual!==false;
+  updatePlaybackUI();
+}
+function resumePlayback(){
+  if(!playback.active)return;
+  playback.paused=false;playback.manual=false;
+  playback.nextAt=performance.now()+(playback.remaining||playback.duration);
+  updatePlaybackUI();
+}
+function stopPlayback(silent){
+  if(!playback.active)return;
+  playback.active=false;playback.paused=false;playback.manual=false;
+  body.classList.remove('is-playing');if(playbackBar)playbackBar.hidden=true;measureUi();eventShotCache={};
+  $$('.overview-event.is-playing').forEach(function(row){row.classList.remove('is-playing')});
+  if(!silent){
+    clearEvent();
+    if(activeCode)flyTo(activeCode,false);else flyTo(null,true);
+  }
+}
+
+function updateLocation(){
+  var p=point(activeCode);if(!p)return;
+  var readout=locationReadout;
+  if(readout){readout.classList.remove('is-changing');void readout.offsetWidth;readout.classList.add('is-changing')}
+  var nameEl=$('#location-name'),coordEl=$('#location-coordinates');
+  if(nameEl)nameEl.textContent=p.name;
+  if(coordEl)coordEl.textContent=Math.abs(p.lat).toFixed(0)+'°'+(p.lat>=0?'N':'S')+'　'+Math.abs(p.lon).toFixed(0)+'°'+(p.lon>=0?'E':'W');
+  document.documentElement.style.setProperty('--signal',(REGIONS[p.code]||[])[1]||'#8FC7FF');
+  var desc=$('#scene-description');if(desc)desc.textContent='本次快照覆盖 '+COUNTRY_TOTAL+' 国。当前 '+p.name+'，'+(COUNTS[p.code]||0)+' 条头条';
+  moveNavCursor();
+}
+function moveNavCursor(){
+  var a=null;choices.forEach(function(x){if(x.dataset.code===activeCode)a=x});
+  var cursor=$('.nav-cursor');if(!a||!cursor||!countryIndex){if(cursor)cursor.style.opacity='0';return}
+  cursor.style.opacity='1';
+  cursor.style.width=Math.max(22,a.offsetWidth-20)+'px';
+  cursor.style.transform='translateX('+(a.offsetLeft+10)+'px)';
+  var targetLeft=Math.max(0,a.offsetLeft-(countryIndex.clientWidth-a.offsetWidth)/2);
+  if(countryIndex.scrollTo)countryIndex.scrollTo({left:targetLeft,behavior:reduce?'auto':'smooth'});else countryIndex.scrollLeft=targetLeft;
+}
+function scrollContentToTop(){
+  if(storyPanel&&storyPanel.scrollTo)storyPanel.scrollTo({top:0,behavior:reduce?'auto':'smooth'});else if(storyPanel)storyPanel.scrollTop=0;
+}
+function swapCountry(code,keepEvent,initial){
+  var token=++selectionToken;
+  var old=articles.filter(function(a){return a.classList.contains('is-current')})[0];
+  var next=articles.filter(function(a){return a.dataset.code===code})[0];
+  if(!next)return;
+  activeCode=code;
+  choices.forEach(function(a){var on=a.dataset.code===code;a.classList.toggle('is-on',on);a.setAttribute('aria-current',on?'true':'false')});
+  if(!keepEvent)clearEvent();
+  hovered=null;if(hoverLabel)hoverLabel.classList.remove('is-visible');
+  updateLocation();
+  document.title=next.querySelector('h2').textContent+' · 世界头条切片';
+  try{history.replaceState(null,'','#'+code)}catch(_){}
+  if(old===next){if(!initial)scrollContentToTop();return}
+  var finish=function(){if(token!==selectionToken)return;if(old)old.classList.remove('is-current','is-leaving');next.classList.add('is-current');measureUi()};
+  if(old&&!reduce){old.classList.add('is-leaving');setTimeout(finish,190)}else finish();
+  if(!initial)scrollContentToTop();
+  requestAnimationFrame(measureUi);
+}
+function showWorldOverview(){
+  clearHover();clearEvent();
+  activeCode=null;
+  body.classList.add('is-world-view');
+  body.classList.remove('is-zoomed');
+  articles.forEach(function(a){a.classList.remove('is-current','is-leaving')});
+  choices.forEach(function(a){a.classList.remove('is-on');a.setAttribute('aria-current','false')});
+  var cursor=$('.nav-cursor');if(cursor)cursor.style.opacity='0';
+  document.title='世界头条切片';
+  try{history.replaceState(null,'',location.href.split('#')[0])}catch(_){}
+  document.documentElement.style.setProperty('--signal','#8FC7FF');
+  var desc=$('#scene-description');
+  if(desc)desc.textContent='本次快照覆盖 '+COUNTRY_TOTAL+' 国。当前为世界总览，选择国家查看头条';
+  if(storyPanel){if(storyPanel.scrollTo)storyPanel.scrollTo({top:0,behavior:'auto'});else storyPanel.scrollTop=0}
+  requestAnimationFrame(measureUi);
+}
+function selectCountry(code,zoom,keepEvent){
+  if(!point(code))return;
+  if(playback.active)stopPlayback(true);
+  body.classList.remove('is-world-view');
+  swapCountry(code,keepEvent,false);
+  if(sceneAvailable)body.classList.toggle('is-zoomed',zoom!==false);
+  if(sceneAvailable&&sceneStarted)flyTo(code,zoom===false);
+  spawnRipple(point(code));
+}
+function worldView(){
+  if(playback.active)stopPlayback(true);
+  clearHover();
+  showWorldOverview();
+  if(sceneAvailable&&sceneStarted)flyTo(null,true);
+}
+function toggleGlobeMode(){
+  if(!sceneAvailable||!globeToggle)return;
+  var on=!body.classList.contains('is-globe-mode');
+  body.classList.toggle('is-globe-mode',on);
+  globeToggle.textContent=on?'返回阅读':'专注地球';
+  globeToggle.setAttribute('aria-pressed',String(on));
+  if(on)clearHover()
+  requestAnimationFrame(measureUi);
+}
+
+function settleControls(){
+  if(!controls)return;
+  var damping=controls.enableDamping,auto=controls.autoRotate;
+  controls.enableDamping=false;controls.autoRotate=false;controls.update();
+  controls.enableDamping=damping;controls.autoRotate=auto;
+}
+function flyVector(endDir,endDist,world){
+  if(!sceneAvailable||!camera)return;
+  settleControls();
+  endDir=endDir.clone().normalize();
+  var startDir=camera.position.clone().normalize(),startDist=camera.position.length();
+  if(reduce){camera.position.copy(endDir.multiplyScalar(endDist));camera.lookAt(0,0,0);controls.update();cameraTween=null;return}
+  var dot=Math.max(-1,Math.min(1,startDir.dot(endDir))),angle=Math.acos(dot);
+  if(dot>.99995&&Math.abs(startDist-endDist)<.012){cameraTween=null;return}
+  var rotation=new THREE.Quaternion().setFromUnitVectors(startDir,endDir);
+  var startZoomed=startDist<2.2;
+  cameraTween={start:performance.now(),duration:world?Math.min(1500,950+angle*280):(startZoomed?1300:1450),startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist};
+  markInteraction();
+}
+function flyTo(code,world){
+  if(!sceneAvailable||!camera)return;
+  var p=world?null:point(code);if(!world&&!p)return;
+  var endDir=world?camera.position.clone().normalize():p.v.clone().normalize();
+  flyVector(endDir,world?worldDistance:countryDistance,world);
+}
+function computeEventShot(codes){
+  var points=codes.map(function(code){return BY_CODE[code]}).filter(function(p){return p&&p.v});
+  if(!points.length)return{codes:codes.slice(),dir:null,distance:worldDistance,angle:0};
+  var dirs=points.map(function(p){return p.v.clone().normalize()});
+  var sum=new THREE.Vector3();dirs.forEach(function(dir){sum.add(dir)});
+  var candidates=[];
+  if(sum.lengthSq()>.0001)candidates.push(sum.clone().normalize());
+  dirs.forEach(function(dir){candidates.push(dir)});
+  for(var i=0;i<dirs.length;i++)for(var j=i+1;j<dirs.length;j++){
+    var mid=dirs[i].clone().add(dirs[j]);if(mid.lengthSq()>.0001)candidates.push(mid.normalize());
+  }
+  var best=null,bestAngle=Infinity;
+  candidates.forEach(function(dir){
+    var maxAngle=0;dirs.forEach(function(p){maxAngle=Math.max(maxAngle,Math.acos(Math.max(-1,Math.min(1,dir.dot(p)))))});
+    if(maxAngle<bestAngle){bestAngle=maxAngle;best=dir}
+  });
+  if(!best)best=dirs[0];
+  var fit=Math.min(1.31,bestAngle+.14);
+  return{codes:codes.slice(),dir:best,distance:Math.max(3.05,Math.min(5.35,1/Math.cos(fit))),angle:bestAngle};
+}
+function fitShotToScreen(shot){
+  if(!camera||!shot.dir||!shot.codes.length)return shot;
+  var w=innerWidth,h=innerHeight,mobile=w<=760;
+  var safe={
+    left:mobile?30:48,
+    right:mobile?w-30:(ui.panel?ui.panel.left-48:w-48),
+    top:(ui.topbar?ui.topbar.bottom:90)+(mobile?18:70),
+    bottom:mobile?(ui.panel?ui.panel.top-18:h-120):(ui.nav?ui.nav.top-60:h-110)
+  };
+  if(ui.summary){
+    if(mobile&&ui.summary.top<h*.45)safe.top=Math.max(safe.top,ui.summary.bottom+12);
+    else if(mobile)safe.bottom=Math.min(safe.bottom,ui.summary.top-12);
+    else safe.top=Math.max(safe.top,ui.summary.bottom+18);
+  }
+  if(playback.active&&playbackBar&&!playbackBar.hidden){var playbackRect=playbackBar.getBoundingClientRect();safe.bottom=Math.min(safe.bottom,playbackRect.top-14)}
+  if(safe.right-safe.left<120||safe.bottom-safe.top<90)return shot;
+  var base=shot.dir.clone().normalize();
+  var up=Math.abs(base.y)>.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);
+  var axisA=new THREE.Vector3().crossVectors(base,up).normalize();
+  var axisB=new THREE.Vector3().crossVectors(base,axisA).normalize();
+  var probe=camera.clone();
+  if(Math.abs(viewOffsetTargetX)>.01||Math.abs(viewOffsetTargetY)>.01)probe.setViewOffset(w,h,viewOffsetTargetX,viewOffsetTargetY,w,h);
+  else probe.clearViewOffset();
+  var distances=[];[shot.distance,3.4,3.8,4.2,4.6,5.0,5.55].forEach(function(d){if(distances.indexOf(d)===-1)distances.push(d)});distances.sort(function(a,b){return a-b});
+  var angles=[0,.16,-.16,.32,-.32,.48,-.48],best=null,fallback=null;
+  for(var ai=0;ai<angles.length;ai++)for(var bi=0;bi<angles.length;bi++){
+    var dir=base.clone().applyAxisAngle(axisA,angles[ai]).applyAxisAngle(axisB,angles[bi]).normalize();
+    for(var di=0;di<distances.length;di++){
+      var distance=distances[di];probe.position.copy(dir.clone().multiplyScalar(distance));probe.lookAt(0,0,0);probe.updateMatrixWorld(true);
+      var overflow=0;
+      shot.codes.forEach(function(code){
+        var p=BY_CODE[code];if(!p||!p.v)return;
+        var v=p.v.clone().project(probe),x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h;
+        if(v.z<-1||v.z>1||dir.dot(p.v.clone().normalize())<.06)overflow+=1000;
+        overflow+=Math.max(0,safe.left-x)+Math.max(0,x-safe.right)+Math.max(0,safe.top-y)+Math.max(0,y-safe.bottom);
+      });
+      var turn=Math.abs(angles[ai])+Math.abs(angles[bi]);
+      if(overflow<1){
+        var score=distance+turn*.7;
+        if(!best||score<best.score)best={dir:dir,distance:distance,score:score};
+        break;
+      }
+      var fallbackScore=overflow*100+distance+turn;
+      if(!fallback||fallbackScore<fallback.score)fallback={dir:dir,distance:distance,score:fallbackScore};
+    }
+  }
+  var fitted=best||fallback;
+  if(!fitted)return shot;
+  return{codes:shot.codes.slice(),dir:fitted.dir,distance:fitted.distance,angle:shot.angle};
+}
+function buildEventShots(id){
+  if(eventShotCache[id])return eventShotCache[id];
+  if(!EVENTS[id])return[];
+  var codes=(EVENTS[id].codes||[]).filter(function(code){return BY_CODE[code]});
+  var shots=[fitShotToScreen(computeEventShot(codes))];
+  eventShotCache[id]=shots;return shots;
+}
+function frameEvent(id,index){
+  if(!EVENTS[id])return;
+  var shots=buildEventShots(id);if(!shots.length)return;
+  index=0;
+  eventView={id:id,shots:shots,index:index};
+  if(!sceneAvailable||!camera)return;
+  var shot=shots[index];if(shot.dir)flyVector(shot.dir,shot.distance,true);
+}
+
+function initScene(){
+  var lowPower=window.innerWidth<=760;
+  var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||null;
+  var lite=lowPower||(conn&&(conn.saveData===true||/^(slow-2g|2g)$/.test(conn.effectiveType||'')))||(typeof navigator.hardwareConcurrency==='number'&&navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4);
+  var tier=lite?'1k':'2k';
+  var assetBase=(typeof IMMERSIVE_ASSET_BASE!=='undefined'&&IMMERSIVE_ASSET_BASE)?IMMERSIVE_ASSET_BASE:'assets/immersive/';
+  var texBase=assetBase+'textures/';
+  renderer=new THREE.WebGLRenderer({antialias:!lowPower,alpha:false,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowPower?1.5:2));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.08;
+  renderer.setClearColor(0x020811,1);
+  var canvas=renderer.domElement;
+  canvas.tabIndex=0;canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label','可拖动地球。方向键旋转，加减键缩放，Escape 退出专注模式或返回世界视图，国家列表可直接选择。');
+  var host=document.getElementById('universe');if(!host)throw new Error('Missing universe host');host.appendChild(canvas);
+  scene=new THREE.Scene();
+  camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.05,220);
+  camera.position.set(0,0,5);
+  controls=new THREE.OrbitControls(camera,canvas);
+  controls.enableDamping=!reduce;controls.dampingFactor=.065;controls.enablePan=false;controls.rotateSpeed=.5;controls.zoomSpeed=.82;
+  controls.minDistance=1.95;controls.maxDistance=5.6;controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;controls.autoRotate=false;
+  raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
+  var maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());
+  function configureTexture(t,srgb){if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;return t}
+  function texture(name,srgb){return configureTexture(loader.load(texBase+name),srgb)}
+  manager=new THREE.LoadingManager();loader=new THREE.TextureLoader(manager);
+  var assetFailed=false;
+  manager.onLoad=function(){if(!sceneStarted)startScene()};
+  manager.onError=function(url){assetFailed=true;sceneFailed=true;var status=$('#gesture-hint');if(status){status.textContent='部分地表素材未能加载，仍可拖动并阅读';status.classList.remove('is-hidden')}if(!sceneStarted)setTimeout(startScene,160)};
+
+  var day=texture('earth-day-'+tier+'.jpg',true),night=texture('earth-night-'+tier+'.jpg',true),normal=texture('earth-normal-'+tier+'.jpg'),specular=texture('earth-specular-'+tier+'.jpg'),clouds=texture('earth-clouds-'+tier+'.jpg'),galaxyTex=texture('galaxy-'+tier+'.jpg',true);
+  scheduleUpgrade=(lite||reduce||assetFailed)?null:function(){
+    if(assetFailed||!earth||!earth.material)return;
+    var up=new THREE.TextureLoader();
+    function upgrade(name,srgb,apply){up.load(texBase+name,function(t){if(!sceneAvailable||assetFailed)return;configureTexture(t,srgb);apply(t)})}
+    upgrade('earth-day-4k.jpg',true,function(t){if(earth.material.uniforms.dayMap){earth.material.uniforms.dayMap.value=t}});
+    upgrade('earth-night-4k.jpg',true,function(t){if(earth.material.uniforms.nightMap){earth.material.uniforms.nightMap.value=t}});
   };
 
-  targetRotY = sunLon * Math.PI / 180;
-  targetRotX = decl * Math.PI / 180;
-  rotY = targetRotY;
-  rotX = targetRotX;
+  var date=new Date(SNAPSHOT);if(isNaN(date.getTime()))date=new Date();
+  var hours=date.getUTCHours()+date.getUTCMinutes()/60,sunLon=180-hours*15,dayOfYear=Math.floor((date-new Date(Date.UTC(date.getUTCFullYear(),0,0)))/86400000),decl=-23.44*Math.cos((Math.PI*2/365)*(dayOfYear+10));
+  sunDirection=latLon(sunLon,decl,5).normalize();
 
-  function nearestTurn(target, current) {
-    // 拖动会让 rotY 累加，目标角却只在 (-π, π]。取最近的等价角，避免绕整圈。
-    var diff = ((target - current) % TWO_PI + TWO_PI + Math.PI) % TWO_PI - Math.PI;
-    return current + diff;
-  }
-
-  function resize() {
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cx = w / 2; cy = h / 2; R = Math.min(w, h) * 0.40;
-    needsDraw = true;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  function draw(t) {
-    ctx.clearRect(0, 0, w, h);
-
-    var ocean = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
-    ocean.addColorStop(0, 'rgba(30,50,76,.98)');
-    ocean.addColorStop(.65, 'rgba(15,27,44,.98)');
-    ocean.addColorStop(1, 'rgba(9,16,28,.98)');
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TWO_PI); ctx.fillStyle = ocean; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, TWO_PI);
-    ctx.strokeStyle = 'rgba(120,170,230,.25)'; ctx.lineWidth = 1; ctx.stroke();
-
-    var atmo = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
-    atmo.addColorStop(0, 'rgba(90,140,200,0)');
-    atmo.addColorStop(.5, 'rgba(90,140,200,.12)');
-    atmo.addColorStop(1, 'rgba(90,140,200,0)');
-    ctx.fillStyle = atmo;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, TWO_PI); ctx.fill();
-
-    var cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-    var cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-    var stride = dragging ? 6 : 3;
-    var buckets = [[], [], [], []];
-
-    for (var i = 0; i < land.length; i += stride) {
-      var x0 = land[i], y0 = land[i + 1], z0 = land[i + 2];
-      var x1 = x0 * cosY - z0 * sinY;
-      var z1 = x0 * sinY + z0 * cosY;
-      var y1 = y0 * cosX - z1 * sinX;
-      var z2 = y0 * sinX + z1 * cosX;
-      if (z2 <= 0.03) continue;
-      var illum = x0 * sun.x + y0 * sun.y + z0 * sun.z;
-      var level = illum > 0.12 ? (z2 > 0.55 ? 0 : 1) : (z2 > 0.45 ? 2 : 3);
-      buckets[level].push(cx + x1 * R, cy - y1 * R);
+  var earthVert=`
+    varying vec2 vUv;varying vec3 vNormalW;varying vec3 vPosW;
+    void main(){vUv=uv;vNormalW=normalize(mat3(modelMatrix)*normal);vec4 wp=modelMatrix*vec4(position,1.0);vPosW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}
+  `;
+  var earthFrag=`
+    uniform sampler2D dayMap;uniform sampler2D nightMap;uniform sampler2D normalMap;uniform sampler2D specMap;uniform sampler2D cloudMap;uniform vec3 sunDir;
+    uniform float nightBoost;uniform float normalStrength;
+    varying vec2 vUv;varying vec3 vNormalW;varying vec3 vPosW;
+    vec3 toLinear(vec3 c){return pow(c,vec3(2.2));}
+    vec3 toSrgb(vec3 c){return pow(c,vec3(1.0/2.2));}
+    vec3 aces(vec3 x){const float a=2.51;const float b=0.03;const float c=2.43;const float d=0.59;const float e=0.14;return clamp((x*(a*x+b))/(x*(c*x+d)+e),0.0,1.0);}
+    void main(){
+      vec3 N=normalize(vNormalW);vec3 V=normalize(cameraPosition-vPosW);
+      vec3 up=abs(N.y)<0.999?vec3(0.0,1.0,0.0):vec3(1.0,0.0,0.0);
+      vec3 T=normalize(cross(up,N));vec3 B=normalize(cross(N,T));
+      vec3 nt=texture2D(normalMap,vUv).rgb*2.0-1.0;nt.xy*=normalStrength;nt=normalize(nt);
+      vec3 Nn=normalize(T*nt.x+B*nt.y+N*nt.z);
+      float ndl=max(dot(Nn,sunDir),0.0);
+      float day= smoothstep(-0.14,0.2,dot(N,sunDir));
+      float np=dot(Nn,sunDir);
+      float diffuse=max(np,0.0);
+      vec3 albedo=toLinear(texture2D(dayMap,vUv).rgb);
+      vec3 night=toLinear(texture2D(nightMap,vUv).rgb);
+      vec3 nightSoft=(texture2D(nightMap,vUv+vec2(0.0007,0.0)).rgb+texture2D(nightMap,vUv-vec2(0.0007,0.0)).rgb+texture2D(nightMap,vUv+vec2(0.0,0.0007)).rgb+texture2D(nightMap,vUv-vec2(0.0,0.0007)).rgb)*0.25;
+      vec3 lights=pow(night,vec3(1.08))*vec3(1.0,0.84,0.62)*nightBoost*(1.0-day);
+      lights+=pow(nightSoft,vec3(1.2))*vec3(0.72,0.78,0.9)*nightBoost*0.24*(1.0-day);
+      float cloud=smoothstep(0.12,0.72,texture2D(cloudMap,vUv+vec2(0.0015,0.0)).r);
+      float cloudShadow=1.0-cloud*0.18*day;
+      vec3 lit=albedo*(0.035+diffuse*1.13)*cloudShadow;
+      lit+=albedo*vec3(0.018,0.027,0.045);
+      vec3 color=lit*day+lights+albedo*vec3(0.055,0.07,0.095)*(1.0-day);
+      vec3 H=normalize(sunDir+V);
+      float spec=pow(max(dot(Nn,H),0.0),72.0)*texture2D(specMap,vUv).r;
+      color+=vec3(0.55,0.72,0.95)*spec*1.08*day;
+      float rim=pow(1.0-max(dot(N,V),0.0),3.0);
+      float rimLight=smoothstep(-0.45,0.45,dot(N,sunDir));
+      color+=vec3(0.09,0.24,0.58)*rim*rimLight*0.55;
+      float twilight=smoothstep(-0.22,0.08,dot(N,sunDir))*(1.0-smoothstep(0.05,0.5,dot(N,sunDir)));
+      color+=vec3(0.72,0.28,0.08)*twilight*0.12;
+      color=aces(color*1.12);
+      gl_FragColor=vec4(toSrgb(color),1.0);
     }
+  `;
+  earth=new THREE.Mesh(new THREE.SphereGeometry(1,lowPower?128:192,lowPower?96:128),new THREE.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},normalMap:{value:normal},specMap:{value:specular},cloudMap:{value:clouds},sunDir:{value:sunDirection},nightBoost:{value:1.25},normalStrength:{value:2.0}},vertexShader:earthVert,fragmentShader:earthFrag}));
+  scene.add(earth);
 
-    var styles = ['rgba(250,214,160,.98)', 'rgba(206,160,106,.80)', 'rgba(96,126,166,.85)', 'rgba(66,90,124,.80)'];
-    for (var b = 0; b < 4; b += 1) {
-      var pts = buckets[b];
-      if (!pts.length) continue;
-      ctx.fillStyle = styles[b];
-      ctx.beginPath();
-      for (var k = 0; k < pts.length; k += 2) ctx.rect(pts[k] - 1.3, pts[k + 1] - 1.3, 2.6, 2.6);
-      ctx.fill();
+  var cloudVert=`
+    varying vec2 vUv;varying vec3 vNormalW;
+    void main(){vUv=uv;vNormalW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
+  `;
+  var cloudFrag=`
+    uniform sampler2D cloudMap;uniform vec3 sunDir;
+    varying vec2 vUv;varying vec3 vNormalW;
+    void main(){
+      float c=texture2D(cloudMap,vUv).r;
+      float a=smoothstep(0.08,0.68,c)*0.58;
+      float light=smoothstep(-0.25,0.32,dot(normalize(vNormalW),sunDir));
+      vec3 col=mix(vec3(0.022,0.038,0.065),vec3(0.82,0.89,1.0),light);
+      gl_FragColor=vec4(col,a);
     }
+  `;
+  cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(1.006,lowPower?96:192,lowPower?64:128),new THREE.ShaderMaterial({uniforms:{cloudMap:{value:clouds},sunDir:{value:sunDirection}},vertexShader:cloudVert,fragmentShader:cloudFrag,transparent:true,depthWrite:false}));
+  cloudMesh.renderOrder=2;scene.add(cloudMesh);
 
-    var hits = [];
-    for (var p = 0; p < POINTS.length; p += 1) {
-      var pt = POINTS[p];
-      var plat = pt.lat * Math.PI / 180, plon = pt.lon * Math.PI / 180;
-      var vx = Math.cos(plat) * Math.sin(plon), vy = Math.sin(plat), vz = Math.cos(plat) * Math.cos(plon);
-      var ax = vx * cosY - vz * sinY;
-      var az = vx * sinY + vz * cosY;
-      var ay = vy * cosX - az * sinX;
-      var zz = vy * sinX + az * cosX;
-      if (zz <= 0.03) continue;
-      var px = cx + ax * R, py = cy - ay * R;
-      hits.push({ code: pt.code, x: px, y: py, name: pt.name, region: pt.region });
-
-      var hot = focusCode === pt.code;
-      if (hot) {
-        var halo = ctx.createRadialGradient(px, py, 0, px, py, 26);
-        halo.addColorStop(0, 'rgba(232,86,47,.55)');
-        halo.addColorStop(1, 'rgba(232,86,47,0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath(); ctx.arc(px, py, 26, 0, TWO_PI); ctx.fill();
-      }
-      if (pt.top >= 5 && !reduce) {
-        var phase = ((t || 0) / 1400 + p * 0.3) % 1;
-        ctx.beginPath(); ctx.arc(px, py, 4 + phase * 12, 0, TWO_PI);
-        ctx.strokeStyle = 'rgba(232,86,47,' + (0.38 * (1 - phase)) + ')';
-        ctx.lineWidth = 1.2; ctx.stroke();
-      }
-      ctx.beginPath(); ctx.arc(px, py, hot ? 5 : 3, 0, TWO_PI);
-      ctx.fillStyle = hot ? '#FF6A3D' : '#E8562F'; ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + (hot ? .85 : .4) + ')'; ctx.stroke();
-
-      if (hot) {
-        ctx.fillStyle = '#F5F2EC';
-        ctx.font = '600 12px -apple-system,"PingFang SC",sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(pt.name, px, py - 13);
-      }
+  var atmoVert=`
+    varying vec3 vN;varying vec3 vP;
+    void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 wp=modelMatrix*vec4(position,1.0);vP=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}
+  `;
+  var atmoFrag=`
+    uniform vec3 sunDir;uniform float strength;
+    varying vec3 vN;varying vec3 vP;
+    void main(){
+      vec3 N=normalize(vN);vec3 V=normalize(cameraPosition-vP);
+      float fres=pow(clamp(1.0-abs(dot(N,V)),0.0,1.0),3.0);
+      float sun=smoothstep(-0.45,0.55,dot(N,sunDir));
+      vec3 col=mix(vec3(0.07,0.16,0.42),vec3(0.34,0.61,1.0),sun);
+      gl_FragColor=vec4(col*fres*(0.13+sun*1.15)*strength,1.0);
     }
-    window.__hits = hits;
-    needsDraw = false;
-  }
+  `;
+  function makeAtmosphere(radius,strength){return new THREE.Mesh(new THREE.SphereGeometry(radius,lowPower?64:96,lowPower?48:64),new THREE.ShaderMaterial({uniforms:{sunDir:{value:sunDirection},strength:{value:strength}},vertexShader:atmoVert,fragmentShader:atmoFrag,side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}))}
+  atmosphere=makeAtmosphere(1.035,1.0);atmosphere.renderOrder=3;scene.add(atmosphere);
+  atmosphereGlow=makeAtmosphere(1.11,.3);atmosphereGlow.renderOrder=3;scene.add(atmosphereGlow);
 
-  var lastDraw = 0, idleSince = performance.now();
-  function loop(t) {
-    var d = Math.abs(targetRotY - rotY) + Math.abs(targetRotX - rotX);
-    if (d > 0.0015) {
-      rotY += (targetRotY - rotY) * 0.14;
-      rotX += (targetRotX - rotX) * 0.14;
-      needsDraw = true; idleSince = t;
-    } else if (!dragging && !focusCode && t - idleSince > 2600) {
-      rotY -= 0.00055; targetRotY = rotY; needsDraw = true;
-    }
-    if (needsDraw && t - lastDraw > 33) { draw(t); lastDraw = t; }
-    requestAnimationFrame(loop);
-  }
+  galaxy=new THREE.Mesh(new THREE.SphereGeometry(80,64,32),new THREE.MeshBasicMaterial({map:galaxyTex,color:0x1f2733,side:THREE.BackSide,depthWrite:false,toneMapped:false}));
+  galaxy.renderOrder=-2;scene.add(galaxy);
 
-  function pick(x, y) {
-    var best = null, bestD = 24;
-    (window.__hits || []).forEach(function (hit) {
-      var dd = Math.hypot(hit.x - x, hit.y - y);
-      if (dd < bestD) { bestD = dd; best = hit; }
-    });
-    return best;
-  }
+  var starGeo=new THREE.BufferGeometry(),starPositions=[];
+  for(var i=0;i<(lowPower?120:220);i++){var z=Math.random()*2-1,angle=Math.random()*Math.PI*2,radial=Math.sqrt(1-z*z),v=new THREE.Vector3(radial*Math.cos(angle),z,radial*Math.sin(angle)).multiplyScalar(25+Math.random()*36);starPositions.push(v.x,v.y,v.z)}
+  starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
+  starMat=new THREE.PointsMaterial({map:starTexture(),color:0x9fc2ff,size:.12,transparent:true,opacity:.28,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,sizeAttenuation:true});
+  stars=new THREE.Points(starGeo,starMat);stars.renderOrder=-1;scene.add(stars);
 
-  var activeRegion = null;
-  var regionAverage = {};
-  var regionCodes = {};
-  POINTS.forEach(function (p) {
-    if (!regionCodes[p.region]) regionCodes[p.region] = [];
-    regionCodes[p.region].push(p);
-  });
-  Object.keys(regionCodes).forEach(function (region) {
-    var list = regionCodes[region], lon = 0, lat = 0;
-    for (var i = 0; i < list.length; i += 1) { lon += list[i].lon; lat += list[i].lat; }
-    regionAverage[region] = { lon: lon / list.length, lat: lat / list.length };
-  });
-
-  function rotateToCountry(code) {
-    for (var i = 0; i < POINTS.length; i += 1) {
-      if (POINTS[i].code !== code) continue;
-      targetRotY = nearestTurn(POINTS[i].lon * Math.PI / 180, rotY);
-      targetRotX = Math.max(-1.1, Math.min(1.1, POINTS[i].lat * Math.PI / 180));
-      needsDraw = true;
-      return true;
-    }
-    return false;
-  }
-
-  function rotateToRegion(region) {
-    var avg = regionAverage[region];
-    if (!avg) return;
-    targetRotY = nearestTurn(avg.lon * Math.PI / 180, rotY);
-    targetRotX = Math.max(-1.1, Math.min(1.1, avg.lat * Math.PI / 180));
-    needsDraw = true;
-  }
-
-  function revealCountry(code) {
-    var el = document.querySelector('.country[data-country="' + code + '"]');
-    if (!el) return;
-    requestAnimationFrame(function () {
-      var panel = el.closest('.panel');
-      if (panel) {
-        var top = el.offsetTop - panel.clientHeight / 2 + el.clientHeight / 2;
-        panel.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
-      }
-      el.classList.add('is-flash');
-      setTimeout(function () { el.classList.remove('is-flash'); }, 1400);
-    });
-  }
-
-  function setRegion(region, hotCode) {
-    var tabs = document.querySelectorAll('.tab');
-    for (var i = 0; i < tabs.length; i += 1) {
-      var on = tabs[i].dataset.region === region;
-      tabs[i].classList.toggle('is-on', on);
-      tabs[i].setAttribute('aria-pressed', String(on));
-    }
-    var panels = document.querySelectorAll('.panel');
-    for (var j = 0; j < panels.length; j += 1) {
-      panels[j].classList.toggle('is-on', panels[j].dataset.region === region);
-    }
-
-    var v = REGION_CENTER[region];
-    if (v) { targetView.lon = v.lon; targetView.lat = v.lat; targetView.span = v.span; }
-
-    activeRegion = region;
-    focusCode = hotCode || null;
-    if (!(hotCode && rotateToCountry(hotCode))) rotateToRegion(region);
-
-    document.querySelectorAll('.country').forEach(function (c) {
-      c.classList.toggle('is-hot', Boolean(hotCode) && c.dataset.country === hotCode);
-    });
-
-    var activePanel = document.querySelector('.panel[data-region="' + region + '"]');
-    if (activePanel) activePanel.scrollTop = 0;
-    if (hotCode) revealCountry(hotCode);
-  }
-
-  canvas.addEventListener('pointerdown', function (e) {
-    dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', function (e) {
-    if (dragging) {
-      var dx = e.clientX - lastX, dy = e.clientY - lastY;
-      moved += Math.abs(dx) + Math.abs(dy);
-      rotY -= dx * 0.006;
-      rotX = Math.max(-0.75, Math.min(0.75, rotX + dy * 0.004));
-      targetRotY = rotY; targetRotX = rotX;
-      lastX = e.clientX; lastY = e.clientY;
-      needsDraw = true;
-      return;
-    }
-    var rect = canvas.getBoundingClientRect();
-    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
-    if (hit) {
-      canvas.style.cursor = 'pointer';
-      if (hit.code !== focusCode) {
-        focusCode = hit.code;
-        rotateToCountry(hit.code);
-        document.querySelectorAll('.country').forEach(function (c) {
-          c.classList.toggle('is-hot', c.dataset.country === hit.code);
-        });
-      }
-    } else {
-      canvas.style.cursor = 'grab';
+  var borderPositions=[];
+  (ARCS.arcs||[]).forEach(function(arc){
+    for(var i=0;i+3<arc.length;i+=2){
+      if(Math.abs(arc[i+2]-arc[i])>120)continue;
+      var a=latLon(arc[i],arc[i+1],1.003),b=latLon(arc[i+2],arc[i+3],1.003);
+      borderPositions.push(a.x,a.y,a.z,b.x,b.y,b.z);
     }
   });
-  canvas.addEventListener('pointerup', function (e) {
-    dragging = false; needsDraw = true;
-    if (moved > 6) return;
-    var rect = canvas.getBoundingClientRect();
-    var hit = pick(e.clientX - rect.left, e.clientY - rect.top);
-    if (hit) setRegion(hit.region, hit.code);
-  });
-  canvas.addEventListener('pointerleave', function () {
-    dragging = false; focusCode = null;
-    rotateToRegion(activeRegion);
-    document.querySelectorAll('.country').forEach(function (c) { c.classList.remove('is-hot'); });
-    needsDraw = true;
-  });
-
-  // 背景地图：随地区平移缩放
-  var bgc = document.getElementById('bgmap');
-  var bgx = bgc.getContext('2d');
-  var bgW = 0, bgH = 0;
-
-  function resizeBg() {
-    bgW = bgc.clientWidth; bgH = bgc.clientHeight;
-    bgc.width = Math.floor(bgW * dpr); bgc.height = Math.floor(bgH * dpr);
-    bgx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawBg();
+  if(borderPositions.length){
+    var borderGeo=new THREE.BufferGeometry();borderGeo.setAttribute('position',new THREE.Float32BufferAttribute(borderPositions,3));
+    borderMat=new THREE.LineBasicMaterial({color:0xbfd9ff,transparent:true,opacity:0,depthWrite:false,toneMapped:false});
+    borderLines=new THREE.LineSegments(borderGeo,borderMat);borderLines.renderOrder=1;scene.add(borderLines);
   }
-  function drawBg() {
-    bgx.clearRect(0, 0, bgW, bgH);
-    var k = bgW / view.span;
-    var ox = bgW / 2 - view.lon * k;
-    var oy = bgH / 2 + view.lat * k;
-    bgx.fillStyle = 'rgba(186,212,255,.85)';
-    bgx.beginPath();
-    for (var i = 0; i < landLL.length; i += 2) {
-      var px = ox + landLL[i] * k;
-      var py = oy - landLL[i + 1] * k;
-      if (px < -3 || px > bgW + 3 || py < -3 || py > bgH + 3) continue;
-      bgx.rect(px, py, 1.6, 1.6);
+
+  var ringMap=ringTexture(),haloMap=haloTexture();rippleMap=rippleTexture();
+  POINTS_DATA.forEach(function(p){
+    p.v=latLon(p.lon,p.lat,1.009);
+    var material=new THREE.MeshBasicMaterial({color:0xeef6ff,toneMapped:false});
+    var marker=new THREE.Mesh(new THREE.SphereGeometry(.008,12,12),material);marker.position.copy(p.v);marker.userData={code:p.code};scene.add(marker);
+    var ring=new THREE.Sprite(new THREE.SpriteMaterial({map:ringMap,color:0x8fc7ff,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));ring.position.copy(p.v);ring.visible=false;scene.add(ring);
+    var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloMap,color:0x8fc7ff,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));halo.position.copy(p.v);halo.visible=false;scene.add(halo);
+    var hit=new THREE.Mesh(new THREE.SphereGeometry(.044,8,8),new THREE.MeshBasicMaterial({visible:false}));hit.position.copy(p.v);hit.userData={code:p.code};scene.add(hit);
+    p.marker=marker;p.ring=ring;p.halo=halo;p.hit=hit;markerMeshes.push(marker);hitMeshes.push(hit);
+  });
+
+  arcGroup=new THREE.Group();scene.add(arcGroup);
+
+  controls.addEventListener('start',function(){markInteraction();if(playback.active)pausePlayback(true);if(cameraTween)cameraTween=null;clearHover();hideHint()});
+  controls.addEventListener('change',function(){if(!cameraTween)updateLabels()});
+  canvas.addEventListener('pointerdown',function(event){
+    if(event.pointerType==='mouse'&&event.button!==0)return;
+    markInteraction();hideHint();if(cameraTween)cameraTween=null;
+    lastPointer={x:event.clientX,y:event.clientY,moved:0};
+    clearHover();canvas.style.cursor='grabbing';
+    try{canvas.focus({preventScroll:true})}catch(_){canvas.focus()}
+  });
+  canvas.addEventListener('pointermove',function(event){
+    lastPointer.moved+=Math.abs(event.clientX-lastPointer.x)+Math.abs(event.clientY-lastPointer.y);lastPointer.x=event.clientX;lastPointer.y=event.clientY;
+    if(event.buttons||event.pointerType==='touch'){canvas.style.cursor=event.buttons?'grabbing':'grab';return}
+    var hit=hitTest(event);if(hovered!==hit){hovered=hit;updateMarkers(performance.now())}
+    canvas.style.cursor=hit?'pointer':'grab';
+    if(hoverLabel){if(hit){hoverLabel.textContent=hit.name+' · '+(COUNTS[hit.code]||0)+' 条头条';var x=Math.min(event.clientX+16,window.innerWidth-170),y=Math.min(event.clientY+16,window.innerHeight-46);hoverLabel.style.left=Math.max(8,x)+'px';hoverLabel.style.top=Math.max(8,y)+'px';hoverLabel.classList.add('is-visible')}else hoverLabel.classList.remove('is-visible')}
+  });
+  canvas.addEventListener('pointerup',function(event){
+    if(lastPointer.moved<=7){var hit=hitTest(event);if(hit)selectCountry(hit.code,true)}
+    canvas.style.cursor=hitTest(event)?'pointer':'grab';
+  });
+  canvas.addEventListener('pointerleave',clearHover);
+  canvas.addEventListener('wheel',function(){markInteraction();if(playback.active)pausePlayback(true);clearHover();hideHint()},{passive:true});
+  canvas.addEventListener('dblclick',function(event){if(!hitTest(event))worldView()});
+  canvas.addEventListener('keydown',function(event){
+    var handled=true,spherical=new THREE.Spherical().setFromVector3(camera.position);
+    if(event.key==='ArrowLeft')spherical.theta-=.1;
+    else if(event.key==='ArrowRight')spherical.theta+=.1;
+    else if(event.key==='ArrowUp')spherical.phi=Math.max(.12,spherical.phi-.08);
+    else if(event.key==='ArrowDown')spherical.phi=Math.min(Math.PI-.12,spherical.phi+.08);
+    else if(event.key==='+'||event.key==='=')spherical.radius=Math.max(controls.minDistance,spherical.radius*.9);
+    else if(event.key==='-')spherical.radius=Math.min(controls.maxDistance,spherical.radius*1.1);
+    else handled=false;
+    if(handled){event.preventDefault();markInteraction();cameraTween=null;camera.position.setFromSpherical(spherical);camera.lookAt(0,0,0);controls.update()}
+  });
+
+  sceneAvailable=true;hasGeo=true;if(globeToggle)globeToggle.hidden=false;
+  setTimeout(function(){if(sceneAvailable&&!sceneStarted)startScene()},8000);
+}
+
+function hitTest(event){
+  if(!renderer||!camera)return null;
+  var rect=renderer.domElement.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  var hits=raycaster.intersectObjects(hitMeshes,false);
+  for(var i=0;i<hits.length;i++){var p=BY_CODE[hits[i].object.userData.code];if(p&&front(p))return p}
+  return null;
+}
+
+function startScene(){
+  if(sceneStarted||!sceneAvailable||!scene||!camera||!renderer)return;
+  sceneStarted=true;lastInteraction=performance.now();eventShotCache={};
+  var p=activeCode?point(activeCode):null;
+  var dir;
+  if(p)dir=p.v.clone().normalize();
+  else{
+    var sum=new THREE.Vector3();
+    POINTS_DATA.forEach(function(pt){if(pt.v&&pt.marker)sum.add(pt.v.clone().normalize())});
+    dir=sum.lengthSq()>.0001?sum.normalize():new THREE.Vector3(0,0,1);
+  }
+  camera.position.copy(dir.multiplyScalar(5.2));camera.lookAt(0,0,0);controls.update();
+  body.classList.add('is-ready');
+  var intro=$('#intro');if(reduce){if(intro)intro.remove()}else setTimeout(function(){if(intro)intro.remove()},1000);
+  setTimeout(hideHint,12000);
+  if(scheduleUpgrade)setTimeout(scheduleUpgrade,1400);
+  animate(performance.now());
+  if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
+  else if(playback.active&&pinnedEvent)frameEvent(pinnedEvent,0);
+  else if(activeCode)flyTo(activeCode,true);
+  else flyTo(null,true);
+}
+
+function failScene(message){
+  sceneAvailable=false;sceneFailed=true;
+  body.classList.add('is-no-webgl','is-ready');
+  if(hint){hint.textContent=message;hint.classList.remove('is-hidden')}
+  if(globeToggle)globeToggle.hidden=true;
+  var intro=$('#intro');if(intro)setTimeout(function(){intro.remove()},1000);
+}
+
+function onResize(){
+  clearHover();
+  if(sceneAvailable&&renderer&&camera){
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<=760?1.5:2));renderer.setSize(innerWidth,innerHeight);
+    camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  }
+  moveNavCursor();measureUi();eventShotCache={};
+  if(pinnedEvent&&eventView)frameEvent(eventView.id,eventView.index);
+}
+
+function animate(now){
+  requestAnimationFrame(animate);
+  if(document.hidden){lastNow=now;return}
+  var dt=lastNow?Math.min(.05,(now-lastNow)/1000):0;lastNow=now;
+  var near=camera.position.length()<2.65;
+  controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
+  controls.autoRotateSpeed=.28;
+  controls.update();
+  if(cameraTween){
+    var ct=cameraTween,t=Math.min(1,(now-ct.start)/ct.duration),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    var q=new THREE.Quaternion().slerp(ct.rotation,e);
+    var dir=ct.startDir.clone().applyQuaternion(q);
+    var lift=ct.world?Math.min(.55,.2+ct.angle*.14):(ct.startZoomed?.3:.1);
+    var endDist=ct.endDist||(ct.world?worldDistance:countryDistance);
+    var dist=ct.startDist+(endDist-ct.startDist)*e+Math.sin(Math.PI*e)*lift;
+    camera.position.copy(dir.multiplyScalar(dist));camera.lookAt(0,0,0);
+    if(t>=1){cameraTween=null;controls.update()}
+  }
+  if(camera){
+    if(Math.abs(viewOffsetX-viewOffsetTargetX)>.15){viewOffsetX+=(viewOffsetTargetX-viewOffsetX)*(reduce?1:.14);if(Math.abs(viewOffsetX-viewOffsetTargetX)<.15)viewOffsetX=viewOffsetTargetX}else viewOffsetX=viewOffsetTargetX;
+    if(Math.abs(viewOffsetY-viewOffsetTargetY)>.15){viewOffsetY+=(viewOffsetTargetY-viewOffsetY)*(reduce?1:.14);if(Math.abs(viewOffsetY-viewOffsetTargetY)<.15)viewOffsetY=viewOffsetTargetY}else viewOffsetY=viewOffsetTargetY;
+    if(Math.abs(viewOffsetX)>.01||Math.abs(viewOffsetY)>.01){
+      camera.setViewOffset(innerWidth,innerHeight,viewOffsetX,viewOffsetY,innerWidth,innerHeight);viewApplied=true;
+    }else if(viewApplied){
+      camera.clearViewOffset();viewApplied=false;
     }
-    bgx.fill();
   }
-  function bgLoop() {
-    var dl = targetView.lon - view.lon, dp = targetView.lat - view.lat, ds = targetView.span - view.span;
-    if (Math.abs(dl) > 0.02 || Math.abs(dp) > 0.02 || Math.abs(ds) > 0.02) {
-      view.lon += dl * 0.14; view.lat += dp * 0.14; view.span += ds * 0.14;
-      drawBg();
+  var distNow=camera.position.length();
+  if(!reduce){
+    if(cloudMesh)cloudMesh.rotation.y+=dt*.005;
+    if(galaxy)galaxy.rotation.y+=dt*.0015;
+    if(stars)stars.rotation.y+=dt*.001;
+    if(starMat)starMat.opacity=.27+.02*Math.sin(now/2600);
+  }
+  if(playback.active){
+    if(!playback.paused&&!reduce&&now>=playback.nextAt){
+      if(playback.index<playback.stops.length-1)enterPlaybackChapter(playback.index+1);
+      else stopPlayback(false);
     }
-    requestAnimationFrame(bgLoop);
+    if(playbackChapters&&playbackChapters.children[playback.index]){
+      var chapter=playbackChapters.children[playback.index],bar=chapter.querySelector('i');
+      if(bar){var progress=playback.paused?Math.max(0,Math.min(1,1-playback.remaining/playback.duration)):Math.max(0,Math.min(1,1-(playback.nextAt-now)/playback.duration));bar.style.transform='scaleX('+progress+')'}
+    }
   }
-  window.addEventListener('resize', function () { resize(); resizeBg(); });
-  resizeBg();
+  if(borderMat){var bf=1-smoothstep(2.05,2.9,distNow);borderMat.opacity=bf*.55;borderLines.visible=bf>.002}
+  updateMarkers(now);updateArcs(now);updateRipples(now);updateLabels();
+  renderer.render(scene,camera);
+}
 
-  document.querySelectorAll('.tab').forEach(function (tab) {
-    tab.addEventListener('click', function () { setRegion(tab.dataset.region, null); });
+function bindSurface(){
+  choices.forEach(function(a){a.addEventListener('click',function(event){event.preventDefault();selectCountry(a.dataset.code,true)})});
+  if($('#brand'))$('#brand').addEventListener('click',function(event){event.preventDefault();worldView()});
+  if(worldViewButton)worldViewButton.addEventListener('click',worldView);
+  if(globeToggle)globeToggle.addEventListener('click',toggleGlobeMode);
+  if(playButton)playButton.addEventListener('click',startPlayback);
+  if(playbackToggle)playbackToggle.addEventListener('click',function(){if(playback.paused)resumePlayback();else pausePlayback(false)});
+  if($('#playback-prev'))$('#playback-prev').addEventListener('click',function(){enterPlaybackChapter(playback.index-1);if(!reduce)playback.paused=false;updatePlaybackToggle()});
+  if($('#playback-next'))$('#playback-next').addEventListener('click',function(){enterPlaybackChapter(playback.index+1);if(!reduce)playback.paused=false;updatePlaybackToggle()});
+  if($('#playback-close'))$('#playback-close').addEventListener('click',function(){stopPlayback(false)});
+  document.addEventListener('keydown',function(event){
+    if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
+    var target=event.target;if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
+    if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(pinnedEvent)clearEvent();else worldView();return}
+    if(event.key==='['||event.key===']'){
+      var order=choices.map(function(a){return a.dataset.code});
+      var at=order.indexOf(activeCode);
+      if(!order.length)return;
+      event.preventDefault();markInteraction();hideHint();
+      var next=at<0?order[event.key===']'?0:order.length-1]:order[(at+(event.key===']'?1:-1)+order.length)%order.length];
+      selectCountry(next,true);
+    }
   });
-  document.querySelectorAll('.country').forEach(function (block) {
-    block.addEventListener('mouseenter', function () {
-      focusCode = block.dataset.country;
-      rotateToCountry(block.dataset.country);
-      document.querySelectorAll('.country').forEach(function (other) {
-        other.classList.toggle('is-hot', other === block);
-      });
-    });
-    block.addEventListener('mouseleave', function () {
-      focusCode = null;
-      rotateToRegion(activeRegion);
-      document.querySelectorAll('.country').forEach(function (other) { other.classList.remove('is-hot'); });
-    });
+  window.addEventListener('hashchange',function(){
+    var code=location.hash.replace('#','').toUpperCase();
+    if(!code||!BY_CODE[code]){if(activeCode)worldView();return}
+    if(code!==activeCode)selectCountry(code,true);
   });
+  $$('.overview-event-link').forEach(function(btn){
+    var id=btn.dataset.event;if(!EVENTS[id])return;
+    btn.addEventListener('click',function(){markInteraction();hideHint();setEvent(id,true)});
+    btn.addEventListener('mouseenter',function(){setEvent(id,false)});
+    btn.addEventListener('mouseleave',function(){if(!btn.contains(document.activeElement))clearHoverEvent()});
+    btn.addEventListener('focus',function(){setEvent(id,false)});
+    btn.addEventListener('blur',function(){if(!btn.contains(document.activeElement))clearHoverEvent()});
+  });
+  $$('.overview-country').forEach(function(link){
+    link.addEventListener('click',function(event){event.preventDefault();selectCountry(link.dataset.code,true)});
+  });
+  $$('.headline[data-event]').forEach(function(item){
+    var id=item.dataset.event;if(!EVENTS[id])return;
+    item.addEventListener('mouseenter',function(){setEvent(id,false)});
+    item.addEventListener('mouseleave',function(){if(!item.contains(document.activeElement))clearHoverEvent()});
+    item.addEventListener('focusin',function(){setEvent(id,false)});
+    item.addEventListener('focusout',function(){if(!item.contains(document.activeElement))clearHoverEvent()});
+  });
+  $$('.related').forEach(function(button){button.addEventListener('click',function(){setEvent(button.dataset.event,true)})});
+  var language=document.getElementById('language');
+  if(language){var showingZh=true;language.addEventListener('click',function(){showingZh=!showingZh;$$('.headline-title[data-zh],.overview-country-title[data-zh]').forEach(function(el){el.textContent=showingZh?el.dataset.zh:el.dataset.orig;el.setAttribute('lang',showingZh?'zh-CN':(el.dataset.lang||''))});language.textContent=showingZh?'译文':'原文';language.setAttribute('aria-pressed',String(showingZh))})}
+  if(storyPanel)storyPanel.addEventListener('scroll',hideHint,{passive:true});
+  window.addEventListener('resize',onResize);
+  document.addEventListener('pointerdown',function(){if(sceneAvailable)hideHint()},{passive:true});
+  setTimeout(function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureUi)},0);
+}
 
-  // 「中／原」：有译文就切，没有就置灰
-  var langBtn = document.getElementById('lang');
-  var swapEls = [].slice.call(document.querySelectorAll('.t[data-zh]'));
-  var showingZh = true;
-  if (!swapEls.length) {
-    langBtn.disabled = true;
-    langBtn.classList.add('is-off');
-    langBtn.textContent = '原';
-    langBtn.title = '未配置翻译，标题即原文';
-  } else {
-    langBtn.addEventListener('click', function () {
-      showingZh = !showingZh;
-      document.body.classList.toggle('orig-mode', !showingZh);
-      swapEls.forEach(function (el) {
-        el.textContent = showingZh ? el.dataset.zh : el.dataset.orig;
-        el.setAttribute('lang', showingZh ? 'zh-CN' : (el.dataset.lang || ''));
-      });
-      langBtn.textContent = showingZh ? '中' : '原';
-    });
+function initialize(){
+  createLabels();bindSurface();
+  if(activeCode){
+    body.classList.remove('is-world-view');
+    swapCountry(activeCode,false,true);
+  }else{
+    showWorldOverview();
   }
-
-  var clock = document.getElementById('clock');
-  setInterval(function () {
-    if (!clock) return;
-    clock.textContent = new Intl.DateTimeFormat('zh-CN', {
-      timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false
-    }).format(new Date());
-  }, 30000);
-
-  var firstTab = document.querySelector('.tab');
-  if (firstTab) setRegion(firstTab.dataset.region, null);
-
-  requestAnimationFrame(loop);
-  requestAnimationFrame(bgLoop);
+  if(typeof THREE==='undefined'){failScene('三维地球脚本未能加载，仍可通过国家列表阅读。')}
+  else{try{initScene()}catch(error){console.error(error);failScene('当前浏览器无法显示三维地球，请通过国家列表阅读。')}}
+  if(!sceneAvailable&&!body.classList.contains('is-ready'))body.classList.add('is-ready');
+  measureUi();
+}
+initialize();
 })();
 
 </script>

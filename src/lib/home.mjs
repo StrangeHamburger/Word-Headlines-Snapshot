@@ -1,0 +1,304 @@
+/**
+ * 生产首页：沉浸式三维地球「轨道观测站」。
+ *
+ * 预渲染世界总览与 15 国头条；没有 JavaScript 时全部国家回到文档流。
+ * 三维地球、国界与分档纹理是同源静态资源（data/assets/immersive/），
+ * 不请求任何第三方字体、脚本、图片或地图瓦片。
+ */
+
+import { DISPLAY_ITEMS, CONSECUTIVE_TAG } from './constants.mjs';
+import { SITE_NAME, headMeta } from './site.mjs';
+import { HOME_CSS } from './home-css.mjs';
+import { HOME_JS } from './home-js.mjs';
+import { escapeHtml, formatSlot, hostOf, jsJson } from './render-utils.mjs';
+
+const REGION_LABEL = {
+  americas: '美洲', europe: '欧洲', asia: '亚洲', oceania: '大洋洲', africa: '非洲', others: '其他',
+};
+const BAND_LABEL = { close: '与多数国家接近', slight: '略有差异', clear: '明显不同' };
+
+/** 国家在球面上的位置（真实经纬度）。 */
+const GEO = {
+  US: [-98, 39], CA: [-106, 56], MX: [-102, 23], BR: [-51, -10],
+  ES: [-4, 40], GB: [-2, 54], FR: [2, 47], DE: [10, 51], IT: [12, 42],
+  ZA: [24, -29], IN: [78, 22], ID: [113, -2], AU: [133, -25], KR: [128, 36], JP: [138, 36],
+};
+
+const ASSET_BASE = 'assets/immersive/';
+
+function regionOf(country) {
+  return Object.hasOwn(REGION_LABEL, country.region) ? country.region : 'others';
+}
+
+function displayItemsOf(country) {
+  const items = Array.isArray(country.items) ? country.items : [];
+  const byEvent = new Map(items.map((item) => [item.eventId, item]));
+  const picked = (country.displayItems || []).map((id) => byEvent.get(id)).filter(Boolean);
+  const list = picked.length > 0 ? picked : items;
+  return list.slice(0, DISPLAY_ITEMS);
+}
+
+function isTranslated(item) {
+  return Boolean(item.titleDisplay) && item.titleDisplay !== item.titleOriginal;
+}
+
+function itemHead(item) {
+  const translated = isTranslated(item);
+  return {
+    head: translated ? item.titleDisplay : item.titleOriginal,
+    original: translated ? item.titleOriginal : null,
+    lang: translated ? 'zh-CN' : item.lang || '',
+    translated,
+  };
+}
+
+function itemSwapAttrs(item, includeClass) {
+  if (!isTranslated(item)) return '';
+  return ` data-zh="${escapeHtml(item.titleDisplay)}" data-orig="${escapeHtml(item.titleOriginal)}" data-lang="${escapeHtml(item.lang || '')}"`;
+}
+
+function renderHeadline(country, item, index, eventLinks) {
+  const { head, original, lang, translated } = itemHead(item);
+  const eventId = item.eventId || '';
+  const eventHref = eventId ? `event.html?e=${encodeURIComponent(eventId)}` : '';
+  const titleStart = eventHref ? `<a class="headline-link" href="${escapeHtml(eventHref)}">` : '<div class="headline-link">';
+  const titleEnd = eventHref ? '</a>' : '</div>';
+  const swap = itemSwapAttrs(item);
+  const originalHtml = original
+    ? `<span class="original" lang="${escapeHtml(item.lang || '')}">${escapeHtml(original)}</span>`
+    : '';
+  const summaryHtml = item.summary ? `<span class="summary">${escapeHtml(item.summary)}</span>` : '';
+  const url = item.url || '';
+  const external = item.linkDecoded === true && /^https?:\/\//.test(url);
+  const publisher = item.publisher || hostOf(url) || '';
+  const source = external
+    ? `<a class="source" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(publisher)}</a>`
+    : `<span class="source">${escapeHtml(publisher)}</span>`;
+  const domain = external ? hostOf(url) : '';
+  const domainHtml = domain ? `<span class="domain">${escapeHtml(domain)}</span>` : '';
+  const published = item.publishedAt ? formatSlot(item.publishedAt) : '';
+  const publishedHtml = published ? `<span class="published">${escapeHtml(published)}</span>` : '';
+  const relatedHtml =
+    (item.consensusCount || 0) >= 2 && eventId && eventLinks[eventId]
+      ? `<button class="related" type="button" data-event="${escapeHtml(eventId)}" aria-pressed="false">${item.consensusCount} 国样本同报</button>`
+      : '';
+  const streakHtml =
+    (item.consecutiveDays || 0) >= CONSECUTIVE_TAG
+      ? `<span class="streak">连续 ${escapeHtml(item.consecutiveDays)} 天</span>`
+      : '';
+  const rank = item.rank || index + 1;
+
+  return `
+<li class="headline" data-event="${escapeHtml(eventId)}">
+  <span class="rank" aria-label="本国第 ${escapeHtml(rank)} 条">${escapeHtml(rank)}</span>
+  <div class="story">
+    ${titleStart}<span class="headline-title" lang="${escapeHtml(lang)}"${swap}>${escapeHtml(head)}</span>${originalHtml}${summaryHtml}${titleEnd}
+    <div class="source-line">${source}${domainHtml}${publishedHtml}${streakHtml}</div>
+    ${relatedHtml}
+  </div>
+</li>`;
+}
+
+function renderCountry(country, snapshot, eventLinks) {
+  const code = escapeHtml(country.code);
+  const items = displayItemsOf(country);
+  const failed = country.status?.ok === false;
+  const rows = items.map((item, index) => renderHeadline(country, item, index, eventLinks)).join('');
+
+  const notes = [];
+  const silent = country.silentEvent;
+  if (silent) {
+    const validN = country.status?.itemsValid ?? (country.items || []).length;
+    const partial = silent.partialSample ? '，样本不完整' : '';
+    notes.push(
+      `<p><strong>本期未包含</strong>　${escapeHtml(silent.labelZh || silent.label || '')}<span>${escapeHtml(silent.reportingCountries)} 国在报 · 仅指本国前 ${escapeHtml(validN)} 条样本${escapeHtml(partial)}</span></p>`,
+    );
+  }
+  const offset = country.agendaOffset;
+  if (offset) {
+    notes.push(
+      `<p><strong>议程${escapeHtml(BAND_LABEL[offset.band] || offset.band || '')}</strong>　${escapeHtml(offset.note || '')}</p>`,
+    );
+  }
+  const shift = country.suddenShift;
+  if (shift && shift.isShift === true && shift.comparedTo !== snapshot.slot) {
+    notes.push('<p><strong class="c-shift">较上次突变</strong>　事件集合与议题结构均明显变化</p>');
+  }
+  const notesHtml = notes.length
+    ? `<details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">${notes.length}</span></summary><div class="notes-body">${notes.join('')}</div></details>`
+    : '';
+  const empty = failed ? '本期未取到数据' : '本期没有可展示的条目';
+  const content = rows ? `<ol class="headlines">${rows}</ol>` : `<p class="empty">${empty}</p>`;
+
+  return `
+<article class="country${failed ? ' is-failed' : ''}" data-code="${code}" data-country="${code}" data-region="${regionOf(country)}" aria-labelledby="country-${code}">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-${code}">${escapeHtml(country.name)}</h2><span class="country-code">${code}</span></div>
+    <p class="country-context">本次快照中的 ${items.length} 条头条</p>
+  </header>
+  ${content}
+  ${notesHtml}
+</article>`;
+}
+
+function buildEventLinks(countries) {
+  const eventLinks = {};
+  for (const country of countries) {
+    for (const item of country.items || []) {
+      const eventId = item.eventId;
+      if (!eventId || (item.consensusCount || 0) < 2) continue;
+      const event = eventLinks[eventId] || {
+        label: item.titleDisplay || item.titleOriginal || '',
+        count: 0,
+        codes: [],
+      };
+      eventLinks[eventId] = event;
+      event.count = Math.max(event.count, item.consensusCount || 0);
+      if (!event.codes.includes(country.code)) event.codes.push(country.code);
+    }
+  }
+  return eventLinks;
+}
+
+export function renderHtml(snapshot, options = {}) {
+  const countries = snapshot.countries || [];
+  const eventLinks = buildEventLinks(countries);
+  const countryNames = Object.fromEntries(countries.map((country) => [country.code, country.name]));
+  const countryCounts = Object.fromEntries(countries.map((country) => [country.code, displayItemsOf(country).length]));
+
+  const overviewEvents = Object.entries(eventLinks)
+    .sort((a, b) => b[1].count - a[1].count || String(a[1].label).localeCompare(String(b[1].label)))
+    .slice(0, 5);
+
+  const overviewEventRows = overviewEvents.map(([eventId, event], index) => {
+    const codes = (event.codes || []).filter((code) => countryNames[code]);
+    const names = codes.map((code) => countryNames[code]).join('、');
+    const lead = index === 0 ? ' is-lead' : '';
+    return `<li class="overview-event${lead}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(event.label)}</span><span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
+  });
+
+  const overviewCountryRows = countries.map((country) => {
+    const code = escapeHtml(country.code);
+    const items = displayItemsOf(country);
+    let titleHtml;
+    if (items.length > 0) {
+      const { head, lang } = itemHead(items[0]);
+      const swap = itemSwapAttrs(items[0]);
+      titleHtml = `<span class="overview-country-title" lang="${escapeHtml(lang)}"${swap}>${escapeHtml(head)}</span>`;
+    } else {
+      const emptyText = country.status?.ok === false ? '本期未取到数据' : '本期没有可展示的条目';
+      titleHtml = `<span class="overview-country-title empty">${emptyText}</span>`;
+    }
+    return `<li><a class="overview-country" href="#${code}" data-code="${code}"><span class="overview-country-name">${escapeHtml(country.name)}</span>${titleHtml}</a></li>`;
+  });
+
+  const totalHeadlines = Object.values(countryCounts).reduce((sum, count) => sum + count, 0);
+  const playHtml = overviewEventRows.length
+    ? '<button class="play-snapshot" id="play-snapshot" type="button"><span class="play-icon" aria-hidden="true"></span>播放本期</button>'
+    : '';
+  const overviewHtml = `<section class="overview-panel" id="overview-panel" aria-labelledby="overview-title">
+  <header class="country-header overview-header">
+    <div class="country-name"><h2 id="overview-title">世界总览</h2><span class="country-code">WORLD</span></div>
+    <p class="country-context">${countries.length} 国样本 · ${totalHeadlines} 条头条 · ${Object.keys(eventLinks).length} 件多国同报</p>
+    ${playHtml}
+  </header>
+  <section class="overview-section" aria-labelledby="overview-events-title">
+    <h3 class="overview-section-title" id="overview-events-title">多国同报</h3>
+    <ol class="overview-events">${overviewEventRows.join('')}</ol>
+  </section>
+  <section class="overview-section" aria-labelledby="overview-countries-title">
+    <h3 class="overview-section-title" id="overview-countries-title">各国头条</h3>
+    <ul class="overview-countries">${overviewCountryRows.join('')}</ul>
+  </section>
+</section>`;
+
+  const consensus = snapshot.topConsensus;
+  const consensusHtml = consensus
+    ? `<p class="consensus"><strong>本期共识</strong><span>${escapeHtml(consensus.labelZh || consensus.label || '')}</span><span>${escapeHtml(consensus.reportingCountries)} 国样本在报</span></p>`
+    : '';
+
+  const hasTranslations = countries.some((country) =>
+    displayItemsOf(country).some((item) => isTranslated(item)),
+  );
+  const langHtml = hasTranslations
+    ? '<button class="text-button" id="language" type="button" aria-pressed="true" title="切换译文与原文">译文</button>'
+    : '';
+
+  const choices = countries
+    .map((country, index) => {
+      const code = escapeHtml(country.code);
+      return `<a class="country-choice" href="#${code}" data-code="${code}" aria-current="false"><span class="choice-index">${String(index + 1).padStart(2, '0')}</span><span>${escapeHtml(country.name)}</span></a>`;
+    })
+    .join('');
+
+  const articles = countries.map((country) => renderCountry(country, snapshot, eventLinks)).join('');
+
+  const points = countries
+    .filter((country) => GEO[country.code])
+    .map((country) => ({ code: country.code, name: country.name, lon: GEO[country.code][0], lat: GEO[country.code][1] }));
+
+  const valid = snapshot.stats?.countriesValid ?? countries.length;
+  const total = countries.length;
+  const slotLabel = formatSlot(snapshot.slot, true);
+  const pageTitle = slotLabel ? `${SITE_NAME} · ${valid} 国头条样本 ${slotLabel}` : `${SITE_NAME} · ${valid} 国头条样本`;
+  const description = `${valid} 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。${slotLabel ? `更新于 ${slotLabel}（北京时间）。` : ''}`;
+  const meta = headMeta({ title: pageTitle, description, themeColor: '#020811' });
+
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${meta}
+<script>document.documentElement.classList.add('js')</script>
+<style>${HOME_CSS}</style>
+</head>
+<body>
+<div id="universe" role="region" aria-label="本次快照的三维地球"></div>
+<div id="globe-labels" aria-hidden="true"></div>
+<div id="scrim" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><span>世界头条切片</span><small>${escapeHtml(slotLabel)}</small><i></i></div>
+<header class="topbar">
+  <a class="brand" id="brand" href="index.html" title="返回世界视图">世界头条切片</a>
+  <div class="snapshot"><span>本次快照</span><time>${escapeHtml(slotLabel)}</time><small>${valid} / ${total} 国样本</small></div>
+  <nav class="header-links" aria-label="站点">${langHtml}<button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
+</header>
+${consensusHtml}
+<noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
+<main id="main">
+  <section class="story-panel" aria-label="国家头条">${overviewHtml}${articles}</section>
+  <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
+  <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
+  <div class="hover-label" id="hover-label" aria-hidden="true"></div>
+  <div id="gesture-hint" class="gesture-hint" aria-hidden="true"><span class="hint-desktop"><span class="dot"></span>拖动旋转<span class="sep">·</span>滚轮缩放<span class="sep">·</span>点击国家</span><span class="hint-mobile"><span class="dot"></span>拖动旋转<span class="sep">·</span>双指缩放<span class="sep">·</span>点按国家</span></div>
+  <div class="playback" id="playback" aria-label="本期导览" hidden>
+    <div class="playback-main">
+      <button class="playback-toggle" id="playback-toggle" type="button" aria-label="暂停导览">暂停</button>
+      <div class="playback-status"><span id="playback-kicker">本期导览</span><strong id="playback-title"></strong></div>
+      <div class="playback-controls">
+        <button id="playback-prev" type="button" aria-label="上一条事件">‹</button>
+        <button id="playback-next" type="button" aria-label="下一条事件">›</button>
+        <button id="playback-close" type="button" aria-label="退出导览">×</button>
+      </div>
+    </div>
+    <div class="playback-chapters" id="playback-chapters"></div>
+  </div>
+  <p class="sr-only" id="scene-description" aria-live="polite"></p>
+</main>
+<nav class="country-index" aria-label="选择国家">${choices}<i class="nav-cursor" aria-hidden="true"></i></nav>
+<script src="${ASSET_BASE}three.min.js"></script>
+<script src="${ASSET_BASE}OrbitControls.js"></script>
+<script src="${ASSET_BASE}country-arcs.js"></script>
+<script>
+var POINTS=${jsJson(points)};
+var EVENT_LINKS=${jsJson(eventLinks)};
+var SNAPSHOT_SLOT=${jsJson(snapshot.slot || '')};
+var COUNTRY_COUNTS=${jsJson(countryCounts)};
+var VALID_COUNTRIES=${valid};
+var IMMERSIVE_ASSET_BASE=${jsJson(ASSET_BASE)};
+${HOME_JS}
+</script>
+</body>
+</html>`.replace(/[ \t]+$/gm, '');
+}

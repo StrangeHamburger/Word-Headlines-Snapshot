@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { buildStatus, renderStatusHtml, nextRunAfter } from '../../src/lib/status.mjs';
 import { renderAboutHtml } from '../../src/lib/about.mjs';
-import { findBannedWords } from '../../src/lib/render.mjs';
+import { findBannedWords, renderEventHtml } from '../../src/lib/render.mjs';
 
 function country(code, name, fetched, extra = {}) {
   return {
@@ -180,6 +180,21 @@ test('关于页：包含设计要求的每一条声明', () => {
   for (const phrase of required) {
     assert.ok(html.includes(phrase), `关于页缺少必需表述：${phrase}`);
   }
+});
+
+test('关于页保留三维地球素材署名与许可（CC BY 4.0）', () => {
+  const html = renderAboutHtml({ snapshot: { stats: {} }, status: sampleStatus() });
+  assert.ok(html.includes('id="credits"'));
+  assert.ok(html.includes('Solar System Scope'));
+  assert.ok(html.includes('CC BY 4.0'));
+  assert.ok(html.includes('Natural Earth'));
+  assert.ok(html.includes('Three.js'));
+});
+
+test('事件档案页返回新首页', () => {
+  const html = renderEventHtml({ generatedAt: NOW.toISOString(), slot: NOW.toISOString(), countries: [] });
+  assert.ok(html.includes('返回首页'));
+  assert.ok(!html.includes('返回换片机'));
 });
 
 test('关于页与状态页都不含指控性词', () => {

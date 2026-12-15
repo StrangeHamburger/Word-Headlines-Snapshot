@@ -5,7 +5,7 @@
 - 产品与算法设计：[`docs/02-detailed-design.md`](docs/02-detailed-design.md)
 - 可行性与风险：[`docs/01-feasibility-review.md`](docs/01-feasibility-review.md)
 
-**当前状态：数据管线全线打通、每天自动出两张快照；栏目式 + 可交互地球的新页面已接入生产渲染。**
+**当前状态：数据管线全线打通、每天自动出两张快照；沉浸式三维地球首页（轨道观测站）与事件档案已接入生产渲染。**
 
 | 环节 | 状态 |
 |---|---|
@@ -22,7 +22,7 @@
 | 链接解析（batchexecute 逐条） | ✅ 45/45 展示项（100%，目标 ≥95%；12-10 快照曾 42/45） |
 | 翻译（DeepL / OpenAI 兼容 / Workers AI） | ✅ 代码就绪，**未配密钥** |
 | 状态页 / 关于页 | ✅ |
-| 生产渲染（栏目式 + 可交互地球） | ✅ 已接入 |
+| 生产渲染（沉浸式三维地球首页 + 分档纹理） | ✅ 已接入 |
 | 事件档案页（同一事件各国怎么报） | ✅ |
 | 页面元信息（og / favicon / theme-color） | ✅ |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
@@ -33,35 +33,38 @@
 
 ## 页面
 
-### 1. 生产页面：`data/index.html`（栏目式 + 可交互地球）
+### 1. 生产页面：`data/index.html`（沉浸式三维地球「轨道观测站」）
 
 CI 每 12 小时生成一次，就是现在真正会发布的东西：
 
-- 左半屏一颗**可拖动的地球**：陆地由内联 1° 掩膜点阵绘制，明暗按真实太阳位置算（此刻哪半边是白天就是亮的）
-- **悬停某个国家**（地球上的光点，或右侧国家模块）→ 地球把它转到正面；点击光点直接切到该地区并定位到那一国
-- 顶部地区标签切换，一屏一地区，**不滚长页**；背景世界地图随地区平移缩放
+- **世界总览**：全屏 WebGL 地球 + 右侧阅读栏，默认显示前 5 条多国同报与 15 国头条索引；无 `#国家码` 时不再默认选中任何国家
+- **国家视图**：点击地球国家、国家标签、底部国家条或总览索引进入，镜头沿球面飞入；`[` / `]` 换国，深链 `#JP` 直接进入对应国家
+- **同事件构图**：点击「N 国样本同报」后按真实屏幕投影自动选择镜头，绘制金色大圆事件弧线；悬停只显示事件，不移动相机
+- **播放本期**：手动启动 5 章导览（每章 9 秒），支持暂停、上下条、章节跳转、`Esc` 退出；拖动、缩放或选择国家会暂停并交由用户接管
 - 每国 3 条标题：**标题进站内事件档案**，来源单独外链（D25：解不出真实域名就只显示来源名、不给链接）
-- 国家块底部：`本期未包含`、`议程偏移`；整块压暗表示这次没取到数
-- 共识事件挂在球下方，仅当达标时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**（D18）
-- 另生成 `event.html`（见下）、`status.html`（数据健康）与 `about.html`（方法与免责）
+- 国家注记：`本期未包含`、`议程偏移`、`较上次突变`；失败国家明确显示“本期未取到数据”
+- 共识事件仅在达标时出现（`reportingCountries ≥ max(6, ceil(0.6×有效国数))` 且凝聚力达标），**不带链接**（D18）
+- 另生成 `event.html`（见下）、`status.html`（数据健康）与 `about.html`（方法与免责 + 素材署名）
 
-约 60 KB，**0 个外部请求**：样式、脚本、陆地掩膜全部内联。没有脚本时面板回到正常流、五个地区依次排开，内容仍然读得完。
+**0 个第三方请求**：样式、页面脚本与结构化数据内联；Three.js、OrbitControls、国界数据与分档纹理是同源静态资源，放在 `data/assets/immersive/`。桌面首屏加载 2K 纹理并在闲时渐进升级 4K；移动端、省流或低并发设备只加载 1K 档，不请求 4K。没有 JavaScript / WebGL 时，三维场景让位，全部 15 国头条回到文档流。
+
+**素材署名**：地球纹理来自 Solar System Scope（CC BY 4.0），国界来自 Natural Earth / world-atlas，Three.js 为 MIT；完整署名与改动说明见 `src/assets/immersive/ATTRIBUTION.md` 及站内 `about.html#credits`。
 
 ### 2. 事件档案：`data/event.html`
 
-同一件事在各国被报道时的原始标题与来源，按 `?e=<eventId>` 查表；没报这件事的有效样本国单独列出（"样本里没有出现"不等于"没报道"）。不做「每事件一页」——一次快照一百多个簇，每天两百多个文件，仓库会被撑爆。
+同一件事在各国被报道时的原始标题与来源，按 `?e=<eventId>` 查表；支持按国家或来源筛选。没报这件事的有效样本国单独列出（"样本里没有出现"不等于"没报道"）。不做「每事件一页」——一次快照一百多个簇，每天两百多个文件，仓库会被撑爆。
 
-### 3. 设计稿：`docs/mockup-f.html`
+### 3. 前端源文件与素材许可
 
-`src/scripts/mockup-f.mjs` 是设计阶段的原型，产出留在 `docs/` 供对照：
+生产首页源文件都在仓库内，不再保留设计阶段 mockup 与单文件预览稿：
 
-```bash
-node src/scripts/mockup-f.mjs      # → docs/mockup-f.html
-```
+- 结构 / 数据装配：`src/lib/home.mjs`
+- 样式与交互：`src/assets/immersive/immersive.css`、`immersive.js`
+- 同源运行时资源：`src/assets/immersive/`（Three.js、OrbitControls、国界数据、1K·2K·4K 压缩纹理）
+- 资源发布：`src/lib/home-assets.mjs` 在构建时把上述资源复制到 `data/assets/immersive/`
+- 素材来源与许可：`src/assets/immersive/ATTRIBUTION.md` 与站内 `about.html#credits`
 
-**生产版本的移植在 `src/lib/render.mjs`，两边不再自动同步 —— 改页面请改 `render.mjs`。**
-
-历史稿保留在 `docs/mockup-a.html` ~ `docs/mockup-e.html`，可按需对照。
+改生产页面请直接改上述生产模块，然后重新运行 `node src/run.mjs` 生成 `data/index.html`。
 
 ---
 
@@ -104,7 +107,7 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 152 个单元测试，不需要网络
+npm test                                     # 173 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 ```
@@ -215,7 +218,7 @@ node src/scripts/calibrate.mjs      # 同文字 + 跨文字两套阈值曲线
 
 ```
 src/
-  assets/landmask.json     1° 陆地掩膜（360×180 位，10.5 KB base64，公有领域数据）
+  assets/immersive/        生产首页同源资源（CSS / JS / Three.js / 国界 / 1K·2K·4K 纹理 / 署名）
   config/feeds.json        15 国 + 5 备用
   config/topics.json       11 主题 × 80 条英文锚点
   config/entities.json     实体别名表（共用专名的强证据）
@@ -231,7 +234,12 @@ src/
   lib/shift.mjs            较上次突变
   lib/translate.mjs        翻译 provider
   lib/links-new.mjs        Google 链接还原
-  lib/render.mjs           生产渲染（栏目式 + 地球 + 事件档案）
+  lib/render.mjs           页面入口 + 事件档案渲染与筛选
+  lib/home.mjs             沉浸式首页结构、数据装配与同源资源引用
+  lib/home-css.mjs         读取并内联生产样式源 src/assets/immersive/immersive.css
+  lib/home-js.mjs          读取并内联生产交互源 src/assets/immersive/immersive.js
+  lib/home-assets.mjs      把同源脚本、国界数据与分档纹理发布到 data/assets/immersive/
+  lib/render-utils.mjs     转义、时间、域名与安全 JSON
   lib/site.mjs             站点名 / favicon / og 元信息
   lib/status.mjs           状态页数据与渲染
   lib/about.mjs            关于页
@@ -242,11 +250,9 @@ src/
     calibrate.mjs          阈值校准
     screen-preview.mjs     筛查预检
     diag-sim.mjs           逐对打印相似度与门槛判定
-    build-landmask.mjs     由 Natural Earth 边界生成陆地掩膜
-    mockup-f.mjs           新前端设计稿生成器
-tests/unit/                152 个测试
-data/                      产物（latest/previous/index.html/event.html/status/about/state/history）
-docs/                      设计文档、可行性评审、设计稿
+tests/unit/                173 个测试
+data/                      产物（latest/previous/index.html/event.html/status/about/state/history + assets/immersive/）
+docs/                      设计文档、可行性评审、校准报告与交接记录
 ```
 
 ---
@@ -256,6 +262,5 @@ docs/                      设计文档、可行性评审、设计稿
 - `tests/fixtures/feeds/*.xml` 是**假数据**，域名全是 `*.example.com`，只用于离线自测。
 - `data/latest.json`、`data/previous.json`、`data/index.html`、`data/event.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
 - `data/state/history.json` 存的是跨时点血缘，**丢了就要重新攒连续天数**，不要当缓存清掉。
-- `docs/mockup-*.html` 是设计稿，不参与发布。
 - **VPN 只解决"你能不能跑"，不解决"用户能不能打开"。** 产品按内容自包含设计，不能把"用户自备 VPN"写进前提——能挂 VPN 的人，恰好是最不需要这个产品的人。
 - 面向大陆用户的两个前置事实尚未确认：**备案能否通过**、**自定义域名在大陆的实际可达性**。这两项不是代码能解决的，见设计 §23.4。

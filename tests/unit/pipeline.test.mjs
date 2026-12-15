@@ -98,13 +98,14 @@ test('共识条不带宽链接（D18）', () => {
   const html = renderHtml(snapshot);
 
   assert.ok(html.includes('全球峰会'));
-  assert.ok(html.includes('13 国同报'));
+  assert.ok(html.includes('13 国样本在报'));
   assert.ok(!html.includes('should-not-link'), '共识条不能带链接');
 });
 
 test('topConsensus 为 null 时不留空壳', () => {
   const html = renderHtml(makeSnapshot());
   assert.ok(!html.includes('class="consensus"'), '没有共识事件时整块不渲染');
+  assert.ok(!html.includes('本期共识'), '不渲染空共识文案');
 });
 
 test('未包含标记按 contract 输出本国未报道的事件', () => {
@@ -170,7 +171,7 @@ test('标题里的 HTML 被转义，不能突破属性', () => {
 
 // ---------------------------------------------------------------- 页面结构
 
-test('每国只出现在自己的地区面板里，标签与面板一一对应', () => {
+test('国家卡片保留地区归属，每国只渲染一次', () => {
   const snapshot = makeSnapshot();
   snapshot.countries.push({
     code: 'JP',
@@ -184,16 +185,10 @@ test('每国只出现在自己的地区面板里，标签与面板一一对应',
   });
 
   const html = renderHtml(snapshot);
-  assert.match(html, /class="tab is-on"[^>]*data-region="europe"/);
   assert.ok(html.includes('data-region="asia"'));
-  assert.ok(html.includes('class="panel is-on" data-region="europe"'));
-
-  // 德国在 europe 面板、日本在 asia 面板：按面板切片检查，不靠全局计数
-  const panelOf = (region) =>
-    html.match(new RegExp(`<section class="panel[^"]*" data-region="${region}"[\\s\\S]*?</section>`))[0];
-  assert.ok(panelOf('europe').includes('德国'));
-  assert.ok(!panelOf('europe').includes('日本'));
-  assert.ok(panelOf('asia').includes('日本'));
+  assert.match(html, /<article class="country(?: is-failed)?" data-code="DE" data-country="DE" data-region="europe"/);
+  assert.match(html, /<article class="country(?: is-failed)?" data-code="JP" data-country="JP" data-region="asia"/);
+  assert.equal((html.match(/<article class="country(?: |")/g) || []).length, 2, '每国只渲染一张卡片');
 });
 
 test('地区写错时归到「其他」，不悄悄算进亚洲', () => {
@@ -201,22 +196,36 @@ test('地区写错时归到「其他」，不悄悄算进亚洲', () => {
   snapshot.countries[0].region = 'mars';
   const html = renderHtml(snapshot);
 
-  const panels = [...html.matchAll(/<section class="panel[^"]*" data-region="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(panels, ['others']);
-  assert.ok(html.includes('其他'));
+  assert.match(html, /<article class="country(?: is-failed)?" data-code="DE" data-country="DE" data-region="others"/);
+  assert.ok(!html.includes('data-code="DE" data-country="DE" data-region="asia"'));
 });
 
 test('关于页与状态页的入口留在页面上', () => {
   const html = renderHtml(makeSnapshot());
   assert.ok(html.includes('href="about.html"'));
   assert.ok(html.includes('href="status.html"'));
+  assert.ok(html.includes('href="about.html#credits"'), '首页提供素材署名入口');
 });
 
-test('页面零外部请求：没有外链脚本/样式/字体/图片', () => {
+test('生产首页使用 event.html 事件档案，不残留设计稿链接', () => {
   const html = renderHtml(makeSnapshot());
-  for (const pattern of [/<script[^>]+src=/i, /@import/i, /url\(\s*['"]?https?:/i]) {
-    assert.ok(!pattern.test(html), `不应出现外部资源：${pattern}`);
+  assert.ok(html.includes('event.html?e=evt_1'));
+  assert.ok(!html.includes('mockup-event.html'));
+  assert.ok(!html.includes('../data/'));
+  assert.ok(html.includes('assets/immersive/textures/') || html.includes('assets/immersive/'));
+});
+
+test('页面零第三方请求：脚本与纹理只走同源 assets/immersive/', () => {
+  const html = renderHtml(makeSnapshot());
+  for (const pattern of [/@import/i, /url\(\s*['"]?https?:/i]) {
+    assert.ok(!pattern.test(html), `不应出现外部样式资源：${pattern}`);
   }
+  const scripts = html.match(/<script\b[^>]*>/gi) || [];
+  for (const tag of scripts) {
+    if (!/\bsrc=/i.test(tag)) continue;
+    assert.match(tag, /src="assets\/immersive\/[^"]+"/, `脚本必须是同源本地资源：${tag}`);
+  }
+  assert.ok(scripts.some((tag) => tag.includes('src="assets/immersive/three.min.js"')));
   // favicon 是内联 data: URI；<link> 只允许这一种，不能指向任何外部地址
   for (const tag of html.match(/<link\b[^>]*>/gi) || []) {
     assert.match(tag, /href="data:/, `link 只允许内联 data: URI：${tag}`);
@@ -264,8 +273,8 @@ test('同一时间窗里的「突变」不挂到页面上（手动重跑会全�
 test('无脚本时给出文字说明，不只靠样式', () => {
   const html = renderHtml(makeSnapshot());
   assert.ok(html.includes('<noscript>'));
-  assert.ok(html.includes('地区切换与地球需要 JavaScript'));
-  assert.equal(html.split('地区切换与地球需要 JavaScript').length - 1, 1);
+  assert.ok(html.includes('地理场景需要 JavaScript'));
+  assert.equal(html.split('地理场景需要 JavaScript').length - 1, 1);
 });
 
 test('事件档案页的 head 也带元信息', () => {
@@ -277,8 +286,9 @@ test('事件档案页的 head 也带元信息', () => {
 
 test('没有脚本时也有可读的降级样式', () => {
   const html = renderHtml(makeSnapshot());
-  assert.ok(html.includes('html:not(.js) .panel'), '面板要在无 JS 时回到正常流');
-  assert.ok(html.includes('html:not(.js) .globe-pane{display:none}'), '没有脚本就别留一块空画布');
+  assert.ok(html.includes('html:not(.js) .story-panel'), '阅读面板要在无 JS 时回到正常流');
+  assert.ok(html.includes('html:not(.js) #universe'), '没有脚本就别留一块空画布');
+  assert.ok(html.includes('html:not(.js) .intro') || html.includes('html:not(.js) #intro'), '无 JS 时不显示加载遮罩');
 });
 
 test('标题里的 </script> 作为文本转义，页面只留两个脚本块', () => {
@@ -289,7 +299,8 @@ test('标题里的 </script> 作为文本转义，页面只留两个脚本块', 
   const html = renderHtml(snapshot);
   assert.ok(!html.includes('<script>alert(1)'), '原始字符串不能出现在页面里');
   assert.ok(html.includes('&lt;/script&gt;'), '标题按实体转义');
-  assert.equal(html.split('</script>').length - 1, 2, '只允许两个 script 收尾');
+  assert.equal((html.match(/<script\b/g) || []).length, (html.match(/<\/script>/g) || []).length, 'script 开合标签数量一致');
+  assert.equal((html.match(/<\/script>/g) || []).length, 5, '只允许 1 个内联引导 + 3 个同源脚本 + 1 个主脚本');
 });
 
 // ---------------------------------------------------------------- 事件档案页

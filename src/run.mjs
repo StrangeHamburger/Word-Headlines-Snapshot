@@ -40,6 +40,7 @@ import { createLlmMatcher } from './lib/match-llm.mjs';
 import { createEmbedder, cosine } from './lib/embed.mjs';
 import { createTranslator } from './lib/translate.mjs';
 import { renderHtml, renderEventHtml, findBannedWords } from './lib/render.mjs';
+import { publishHomeAssets } from './lib/home-assets.mjs';
 import { resolveArticleUrls } from './lib/links-new.mjs';
 import { createSummarizer, enrichArticles } from './lib/article.mjs';
 import { pickSilentEvent } from './lib/silent.mjs';
@@ -784,9 +785,8 @@ async function main() {
   const outDir = path.resolve(ROOT, opts.out);
   await mkdir(path.join(outDir, 'snapshots'), { recursive: true });
 
-  // 陆地掩膜内联进页面：零外部请求，也不需要额外文件
-  const landmask = JSON.parse(await readFile(path.join(ROOT, 'src/assets/landmask.json'), 'utf8'));
-  const html = renderHtml(snapshot, { landmask });
+  // 首页三维地球的分档纹理与同源脚本/国界数据；复制到 data/assets/immersive/
+  const html = renderHtml(snapshot);
   const eventHtml = renderEventHtml(snapshot);
   // 只扫首页：事件档案页装的是各国全部 15 条原始标题，
   // 把别人的标题也纳入 D27 扫描，构建会因为一条外媒用词随机失败。
@@ -803,6 +803,7 @@ async function main() {
   await writeFile(latestPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'snapshots', `${slot.toISOString().replace(/[:.]/g, '')}.json`), `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'index.html'), html, 'utf8');
+  await publishHomeAssets(outDir);
   await writeFile(path.join(outDir, 'event.html'), eventHtml, 'utf8');
 
   // ---------------------------------------------------------------- 状态页与关于页
