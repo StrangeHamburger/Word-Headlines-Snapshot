@@ -95,6 +95,27 @@ test('跨文字：无法判断本国是否报了，就不出「未包含」', ()
   assert.equal(result.event, null, '跨文字比较不可判，宁可不指控');
 });
 
+test('跨文字（西里尔 ↔ 拉丁）：无法判断时同样不出「未包含」', () => {
+  const cluster = clusterOf(['Shooter kills 1 person at Milwaukee Islamic center']);
+  const items = [
+    {
+      titleOriginal: 'Стрельба в исламском центре в Милуоки',
+      vector: vec(1, 0),
+    },
+  ];
+
+  const result = pickSilentEvent({
+    countryCode: 'RU',
+    items,
+    clusters: [cluster],
+    tau: 3,
+    entitiesOf,
+    cosine,
+  });
+
+  assert.equal(result.event, null, '西里尔 ↔ 拉丁比较也不可判，宁可不指控');
+});
+
 test('同文字：本国确实没报，仍正常给出「未包含」', () => {
   const cluster = clusterOf(['Shooter kills 1 person at Milwaukee Islamic center']);
   const items = [{ titleOriginal: 'Unrelated market report', vector: vec(0, 1) }];

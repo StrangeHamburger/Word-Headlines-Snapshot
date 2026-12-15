@@ -22,8 +22,8 @@ import path from 'node:path';
 /** 提示词或校验规则变了就加一，避免旧缓存被当成新结果。 */
 const PROMPT_VERSION = 'v1';
 
-/** 一次请求能处理的条数上限。15 国 × 15 条 = 225，留一点余量。 */
-const MAX_ITEMS = 260;
+/** 一次请求能处理的条数上限。17 国 × 15 条 = 255，留出余量便于后续扩国。 */
+const MAX_ITEMS = 360;
 
 const SYSTEM_PROMPT = [
   '你是新闻事件聚类器。用户给你一份 JSON 数组，元素是 {i, c, t}：i 是编号，c 是国家代码，t 是新闻标题（可能是任何语言）。',

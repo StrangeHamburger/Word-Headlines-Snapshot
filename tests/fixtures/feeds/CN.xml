@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Top stories - CN</title>
+    <link>https://news.google.com/?hl=CN</link>
+    <description>fixture for offline probe testing</description>
+    <item>
+      <title>中国央行宣布下调存款准备金率 - 新华社</title>
+      <link>https://news.google.com/rss/articles/CBMiMGh0dHBzOi8vd3d3Lnhpbmh1YS5leGFtcGxlLmNvbS9uZXdzL2FydGljbGUtY24tMQgB?oc=5</link>
+      <guid isPermaLink="false">9bbcbce7-c453-58b3-aa79-0ec7b86d07c6</guid>
+      <pubDate>Mon, 27 Oct 2026 22:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.xinhua.example.com">新华社</source>
+    </item>
+    <item>
+      <title>全国铁路春运客流创历史新高 - 人民日报</title>
+      <link>https://news.google.com/rss/articles/CBMiMGh0dHBzOi8vd3d3LnBlb3BsZS5leGFtcGxlLmNvbS9uZXdzL2FydGljbGUtY24tMggB?oc=5</link>
+      <guid isPermaLink="false">6136edbe-dbf1-52b4-ab53-8bb3a0cc9f6d</guid>
+      <pubDate>Mon, 27 Oct 2026 21:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.people.example.com">人民日报</source>
+    </item>
+    <item>
+      <title>多地发布寒潮蓝色预警 - 央视新闻</title>
+      <link>https://news.google.com/rss/articles/CBMiLmh0dHBzOi8vd3d3LmNjdHYuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTMIAQ?oc=5</link>
+      <guid isPermaLink="false">f5e7f23e-ecc3-50ee-8092-b7857c654351</guid>
+      <pubDate>Mon, 27 Oct 2026 20:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.cctv.example.com">央视新闻</source>
+    </item>
+    <item>
+      <title>新能源汽车出口保持增长 - 经济日报</title>
+      <link>https://news.google.com/rss/articles/CBMiLGh0dHBzOi8vd3d3LmNlLmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1jbi00CAE?oc=5</link>
+      <guid isPermaLink="false">704b1a55-4cd3-5536-8fee-833b93f45310</guid>
+      <pubDate>Mon, 27 Oct 2026 19:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.ce.example.com">经济日报</source>
+    </item>
+    <item>
+      <title>国产大模型发布新版本 - 科技日报</title>
+      <link>https://news.google.com/rss/articles/CBMiMWh0dHBzOi8vd3d3LnN0ZGFpbHkuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTUIAQ?oc=5</link>
+      <guid isPermaLink="false">3b8a47d9-7e5d-5f94-af61-6110f2aa78f2</guid>
+      <pubDate>Mon, 26 Oct 2026 18:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.stdaily.example.com">科技日报</source>
+    </item>
+    <item>
+      <title>上海港集装箱吞吐量再创新高 - 解放日报</title>
+      <link>https://news.google.com/rss/articles/CBMiMWh0dHBzOi8vd3d3LmpmZGFpbHkuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTYIAQ?oc=5</link>
+      <guid isPermaLink="false">527f06d2-c528-543f-9713-f589be9554f8</guid>
+      <pubDate>Mon, 26 Oct 2026 17:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.jfdaily.example.com">解放日报</source>
+    </item>
+    <item>
+      <title>南方多地迎来降雨天气 - 中国天气网</title>
+      <link>https://news.google.com/rss/articles/CBMiMWh0dHBzOi8vd3d3LndlYXRoZXIuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTcIAQ?oc=5</link>
+      <guid isPermaLink="false">6745b1d6-222b-52ea-9140-028ac0ab4d2f</guid>
+      <pubDate>Mon, 26 Oct 2026 16:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.weather.example.com">中国天气网</source>
+    </item>
+    <item>
+      <title>高校发布毕业生就业质量报告 - 中国青年报</title>
+      <link>https://news.google.com/rss/articles/CBMiLmh0dHBzOi8vd3d3LmN5b2wuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTgIAQ?oc=5</link>
+      <guid isPermaLink="false">38930527-bb33-5ab2-b7c8-2acb65abc517</guid>
+      <pubDate>Mon, 26 Oct 2026 15:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.cyol.example.com">中国青年报</source>
+    </item>
+    <item>
+      <title>成都举办国际体育赛事 - 四川日报</title>
+      <link>https://news.google.com/rss/articles/CBMiMWh0dHBzOi8vd3d3LnNjZGFpbHkuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTkIAQ?oc=5</link>
+      <guid isPermaLink="false">85c7f3f6-3773-5985-b234-e7fb3e6b6cf8</guid>
+      <pubDate>Mon, 25 Oct 2026 14:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.scdaily.example.com">四川日报</source>
+    </item>
+    <item>
+      <title>京津冀协同发展项目集中开工 - 河北日报</title>
+      <link>https://news.google.com/rss/articles/CBMiMmh0dHBzOi8vd3d3LmhlYm5ld3MuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTEwCAE?oc=5</link>
+      <guid isPermaLink="false">92a6c06a-270f-5313-af7b-b818b9fe3cd8</guid>
+      <pubDate>Mon, 25 Oct 2026 13:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.hebnews.example.com">河北日报</source>
+    </item>
+    <item>
+      <title>西安启动冬季文化旅游活动 - 陕西日报</title>
+      <link>https://news.google.com/rss/articles/CBMiMmh0dHBzOi8vd3d3LnN4ZGFpbHkuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLWNuLTExCAE?oc=5</link>
+      <guid isPermaLink="false">a136dfd5-ffef-5fcf-881c-0585b200e792</guid>
+      <pubDate>Mon, 25 Oct 2026 12:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.sxdaily.example.com">陕西日报</source>
+    </item>
+    <item>
+      <title>全国医保药品目录完成调整 - 健康报</title>
+      <link>https://news.google.com/rss/articles/CBMiLmh0dHBzOi8vd3d3LmprYi5leGFtcGxlLmNvbS9uZXdzL2FydGljbGUtY24tMTIIAQ?oc=5</link>
+      <guid isPermaLink="false">9047a5a9-8a5b-5d62-befb-e3aa08126e41</guid>
+      <pubDate>Mon, 25 Oct 2026 11:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.jkb.example.com">健康报</source>
+    </item>
+  </channel>
+</rss>

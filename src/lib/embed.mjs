@@ -24,7 +24,7 @@ function fnv1a(text) {
 
 const CJK = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]/;
 
-/** 拉丁按词切，CJK 按 2-gram 切（中文没有空格，整句会被当成一个 token）。 */
+/** 拉丁/数字按词切，西里尔按词切，CJK 按 2-gram 切（中文没有空格，整句会被当成一个 token）。 */
 export function tokenize(text) {
   const normalized = String(text ?? '')
     .normalize('NFKC')
@@ -33,6 +33,9 @@ export function tokenize(text) {
 
   const latin = normalized.match(/[a-z0-9]{2,}/g) || [];
   tokens.push(...latin);
+
+  const cyrillic = normalized.match(/[\u0400-\u04FF\u0500-\u052F]{2,}/g) || [];
+  tokens.push(...cyrillic);
 
   const cjkChars = [...normalized].filter((ch) => CJK.test(ch));
   for (let i = 0; i < cjkChars.length - 1; i += 1) {

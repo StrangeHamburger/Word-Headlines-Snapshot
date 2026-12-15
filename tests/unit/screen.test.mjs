@@ -29,6 +29,13 @@ test('拉丁文字用词边界，不会被更长单词误命中', () => {
   assert.equal(engine.screen('war, again', 'en').hit, true);
 });
 
+test('西里尔文字按 Unicode 词边界匹配', () => {
+  const engine = createScreen({ rules: [{ id: 'ru', severity: 'soft', terms: ['Путин'] }] });
+  assert.equal(engine.screen('Путин прибыл в Пекин', 'ru').hit, true);
+  assert.equal(engine.screen('Путинский мост открыт', 'ru').hit, false, '不应命中更长单词');
+  assert.equal(engine.screen('Встреча с Путиным прошла', 'ru').hit, false, '词形变化需显式列别名');
+});
+
 test('langs 限定规则的生效语言', () => {
   const engine = createScreen(ruleset);
   assert.equal(engine.screen('shooting downtown', 'en').hit, true);

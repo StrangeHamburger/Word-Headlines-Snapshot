@@ -33,6 +33,7 @@ import {
   SCREEN_MODE,
   MAX_SOFT_HITS,
   USER_AGENT,
+  DIRECT_ONLY_COUNTRIES,
   tauFor,
 } from './lib/constants.mjs';
 import { parseRss, tryDecodeOldLink, classifyLink, splitTitleSuffix, LINK_FORM } from './lib/rss.mjs';
@@ -536,7 +537,14 @@ async function main() {
       if (picked.length >= DISPLAY_ITEMS) break;
     }
     entry.displayItems = picked;
-    for (const item of entry.displayItems) translateTargets.push(item);
+    for (const item of entry.displayItems) {
+      if (DIRECT_ONLY_COUNTRIES.has(entry.country.code)) {
+        // 只展示原标题，不送翻译；点击标题直达原文。
+        item.titleDisplay = item.titleOriginal;
+      } else {
+        translateTargets.push(item);
+      }
+    }
   }
 
   // 展示项定下来之后才解析链接：目标只有这几十条
@@ -553,7 +561,10 @@ async function main() {
   });
 
   if (summarizer) {
-    const displayed = perCountry.flatMap((entry) => entry.displayItems || []);
+    // 只做"标题 + 直达链接"的国家不抓正文、不生成摘要。
+    const displayed = perCountry
+      .filter((entry) => !DIRECT_ONLY_COUNTRIES.has(entry.country.code))
+      .flatMap((entry) => entry.displayItems || []);
     const summaries = await enrichArticles(displayed, { summarizer });
     let ok = 0;
     for (const item of displayed) {
@@ -568,7 +579,12 @@ async function main() {
   } else {
     log('正文摘要：未配置密钥，跳过（不摘抄原文）');
   }
-  if (consensusCandidate) translateTargets.push({ titleOriginal: consensusCandidate.label, lang: 'en' });
+  if (consensusCandidate) {
+    translateTargets.push({
+      titleOriginal: consensusCandidate.label,
+      lang: consensusCandidate.medoid?.lang || 'en',
+    });
+  }
 
   const translationResult =
     translateTargets.length > 0
@@ -666,10 +682,12 @@ async function main() {
       suppressedClaims += result.suppressed.length;
     }
 
+    const directOnly = DIRECT_ONLY_COUNTRIES.has(country.code);
     return {
       code: country.code,
       name: country.name,
       region: country.region,
+      directOnly,
       status: {
         ok,
         usedFallback: Boolean(feed.usedFallback),
@@ -723,6 +741,7 @@ async function main() {
   });
 
   // 排序：region 顺序 → country.order
+  // 注意：2026-12-16 起样本国从 15 增至 17（新增 CN / RU），分母与共识/未包含门槛随之变化。
   const regionOrder = ['americas', 'europe', 'asia', 'oceania', 'africa'];
   outputCountries.sort((a, b) => {
     const byRegion = regionOrder.indexOf(a.region) - regionOrder.indexOf(b.region);

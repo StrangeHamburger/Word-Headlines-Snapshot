@@ -86,6 +86,84 @@ test('linkDecoded=true 时才渲染外链，且带 noopener', () => {
   assert.ok(html.includes('target="_blank"'));
 });
 
+test('中国源：标题直接跳转真实原文，不走站内事件档案或摘要弹层', () => {
+  const snapshot = makeSnapshot({
+    extraCountries: [
+      {
+        code: 'CN',
+        name: '中国',
+        region: 'asia',
+        status: { ok: true },
+        displayItems: ['evt_cn'],
+        items: [
+          {
+            rank: 1,
+            eventId: 'evt_cn',
+            titleOriginal: '中国央行宣布下调存款准备金率',
+            titleDisplay: '中国央行宣布下调存款准备金率',
+            lang: 'zh',
+            publisher: '新华社',
+            url: 'https://www.news.example.cn/politics/1',
+            linkDecoded: true,
+            consensusCount: 5,
+            summary: '不应渲染的摘要',
+          },
+        ],
+        silentEvent: null,
+        agendaOffset: null,
+      },
+    ],
+  });
+  const html = renderHtml(snapshot);
+  assert.ok(html.includes('class="headline-link" href="https://www.news.example.cn/politics/1" target="_blank" rel="noopener noreferrer" data-direct-link="true"'), 'CN 标题应直接外链并标记 direct-link');
+  assert.ok(!html.includes('href="event.html?e=evt_cn"'), 'CN 标题不再进站内事件档案');
+  assert.ok(!html.includes('不应渲染的摘要'), 'CN 不渲染摘要');
+  assert.ok(html.includes('中国央行宣布下调存款准备金率'));
+});
+
+test('中国源：链接未还原时只显示标题与来源，不给假链接', () => {
+  const snapshot = makeSnapshot({
+    extraCountries: [
+      {
+        code: 'CN',
+        name: '中国',
+        region: 'asia',
+        status: { ok: true },
+        displayItems: ['evt_cn'],
+        items: [
+          {
+            rank: 1,
+            eventId: 'evt_cn',
+            titleOriginal: '中国央行宣布下调存款准备金率',
+            titleDisplay: '中国央行宣布下调存款准备金率',
+            lang: 'zh',
+            publisher: '新华社',
+            url: 'https://news.google.com/rss/articles/abc',
+            linkDecoded: false,
+          },
+        ],
+        silentEvent: null,
+        agendaOffset: null,
+      },
+    ],
+  });
+  const html = renderHtml(snapshot);
+  assert.ok(!html.includes('data-direct-link="true"'), '未还原真实域名时不可点');
+  assert.ok(!html.includes('news.google.com'), '不得出现 Google 中转链接');
+  assert.ok(html.includes('中国央行宣布下调存款准备金率'));
+});
+
+test('中国源页面会渲染对应的 3D 点位与国家索引', () => {
+  const snapshot = makeSnapshot({
+    extraCountries: [
+      { code: 'CN', name: '中国', region: 'asia', status: { ok: true }, displayItems: [], items: [], silentEvent: null, agendaOffset: null },
+    ],
+  });
+  const html = renderHtml(snapshot);
+  assert.ok(html.includes('"code":"CN"'));
+  assert.ok(html.includes('data-code="CN"'));
+});
+
 test('共识条不带宽链接（D18）', () => {
   const snapshot = makeSnapshot();
   snapshot.topConsensus = {
@@ -413,12 +491,14 @@ test('事件档案页：标题里的 </script> 不能截断内联数据', () => 
 
 // ---------------------------------------------------------------- 向量化
 
-test('tokenize 对 CJK 用 2-gram，对拉丁按词切', () => {
+test('tokenize 对 CJK 用 2-gram，对拉丁与西里尔按词切', () => {
   assert.deepEqual(tokenize('EU summit'), ['eu', 'summit']);
   const cjk = tokenize('全球峰会');
   assert.ok(cjk.includes('全球'));
   assert.ok(cjk.includes('球峰'));
   assert.ok(cjk.includes('峰会'));
+  const ru = tokenize('Путин прибыл в Пекин');
+  assert.deepEqual(ru, ['путин', 'прибыл', 'пекин']);
 });
 
 test('stub embedder 确定性且已归一化，共词多则余弦高', async () => {

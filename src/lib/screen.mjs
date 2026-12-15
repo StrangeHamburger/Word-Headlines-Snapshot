@@ -31,7 +31,8 @@ function escapeRegExp(value) {
 
 /**
  * 为一个 term 规则编译匹配器。
- * CJK 用子串匹配（中文没有词边界），拉丁文字用词边界，避免 "war" 命中 "software"。
+ * CJK 用子串匹配（中文没有词边界），拉丁/西里尔文字按 Unicode 字母数字边界匹配，
+ * 避免 "war" 命中 "software"，也避免俄语词被更长词误命中。
  */
 function compileTermMatcher(terms) {
   const cjkTerms = [];
@@ -45,7 +46,7 @@ function compileTermMatcher(terms) {
   }
 
   const latinRe = latinTerms.length
-    ? new RegExp(`(?<![a-z0-9])(?:${latinTerms.map(escapeRegExp).join('|')})(?![a-z0-9])`, 'iu')
+    ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${latinTerms.map(escapeRegExp).join('|')})(?![\\p{L}\\p{N}])`, 'iu')
     : null;
 
   return (text) => {
@@ -99,7 +100,7 @@ export function createScreen(ruleset = {}) {
         const latin = whitelistTerms.filter((term) => !CJK_RE.test(term));
         if (cjk.some((term) => text.includes(term))) return true;
         if (latin.length) {
-          const re = new RegExp(`(?<![a-z0-9])(?:${latin.map(escapeRegExp).join('|')})(?![a-z0-9])`, 'iu');
+          const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${latin.map(escapeRegExp).join('|')})(?![\\p{L}\\p{N}])`, 'iu');
           return re.test(text);
         }
         return false;

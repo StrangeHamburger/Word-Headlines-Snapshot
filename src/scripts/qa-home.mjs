@@ -163,6 +163,8 @@ async function main() {
     results.push({ name, ok: Boolean(ok), detail });
     log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
   };
+  const feeds = JSON.parse(await readFile(path.join(ROOT, 'src/config/feeds.json'), 'utf8'));
+  const expectedCountries = (feeds.countries || []).filter((entry) => entry.enabled !== false).length;
 
   const { server, port: httpPort } = await startServer();
   const profileDir = await mkdtemp(path.join(os.tmpdir(), 'whs-qa-'));
@@ -287,7 +289,7 @@ async function main() {
     const mobileResources = await cdp.evaluate(`performance.getEntriesByType('resource').map((r) => r.name)`);
     const mobileTextures = mobileResources.filter((u) => /textures\//.test(u));
     check('移动端：1K 纹理档且不加载 2K/4K', mobileTextures.length > 0 && mobileTextures.every((u) => /-1k\.jpg/.test(u)), mobileTextures.map((u) => u.split('/').pop()).join(','));
-    check('移动端：无横向溢出且 15 国索引可用', mobileMetrics.overflowX <= 0 && mobileMetrics.overviewVisible && mobileMetrics.overviewCountries === 15, `overflowX=${mobileMetrics.overflowX}, countries=${mobileMetrics.overviewCountries}`);
+    check(`移动端：无横向溢出且 ${expectedCountries} 国索引可用`, mobileMetrics.overflowX <= 0 && mobileMetrics.overviewVisible && mobileMetrics.overviewCountries === expectedCountries, `overflowX=${mobileMetrics.overflowX}, countries=${mobileMetrics.overviewCountries}`);
     const mobileDialog = await cdp.evaluate(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       document.querySelector('.overview-country[data-code="DE"]').click();
@@ -312,7 +314,7 @@ async function main() {
     await sleep(500);
     const nojs = await metrics();
     const nojsErrors = errors();
-    check('无 JS：15 国回到文档流且仍可读', nojs.htmlClass === '' && nojs.countriesVisible === 15 && nojs.storyPosition === 'relative', `countries=${nojs.countriesVisible}`);
+    check(`无 JS：${expectedCountries} 国回到文档流且仍可读`, nojs.htmlClass === '' && nojs.countriesVisible === expectedCountries && nojs.storyPosition === 'relative', `countries=${nojs.countriesVisible}`);
     check('无 JS：无脚本错误', nojsErrors.length === 0, nojsErrors.join(' | '));
 
     // ---------------------------------------------------------------- 事件档案

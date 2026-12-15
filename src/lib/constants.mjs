@@ -10,7 +10,7 @@
  * bge-m3 在标签集上召回更高，但真实合并集审计下来精确率约 0.5，已否决（见 docs/clustering-experiments.md §3.4）。
  */
  
-export const ALGORITHM_VERSION = '1.0.0-dev.4';
+export const ALGORITHM_VERSION = '1.0.0-dev.5';
 
 // ---------------------------------------------------------------- 样本与分母
 
@@ -34,6 +34,13 @@ export const CANDIDATE_POOL_EXTRA = 10;
 
 /** 每国展示条数。 */
 export const DISPLAY_ITEMS = 3;
+
+/**
+ * 只做"原标题 + 直达原文链接"的国家：不机翻、不抓正文、不生成摘要，
+ * 首页点击标题直接跳转已还原的真实原文地址（仍遵守 linkDecoded 守卫）。
+ * 中国源按低传播、低风险口径处理。
+ */
+export const DIRECT_ONLY_COUNTRIES = new Set(['CN']);
 
 // ---------------------------------------------------------------- 聚类
 

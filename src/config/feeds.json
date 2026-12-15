@@ -130,6 +130,19 @@
       "fallback": null
     },
     {
+      "code": "RU",
+      "name": "俄罗斯",
+      "nameEn": "Russia",
+      "flag": "flag-ru",
+      "region": "europe",
+      "lang": "ru",
+      "order": 16,
+      "limit": 15,
+      "enabled": true,
+      "source": { "type": "google-news", "hl": "ru", "gl": "RU", "ceid": "RU:ru" },
+      "fallback": null
+    },
+    {
       "code": "JP",
       "name": "日本",
       "nameEn": "Japan",
@@ -179,6 +192,19 @@
       "limit": 15,
       "enabled": true,
       "source": { "type": "google-news", "hl": "id", "gl": "ID", "ceid": "ID:id" },
+      "fallback": null
+    },
+    {
+      "code": "CN",
+      "name": "中国",
+      "nameEn": "China",
+      "flag": "flag-cn",
+      "region": "asia",
+      "lang": "zh",
+      "order": 17,
+      "limit": 15,
+      "enabled": true,
+      "source": { "type": "google-news", "hl": "zh-CN", "gl": "CN", "ceid": "CN:zh-Hans" },
       "fallback": null
     },
     {

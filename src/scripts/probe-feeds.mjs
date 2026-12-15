@@ -491,7 +491,7 @@ function renderMarkdown(rows, opts, stamp) {
   lines.push('');
   lines.push('## 5. 与设计文档的对应关系');
   lines.push('');
-  lines.push('- 本报告直接验证 `docs/02-detailed-design.md` §5.2（15 国 `ceid` 是否有效）与 §6.4（链接格式与解码路径）。');
+  lines.push('- 本报告直接验证 `docs/02-detailed-design.md` §5.2（样本国 `ceid` 是否有效）与 §6.4（链接格式与解码路径）。');
   lines.push('- 若"有数据国家数" < 15，按 §5.2.1 从备用池替换，不要缩减国家数。');
   lines.push('- 若"条目总数"足够但单国 < 12，先查是否 RSS 返回结构变化（看 `原始 item` 列与 `条目` 列的差值）。');
   lines.push('- 报告不构成对内容质量的判断，只反映抓取可行性。');

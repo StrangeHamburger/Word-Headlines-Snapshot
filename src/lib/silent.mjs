@@ -10,7 +10,7 @@
  */
 
 import { GUARD_T_MATCH, SILENT_ALLOW_CROSS_SCRIPT } from './constants.mjs';
-import { hasCjk, isMatch, numbersOf, scorePair } from './cluster.mjs';
+import { isMatch, numbersOf, scorePair, scriptOf } from './cluster.mjs';
 
 /**
  * 本国是否其实已经报了这件事。
@@ -56,7 +56,7 @@ export function countryCoversCluster(items, cluster, options = {}) {
 /**
  * 这次比较能不能下结论。
  *
- * 跨文字（CJK ↔ 拉丁）的余弦分不开"报了"和"没报"：人工确认的同事件对低到 0.756，
+ * 跨文字（CJK/西里尔 ↔ 拉丁）的余弦分不开"报了"和"没报"：人工确认的同事件对低到 0.756，
  * 无关标题却能到 0.77。此时任何阈值都会把真报判成没报，那就是一次公开的错误指控。
  * SILENT_ALLOW_CROSS_SCRIPT=false（默认）时，只要本国条目与簇代表全都跨文字，
  * 就跳过这个候选簇——不输出标记，比输出一个可能是错的标记更诚实。
@@ -68,7 +68,8 @@ function canJudgeCoverage(items, cluster) {
   const leaderTitle = leader.title || leader.titleOriginal || '';
   const local = items || [];
   if (local.length === 0) return true;
-  return local.some((item) => hasCjk(item.titleOriginal || item.title || '') === hasCjk(leaderTitle));
+  const leaderScript = scriptOf(leaderTitle);
+  return local.some((item) => scriptOf(item.titleOriginal || item.title || '') === leaderScript);
 }
 
 /**

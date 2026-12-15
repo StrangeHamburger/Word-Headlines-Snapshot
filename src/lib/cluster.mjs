@@ -29,20 +29,38 @@ import {
 } from './constants.mjs';
 
 const CJK_RE = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+const CYRILLIC_RE = /[\u0400-\u04FF\u0500-\u052F]/;
 
 /** 标题是否含 CJK 字符。跨文字对的余弦分布被系统性压低，阈值必须分开定。 */
 export function hasCjk(text) {
   return CJK_RE.test(String(text ?? ''));
 }
 
+/** 标题是否含西里尔字符（俄语等）。拉丁 ↔ 西里尔同样是跨文字对。 */
+export function hasCyrillic(text) {
+  return CYRILLIC_RE.test(String(text ?? ''));
+}
+
 /**
- * 一对标题是否跨文字系统（一边 CJK、一边不是）。
+ * 标题所属的文字系统。
+ * 先用 CJK 判断，因为日韩标题常混用拉丁品牌名；西里尔同理。
+ */
+export function scriptOf(text) {
+  const value = String(text ?? '');
+  if (CJK_RE.test(value)) return 'cjk';
+  if (CYRILLIC_RE.test(value)) return 'cyrillic';
+  return 'latin';
+}
+
+/**
+ * 一对标题是否跨文字系统。
  *
- * 用"含不含 CJK 字符"而不是语言代码：日/韩/中之间也常互译，
- * 但它们的字符集相同，余弦分布与拉丁语种更接近，不该套用跨文字阈值。
+ * 用文字系统而不是语言代码：日/韩/中之间也常互译，但它们的字符集相同，
+ * 余弦分布与拉丁语种更接近，不该套用跨文字阈值；俄语西里尔则相反，
+ * 和拉丁语种之间必须按跨文字处理。
  */
 export function isCrossScript(a, b) {
-  return hasCjk(a) !== hasCjk(b);
+  return scriptOf(a) !== scriptOf(b);
 }
 
 /** 这一对条目该用哪个合并阈值。 */
@@ -74,12 +92,13 @@ function isYear(token) {
 
 /**
  * 把 entities.json 编译成匹配器。
- * 拉丁别名合并成一个大正则（词边界），CJK 别名走子串匹配。
+ * 非 CJK 别名（拉丁、西里尔等）合并成一个大正则，按 Unicode 字母/数字边界匹配；
+ * CJK 别名走子串匹配。
  */
 export function buildEntityIndex(config) {
   const aliasToId = new Map();
   const cjkAliases = [];
-  const latinAliases = [];
+  const wordAliases = [];
 
   for (const entity of config?.entities || []) {
     const id = entity.id;
@@ -90,7 +109,7 @@ export function buildEntityIndex(config) {
         if (!alias) continue;
         aliasToId.set(alias, id);
         if (CJK_RE.test(alias)) cjkAliases.push(alias);
-        else latinAliases.push(alias);
+        else wordAliases.push(alias);
       }
     }
     // canonical 本身也算别名
@@ -98,25 +117,25 @@ export function buildEntityIndex(config) {
     if (canonical && !aliasToId.has(canonical)) {
       aliasToId.set(canonical, id);
       if (CJK_RE.test(canonical)) cjkAliases.push(canonical);
-      else latinAliases.push(canonical);
+      else wordAliases.push(canonical);
     }
   }
 
   // 长的优先，保证 "USA" 先于 "US" 命中
-  latinAliases.sort((a, b) => b.length - a.length);
+  wordAliases.sort((a, b) => b.length - a.length);
   cjkAliases.sort((a, b) => b.length - a.length);
 
-  const latinRe =
-    latinAliases.length > 0
-      ? new RegExp(`(?<![a-z0-9])(?:${latinAliases.map(escapeRegExp).join('|')})(?![a-z0-9])`, 'gu')
+  const wordRe =
+    wordAliases.length > 0
+      ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${wordAliases.map(escapeRegExp).join('|')})(?![\\p{L}\\p{N}])`, 'gu')
       : null;
 
   return function entitiesOf(title) {
     const text = normalize(title);
     const ids = new Set();
-    if (latinRe) {
-      latinRe.lastIndex = 0;
-      for (const match of text.matchAll(latinRe)) {
+    if (wordRe) {
+      wordRe.lastIndex = 0;
+      for (const match of text.matchAll(wordRe)) {
         const id = aliasToId.get(match[0]);
         if (id) ids.add(id);
       }

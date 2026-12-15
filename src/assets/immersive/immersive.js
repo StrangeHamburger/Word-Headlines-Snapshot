@@ -15,7 +15,7 @@ var COUNTS=(typeof COUNTRY_COUNTS!=='undefined'&&COUNTRY_COUNTS)?COUNTRY_COUNTS:
 var ARCS=(typeof COUNTRY_ARCS!=='undefined'&&COUNTRY_ARCS)?COUNTRY_ARCS:{arcs:[]};
 var SNAPSHOT=(typeof SNAPSHOT_SLOT!=='undefined'&&SNAPSHOT_SLOT)?SNAPSHOT_SLOT:'';
 var COUNTRY_TOTAL=(typeof VALID_COUNTRIES!=='undefined')?VALID_COUNTRIES:POINTS_DATA.length;
-var REGIONS={US:['americas','#55A7FF'],CA:['americas','#55A7FF'],MX:['americas','#55A7FF'],BR:['americas','#55A7FF'],GB:['europe','#B69CFF'],DE:['europe','#B69CFF'],FR:['europe','#B69CFF'],IT:['europe','#B69CFF'],ES:['europe','#B69CFF'],JP:['asia','#FFC35A'],KR:['asia','#FFC35A'],IN:['asia','#FFC35A'],ID:['asia','#FFC35A'],AU:['oceania','#42D6C5'],ZA:['africa','#E8A754']};
+var REGIONS={US:['americas','#55A7FF'],CA:['americas','#55A7FF'],MX:['americas','#55A7FF'],BR:['americas','#55A7FF'],GB:['europe','#B69CFF'],DE:['europe','#B69CFF'],FR:['europe','#B69CFF'],IT:['europe','#B69CFF'],ES:['europe','#B69CFF'],RU:['europe','#B69CFF'],JP:['asia','#FFC35A'],KR:['asia','#FFC35A'],IN:['asia','#FFC35A'],ID:['asia','#FFC35A'],CN:['asia','#FFC35A'],AU:['oceania','#42D6C5'],ZA:['africa','#E8A754']};
 var BY_CODE={};POINTS_DATA.forEach(function(p){BY_CODE[p.code]=p});
 var hashCode=location.hash.replace('#','').toUpperCase();
 var activeCode=null;
@@ -36,9 +36,9 @@ var worldDistance=MOBILE_VIEW?6.9:3.4,countryDistance=MOBILE_VIEW?6.6:2.42;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
 var summaryState={open:false,progress:0,target:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null};
-var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
-var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,JP:1.04,KR:1.12};
-var MOBILE_SPAN={US:60,CA:75,BR:48,MX:38,GB:22,DE:20,FR:26,IT:22,ES:26,JP:26,KR:14,IN:30,ID:46,AU:44,ZA:28};
+var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',RU:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',CN:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
+var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,CN:.84,RU:.62,JP:1.04,KR:1.12};
+var MOBILE_SPAN={US:60,CA:75,BR:48,MX:38,GB:22,DE:20,FR:26,IT:22,ES:26,CN:42,RU:120,JP:26,KR:14,IN:30,ID:46,AU:44,ZA:28};
 var suppressHoverEvent=false;
 var countryIntroEl=null;
 var REGION_ZH={americas:'美洲',europe:'欧洲',asia:'亚洲',oceania:'大洋洲',africa:'非洲',others:'其他'};
@@ -52,6 +52,8 @@ var COUNTRY_INTRO={
   FR:'半总统制共和国，外交与国内政治议题并重，巴黎集中了主要全国性媒体与舆论资源。',
   IT:'议会制共和国，地中海沿岸的欧盟创始成员国，全国性报纸与电视新闻共同塑造公共议程。',
   ES:'议会制君主国，与拉丁美洲保持紧密语言文化联系，马德里与巴塞罗那是两大舆论中心。',
+  CN:'东亚国家，首都北京，官方媒体与市场化媒体并存，政治、经济与外交议题在头条中占比较高。',
+  RU:'横跨欧亚的联邦制国家，首都莫斯科，安全、外交、能源与国内经济议题常居头条。',
   JP:'东亚议会制君主国，新闻业以全国性大报和通信社为核心，东京集中了主要媒体与政治机构。',
   KR:'东亚总统制共和国，媒体高度关注宪政、司法与朝野政治，首尔是全国新闻中心。',
   IN:'南亚人口最多的联邦议会制国家，英语媒体发达，新德里与孟买是全国舆论与商业中心。',
@@ -1393,6 +1395,7 @@ function bindSurface(){
     if($('#story-dialog-dismiss'))$('#story-dialog-dismiss').addEventListener('click',function(){closeStoryDialog()});
   }
   $$('.headline-link').forEach(function(link){
+    if(link.dataset&&link.dataset.directLink)return;
     link.addEventListener('click',function(event){
       if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       event.preventDefault();markInteraction();hideHint();openStoryDialog(link);

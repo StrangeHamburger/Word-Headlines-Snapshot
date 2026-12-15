@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Top stories - RU</title>
+    <link>https://news.google.com/?hl=RU</link>
+    <description>fixture for offline probe testing</description>
+    <item>
+      <title>ЦБ России сохранил ключевую ставку - РИА Новости</title>
+      <link>https://news.google.com/rss/articles/CBMiLWh0dHBzOi8vd3d3LnJpYS5leGFtcGxlLmNvbS9uZXdzL2FydGljbGUtcnUtMQgB?oc=5</link>
+      <guid isPermaLink="false">f715e54c-9d18-5318-937d-09b60362b638</guid>
+      <pubDate>Mon, 27 Oct 2026 22:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.ria.example.com">РИА Новости</source>
+    </item>
+    <item>
+      <title>В Москве открылась международная выставка - ТАСС</title>
+      <link>https://news.google.com/rss/articles/CBMiLmh0dHBzOi8vd3d3LnRhc3MuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLXJ1LTIIAQ?oc=5</link>
+      <guid isPermaLink="false">2781af23-ef32-5639-a83d-e024640ef6a9</guid>
+      <pubDate>Mon, 27 Oct 2026 21:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.tass.example.com">ТАСС</source>
+    </item>
+    <item>
+      <title>Новый ледокол вышел на испытания - Интерфакс</title>
+      <link>https://news.google.com/rss/articles/CBMiMmh0dHBzOi8vd3d3LmludGVyZmF4LmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1ydS0zCAE?oc=5</link>
+      <guid isPermaLink="false">e12a24f4-3861-5132-8904-bc23e33f4600</guid>
+      <pubDate>Mon, 27 Oct 2026 20:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.interfax.example.com">Интерфакс</source>
+    </item>
+    <item>
+      <title>В Сибири ожидаются сильные морозы - Российская газета</title>
+      <link>https://news.google.com/rss/articles/CBMiLGh0dHBzOi8vd3d3LnJnLmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1ydS00CAE?oc=5</link>
+      <guid isPermaLink="false">53255cfd-0f0a-5656-a41d-38aca0b812e7</guid>
+      <pubDate>Mon, 27 Oct 2026 19:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.rg.example.com">Российская газета</source>
+    </item>
+    <item>
+      <title>Ученые представили новый спутниковый проект - Известия</title>
+      <link>https://news.google.com/rss/articles/CBMiLGh0dHBzOi8vd3d3Lml6LmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1ydS01CAE?oc=5</link>
+      <guid isPermaLink="false">3b9593f9-f738-5a70-895f-dfc422f28441</guid>
+      <pubDate>Mon, 26 Oct 2026 18:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.iz.example.com">Известия</source>
+    </item>
+    <item>
+      <title>На Дальнем Востоке запустили новый завод - Коммерсантъ</title>
+      <link>https://news.google.com/rss/articles/CBMiNGh0dHBzOi8vd3d3LmtvbW1lcnNhbnQuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLXJ1LTYIAQ?oc=5</link>
+      <guid isPermaLink="false">23f0ed8c-cd6a-5752-8a0b-8201cd3ecb18</guid>
+      <pubDate>Mon, 26 Oct 2026 17:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.kommersant.example.com">Коммерсантъ</source>
+    </item>
+    <item>
+      <title>В Санкт-Петербурге прошел культурный форум - Фонтанка</title>
+      <link>https://news.google.com/rss/articles/CBMiMmh0dHBzOi8vd3d3LmZvbnRhbmthLmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1ydS03CAE?oc=5</link>
+      <guid isPermaLink="false">5f831431-4d3e-542b-b094-0ede0bd7d495</guid>
+      <pubDate>Mon, 26 Oct 2026 16:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.fontanka.example.com">Фонтанка</source>
+    </item>
+    <item>
+      <title>Производители увеличили выпуск автомобилей - Ведомости</title>
+      <link>https://news.google.com/rss/articles/CBMiM2h0dHBzOi8vd3d3LnZlZG9tb3N0aS5leGFtcGxlLmNvbS9uZXdzL2FydGljbGUtcnUtOAgB?oc=5</link>
+      <guid isPermaLink="false">f157c579-2047-5ba7-a055-9dbfb29925f1</guid>
+      <pubDate>Mon, 26 Oct 2026 15:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.vedomosti.example.com">Ведомости</source>
+    </item>
+    <item>
+      <title>В Казани стартовал спортивный турнир - Реальное время</title>
+      <link>https://news.google.com/rss/articles/CBMiN2h0dHBzOi8vd3d3LnJlYWxub2V2cmVteWEuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLXJ1LTkIAQ?oc=5</link>
+      <guid isPermaLink="false">dc2e0a61-0d9c-50c9-b674-bd8dac6a0527</guid>
+      <pubDate>Mon, 25 Oct 2026 14:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.realnoevremya.example.com">Реальное время</source>
+    </item>
+    <item>
+      <title>Российские школьники победили на олимпиаде - RT</title>
+      <link>https://news.google.com/rss/articles/CBMiLWh0dHBzOi8vd3d3LnJ0LmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1ydS0xMAgB?oc=5</link>
+      <guid isPermaLink="false">045e4448-77b9-5e58-94e0-0330e624b0a3</guid>
+      <pubDate>Mon, 25 Oct 2026 13:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.rt.example.com">RT</source>
+    </item>
+    <item>
+      <title>Новые правила для электросамокатов вступили в силу - Lenta.ru</title>
+      <link>https://news.google.com/rss/articles/CBMiMGh0dHBzOi8vd3d3LmxlbnRhLmV4YW1wbGUuY29tL25ld3MvYXJ0aWNsZS1ydS0xMQgB?oc=5</link>
+      <guid isPermaLink="false">87d9f4c5-c21e-5700-983b-2410c7b0dc09</guid>
+      <pubDate>Mon, 25 Oct 2026 12:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.lenta.example.com">Lenta.ru</source>
+    </item>
+    <item>
+      <title>В Сочи обсудили развитие туризма - Кубань 24</title>
+      <link>https://news.google.com/rss/articles/CBMiMmh0dHBzOi8vd3d3Lmt1YmFuMjQuZXhhbXBsZS5jb20vbmV3cy9hcnRpY2xlLXJ1LTEyCAE?oc=5</link>
+      <guid isPermaLink="false">1d9a9d4b-87b5-5a56-86ae-1b8c34d4bfb3</guid>
+      <pubDate>Mon, 25 Oct 2026 11:10:00 GMT</pubDate>
+      <description>&lt;a href="https://example.com"&gt;summary&lt;/a&gt;</description>
+      <source url="https://www.kuban24.example.com">Кубань 24</source>
+    </item>
+  </channel>
+</rss>

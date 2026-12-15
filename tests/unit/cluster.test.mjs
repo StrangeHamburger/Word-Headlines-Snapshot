@@ -9,6 +9,8 @@ import {
   isMatch,
   clusterItems,
   consensusCounts,
+  scriptOf,
+  isCrossScript,
 } from '../../src/lib/cluster.mjs';
 
 const near = (actual, expected, tolerance = 1e-6) =>
@@ -26,11 +28,20 @@ const none = { entities: new Set(), numbers: new Set() };
 test('实体提取：拉丁缩写要求词边界', async () => {
   const entitiesOf = await loadEntities();
   assert.deepEqual([...entitiesOf('Trump announces tariffs')], ['trump']);
-  // "US" 不应命中 Russia
-  assert.equal(entitiesOf('Russia rejects proposal').size, 0);
+  // "US" 不应命中 Russia；加入俄罗斯实体后应只命中 russia
+  assert.deepEqual([...entitiesOf('Russia rejects proposal')], ['russia']);
+  assert.equal(entitiesOf('Prussia rejects proposal').size, 0);
   // "Fed" 不应命中 federal
   assert.equal(entitiesOf('Federal court rules on case').size, 0);
   assert.deepEqual([...entitiesOf('The Fed holds rates')], ['federal-reserve']);
+});
+
+test('实体提取：西里尔别名按 Unicode 词边界匹配，支持常见变格', async () => {
+  const entitiesOf = await loadEntities();
+  assert.deepEqual([...entitiesOf('Путин прибыл в Пекин')], ['putin']);
+  assert.deepEqual([...entitiesOf('Переговоры с Путиным об Украине')].sort(), ['putin', 'ukraine']);
+  assert.deepEqual([...entitiesOf('Россия и Китай расширяют торговлю')].sort(), ['china', 'russia']);
+  assert.equal(entitiesOf('Подмосковье без новостей').size, 0, '不应把更长的西里尔词误命中');
 });
 
 test('实体提取：CJK 别名直接匹配，大小写与全角归一化', async () => {
@@ -271,6 +282,27 @@ test('阈值分叉：跨文字 0.79 不合并', () => {
   ];
   const clusters = clusterItems(items, { cosine: tableCosine({ 'en|ko': 0.79 }), entitiesOf: () => new Set() });
   assert.equal(clusters.length, 2, '0.79 低于跨文字阈值 0.80');
+});
+
+test('文字系统：西里尔 ↔ 拉丁算跨文字，走 0.80 阈值', () => {
+  assert.equal(scriptOf('Путин прибыл в Пекин'), 'cyrillic');
+  assert.equal(scriptOf('Putin arrives in Beijing'), 'latin');
+  assert.equal(scriptOf('普京抵达北京'), 'cjk');
+  assert.equal(isCrossScript('Путин прибыл в Пекин', 'Putin arrives in Beijing'), true);
+
+  const items = [
+    { id: 'ru', country: 'RU', lang: 'ru', title: 'Путин прибыл в Пекин' },
+    { id: 'en', country: 'US', lang: 'en', title: 'Putin arrives in Beijing' },
+  ];
+  const clusters = clusterItems(items, { cosine: tableCosine({ 'en|ru': 0.82 }), entitiesOf: () => new Set() });
+  assert.equal(clusters.length, 1, '西里尔 ↔ 拉丁 0.82 应走跨文字阈值合并');
+
+  const same = [
+    { id: 'ru1', country: 'RU', lang: 'ru', title: 'Путин прибыл в Пекин' },
+    { id: 'ru2', country: 'RU', lang: 'ru', title: 'Путин прилетел в Пекин' },
+  ];
+  const sameClusters = clusterItems(same, { cosine: tableCosine({ 'ru1|ru2': 0.82 }), entitiesOf: () => new Set() });
+  assert.equal(sameClusters.length, 2, '同为西里尔 0.82 仍低于同文字阈值 0.83');
 });
 
 test('cosine 模式：sim 就是余弦，门槛恒通过', () => {

@@ -53,7 +53,7 @@ function shuffle(list, rng) {
 }
 
 function latinTokens(title) {
-  const matches = String(title).match(/[A-Za-z][A-Za-z0-9''-]{3,}/g) || [];
+  const matches = String(title).match(/[A-Za-z\u0400-\u04FF][A-Za-z0-9\u0400-\u04FF''-]{3,}/g) || [];
   return new Set(
     matches
       .map((token) => token.toLowerCase())

@@ -1,12 +1,12 @@
 /**
  * 生产首页：沉浸式三维地球「轨道观测站」。
  *
- * 预渲染世界总览与 15 国头条；没有 JavaScript 时全部国家回到文档流。
+ * 预渲染世界总览与全部样本国头条；没有 JavaScript 时全部国家回到文档流。
  * 三维地球、国界与分档纹理是同源静态资源（data/assets/immersive/），
  * 不请求任何第三方字体、脚本、图片或地图瓦片。
  */
 
-import { DISPLAY_ITEMS, CONSECUTIVE_TAG } from './constants.mjs';
+import { DISPLAY_ITEMS, CONSECUTIVE_TAG, DIRECT_ONLY_COUNTRIES } from './constants.mjs';
 import { SITE_NAME, headMeta } from './site.mjs';
 import { HOME_CSS } from './home-css.mjs';
 import { HOME_JS } from './home-js.mjs';
@@ -22,7 +22,8 @@ const BAND_LABEL = { close: '与多数国家接近', slight: '略有差异', cle
 const GEO = {
   US: [-98, 39], CA: [-106, 56], MX: [-102, 23], BR: [-51, -10],
   ES: [-4, 40], GB: [-2, 54], FR: [2, 47], DE: [10, 51], IT: [12, 42],
-  ZA: [24, -29], IN: [78, 22], ID: [113, -2], AU: [133, -25], KR: [128, 36], JP: [138, 36],
+  RU: [100, 61], ZA: [24, -29], IN: [78, 22], ID: [113, -2], CN: [104, 36],
+  AU: [133, -25], KR: [128, 36], JP: [138, 36],
 };
 
 const ASSET_BASE = 'assets/immersive/';
@@ -53,17 +54,28 @@ function itemTitles(item) {
 
 function renderHeadline(country, item, index, eventLinks) {
   const { original, translation, lang } = itemTitles(item);
+  const directOnly = DIRECT_ONLY_COUNTRIES.has(String(country.code || '').toUpperCase());
   const eventId = item.eventId || '';
   const eventHref = eventId ? `event.html?e=${encodeURIComponent(eventId)}` : '';
-  const titleStart = eventHref ? `<a class="headline-link" href="${escapeHtml(eventHref)}">` : '<div class="headline-link">';
-  const titleEnd = eventHref ? '</a>' : '</div>';
-  const translationHtml = translation
-    ? `<span class="translation" lang="zh-CN">${escapeHtml(translation)}</span>`
-    : '';
-  const summaryHtml = item.summary ? `<span class="summary">${escapeHtml(item.summary)}</span>` : '';
-  const place = resolvePlace(item, country);
   const url = item.url || '';
   const external = item.linkDecoded === true && /^https?:\/\//.test(url);
+  let titleStart;
+  let titleEnd;
+  if (directOnly) {
+    // 中国源只展示原标题；点击标题直接去已还原的原文地址，不走站内摘要弹层。
+    titleStart = external
+      ? `<a class="headline-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" data-direct-link="true">`
+      : '<div class="headline-link">';
+    titleEnd = external ? '</a>' : '</div>';
+  } else {
+    titleStart = eventHref ? `<a class="headline-link" href="${escapeHtml(eventHref)}">` : '<div class="headline-link">';
+    titleEnd = eventHref ? '</a>' : '</div>';
+  }
+  const translationHtml = !directOnly && translation
+    ? `<span class="translation" lang="zh-CN">${escapeHtml(translation)}</span>`
+    : '';
+  const summaryHtml = !directOnly && item.summary ? `<span class="summary">${escapeHtml(item.summary)}</span>` : '';
+  const place = resolvePlace(item, country);
   const publisher = item.publisher || hostOf(url) || '';
   const source = external
     ? `<a class="source" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(publisher)}</a>`
@@ -73,7 +85,7 @@ function renderHeadline(country, item, index, eventLinks) {
   const published = item.publishedAt ? formatSlot(item.publishedAt) : '';
   const publishedHtml = published ? `<span class="published">${escapeHtml(published)}</span>` : '';
   const relatedHtml =
-    (item.consensusCount || 0) >= 2 && eventId && eventLinks[eventId]
+    !directOnly && (item.consensusCount || 0) >= 2 && eventId && eventLinks[eventId]
       ? `<button class="related" type="button" data-event="${escapeHtml(eventId)}" aria-pressed="false">${item.consensusCount} 国样本同报</button>`
       : '';
   const streakHtml =

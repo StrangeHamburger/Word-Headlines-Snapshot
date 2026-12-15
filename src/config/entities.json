@@ -13,6 +13,7 @@
       "aliases": {
         "en": ["United States", "US", "U.S."],
         "zh": ["美国"],
+        "ru": ["США", "Соединенные Штаты", "Соединённые Штаты", "Америка", "американский", "американская", "американские"],
         "de": ["USA", "Vereinigte Staaten"],
         "fr": ["États-Unis"],
         "es": ["Estados Unidos"],
@@ -26,6 +27,7 @@
       "aliases": {
         "en": ["European Union", "EU"],
         "zh": ["欧盟"],
+        "ru": ["Евросоюз", "Европейский союз", "ЕС"],
         "de": ["Europäische Union", "EU"],
         "fr": ["Union européenne", "UE"],
         "es": ["Unión Europea", "UE"],
@@ -39,6 +41,7 @@
       "aliases": {
         "en": ["Donald Trump", "Trump"],
         "zh": ["特朗普", "川普"],
+        "ru": ["Дональд Трамп", "Трамп", "Трампа", "Трампу", "Трампом"],
         "de": ["Trump"],
         "fr": ["Trump"],
         "es": ["Trump"],
@@ -52,6 +55,7 @@
       "aliases": {
         "en": ["Vladimir Putin", "Putin"],
         "zh": ["普京"],
+        "ru": ["Владимир Путин", "Путин", "Путина", "Путину", "Путиным", "Путине"],
         "de": ["Putin"],
         "fr": ["Poutine"],
         "es": ["Putin"],
@@ -65,6 +69,7 @@
       "aliases": {
         "en": ["Volodymyr Zelensky", "Zelensky", "Zelenskyy"],
         "zh": ["泽连斯基"],
+        "ru": ["Зеленский", "Зеленского", "Зеленскому", "Зеленским", "Зеленском"],
         "de": ["Selenskyj"],
         "fr": ["Zelensky"],
         "es": ["Zelenski"],
@@ -77,6 +82,7 @@
       "aliases": {
         "en": ["United Nations", "UN", "U.N."],
         "zh": ["联合国"],
+        "ru": ["ООН", "Организация Объединенных Наций"],
         "de": ["Vereinte Nationen", "UN"],
         "fr": ["Nations unies", "ONU"],
         "es": ["Naciones Unidas", "ONU"],
@@ -89,6 +95,7 @@
       "aliases": {
         "en": ["NATO"],
         "zh": ["北约"],
+        "ru": ["НАТО"],
         "de": ["NATO"],
         "fr": ["OTAN"],
         "es": ["OTAN"],
@@ -223,6 +230,7 @@
       "aliases": {
         "en": ["Ukraine"],
         "zh": ["乌克兰"],
+        "ru": ["Украина", "Украины", "Украине", "Украину", "Украиной", "украинский", "украинская", "украинские"],
         "de": ["Ukraine"],
         "fr": ["Ukraine"],
         "es": ["Ucrania"],
@@ -249,11 +257,26 @@
       "aliases": {
         "en": ["China", "Chinese"],
         "zh": ["中国"],
+        "ru": ["Китай", "Китая", "Китае", "Китаю", "Китаем", "КНР"],
         "de": ["China"],
         "fr": ["Chine"],
         "es": ["China"],
         "ja": ["中国"],
         "ko": ["중국"]
+      }
+    },
+    {
+      "id": "russia",
+      "canonical": "Russia",
+      "aliases": {
+        "en": ["Russia", "Russian"],
+        "zh": ["俄罗斯", "俄国", "俄方"],
+        "ru": ["Россия", "России", "Россию", "Россией", "Российская Федерация", "РФ", "российский", "российская", "российские", "российского", "российских", "российской"],
+        "de": ["Russland", "Russische"],
+        "fr": ["Russie", "russe"],
+        "es": ["Rusia", "ruso"],
+        "ja": ["ロシア"],
+        "ko": ["러시아"]
       }
     },
     {
