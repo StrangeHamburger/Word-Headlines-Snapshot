@@ -127,4 +127,10 @@ jobs:
             exit 0
           fi
           git commit -m "chore(snapshot): $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          # 运行期间可能有新提交推到 main：先变基再推，避免快照提交被非快进拒绝
+          for attempt in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            sleep 3
+          done
+          echo "快照推送失败：重试后仍未成功" >&2
+          exit 1
