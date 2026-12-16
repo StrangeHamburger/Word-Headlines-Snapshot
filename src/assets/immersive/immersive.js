@@ -24,8 +24,11 @@ var playback={active:false,paused:false,manual:false,index:0,events:[],stops:[],
 var eventView=null,eventShotCache={};
 var scene=null,camera=null,renderer=null,controls=null,loader=null,manager=null,raycaster=null,pointer=null;
 var scheduleUpgrade=null;
-var earth=null,cloudMesh=null,atmosphereGlow=null,galaxy=null,stars=null,starMat=null,borderLines=null,borderMat=null,arcGroup=null,rippleMap=null;
+var earth=null,atmosphereGlow=null,galaxy=null,stars=null,starMat=null,borderLines=null,borderMat=null,arcGroup=null,rippleMap=null;
 var _v1=null,_v2=null,_v3=null;
+/* P1 性能：自适应画质与帧步进（60fps 上限 / 帧耗时看门狗 / 摘要全遮时跳过绘制） */
+var perf={cap:0,initCap:2,down:false,lock:false,strikes:0,frames:0,accum:0,coolUntil:0,pending:null};
+var frameDue=0,FRAME_INTERVAL=1000/60;
 var territoryGroup=null,territoryCode=null;
 var markerMeshes=[],hitMeshes=[],ripples=[];
 var sceneAvailable=false,sceneStarted=false,sceneFailed=false,hasGeo=true;
@@ -37,7 +40,7 @@ var MOBILE_VIEW=window.innerWidth<=760;
 var worldDistance=MOBILE_VIEW?6.9:3.4,countryDistance=MOBILE_VIEW?6.6:2.42;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
-var summaryState={open:false,progress:0,target:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null};
+var summaryState={open:false,progress:0,target:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null,covered:false};
 var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',RU:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',CN:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
 var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,CN:.84,RU:.62,JP:1.04,KR:1.12};
 var MOBILE_SPAN={US:60,CA:75,BR:48,MX:38,GB:22,DE:20,FR:26,IT:22,ES:26,CN:42,RU:120,JP:26,KR:14,IN:30,ID:46,AU:44,ZA:28};
@@ -663,7 +666,9 @@ function initScene(){
   var assetBase=(typeof IMMERSIVE_ASSET_BASE!=='undefined'&&IMMERSIVE_ASSET_BASE)?IMMERSIVE_ASSET_BASE:'assets/immersive/';
   var texBase=assetBase+'textures/';
   renderer=new THREE.WebGLRenderer({antialias:!lowPower,alpha:false,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,lowPower?1.5:2));
+  var initRatioCap=lowPower?1.5:2;
+  perf.cap=initRatioCap;perf.initCap=initRatioCap;perf.down=false;perf.lock=false;perf.strikes=0;perf.frames=0;perf.accum=0;perf.coolUntil=performance.now()+1500;perf.pending=null;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,perf.cap));
   renderer.setSize(innerWidth,innerHeight);
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -682,22 +687,25 @@ function initScene(){
   raycaster=new THREE.Raycaster();pointer=new THREE.Vector2();
   _v1=new THREE.Vector3();_v2=new THREE.Vector3();_v3=new THREE.Vector3();
   var maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());
-  function configureTexture(t,srgb){if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;return t}
-  function texture(name,srgb){return configureTexture(loader.load(texBase+name),srgb)}
+  function configureTexture(t,srgb,aniso){if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=typeof aniso==='number'?Math.min(aniso,maxAniso):maxAniso;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;return t}
+  function texture(name,srgb,aniso){return configureTexture(loader.load(texBase+name),srgb,aniso)}
   manager=new THREE.LoadingManager();loader=new THREE.TextureLoader(manager);
   var assetFailed=false;
   manager.onLoad=function(){if(!sceneStarted)startScene()};
   manager.onError=function(url){assetFailed=true;sceneFailed=true;var status=$('#gesture-hint');if(status){status.textContent='部分地表素材未能加载，仍可拖动并阅读';status.classList.remove('is-hidden')}if(!sceneStarted)setTimeout(startScene,160)};
 
   // 高光遮罩固定用 1K：海岸边缘更柔，湖泊河流不会在大陆内部闪出小亮点，桌面端还省下 2K 高光图的下载
-  var day=texture('earth-day-'+tier+'.jpg',true),night=texture('earth-night-'+tier+'.jpg',true),normal=texture('earth-normal-'+tier+'.jpg'),specular=texture('earth-specular-1k.jpg'),clouds=texture('earth-clouds-'+tier+'.jpg'),galaxyTex=texture('galaxy-'+tier+'.jpg',true);
+  var day=texture('earth-day-'+tier+'.jpg',true),night=texture('earth-night-'+tier+'.jpg',true),normal=texture('earth-normal-'+tier+'.jpg'),specular=texture('earth-specular-1k.jpg'),clouds=texture('earth-clouds-'+tier+'.jpg'),galaxyTex=texture('galaxy-'+tier+'.jpg',true,2);
   // 夜灯柔光：2K/4K 档直接采 1K 夜图（天然低频，1 次采样替代 4 次模糊采样）；1K 档沿用原来的 4 次采样
   var nightGlow=lite?night:texture('earth-night-1k.jpg');
   var nightSoftGLSL=lite?'(texture2D(nightMap,vUv+vec2(0.0007,0.0)).rgb+texture2D(nightMap,vUv-vec2(0.0007,0.0)).rgb+texture2D(nightMap,vUv+vec2(0.0,0.0007)).rgb+texture2D(nightMap,vUv-vec2(0.0,0.0007)).rgb)*0.25':'texture2D(nightGlowMap,vUv).rgb';
   scheduleUpgrade=(lite||reduce||assetFailed)?null:function(){
     if(assetFailed||!earth||!earth.material)return;
+    // 低内存设备或看门狗已经降过档/锁定时不再升级 4K
+    if(typeof navigator.deviceMemory==='number'&&navigator.deviceMemory<8)return;
+    if(perf.down||perf.lock||perf.cap<perf.initCap)return;
     var up=new THREE.TextureLoader();
-    function upgrade(name,srgb,apply){up.load(texBase+name,function(t){if(!sceneAvailable||assetFailed)return;configureTexture(t,srgb);apply(t)})}
+    function upgrade(name,srgb,apply){up.load(texBase+name,function(t){if(!sceneAvailable||assetFailed)return;configureTexture(t,srgb);apply(t);resetPerfWindow(performance.now())})}
     upgrade('earth-day-4k.jpg',true,function(t){if(earth.material.uniforms.dayMap){earth.material.uniforms.dayMap.value=t}});
     upgrade('earth-night-4k.jpg',true,function(t){if(earth.material.uniforms.nightMap){earth.material.uniforms.nightMap.value=t}});
   };
@@ -729,14 +737,23 @@ function initScene(){
       vec3 albedo=toLinear(texture2D(dayMap,vUv).rgb);
       vec3 night=toLinear(texture2D(nightMap,vUv).rgb);
       vec3 nightSoft=${nightSoftGLSL};
-      vec3 lights=pow(night,vec3(1.08))*vec3(1.0,0.84,0.62)*nightBoost*(1.0-day);
-      lights+=pow(nightSoft,vec3(1.2))*vec3(0.72,0.78,0.9)*nightBoost*0.24*(1.0-day);
-      // 云影：跟随云层自转（cloudShift），并朝太阳方向偏移采样——云在太阳一侧，影子落在背阳一侧
       vec3 sh=sunDir-N*ndl;
       float cosLat=max(sqrt(max(1.0-N.y*N.y,0.0)),0.25);
-      vec2 sunOff=vec2(dot(sh,T)/cosLat,dot(sh,B)*2.0)*0.0022;
-      float cloud=smoothstep(0.12,0.72,texture2D(cloudMap,vUv+vec2(cloudShift,0.0)+sunOff).r);
-      float cloudShadow=1.0-cloud*0.30*day;
+      vec2 sunVec=vec2(dot(sh,T)/cosLat,dot(sh,B)*2.0);
+      // 云层并入地球着色器：云层正向自转 θ 时贴图特征出现在地球 UV 的 u+θ/2π 处，
+      // 所以这里按 -cloudShift 取样，再按 0.006 壳高补一点切向视差；省掉独立云层网格的整球绘制与混合填充
+      float prlx=min(0.006/max(ndv,0.08),0.025);
+      vec2 cloudUv=vUv-vec2(cloudShift,0.0)+vec2(dot(V,T)/cosLat,dot(V,B)*2.0)*(prlx*0.15915494);
+      float cloudC=texture2D(cloudMap,cloudUv).r;
+      // 朝太阳方向再采一次：那边更厚说明这里在云团的背光侧，更薄说明是迎光边缘
+      float c2=texture2D(cloudMap,cloudUv+sunVec*0.0016).r;
+      float relief=clamp((cloudC-c2)*2.4,-0.3,0.3);
+      float cloudA=smoothstep(0.06,0.62,cloudC)*0.9;
+      // 云影：朝太阳方向偏移采样，强度跟着白昼走
+      float cloudShadow=1.0-smoothstep(0.12,0.72,texture2D(cloudMap,cloudUv+sunVec*0.0022).r)*0.30*day;
+      vec3 lights=(pow(night,vec3(1.08))*vec3(1.0,0.84,0.62)*nightBoost+pow(nightSoft,vec3(1.2))*vec3(0.72,0.78,0.9)*nightBoost*0.24)*(1.0-day);
+      // 云层显式遮挡夜灯（比单纯按透明度混合更彻底）
+      lights*=1.0-cloudA*0.92;
       vec3 lit=albedo*(0.035+diffuse*1.13)*cloudShadow;
       lit+=albedo*vec3(0.018,0.027,0.045);
       vec3 color=lit*day+lights+albedo*vec3(0.055,0.07,0.095)*(1.0-day);
@@ -750,7 +767,8 @@ function initScene(){
       // 冰面（高反照率）不反光
       float specMask=texture2D(specMap,vUv).r*(1.0-smoothstep(0.35,0.7,dot(albedo,vec3(0.299,0.587,0.114))));
       vec3 sunTint=mix(vec3(1.0,0.62,0.36),vec3(1.0,0.96,0.88),smoothstep(0.0,0.3,ndl));
-      color+=sunTint*min(glint,12.0)*specMask*glintGain*day;
+      // 厚云显式遮住耀斑
+      color+=sunTint*min(glint,12.0)*specMask*glintGain*day*(1.0-cloudA*0.95);
       // 内层大气：贴着地表边缘的一圈薄雾，向阳侧更亮
       float rim=pow(1.0-ndv,4.0);
       float rimLight=smoothstep(-0.45,0.45,ndl);
@@ -758,39 +776,16 @@ function initScene(){
       float twilight=smoothstep(-0.22,0.08,ndl)*(1.0-smoothstep(0.05,0.5,ndl));
       color+=vec3(0.72,0.28,0.08)*twilight*0.08;
       color=aces(color*1.12);
-      gl_FragColor=vec4(toSrgb(color),1.0);
+      vec3 earthSrgb=toSrgb(color);
+      // 云在色调映射之后的显示空间里叠加（与原透明云层在帧缓冲里的混合一致）
+      float cLight=smoothstep(-0.22,0.30,ndl);
+      vec3 cDayCol=mix(vec3(1.0,0.68,0.50),vec3(0.86,0.91,1.0),smoothstep(-0.04,0.3,ndl));
+      vec3 cloudCol=mix(vec3(0.022,0.038,0.065),cDayCol*(1.0+relief),cLight);
+      gl_FragColor=vec4(mix(earthSrgb,cloudCol,cloudA),1.0);
     }
   `;
   earth=new THREE.Mesh(new THREE.SphereGeometry(1,lowPower?128:192,lowPower?96:128),new THREE.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},nightGlowMap:{value:nightGlow},normalMap:{value:normal},specMap:{value:specular},cloudMap:{value:clouds},sunDir:{value:sunDirection},nightBoost:{value:1.25},normalStrength:{value:5.0},glintGain:{value:9.4},cloudShift:{value:0}},vertexShader:earthVert,fragmentShader:earthFrag}));
   scene.add(earth);
-
-  var cloudVert=`
-    varying vec2 vUv;varying vec3 vNormalW;
-    void main(){vUv=uv;vNormalW=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
-  `;
-  var cloudFrag=`
-    uniform sampler2D cloudMap;uniform vec3 sunDir;
-    varying vec2 vUv;varying vec3 vNormalW;
-    void main(){
-      vec3 N=normalize(vNormalW);float ndl=dot(N,sunDir);
-      float c=texture2D(cloudMap,vUv).r;
-      // 朝太阳方向再采一次：那边更厚说明这里在云团的背光侧，更薄说明是迎光边缘
-      vec3 up=abs(N.y)<0.999?vec3(0.0,1.0,0.0):vec3(1.0,0.0,0.0);
-      vec3 T=normalize(cross(up,N));vec3 B=normalize(cross(N,T));
-      vec3 sh=sunDir-N*ndl;
-      float cosLat=max(sqrt(max(1.0-N.y*N.y,0.0)),0.25);
-      float c2=texture2D(cloudMap,vUv+vec2(dot(sh,T)/cosLat,dot(sh,B)*2.0)*0.0016).r;
-      float relief=clamp((c-c2)*2.4,-0.3,0.3);
-      float a=smoothstep(0.06,0.62,c)*0.9;
-      float light=smoothstep(-0.22,0.30,ndl);
-      // 晨昏线附近的云被低角度阳光染成橙粉
-      vec3 dayCol=mix(vec3(1.0,0.68,0.50),vec3(0.86,0.91,1.0),smoothstep(-0.04,0.3,ndl));
-      vec3 col=mix(vec3(0.022,0.038,0.065),dayCol*(1.0+relief),light);
-      gl_FragColor=vec4(col,a);
-    }
-  `;
-  cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(1.006,lowPower?96:192,lowPower?64:128),new THREE.ShaderMaterial({uniforms:{cloudMap:{value:clouds},sunDir:{value:sunDirection}},vertexShader:cloudVert,fragmentShader:cloudFrag,transparent:true,depthWrite:false}));
-  cloudMesh.renderOrder=2;scene.add(cloudMesh);
 
   var atmoVert=`
     varying vec3 vN;varying vec3 vP;
@@ -814,7 +809,8 @@ function initScene(){
   atmosphereGlow=makeAtmosphere(1.11,.5);atmosphereGlow.renderOrder=3;scene.add(atmosphereGlow);
 
   galaxy=new THREE.Mesh(new THREE.SphereGeometry(80,64,32),new THREE.MeshBasicMaterial({map:galaxyTex,color:0x1f2733,side:THREE.BackSide,depthWrite:false,toneMapped:false}));
-  galaxy.renderOrder=-2;scene.add(galaxy);
+  // 星系球在地球之后画：深度测试挡掉被地球覆盖的像素，不再先铺满全屏再被地球盖住
+  galaxy.renderOrder=1;scene.add(galaxy);
 
   var starGeo=new THREE.BufferGeometry(),starPositions=[];
   for(var i=0;i<(lowPower?120:220);i++){var z=Math.random()*2-1,angle=Math.random()*Math.PI*2,radial=Math.sqrt(1-z*z),v=new THREE.Vector3(radial*Math.cos(angle),z,radial*Math.sin(angle)).multiplyScalar(25+Math.random()*36);starPositions.push(v.x,v.y,v.z)}
@@ -915,7 +911,7 @@ function startScene(){
   body.classList.add('is-ready');
   var intro=$('#intro');if(reduce){if(intro)intro.remove()}else setTimeout(function(){if(intro)intro.remove()},1000);
   setTimeout(hideHint,12000);
-  if(scheduleUpgrade)setTimeout(scheduleUpgrade,1400);
+  if(scheduleUpgrade)setTimeout(scheduleUpgrade,2500);
   setTimeout(loadLandMask,350);
   animate(performance.now());
   if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
@@ -943,7 +939,7 @@ function onResize(){
     else if(!playback.active)flyTo(null,true);
   }
   if(sceneAvailable&&renderer&&camera){
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<=760?1.5:2));renderer.setSize(innerWidth,innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,perf.cap||(window.innerWidth<=760?1.5:2)));renderer.setSize(innerWidth,innerHeight);
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   }
   if(summaryActive()){summaryState.mapKey='';summaryLayout();bakeFlatMap();}
@@ -951,10 +947,56 @@ function onResize(){
   if(pinnedEvent&&eventView)frameEvent(eventView.id,eventView.index);
 }
 
+function resetPerfWindow(now){
+  perf.frames=0;perf.accum=0;perf.strikes=0;perf.coolUntil=(now||performance.now())+900;
+}
+function applyPerfCap(cap){
+  perf.cap=cap;
+  if(renderer){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,cap));renderer.setSize(innerWidth,innerHeight)}
+}
+function perfSample(now,dt,rawDt){
+  if(!renderer||reduce)return;
+  if(now<perf.coolUntil){perf.frames=0;perf.accum=0;return}
+  if(rawDt>.12){perf.frames=0;perf.accum=0;return}
+  perf.frames++;perf.accum+=dt;
+  if(perf.accum<1.0&&perf.frames<90)return;
+  var avg=perf.accum*1000/perf.frames;perf.frames=0;perf.accum=0;
+  if(perf.pending){
+    var p=perf.pending;
+    if(avg<p.prevAvg*0.92){
+      // 降档有效，保留；继续观察，仍慢的话下一个观察窗再降一档
+      perf.pending=null;perf.down=perf.cap<perf.initCap-0.001;perf.strikes=0;
+      perf.frames=0;perf.accum=0;perf.coolUntil=now+400;
+    }else{
+      // 降档没有明显改善（例如设备本身限在 30fps）：还原画质并锁定，不再反复降档
+      applyPerfCap(p.prevCap);perf.down=perf.cap<perf.initCap-0.001;perf.lock=true;perf.pending=null;perf.strikes=0;
+      perf.frames=0;perf.accum=0;perf.coolUntil=now+1500;
+    }
+    return;
+  }
+  if(perf.lock)return;
+  if(avg>20.5){
+    perf.strikes++;
+    if(perf.strikes>=2){
+      var steps=[2,1.5,1.25,1.0],next=null;
+      for(var i=0;i<steps.length;i++){if(steps[i]<perf.cap-0.001){next=steps[i];break}}
+      if(next===null){perf.lock=true;perf.strikes=0;return}
+      var dpr=window.devicePixelRatio||1;
+      if(Math.min(dpr,next)>=Math.min(dpr,perf.cap)-0.001){perf.lock=true;perf.strikes=0;return}
+      perf.pending={prevCap:perf.cap,prevAvg:avg};
+      applyPerfCap(next);
+      perf.strikes=0;perf.frames=0;perf.accum=0;perf.coolUntil=now+600;
+    }
+  }else perf.strikes=0;
+}
 function animate(now){
   requestAnimationFrame(animate);
-  if(document.hidden){lastNow=now;return}
-  var dt=lastNow?Math.min(.05,(now-lastNow)/1000):0;lastNow=now;
+  if(document.hidden){lastNow=now;frameDue=0;return}
+  // 120Hz 等高分屏按 60fps 步进：还没到下一帧时刻就直接等下一轮 rAF
+  if(frameDue&&now<frameDue-2.5)return;
+  if(!frameDue||now-frameDue>FRAME_INTERVAL*3)frameDue=now+FRAME_INTERVAL;else frameDue+=FRAME_INTERVAL;
+  var rawDt=lastNow?(now-lastNow)/1000:0;
+  var dt=Math.min(.05,rawDt);lastNow=now;
   var near=camera.position.length()<2.65;
   controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   controls.autoRotateSpeed=.28;
@@ -982,9 +1024,10 @@ function animate(now){
   }
   var distNow=camera.position.length();
   if(!reduce){
-    if(cloudMesh){cloudMesh.rotation.y+=dt*.005;
-      // 云层绕 Y 轴转 θ 后，贴图坐标 u 的云出现在地球 UV 的 u-θ/2π 处；云影按同一偏移采样才会跟着走
-      if(earth&&earth.material.uniforms.cloudShift)earth.material.uniforms.cloudShift.value=(cloudMesh.rotation.y/(Math.PI*2))%1;
+    // 云层已经并入地球着色器：直接推进自转偏移 uniform
+    if(earth&&earth.material&&earth.material.uniforms.cloudShift){
+      var csu=earth.material.uniforms.cloudShift;
+      csu.value=(csu.value+dt*.005/(Math.PI*2))%1;
     }
     if(galaxy)galaxy.rotation.y+=dt*.0015;
     if(stars)stars.rotation.y+=dt*.001;
@@ -1003,7 +1046,10 @@ function animate(now){
   if(borderMat){var bf=1-smoothstep(2.05,2.9,distNow);borderMat.opacity=bf*.55;borderLines.visible=bf>.002}
   updateMarkers(now);updateArcs(now);updateRipples(now);updateLabels();
   if(summaryActive()||summaryState.progress>0)updateSummary(now,dt);
+  // 摘要平面图完全盖住地球时不再绘制 WebGL 画布；关闭摘要时进度一降到未完全遮盖就自动恢复渲染
+  if(summaryState.covered){perf.frames=0;perf.accum=0;return}
   renderer.render(scene,camera);
+  perfSample(now,dt,rawDt);
 }
 
 
@@ -1433,6 +1479,7 @@ function updateSummary(now,dt){
   var expectedKey=summaryState.code?summaryMapKey(summaryState.code,summaryState.place):'';
   if(expectedKey&&summaryState.mapKey!==expectedKey&&(p>=0.12||reduce))bakeFlatMap(summaryState.code,summaryState.place);
   var mapReady=!expectedKey||summaryState.mapKey===expectedKey;
+  summaryState.covered=summaryState.open&&mapReady&&flatMix>=1;
   if(flatRoot){
     flatRoot.style.opacity=(mapReady?flatMix:0).toFixed(3);
     var settle=1.022-0.022*flatT;
@@ -1449,7 +1496,7 @@ function updateSummary(now,dt){
   if(p<=0&&summaryState.target<=0&&!summaryState.open)finalizeSummary();
 }
 function finalizeSummary(){
-  summaryState.progress=0;summaryState.open=false;summaryState.target=0;
+  summaryState.progress=0;summaryState.open=false;summaryState.target=0;summaryState.covered=false;
   body.classList.remove('has-summary','is-summary-open');
   if(flatRoot)flatRoot.style.opacity='0';
   if(focusEl)focusEl.style.opacity='0';
