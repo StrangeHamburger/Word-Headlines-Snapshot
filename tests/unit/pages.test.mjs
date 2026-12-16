@@ -263,6 +263,7 @@ test('状态页与关于页也带页面元信息（design §11.9）', () => {
     assert.ok(html.includes('name="theme-color"'));
     assert.ok(html.includes('rel="icon" href="data:image/svg+xml,'));
     assert.ok(html.includes('name="description"'));
+    assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'), '低传播口径：默认禁止搜索引擎收录');
     assert.equal((html.match(/<title>/g) || []).length, 1, '标题只能出现一次');
   }
 });

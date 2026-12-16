@@ -292,5 +292,6 @@ docs/                      设计文档、可行性评审、校准报告与交�
 - `tests/fixtures/feeds/*.xml` 是**假数据**，域名全是 `*.example.com`，只用于离线自测。
 - `data/latest.json`、`data/previous.json`、`data/index.html`、`data/event.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
 - `data/state/history.json` 存的是跨时点血缘，**丢了就要重新攒连续天数**，不要当缓存清掉。
+- **默认不收录**：页面带 `<meta name="robots" content="noindex, nofollow">`，构建会生成 `data/robots.txt`（`Disallow: /`）与 `_headers` 的 `X-Robots-Tag`，按个人低传播口径避免被搜索引擎索引。若以后要公开运营，再显式移除这些设置。
 - **VPN 只解决"你能不能跑"，不解决"用户能不能打开"。** 产品按内容自包含设计，不能把"用户自备 VPN"写进前提——能挂 VPN 的人，恰好是最不需要这个产品的人。
 - 面向大陆用户的两个前置事实尚未确认：**备案能否通过**、**自定义域名在大陆的实际可达性**。这两项不是代码能解决的，见设计 §23.4。

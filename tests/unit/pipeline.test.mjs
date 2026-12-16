@@ -338,6 +338,7 @@ test('页面元信息：标题带样本国数与时间，og / theme-color / favi
   assert.ok(html.includes('property="og:description"'));
   assert.ok(html.includes('property="og:site_name"'));
   assert.ok(html.includes('name="theme-color"'));
+  assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'), '低传播口径：默认不收录');
   assert.ok(html.includes('rel="icon" href="data:image/svg+xml,'));
   assert.ok(!html.includes('og:image'), 'design §11.9：v1 不生成分享图');
   assert.ok(!html.includes('rel="canonical"'), '还没有自定义域名，宁缺不假');

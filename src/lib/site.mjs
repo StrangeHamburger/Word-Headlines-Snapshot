@@ -44,6 +44,7 @@ export function headMeta({ title, description, themeColor = '#05060A', themeColo
   }
 
   tags.push(
+    '<meta name="robots" content="noindex, nofollow">',
     '<meta property="og:type" content="website">',
     `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
     '<meta property="og:locale" content="zh_CN">',
