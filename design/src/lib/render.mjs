@@ -84,7 +84,7 @@ ${headMeta({
     <span class="meta">${escapeHtml(formatSlot(snapshot.generatedAt, true))} 北京</span>
     <nav class="bar-nav" aria-label="站点">
       <button class="lnk e-toggle" id="original-toggle" type="button" aria-pressed="false">只看中文</button>
-      <a class="back" href="index.html">← 返回首页</a>
+      <a class="back" id="back-link" href="index.html">← 返回首页</a>
       <a class="lnk" href="about.html">方法</a>
       <a class="lnk" href="status.html">状态</a>
       <a class="lnk" href="about.html#credits">素材</a>
@@ -231,7 +231,17 @@ const EVENT_JS = `
   }
 
   var root = document.getElementById('root');
-  var id = new URLSearchParams(location.search).get('e');
+  var searchParams = new URLSearchParams(location.search);
+  var backLink = document.getElementById('back-link');
+  var backCode = searchParams.get('back');
+  if (backLink && backCode) {
+    var backRank = searchParams.get('rank') || '';
+    backLink.textContent = '← 返回摘要';
+    backLink.href = 'index.html?summary=' + encodeURIComponent(backCode)
+      + (backRank ? '&rank=' + encodeURIComponent(backRank) : '')
+      + '#' + encodeURIComponent(backCode);
+  }
+  var id = searchParams.get('e');
 
   if (!id || !EVENTS[id]) {
     var keys = Object.keys(EVENTS).sort(function (a, b) {
