@@ -568,24 +568,68 @@ async function main() {
     model: process.env.SUMMARY_MODEL || process.env.TRANSLATE_MODEL,
   });
 
+  // 摘要状态先初始化：直达国与未还原链接的条目不会进入抓取环节，也要有可解释的分类。
+  const summaryItems = [];
+  for (const entry of perCountry) {
+    const directOnly = DIRECT_ONLY_COUNTRIES.has(entry.country.code);
+    for (const item of entry.displayItems || []) {
+      summaryItems.push({ item, directOnly });
+      if (directOnly) item.summaryStatus = 'skipped_direct';
+      else if (!item.linkDecoded || !/^https?:\/\//.test(item.url || '')) item.summaryStatus = 'skipped_unresolved';
+      else item.summaryStatus = null;
+    }
+  }
+
   if (summarizer) {
     // 只做"标题 + 直达链接"的国家不抓正文、不生成摘要。
     const displayed = perCountry
       .filter((entry) => !DIRECT_ONLY_COUNTRIES.has(entry.country.code))
       .flatMap((entry) => entry.displayItems || []);
     const summaries = await enrichArticles(displayed, { summarizer });
-    let ok = 0;
     for (const item of displayed) {
-      const hit = summaries.get(item.url);
+      const decoded = item.linkDecoded && /^https?:\/\//.test(item.url || '');
+      const hit = decoded ? summaries.get(item.url) : null;
       if (hit?.summary) {
         item.summary = hit.summary;
         item.summaryProvider = hit.provider;
-        ok += 1;
       }
+      item.summaryStatus = hit?.status || (decoded ? 'no_result' : 'skipped_unresolved');
     }
-    log(`正文摘要：${ok}/${displayed.length} 条取到概括`);
   } else {
     log('正文摘要：未配置密钥，跳过（不摘抄原文）');
+    for (const { item, directOnly } of summaryItems) {
+      if (!directOnly && item.linkDecoded && !item.summaryStatus) item.summaryStatus = 'skipped_no_key';
+    }
+  }
+
+  const summaryStatusCounts = {};
+  let summaryEligible = 0;
+  let summaryOk = 0;
+  for (const { item, directOnly } of summaryItems) {
+    const status = item.summaryStatus || (item.summary ? 'ok' : 'unknown');
+    item.summaryStatus = status;
+    summaryStatusCounts[status] = (summaryStatusCounts[status] || 0) + 1;
+    if (!directOnly) {
+      summaryEligible += 1;
+      if (item.summary) summaryOk += 1;
+    }
+  }
+  const summaryStats = {
+    total: summaryItems.length,
+    eligible: summaryEligible,
+    ok: summaryOk,
+    failed: Math.max(0, summaryEligible - summaryOk),
+    byStatus: summaryStatusCounts,
+  };
+  if (summarizer) {
+    const failedBreakdown = Object.entries(summaryStatusCounts)
+      .filter(([status]) => status !== 'ok')
+      .map(([status, count]) => `${status} ${count}`)
+      .join('、');
+    log(
+      `正文摘要：${summaryStats.ok}/${summaryStats.eligible} 条取到概括` +
+        (failedBreakdown ? `（未成功：${failedBreakdown}）` : ''),
+    );
   }
   if (consensusCandidate) {
     translateTargets.push({
@@ -734,6 +778,7 @@ async function main() {
         topicConfidence: item.topicConfidence ?? null,
         summary: item.summary || null,
         summaryProvider: item.summary ? item.summaryProvider || null : null,
+        summaryStatus: item.summaryStatus || null,
       })),
       displayItems: displayIds,
       silentEvent,
@@ -802,6 +847,7 @@ async function main() {
       },
       silentSuppressed: suppressedClaims,
       denominator,
+      summaries: summaryStats,
     },
     topConsensus: consensusCandidate
       ? {

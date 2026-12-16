@@ -6,6 +6,8 @@
  * 这里只放「所有页面必须一致」的那几项，页面自己的样式与结构仍留在各自模块里。
  */
 
+import { escapeHtml } from './render-utils.mjs';
+
 export const SITE_NAME = '世界头条切片';
 
 /**
@@ -16,13 +18,6 @@ export const FAVICON = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="#05060A"/><path d="M11.2 3 4.8 13" stroke="#E8562F" stroke-width="2.2"/></svg>',
 )}`;
 
-function esc(value) {
-  return String(value ?? '').replace(
-    /[&<>"']/g,
-    (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char],
-  );
-}
-
 /**
  * 生成 `<title>` 与整组元信息标签。
  *
@@ -32,24 +27,24 @@ function esc(value) {
  */
 export function headMeta({ title, description, themeColor = '#05060A', themeColorDark = null }) {
   const tags = [
-    `<title>${esc(title)}</title>`,
-    `<meta name="description" content="${esc(description)}">`,
+    `<title>${escapeHtml(title)}</title>`,
+    `<meta name="description" content="${escapeHtml(description)}">`,
   ];
 
   if (themeColorDark) {
-    tags.push(`<meta name="theme-color" content="${esc(themeColor)}" media="(prefers-color-scheme: light)">`);
-    tags.push(`<meta name="theme-color" content="${esc(themeColorDark)}" media="(prefers-color-scheme: dark)">`);
+    tags.push(`<meta name="theme-color" content="${escapeHtml(themeColor)}" media="(prefers-color-scheme: light)">`);
+    tags.push(`<meta name="theme-color" content="${escapeHtml(themeColorDark)}" media="(prefers-color-scheme: dark)">`);
   } else {
-    tags.push(`<meta name="theme-color" content="${esc(themeColor)}">`);
+    tags.push(`<meta name="theme-color" content="${escapeHtml(themeColor)}">`);
   }
 
   tags.push(
     '<meta name="robots" content="noindex, nofollow">',
     '<meta property="og:type" content="website">',
-    `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
+    `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}">`,
     '<meta property="og:locale" content="zh_CN">',
-    `<meta property="og:title" content="${esc(title)}">`,
-    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    `<meta property="og:description" content="${escapeHtml(description)}">`,
     `<link rel="icon" href="${FAVICON}">`,
   );
 

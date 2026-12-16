@@ -35,13 +35,6 @@ export function hostOf(url) {
   }
 }
 
-/** 先按字符截断再交给 escapeHtml：截在 &amp; 中间会吐出半个实体。 */
-export function clipText(value, max) {
-  const text = String(value ?? '').trim();
-  if (text.length <= max) return text;
-  return `${text.slice(0, max - 1)}…`;
-}
-
 /** 内联进 <script> 的 JSON，避免标题里的 </script> 提前截断脚本。 */
 export function jsJson(value) {
   return JSON.stringify(value)

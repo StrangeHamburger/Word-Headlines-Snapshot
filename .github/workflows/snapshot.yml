@@ -122,6 +122,7 @@ jobs:
                 "| 簇 | " + t.clusters + " |",
                 "| 降级 | " + (t.degraded ? (t.degradedReasons || []).join(", ") : "否") + " |",
                 "| 共识事件 | " + (c ? c.reportingCountries + " 国：" + (c.labelZh || c.label) : "无") + " |",
+                "| 正文摘要 | " + (t.summaries ? t.summaries.ok + " / " + t.summaries.eligible + (Object.keys(t.summaries.byStatus || {}).length ? "（" + Object.entries(t.summaries.byStatus || {}).map(([k, v]) => k + " " + v).join("，") + "）" : "") : "—") + " |",
               ];
               require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
             '

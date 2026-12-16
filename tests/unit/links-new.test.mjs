@@ -7,7 +7,27 @@ import {
   buildFreq,
   extractUrl,
   parseBatchResponse,
+  resolveArticleUrls,
 } from '../../src/lib/links-new.mjs';
+
+const SIGNED_PAGE = '<div data-n-a-sg="sig-1" data-n-a-ts="1793191996"></div>';
+const GOOD_BATCH = ")]}'\n" + JSON.stringify([
+  ['wrb.fr', 'Fbv4je', JSON.stringify(['garturlres', 'https://www.reuters.com/a', null]), null, null, null, 'generic'],
+]);
+
+function fakeResponse(status, text) {
+  return { status, text: async () => text };
+}
+
+async function withFakeFetch(handler, fn) {
+  const original = globalThis.fetch;
+  globalThis.fetch = handler;
+  try {
+    return await fn();
+  } finally {
+    globalThis.fetch = original;
+  }
+}
 
 test('articleIdOf 从四种真实链接形态里取 id', () => {
   assert.equal(
@@ -75,4 +95,78 @@ test('extractUrl 不会把 news.google.com 当成落地页', () => {
 test('extractUrl 能处理转义过的 URL', () => {
   const body = '["garturlres","https:\\/\\/www.example.com\\/a?b=1\\u0026c=2",null]';
   assert.equal(extractUrl(body), 'https://www.example.com/a?b=1&c=2');
+});
+
+test('resolveArticleUrls：签名步骤瞬时 503 重试后拿到原文', async () => {
+  const link = 'https://news.google.com/rss/articles/ABC123?oc=5';
+  let sigCalls = 0;
+  let batchCalls = 0;
+  await withFakeFetch(async (url) => {
+    if (String(url).includes('/rss/articles/')) {
+      sigCalls += 1;
+      return sigCalls === 1 ? fakeResponse(503, '') : fakeResponse(200, SIGNED_PAGE);
+    }
+    batchCalls += 1;
+    return fakeResponse(200, GOOD_BATCH);
+  }, async () => {
+    const results = await resolveArticleUrls([{ link }], {
+      mode: 'single',
+      retryDelayMs: 0,
+      sleep: async () => {},
+    });
+    assert.equal(sigCalls, 2);
+    assert.equal(batchCalls, 1);
+    assert.equal(results.get(link).url, 'https://www.reuters.com/a');
+  });
+});
+
+test('resolveArticleUrls：403 不重试，失败不回落 Google 中转页', async () => {
+  const link = 'https://news.google.com/rss/articles/ABC123?oc=5';
+  let sigCalls = 0;
+  await withFakeFetch(async () => {
+    sigCalls += 1;
+    return fakeResponse(403, '');
+  }, async () => {
+    const results = await resolveArticleUrls([{ link }], {
+      mode: 'single',
+      retryDelayMs: 0,
+      sleep: async () => {},
+    });
+    assert.equal(sigCalls, 1);
+    assert.equal(results.get(link).url, null);
+    assert.match(results.get(link).error, /403/);
+  });
+});
+
+test('resolveArticleUrls：batchexecute 瞬时 500 重试一次后成功', async () => {
+  const link = 'https://news.google.com/rss/articles/ABC123?oc=5';
+  let batchCalls = 0;
+  await withFakeFetch(async (url) => {
+    if (String(url).includes('/rss/articles/')) return fakeResponse(200, SIGNED_PAGE);
+    batchCalls += 1;
+    return batchCalls === 1 ? fakeResponse(500, '') : fakeResponse(200, GOOD_BATCH);
+  }, async () => {
+    const results = await resolveArticleUrls([{ link }], {
+      mode: 'single',
+      retryDelayMs: 0,
+      sleep: async () => {},
+    });
+    assert.equal(batchCalls, 2);
+    assert.equal(results.get(link).url, 'https://www.reuters.com/a');
+  });
+});
+
+test('resolveArticleUrls：响应只给 news.google.com 时按失败处理（D25）', async () => {
+  const link = 'https://news.google.com/rss/articles/ABC123?oc=5';
+  const googleOnly =
+    ")]}'\n" +
+    JSON.stringify([['wrb.fr', 'Fbv4je', JSON.stringify(['garturlres', 'https://news.google.com/foo', null]), null, null, null, 'generic']]);
+  await withFakeFetch(async (url) => {
+    if (String(url).includes('/rss/articles/')) return fakeResponse(200, SIGNED_PAGE);
+    return fakeResponse(200, googleOnly);
+  }, async () => {
+    const results = await resolveArticleUrls([{ link }], { mode: 'single', sleep: async () => {} });
+    assert.equal(results.get(link).url, null);
+    assert.match(results.get(link).error, /没找到 URL/);
+  });
 });

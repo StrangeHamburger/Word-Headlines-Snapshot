@@ -21,6 +21,7 @@
 | 时间变化（事件血缘 + 较上次突变） | ✅ 突变徽标已上页；**连续天数待历史积累** |
 | 链接解析（batchexecute 逐条） | ✅ 45/45 展示项（100%，目标 ≥95%；12-10 快照曾 42/45） |
 | 翻译（DeepL / OpenAI 兼容 / Workers AI） | ✅ 代码就绪；已接入 DeepSeek 兼容接口（缺密钥自动降级） |
+| 正文摘要（机器摘要，不落盘正文） | ✅ 代码就绪：`summaryStatus` 分类落盘 + `stats.summaries` 汇总；链接与正文抓取有限重试、JSON-LD/`<article>`/`<main>` 正文抽取兜底、模型输出校验与压缩重试；无正文绝不硬编 |
 | 状态页 / 关于页 | ✅ |
 | 生产渲染（沉浸式三维地球首页 + 分档纹理） | ✅ 已接入 |
 | 事件档案页（同一事件各国怎么报） | ✅ |
@@ -114,7 +115,7 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 180 个单元测试，不需要网络
+npm test                                     # 204 个单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 npm run qa:home                              # 真实浏览器冒烟（需 Chrome / Edge / Chromium）
@@ -285,7 +286,7 @@ src/
     screen-preview.mjs     筛查预检
     audit-groups.mjs       多国簇人工审计页（LLM 分组验证）
     diag-sim.mjs           逐对打印相似度与门槛判定
-tests/unit/                180 个测试
+tests/unit/                204 个测试
 data/                      产物（latest/previous/index.html/event.html/status/about/state/history + assets/immersive/）
 docs/                      设计文档、可行性评审、校准报告与交接记录
 ```

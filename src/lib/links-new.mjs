@@ -138,6 +138,10 @@ export async function resolveArticleUrls(items, options = {}) {
   const results = new Map();
   const locale = options.locale || { locale: 'en-US', gl: 'US', ceid: 'US:en' };
   const concurrency = Math.max(1, options.concurrency ?? 6);
+  const retries = Math.max(0, options.retries ?? 1);
+  const retryDelayMs = options.retryDelayMs ?? 500;
+  const sleep = options.sleep || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
+  const retryConcurrency = Math.max(1, Math.min(2, concurrency));
 
   const prepared = [];
   for (const item of items) {
@@ -149,35 +153,51 @@ export async function resolveArticleUrls(items, options = {}) {
     prepared.push({ link: item.link, articleId });
   }
 
+  const retryableStatus = (status) => status === 429 || status >= 500;
+
   // 第 1 步：并发取签名与时间戳
-  let cursor = 0;
-  await Promise.all(
-    Array.from({ length: Math.min(concurrency, prepared.length) }, async () => {
-      while (cursor < prepared.length) {
-        const entry = prepared[cursor];
-        cursor += 1;
-        try {
-          const { status, text } = await fetchText(
-            `https://news.google.com/rss/articles/${entry.articleId}`,
-            { timeoutMs: options.timeoutMs },
-          );
-          if (status !== 200) {
-            results.set(entry.link, { url: null, strategy: 'sig-ts', error: `HTTP ${status}` });
-            continue;
+  async function processSigTs(list, conc) {
+    let cursor = 0;
+    await Promise.all(
+      Array.from({ length: Math.min(conc, list.length) }, async () => {
+        while (cursor < list.length) {
+          const entry = list[cursor];
+          cursor += 1;
+          entry.sigRetryable = false;
+          try {
+            const { status, text } = await fetchText(
+              `https://news.google.com/rss/articles/${entry.articleId}`,
+              { timeoutMs: options.timeoutMs },
+            );
+            if (status !== 200) {
+              results.set(entry.link, { url: null, strategy: 'sig-ts', error: `HTTP ${status}` });
+              entry.sigRetryable = retryableStatus(status);
+              continue;
+            }
+            const parsed = parseSigTs(text);
+            if (!parsed) {
+              results.set(entry.link, { url: null, strategy: 'sig-ts', error: '页面里没有 data-n-a-sg/ts' });
+              continue;
+            }
+            entry.signature = parsed.signature;
+            entry.timestamp = parsed.timestamp;
+          } catch (error) {
+            results.set(entry.link, { url: null, strategy: 'sig-ts', error: String(error?.message || error) });
+            entry.sigRetryable = true;
           }
-          const parsed = parseSigTs(text);
-          if (!parsed) {
-            results.set(entry.link, { url: null, strategy: 'sig-ts', error: '页面里没有 data-n-a-sg/ts' });
-            continue;
-          }
-          entry.signature = parsed.signature;
-          entry.timestamp = parsed.timestamp;
-        } catch (error) {
-          results.set(entry.link, { url: null, strategy: 'sig-ts', error: String(error?.message || error) });
         }
-      }
-    }),
-  );
+      }),
+    );
+  }
+
+  await processSigTs(prepared, concurrency);
+  if (retries > 0) {
+    const retryable = prepared.filter((entry) => !entry.signature && entry.sigRetryable);
+    if (retryable.length > 0) {
+      await sleep(retryDelayMs);
+      await processSigTs(retryable, retryConcurrency);
+    }
+  }
 
   const ready = prepared.filter((entry) => entry.signature && entry.timestamp);
   if (ready.length === 0) return results;
@@ -192,36 +212,50 @@ export async function resolveArticleUrls(items, options = {}) {
   const mode = options.mode === 'batch' ? 'batch' : 'single';
 
   if (mode === 'single') {
-    let index = 0;
-    await Promise.all(
-      Array.from({ length: Math.min(concurrency, ready.length) }, async () => {
-        while (index < ready.length) {
-          const entry = ready[index];
-          index += 1;
-          try {
-            const { status, text } = await fetchText(BATCHEXECUTE, {
-              method: 'POST',
-              headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-              body: buildFreq([entry], locale),
-              timeoutMs: options.timeoutMs ?? 30000,
-            });
-            if (status !== 200) {
-              results.set(entry.link, { url: null, strategy: 'batchexecute', error: `HTTP ${status}` });
-              continue;
+    async function processSingle(list, conc) {
+      let index = 0;
+      await Promise.all(
+        Array.from({ length: Math.min(conc, list.length) }, async () => {
+          while (index < list.length) {
+            const entry = list[index];
+            index += 1;
+            entry.batchRetryable = false;
+            try {
+              const { status, text } = await fetchText(BATCHEXECUTE, {
+                method: 'POST',
+                headers: { 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+                body: buildFreq([entry], locale),
+                timeoutMs: options.timeoutMs ?? 30000,
+              });
+              if (status !== 200) {
+                results.set(entry.link, { url: null, strategy: 'batchexecute', error: `HTTP ${status}` });
+                entry.batchRetryable = retryableStatus(status);
+                continue;
+              }
+              const url = parseBatchResponse(text).find(Boolean) || null;
+              results.set(
+                entry.link,
+                url
+                  ? { url, strategy: 'batchexecute' }
+                  : { url: null, strategy: 'batchexecute', error: '响应里没找到 URL' },
+              );
+            } catch (error) {
+              results.set(entry.link, { url: null, strategy: 'batchexecute', error: String(error?.message || error) });
+              entry.batchRetryable = true;
             }
-            const url = parseBatchResponse(text).find(Boolean) || null;
-            results.set(
-              entry.link,
-              url
-                ? { url, strategy: 'batchexecute' }
-                : { url: null, strategy: 'batchexecute', error: '响应里没找到 URL' },
-            );
-          } catch (error) {
-            results.set(entry.link, { url: null, strategy: 'batchexecute', error: String(error?.message || error) });
           }
-        }
-      }),
-    );
+        }),
+      );
+    }
+
+    await processSingle(ready, concurrency);
+    if (retries > 0) {
+      const retryable = ready.filter((entry) => entry.batchRetryable);
+      if (retryable.length > 0) {
+        await sleep(retryDelayMs);
+        await processSingle(retryable, retryConcurrency);
+      }
+    }
     return results;
   }
 
