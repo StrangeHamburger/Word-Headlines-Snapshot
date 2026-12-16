@@ -249,8 +249,9 @@ async function main() {
       document.querySelector('.country.is-current .headline-link').click();
       await sleep(150);
       const dialog = document.querySelector('#story-dialog');
+      const isDialogOpen = () => document.body.classList.contains('is-summary-open') && dialog.getAttribute('aria-hidden') === 'false';
       result.dialog = {
-        open: dialog.open,
+        open: isDialogOpen(),
         title: dialog.querySelector('#story-dialog-title').textContent.trim(),
         archive: dialog.querySelector('#story-dialog-archive').getAttribute('href'),
         sourceVisible: !dialog.querySelector('#story-dialog-source').hidden,
@@ -259,7 +260,7 @@ async function main() {
       };
       dialog.querySelector('#story-dialog-dismiss').click();
       await sleep(100);
-      result.dialogClosed = !dialog.open;
+      result.dialogClosed = !isDialogOpen();
       document.querySelector('#brand').click();
       await sleep(700);
       return { ...result, backToWorld: document.body.classList.contains('is-world-view') && location.hash === '' };
@@ -298,10 +299,11 @@ async function main() {
       await sleep(150);
       const dialog = document.querySelector('#story-dialog');
       const rect = dialog.getBoundingClientRect();
-      const result = { open: dialog.open, fits: rect.left >= 0 && rect.right <= innerWidth + 1 && rect.top >= 0 && rect.bottom <= innerHeight + 1 };
+      const isDialogOpen = () => document.body.classList.contains('is-summary-open') && dialog.getAttribute('aria-hidden') === 'false';
+      const result = { open: isDialogOpen(), fits: rect.left >= 0 && rect.right <= innerWidth + 1 && rect.top >= 0 && rect.bottom <= innerHeight + 1 };
       dialog.querySelector('#story-dialog-close').click();
       await sleep(100);
-      result.closed = !dialog.open;
+      result.closed = !isDialogOpen();
       document.querySelector('#brand').click();
       await sleep(500);
       return result;
