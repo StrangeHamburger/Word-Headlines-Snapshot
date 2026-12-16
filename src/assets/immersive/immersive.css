@@ -350,7 +350,13 @@ body.hide-original .overview-country-original { display: none !important; }
 .country-index { gap: 0; }
 
 @media (max-width: 760px) {
-  .index-region { display: none; }
+  .index-region {
+    display: inline-flex; align-items: center;
+    margin: 0 1px 0 7px; font-size: 8px; letter-spacing: .04em;
+    writing-mode: horizontal-tb;
+  }
+  .country-choice { min-width: 42px; padding-left: 8px; padding-right: 8px; }
+  .choice-divider { margin: 0 4px; }
   .badge summary { padding: 6px 10px; font-size: 10.5px; }
   .country-badges { margin-top: 15px; gap: 6px; }
   .overview-country-original { display: none; }
