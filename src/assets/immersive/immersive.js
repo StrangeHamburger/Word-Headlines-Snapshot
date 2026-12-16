@@ -730,7 +730,8 @@ function initScene(){
       float ndv=max(dot(N,V),0.0);float ndl=dot(N,sunDir);
       vec3 up=abs(N.y)<0.999?vec3(0.0,1.0,0.0):vec3(1.0,0.0,0.0);
       vec3 T=normalize(cross(up,N));vec3 B=normalize(cross(N,T));
-      vec3 nt=texture2D(normalMap,vUv).rgb*2.0-1.0;nt.xy*=normalStrength;nt=normalize(nt);
+      // Solar System Scope 法线贴图是 DirectX 约定（绿通道正方向朝南/图片下方），而这里 T=东、B=北 的切空间按 OpenGL 约定，翻转 y 才是正确的阳坡受光
+      vec3 nt=texture2D(normalMap,vUv).rgb*2.0-1.0;nt.y=-nt.y;nt.xy*=normalStrength;nt=normalize(nt);
       vec3 Nn=normalize(T*nt.x+B*nt.y+N*nt.z);
       float day=smoothstep(-0.14,0.2,ndl);
       float diffuse=max(dot(Nn,sunDir),0.0);
@@ -769,6 +770,9 @@ function initScene(){
       vec3 sunTint=mix(vec3(1.0,0.62,0.36),vec3(1.0,0.96,0.88),smoothstep(0.0,0.3,ndl));
       // 厚云显式遮住耀斑
       color+=sunTint*min(glint,12.0)*specMask*glintGain*day*(1.0-cloudA*0.95);
+      // 海面掠射角的天光反射：Schlick 菲涅尔在视角变平时迅速增大，让靠边的白天海面泛出天光蓝（只作用海面、云层遮挡）
+      float skyFres=pow(1.0-ndv,5.0);
+      color+=vec3(0.30,0.48,0.80)*skyFres*specMask*day*(0.45+0.55*smoothstep(-0.45,0.45,ndl))*(1.0-cloudA)*0.38;
       // 内层大气：贴着地表边缘的一圈薄雾，向阳侧更亮
       float rim=pow(1.0-ndv,4.0);
       float rimLight=smoothstep(-0.45,0.45,ndl);
