@@ -1049,10 +1049,11 @@ match(a, b) = sim >= T_MATCH
 **边界**：LLM 只决定"谁和谁同组"；`cohesion`、`medoid`、`label` 仍由向量计算
 （`clustersFromGroups`），所以低置信标记与"未包含"守卫照常生效。
 
-**验证状态（v1.16）**：密钥已在部署环境配置，但尚未完成真实快照的人工审计。
-下一次快照会走 LLM 分组；按 §23.14 的教训，必须审计它**实际分出的簇**而不是只看标签集：
-运行 `npm run audit:groups` 生成 `data/review/llm-audit.html`，逐簇标「同一事件 / 不同事件 / 拿不准」，
-按已判定簇精确率 ≥ 0.90 验收并留档导出 JSON；不达标就调整提示词（同步升 `PROMPT_VERSION`）或回退 `--match vector`。
+**验证状态（2026-12-16）**：2026-12-16T00:00Z 快照首次走 LLM 分组
+（`model.match.used = "llm"`，`deepseek-chat`）。按 §23.14 的教训审计它**实际分出的簇**：
+`npm run audit:groups` 生成审计页后，14 个多国簇全部判为「同一事件」（14/14，P=1.000，
+留档 `docs/llm-audit-2026-12-16.json`）。样本仍小于建议的 20–30 簇，且尚未量化 LLM
+相对向量路径的召回，因此继续在后续快照累计审计；不达标就调整提示词（同步升 `PROMPT_VERSION`）或回退 `--match vector`。
 
 ---
 

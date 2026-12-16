@@ -1,0 +1,85 @@
+{
+  "slot": "2026-12-16T00:00:00.000Z",
+  "model": "llm:deepseek-chat",
+  "exportedAt": "2026-12-16T05:38:49.897Z",
+  "events": [
+    {
+      "eventId": "evt_d23155ee55",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_d77fd4ac84",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_5bacae1559",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_9482a9320a",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_0f122e7837",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_3a376b175c",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_11a1490c79",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_4e4fd99658",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_7a376e76bc",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_7f3e0f206e",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_83ef5a2ef6",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_8e5bc97ff3",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_e00138759e",
+      "choice": "correct",
+      "note": ""
+    },
+    {
+      "eventId": "evt_efb161ce23",
+      "choice": "correct",
+      "note": ""
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "correct": 14,
+    "wrong": 0,
+    "unsure": 0,
+    "unjudged": 0,
+    "precision": 1
+  }
+}
