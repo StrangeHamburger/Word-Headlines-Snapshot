@@ -349,6 +349,16 @@ body.hide-original .overview-country-original { display: none !important; }
 }
 .country-index { gap: 0; }
 
+/* 移动端合成层降级：去掉全屏 grain 混合与 backdrop-filter 实时模糊，改用半透明底色（桌面端不变） */
+@media (max-width: 760px) {
+  #grain { display: none; }
+  .event-summary { backdrop-filter: none; -webkit-backdrop-filter: none; background: #020811; }
+  .playback { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(2, 8, 17, .97); }
+  .country-intro { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(4, 13, 26, .97); }
+  .map-focus-label { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(2, 8, 17, .92); }
+  .story-dialog::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(2, 8, 17, .82); }
+}
+
 @media (max-width: 760px) {
   .index-region {
     display: inline-flex; align-items: center;
