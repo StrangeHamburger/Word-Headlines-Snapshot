@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-16T16:54:58.019Z",
+  "updatedAt": "2026-12-16T22:50:54.817Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -3960,6 +3960,298 @@
           "countries": [
             "BR",
             "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-16T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.104,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.079,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.108,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.062,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.045,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.081,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.103,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.067,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.058,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.102,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.043,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.066,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.067,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.063,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_9860e74236",
+          "titles": [
+            "G20 to G2: Trump and Xi turn summit into a two-m",
+            "G20 members call for SA to be reinstated, but Tr",
+            "Le G20 présidé par Trump, silencieux sur le clim"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "DE",
+            "FR",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_c3251d09e9",
+          "titles": [
+            "Israeli fire kills at least four UN peacekeepers",
+            "Israeli fire kills at least four UN peacekeepers",
+            "Israeli strike on UN facility in Syria kills fou"
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "FR",
+            "GB",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_d23155ee55",
+          "titles": [
+            "US envoys Kushner and Witkoff attend largest Ukr",
+            "Trump envoys oversee war’s largest prisoner swap",
+            "Trump envoys visit latest POW swap between Russi"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "GB",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_30c01c5bf3",
+          "titles": [
+            "Britain erupts over new ‘BBC tax’: Every househo",
+            "Au Royaume-Uni, tous les foyers paieront une tax",
+            "New BBC licence fee plan for every household set"
+          ],
+          "countries": [
+            "CA",
+            "FR",
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_c07623075a",
+          "titles": [
+            "EU and India sign free trade agreement",
+            "L’Union européenne célèbre son « accord du siècl",
+            "Medicamentos, coches y un mensaje para Trump, Xi"
+          ],
+          "countries": [
+            "ES",
+            "FR",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_c88fcfdb06",
+          "titles": [
+            "Zelensky diz que renunciaria se Rússia acabar co",
+            "Guerre en Ukraine : « L’armée russe est totaleme",
+            "Зеленский ответил на предложение поехать в Москв"
+          ],
+          "countries": [
+            "BR",
+            "FR",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_fa40306e0a",
+          "titles": [
+            "Canada’s top spy links Iran to attacks on Jewish",
+            "Canada spy chief says Iran probably behind attac"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_f4f7cc3cf8",
+          "titles": [
+            "Fiscalía de Nueva York investiga a Nvidia por el",
+            "La fiscal general de Nueva York, Letitia James, "
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_b028470f09",
+          "titles": [
+            "US Supreme Court agrees to hear Trump's appeal i",
+            "El Supremo revisará la apelación al veredicto qu"
+          ],
+          "countries": [
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_7e3a91a4b8",
+          "titles": [
+            "トランプ氏「AI規制を拒否」 米中で協議の意向 G20首脳会議閉幕(産経新聞)",
+            "G20 Summit: Trump rejects global AI safeguards a"
+          ],
+          "countries": [
+            "IN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_052175d9bd",
+          "titles": [
+            "Hallan restos de 28 personas dentro de un camión",
+            "Stolen truck filled with 15 decomposed bodies fo"
+          ],
+          "countries": [
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_a641e4e095",
+          "titles": [
+            "非公開の米中首脳会談2時間半、半導体で協力合意...台湾問題についても意見交換と中国側",
+            "台湾外交部、トランプ発言巡る中国の発表批判 「事実ねじ曲げている」",
+            "Trump is willing to export more chips to China, "
+          ],
+          "countries": [
+            "AU",
+            "JP"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_f56d1c9a86",
+          "titles": [
+            "Secretário-geral da ONU cita Tancredo Neves em s",
+            "卸任记者会古特雷斯强调:战争不能成为常态,《联合国宪章》永不过期"
+          ],
+          "countries": [
+            "BR",
+            "CN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_bd7067a040",
+          "titles": [
+            "38년 만에 색동날개 접은 아시아나... 마지막 비행 마쳤다",
+            "大韓・アシアナきょう合併、北米―アジア大動脈で航空網先行 日本は羽田・成田パッシングの懸念"
+          ],
+          "countries": [
+            "JP",
+            "KR"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
