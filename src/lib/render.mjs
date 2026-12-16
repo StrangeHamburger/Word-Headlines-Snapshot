@@ -99,6 +99,45 @@ export function findBannedWords(html) {
   return BANNED_WORDS.filter((word) => String(html).includes(word));
 }
 
+/**
+ * 首页禁用词只约束站方自写文案，不应扫描外媒/中国源标题、翻译与摘要。
+ * 之前直接扫描整页 HTML：真实中文标题里出现"审查/封锁/沉默"就会让快照任务失败。
+ * 这里先把快照里的动态文本（原文、译文、摘要、来源、事件标签等）从 HTML 中移除，
+ * 再交给 findBannedWords，保留对模板文案的检查。
+ */
+export function findBannedWordsInSnapshotHtml(html, snapshot) {
+  const dynamic = new Set();
+  const add = (value) => {
+    if (typeof value === 'string' && value.length >= 2) dynamic.add(value);
+  };
+  for (const country of snapshot?.countries || []) {
+    add(country.name);
+    add(country.silentEvent?.label);
+    add(country.silentEvent?.labelZh);
+    add(country.agendaOffset?.note);
+    for (const item of country.items || []) {
+      add(item.titleOriginal);
+      add(item.titleDisplay);
+      add(item.summary);
+      add(item.publisher);
+    }
+  }
+  add(snapshot?.topConsensus?.label);
+  add(snapshot?.topConsensus?.labelZh);
+
+  let copy = String(html ?? '');
+  const pieces = new Set();
+  for (const value of dynamic) {
+    pieces.add(value);
+    const escaped = escapeHtml(value);
+    if (escaped !== value) pieces.add(escaped);
+  }
+  for (const value of [...pieces].sort((a, b) => b.length - a.length)) {
+    copy = copy.split(value).join('');
+  }
+  return findBannedWords(copy);
+}
+
 const EVENT_CSS = `
   :root{--night:#020811;--paper:#F3F6F8;--muted:#AAB9C8;--faint:rgba(170,185,200,.62);--signal:#8FC7FF;--sun:#E8B34B;--line:rgba(143,199,255,.16);--line-soft:rgba(255,255,255,.08);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
   *{box-sizing:border-box}[hidden]{display:none!important}

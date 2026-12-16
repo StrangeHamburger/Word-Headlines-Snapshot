@@ -42,7 +42,7 @@ import { buildEntityIndex, clusterItems, clustersFromGroups } from './lib/cluste
 import { createLlmMatcher } from './lib/match-llm.mjs';
 import { createEmbedder, cosine } from './lib/embed.mjs';
 import { createTranslator } from './lib/translate.mjs';
-import { renderHtml, renderEventHtml, findBannedWords } from './lib/render.mjs';
+import { renderHtml, renderEventHtml, findBannedWords, findBannedWordsInSnapshotHtml } from './lib/render.mjs';
 import { publishHomeAssets } from './lib/home-assets.mjs';
 import { resolveArticleUrls } from './lib/links-new.mjs';
 import { createSummarizer, enrichArticles } from './lib/article.mjs';
@@ -815,9 +815,9 @@ async function main() {
   // 首页三维地球的分档纹理与同源脚本/国界数据；复制到 data/assets/immersive/
   const html = renderHtml(snapshot);
   const eventHtml = renderEventHtml(snapshot);
-  // 只扫首页：事件档案页装的是各国全部 15 条原始标题，
-  // 把别人的标题也纳入 D27 扫描，构建会因为一条外媒用词随机失败。
-  const banned = findBannedWords(html);
+  // 首页只扫站方静态文案：外媒/中国源的标题、译文、摘要是外部内容，
+  // 真实标题里出现"审查/封锁/沉默"不应让构建失败（D27 约束的是站方文案）。
+  const banned = findBannedWordsInSnapshotHtml(html, snapshot);
   if (banned.length > 0) throw new Error(`渲染结果含禁用词：${banned.join('、')}`);
 
   const latestPath = path.join(outDir, 'latest.json');

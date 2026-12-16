@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { escapeHtml, flagEmoji, formatSlot, renderHtml, renderEventHtml, findBannedWords } from '../../src/lib/render.mjs';
+import { escapeHtml, flagEmoji, formatSlot, renderHtml, renderEventHtml, findBannedWords, findBannedWordsInSnapshotHtml } from '../../src/lib/render.mjs';
 import { createEmbedder, cosine, tokenize } from '../../src/lib/embed.mjs';
 import { createTranslator } from '../../src/lib/translate.mjs';
 
@@ -210,6 +210,15 @@ test('没有 translation 字段的旧快照也能在原文下方显示中文译�
 test('渲染结果不含指控性词（D27）', () => {
   const html = renderHtml(makeSnapshot());
   assert.deepEqual(findBannedWords(html), []);
+});
+
+test('禁用词检查只约束站方文案，不被真实标题里的「审查/封锁/沉默」误杀', () => {
+  const snapshot = makeSnapshot();
+  snapshot.countries[0].items[0].titleDisplay = '监管部门启动反垄断审查，回应外界封锁传闻';
+  const html = renderHtml(snapshot);
+  assert.deepEqual(findBannedWordsInSnapshotHtml(html, snapshot), [], '标题里的禁用词不应触发构建失败');
+  assert.deepEqual(findBannedWords(html), ['封锁', '审查'], '旧的全页扫描会误报');
+  assert.deepEqual(findBannedWordsInSnapshotHtml('<p>站方文案出现审查</p>', snapshot), ['审查'], '模板文案仍受约束');
 });
 
 test('取不到数据的国家渲染成失败态而不是空白卡', () => {
