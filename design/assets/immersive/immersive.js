@@ -1147,43 +1147,84 @@ function prebakeHeadline(item){
 function flagColorFor(code,u,v){
   u=Math.max(0,Math.min(1,u));v=Math.max(0,Math.min(1,v));
   function disc(cx,cy,r){var dx=u-cx,dy=v-cy;return dx*dx+dy*dy<r*r}
+  function starDot(cx,cy,r){var dx=u-cx,dy=v-cy;return dx*dx+dy*dy<r*r}
   switch(code){
     case 'CN':
-      if(u<.36&&v<.48){if(disc(.12,.14,.055)||disc(.24,.08,.03)||disc(.285,.17,.036)||disc(.235,.27,.03)||disc(.13,.27,.03))return '#FFDE59'}
+      if(u<.34&&v<.46){
+        if(starDot(.11,.13,.065)||starDot(.225,.065,.035)||starDot(.275,.16,.042)||starDot(.22,.265,.035)||starDot(.12,.265,.035))return '#FFDE59';
+      }
       return '#DE2910';
     case 'RU': return v<1/3?'#FFFFFF':v<2/3?'#0039A6':'#D52B1E';
     case 'US':
-      if(u<.44&&v<.52){if((Math.floor(u*24)+Math.floor(v*28))%4===0)return '#FFFFFF';return '#3C3B6E'}
+      if(u<.4&&v<7/13){
+        var cols=6,rows=5;
+        var row=Math.min(rows-1,Math.floor(v/(7/13)*rows));
+        var col=Math.min(cols-1,Math.floor(u/.4*cols));
+        for(var rr=-1;rr<=1;rr++){
+          var rindex=row+rr;if(rindex<0||rindex>=rows)continue;
+          for(var cc=-1;cc<=1;cc++){
+            var cindex=col+cc;if(cindex<0||cindex>=cols)continue;
+            var cx=((cindex+(rindex&1?.5:0)+.25)/cols)*.4;
+            if(cx>.39)continue;
+            var cy=((rindex+.5)/rows)*(7/13);
+            if((u-cx)*(u-cx)+(v-cy)*(v-cy)<.00018)return '#FFFFFF';
+          }
+        }
+        return '#3C3B6E';
+      }
       return Math.floor(v*13)%2===0?'#B22234':'#FFFFFF';
     case 'GB':
-      if(Math.abs(u-.5)<.045||Math.abs(v-.5)<.045)return '#C8102E';
-      if(Math.abs(u-v)<.045||Math.abs(u+v-1)<.045)return '#FFFFFF';
+      if(Math.abs(u-.5)<.05||Math.abs(v-.5)<.05)return '#C8102E';
+      if(Math.abs(u-v)<.04||Math.abs(u+v-1)<.04)return '#FFFFFF';
       return '#012169';
     case 'JP': return disc(.5,.5,.17)?'#BC002D':'#FFFFFF';
-    case 'KR':
-      if(disc(.5,.5,.16))return u<.5?'#CD2E3A':'#0047A0';
+    case 'KR': {
+      var dx=u-.5,dy=v-.5,r2=dx*dx+dy*dy;
+      if(r2<.029){var curve=-.085*Math.sin(dx/.17*Math.PI);return dy<curve?'#CD2E3A':'#0047A0'}
+      var sx=(u<.5?-1:1),sy=(v<.5?-1:1),lx=(u-.5)*sx,ly=(v-.5)*sy;
+      var rad=(lx+ly)/Math.SQRT2,tang=(-lx+ly)/Math.SQRT2;
+      if(Math.abs(tang)<.115&&rad>.28&&rad<.48){
+        if((rad>.285&&rad<.315)||(rad>.355&&rad<.385)||(rad>.425&&rad<.455))return '#111111';
+      }
       return '#FFFFFF';
+    }
     case 'IN':
-      if(disc(.5,.5,.06))return '#000080';
+      if(disc(.5,.5,.055))return '#000080';
       return v<.333?'#FF9933':v<.666?'#FFFFFF':'#138808';
     case 'ID': return v<.5?'#CE1126':'#FFFFFF';
     case 'BR':
-      if(Math.abs(u-.5)*1.15+Math.abs(v-.5)*1.25<.38)return disc(.5,.5,.085)?'#002776':'#FFDF00';
+      if(Math.abs(u-.5)*1.15+Math.abs(v-.5)*1.25<.38){
+        if(disc(.5,.5,.085)){
+          if(Math.abs((v-.5)+(u-.5)*.62)<.013)return '#FFFFFF';
+          return '#002776';
+        }
+        return '#FFDF00';
+      }
       return '#009C3B';
     case 'CA':
-      if(u>.28&&u<.72){if(Math.abs(u-.5)<.075&&Math.abs(v-.5)<.1)return '#FF0000';return '#FFFFFF'}
-      return '#FF0000';
+      if(u>.28&&u<.72){
+        var ldx=u-.5,ldy=v-.5,lrad=Math.sqrt(ldx*ldx+ldy*ldy);
+        var lang=Math.atan2(ldy,ldx);
+        var leafR=.072+.032*Math.cos(5*(lang+Math.PI/2));
+        if(lrad<leafR&&lrad>.012)return '#D80621';
+        return '#FFFFFF';
+      }
+      return '#D80621';
     case 'MX':
-      if(disc(.5,.5,.07))return '#6B4C2A';
+      if(disc(.5,.5,.07))return '#7A5230';
       return u<1/3?'#006847':u<2/3?'#FFFFFF':'#CE1126';
     case 'DE': return v<1/3?'#111111':v<2/3?'#DD0000':'#FFCE00';
     case 'FR': return u<1/3?'#0055A4':u<2/3?'#FFFFFF':'#EF4135';
     case 'IT': return u<1/3?'#009246':u<2/3?'#FFFFFF':'#CE2B37';
     case 'ES':
-      if(disc(.32,.5,.045))return '#AA151B';
+      if(disc(.34,.5,.045))return '#AA151B';
       return v>.25&&v<.75?'#F1BF00':'#AA151B';
     case 'AU':
-      if(u<.46&&v<.46){if(Math.abs(u-.23)<.035||Math.abs(v-.23)<.035)return '#FFFFFF';if(Math.abs(u-v)<.035||Math.abs(u+v-.46)<.035)return '#C8102E';return '#012169'}
+      if(u<.46&&v<.46){
+        if(Math.abs(u-.23)<.035||Math.abs(v-.23)<.035)return '#FFFFFF';
+        if(Math.abs(u-v)<.03||Math.abs(u+v-.46)<.03)return '#C8102E';
+        return '#012169';
+      }
       return (Math.floor(u*19)+Math.floor(v*19))%11===0?'#FFFFFF':'#00247D';
     case 'ZA':
       if(u<.3&&Math.abs(v-.5)<u*.75)return '#000000';
@@ -1319,19 +1360,20 @@ function bakeFlatMap(codeOverride,placeOverride){
     ctx.fillStyle='rgba(4,16,29,0.62)';ctx.fill();
     ctx.clip();
     var flagSp=mobile?4.7:5.1;
-    var bx0=Math.max(-20,fx+(minLon-cLon)*ppd),bx1=Math.min(w+20,fx+(maxLon-cLon)*ppd);
-    var by0=Math.max(-20,fy-(maxLat-cLat)*ppd),by1=Math.min(h+20,fy-(minLat-cLat)*ppd);
+    var bx0=Math.max(0,fx+(minLon-cLon)*ppd),bx1=Math.min(w,fx+(maxLon-cLon)*ppd);
+    var by0=Math.max(0,fy-(maxLat-cLat)*ppd),by1=Math.min(h,fy-(minLat-cLat)*ppd);
+    if(bx1-bx0<24||by1-by0<24){bx0=fx+(minLon-cLon)*ppd;bx1=fx+(maxLon-cLon)*ppd;by0=fy-(maxLat-cLat)*ppd;by1=fy-(minLat-cLat)*ppd}
     for(var fyrow=by0,row3=0;fyrow<=by1+flagSp;fyrow+=flagSp*.866,row3++){
       for(var fxcol=bx0+(row3&1?flagSp*.5:0)-flagSp;fxcol<=bx1+flagSp;fxcol+=flagSp){
         var jx2=fxcol+(hashed(fxcol*1.3,fyrow*1.9)-.5)*flagSp*.42;
         var jy2=fyrow+(hashed(fyrow*1.1,fxcol*1.7)-.5)*flagSp*.42;
         var llon=toLon(jx2),llat=toLat(jy2);
         if(llon<minLon||llon>maxLon||llat<minLat||llat>maxLat)continue;
-        var u=(llon-minLon)/Math.max(1e-6,maxLon-minLon);
-        var v=(maxLat-llat)/Math.max(1e-6,maxLat-minLat);
+        var u=(jx2-bx0)/Math.max(1,bx1-bx0);
+        var v=(jy2-by0)/Math.max(1,by1-by0);
         ctx.fillStyle=flagColorFor(code,u,v);
-        ctx.globalAlpha=.92;
-        var rr2=(.55+hashed(jx2*.7,jy2*1.3)*.42)*(mobile?.94:1);
+        ctx.globalAlpha=.94;
+        var rr2=(.56+hashed(jx2*.7,jy2*1.3)*.42)*(mobile?.94:1);
         ctx.beginPath();ctx.arc(jx2,jy2,rr2,0,6.2832);ctx.fill();
       }
     }
