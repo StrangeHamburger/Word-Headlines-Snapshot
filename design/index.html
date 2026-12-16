@@ -2271,7 +2271,7 @@ function bakeFlatMap(codeOverride,placeOverride){
       if(ring.length<3)return;
       for(var k=0;k<ring.length;k++){
         var rx=fx+(ring[k][0]-cLon)*ppd,ry=fy-(ring[k][1]-cLat)*ppd;
-        if(k===0)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+        if(k===0||Math.abs(ring[k][0]-ring[k-1][0])>120)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
       }
       ctx.closePath();
     });
