@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>关于本站 · 世界头条切片 · 设计稿</title>
+<meta name="description" content="世界头条切片的方法与免责：样本口径、四类标记与内容筛查。">
+<meta name="theme-color" content="#020811">
+<link rel="stylesheet" href="design.css">
+</head>
+<body class="d-about-page">
+<header class="d-topbar">
+  <a class="d-brand" id="d-brand" href="index.html"><span class="d-brand-zh">世界头条切片</span><span class="d-brand-en">World Headlines</span></a>
+  <div class="d-snapshot"><span>设计稿</span><time>12/16 14:00</time><small>17 / 17 国样本</small></div>
+  <nav class="d-nav" aria-label="站点">
+    
+    <a href="event.html">事件档案</a>
+    <a href="status.html">状态</a>
+    <a href="about.html" class="is-active">方法</a>
+  </nav>
+</header>
+<main class="d-page">
+  <div class="d-doc">
+    <span class="d-kicker">METHOD & NOTES / 方法说明</span>
+    <h1 style="margin:0;font-family:var(--serif);font-size:clamp(40px,5vw,58px);font-weight:600;line-height:1.06;letter-spacing:-.04em">关于本站</h1>
+    <p style="color:var(--muted);font-size:15px;line-height:1.9;margin-top:14px">同一时刻，把 17 个国家的头条并排放，看哪些事件大家都在报、哪些只有个别地方在报。</p>
+    <div class="d-panel-card" style="padding:14px 16px;margin-top:20px">
+      <p style="margin:4px 0;font-size:12px;color:var(--muted)"><b style="color:var(--paper)">它不是新闻阅读器。</b>没有图片、不转载正文全文，也不做推荐。只做一件事：让同一时间点上不同地方的选题差异可见。</p>
+      <p style="margin:4px 0;font-size:12px;color:var(--muted)">本期：<b style="color:var(--paper)">17 个国家</b> · 255 条标题 · 208 个事件簇</p>
+    </div>
+    <h2>数据来源</h2>
+    <p>全部来自 Google News Top Stories 的公开 RSS。每个国家取一个聚合源（按语言与地区参数区分），每 12 小时抓一次，每国前 15 条。我们看到的是算法排序结果，不是任何一家报纸的头版。</p>
+    <h2>四类标记</h2>
+    <table><thead><tr><th>标记</th><th>含义与口径</th></tr></thead><tbody>
+      <tr><td>共识计数</td><td>同一事件在多少个国家的样本里出现。跨语言比较依靠语义向量与 LLM 分组，不是比对字面；同一国家多条只计 1 次。</td></tr>
+      <tr><td>本期未包含</td><td>这件事有足够多国家在报，但这个国家的样本里没有出现。仅指样本中没有出现，不代表该国媒体没有报道。跨文字无法判断时不出标记。</td></tr>
+      <tr><td>议程偏移</td><td>该国头条主题结构与其他国家平均结构的差异档位（留一法 JSD）。这是描述性指标，不代表立场。</td></tr>
+      <tr><td>较上次突变</td><td>事件集合与议题结构都与上一份快照明显不同。</td></tr>
+    </tbody></table>
+    <h2>中国源口径</h2>
+    <p><b>中国源仅展示原标题与直达原文的链接</b>，不做机器翻译、不抓取正文、不生成摘要；点击标题直接跳转发布方真实域名。</p>
+    <h2>内容筛查</h2>
+    <p>发布前会对事件簇做内容筛查：命中 <b>hard</b> 规则的整簇在所有国家一起剔除并回补样本；命中 <b>soft</b> 规则的只记录、不剔除，页面照常发布。当前模式与命中数量在 <a href="status.html">数据状态</a> 页公开。</p>
+    <h2>必须说清楚的局限</h2>
+    <ul>
+      <li><b>样本是算法排序结果</b>，不是报纸头版，也不代表编辑判断。</li>
+      <li><b>“本期未包含”不等于“未报道”</b>。每国样本只有 15 条，漏掉是常态。</li>
+      <li><b>单一聚合源不能代表一国的媒体生态</b>。</li>
+      <li><b>跨语言匹配会出错</b>，同一主题的不同事件可能被合并，也可能被拆开。</li>
+    </ul>
+    <h2>版权与转载</h2>
+    <p>本站只展示标题、机器翻译、机器摘要与指向原站的链接，不转载图片、不提供正文全文。标题与摘要所指事实的版权均归原发布方所有。如你是权利人并希望移除某条内容，请通过 <a href="mailto:qqstrangehamburger@gmail.com">qqstrangehamburger@gmail.com</a> 联系。</p>
+    <h2>访问说明</h2>
+    <div class="mark">本站面向中国大陆读者。页面上的全部内容——标题、译文、四类标记、来源名、时间——无需任何境外网络即可完整阅读。部分来源网站本身可能需要境外网络，这是对方站点的可达性问题；本站不提供、也不引导任何绕过手段。</div>
+    <h2 id="credits">素材与许可</h2>
+    <ul>
+      <li><b>地球纹理</b>：Solar System Scope — Solar Textures，CC BY 4.0。</li>
+      <li><b>国界数据</b>：Natural Earth（公有领域），经 world-atlas 转换与简化。</li>
+      <li><b>三维渲染</b>：Three.js r128 与 OrbitControls，MIT 许可。</li>
+    </ul>
+    <footer class="d-footer"><span>世界头条切片 · 个人非商业项目 · 默认不收录</span><span><a href="index.html">← 回到首页</a> · <a href="status.html">数据状态</a></span></footer>
+  </div>
+</main>
+</body>
+</html>
