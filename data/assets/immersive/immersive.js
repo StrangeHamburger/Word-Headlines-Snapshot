@@ -25,6 +25,7 @@ var eventView=null,eventShotCache={};
 var scene=null,camera=null,renderer=null,controls=null,loader=null,manager=null,raycaster=null,pointer=null;
 var scheduleUpgrade=null;
 var earth=null,cloudMesh=null,atmosphere=null,atmosphereGlow=null,galaxy=null,stars=null,starMat=null,borderLines=null,borderMat=null,arcGroup=null,rippleMap=null;
+var territoryGroup=null,territoryCode=null;
 var markerMeshes=[],hitMeshes=[],ripples=[];
 var sceneAvailable=false,sceneStarted=false,sceneFailed=false,hasGeo=true;
 var ui={panel:null,nav:null,topbar:null,location:null,summary:null};
@@ -193,6 +194,33 @@ function starTexture(){
   var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.65)');g.addColorStop(1,'rgba(255,255,255,0)');
   x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)
+}
+
+function updateTerritory(){
+  if(!territoryGroup)return;
+  var code=activeCode||null;
+  if(territoryCode===code)return;
+  territoryCode=code;
+  territoryGroup.children.slice().forEach(function(obj){
+    territoryGroup.remove(obj);
+    if(obj.geometry)obj.geometry.dispose();
+    if(obj.material)obj.material.dispose();
+  });
+  if(!code)return;
+  var shapes=(typeof COUNTRY_SHAPES!=='undefined'&&COUNTRY_SHAPES&&COUNTRY_SHAPES.countries)?COUNTRY_SHAPES.countries[code]:null;
+  if(!shapes||!shapes.rings)return;
+  var accent=(REGIONS[code]||[])[1]||'#8FC7FF';
+  shapes.rings.forEach(function(ring){
+    if(!ring||ring.length<3)return;
+    var pts=ring.map(function(c){return latLon(c[0],c[1],1.0135)});
+    var geom=new THREE.BufferGeometry().setFromPoints(pts);
+    var mat=new THREE.LineBasicMaterial({color:new THREE.Color(accent),transparent:true,opacity:.95,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+    var line=new THREE.LineLoop(geom,mat);line.renderOrder=6;territoryGroup.add(line);
+    var pts2=ring.map(function(c){return latLon(c[0],c[1],1.021)});
+    var geom2=new THREE.BufferGeometry().setFromPoints(pts2);
+    var mat2=new THREE.LineBasicMaterial({color:new THREE.Color(accent),transparent:true,opacity:.32,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+    var line2=new THREE.LineLoop(geom2,mat2);line2.renderOrder=5;territoryGroup.add(line2);
+  });
 }
 
 function updateMarkers(now){
@@ -785,6 +813,7 @@ function initScene(){
   });
 
   arcGroup=new THREE.Group();scene.add(arcGroup);
+  territoryGroup=new THREE.Group();scene.add(territoryGroup);
 
   controls.addEventListener('start',function(){markInteraction();if(playback.active)pausePlayback(true);if(cameraTween)cameraTween=null;clearHover();hideHint()});
   controls.addEventListener('change',function(){if(!cameraTween)updateLabels()});
@@ -895,6 +924,8 @@ function animate(now){
   controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   controls.autoRotateSpeed=.28;
   controls.update();
+  updateTerritory();
+  if(territoryGroup)territoryGroup.visible=!summaryActive()&&!!activeCode;
   if(cameraTween){
     var ct=cameraTween,t=Math.min(1,(now-ct.start)/ct.duration),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     var q=new THREE.Quaternion().slerp(ct.rotation,e);
@@ -1112,6 +1143,96 @@ function prebakeHeadline(item){
   if(!summaryState.landData){loadLandMask(function(){if(!summaryState.open)prebakeHeadline(item)});return;}
   bakeFlatMap(code,place);
 }
+
+function flagColorFor(code,u,v){
+  u=Math.max(0,Math.min(1,u));v=Math.max(0,Math.min(1,v));
+  function disc(cx,cy,r){var dx=u-cx,dy=v-cy;return dx*dx+dy*dy<r*r}
+  function starDot(cx,cy,r){var dx=u-cx,dy=v-cy;return dx*dx+dy*dy<r*r}
+  switch(code){
+    case 'CN':
+      if(u<.34&&v<.46){
+        if(starDot(.11,.13,.065)||starDot(.225,.065,.035)||starDot(.275,.16,.042)||starDot(.22,.265,.035)||starDot(.12,.265,.035))return '#FFDE59';
+      }
+      return '#DE2910';
+    case 'RU': return v<1/3?'#FFFFFF':v<2/3?'#0039A6':'#D52B1E';
+    case 'US':
+      if(u<.4&&v<7/13){
+        var cols=6,rows=5;
+        var row=Math.min(rows-1,Math.floor(v/(7/13)*rows));
+        var col=Math.min(cols-1,Math.floor(u/.4*cols));
+        for(var rr=-1;rr<=1;rr++){
+          var rindex=row+rr;if(rindex<0||rindex>=rows)continue;
+          for(var cc=-1;cc<=1;cc++){
+            var cindex=col+cc;if(cindex<0||cindex>=cols)continue;
+            var cx=((cindex+(rindex&1?.5:0)+.25)/cols)*.4;
+            if(cx>.39)continue;
+            var cy=((rindex+.5)/rows)*(7/13);
+            if((u-cx)*(u-cx)+(v-cy)*(v-cy)<.00018)return '#FFFFFF';
+          }
+        }
+        return '#3C3B6E';
+      }
+      return Math.floor(v*13)%2===0?'#B22234':'#FFFFFF';
+    case 'GB':
+      if(Math.abs(u-.5)<.05||Math.abs(v-.5)<.05)return '#C8102E';
+      if(Math.abs(u-v)<.04||Math.abs(u+v-1)<.04)return '#FFFFFF';
+      return '#012169';
+    case 'JP': return disc(.5,.5,.17)?'#BC002D':'#FFFFFF';
+    case 'KR': {
+      var dx=u-.5,dy=v-.5,r2=dx*dx+dy*dy;
+      if(r2<.029){var curve=-.085*Math.sin(dx/.17*Math.PI);return dy<curve?'#CD2E3A':'#0047A0'}
+      var sx=(u<.5?-1:1),sy=(v<.5?-1:1),lx=(u-.5)*sx,ly=(v-.5)*sy;
+      var rad=(lx+ly)/Math.SQRT2,tang=(-lx+ly)/Math.SQRT2;
+      if(Math.abs(tang)<.115&&rad>.28&&rad<.48){
+        if((rad>.285&&rad<.315)||(rad>.355&&rad<.385)||(rad>.425&&rad<.455))return '#111111';
+      }
+      return '#FFFFFF';
+    }
+    case 'IN':
+      if(disc(.5,.5,.055))return '#000080';
+      return v<.333?'#FF9933':v<.666?'#FFFFFF':'#138808';
+    case 'ID': return v<.5?'#CE1126':'#FFFFFF';
+    case 'BR':
+      if(Math.abs(u-.5)*1.15+Math.abs(v-.5)*1.25<.38){
+        if(disc(.5,.5,.085)){
+          if(Math.abs((v-.5)+(u-.5)*.62)<.013)return '#FFFFFF';
+          return '#002776';
+        }
+        return '#FFDF00';
+      }
+      return '#009C3B';
+    case 'CA':
+      if(u>.28&&u<.72){
+        var ldx=u-.5,ldy=v-.5,lrad=Math.sqrt(ldx*ldx+ldy*ldy);
+        var lang=Math.atan2(ldy,ldx);
+        var leafR=.072+.032*Math.cos(5*(lang+Math.PI/2));
+        if(lrad<leafR&&lrad>.012)return '#D80621';
+        return '#FFFFFF';
+      }
+      return '#D80621';
+    case 'MX':
+      if(disc(.5,.5,.07))return '#7A5230';
+      return u<1/3?'#006847':u<2/3?'#FFFFFF':'#CE1126';
+    case 'DE': return v<1/3?'#111111':v<2/3?'#DD0000':'#FFCE00';
+    case 'FR': return u<1/3?'#0055A4':u<2/3?'#FFFFFF':'#EF4135';
+    case 'IT': return u<1/3?'#009246':u<2/3?'#FFFFFF':'#CE2B37';
+    case 'ES':
+      if(disc(.34,.5,.045))return '#AA151B';
+      return v>.25&&v<.75?'#F1BF00':'#AA151B';
+    case 'AU':
+      if(u<.46&&v<.46){
+        if(Math.abs(u-.23)<.035||Math.abs(v-.23)<.035)return '#FFFFFF';
+        if(Math.abs(u-v)<.03||Math.abs(u+v-.46)<.03)return '#C8102E';
+        return '#012169';
+      }
+      return (Math.floor(u*19)+Math.floor(v*19))%11===0?'#FFFFFF':'#00247D';
+    case 'ZA':
+      if(u<.3&&Math.abs(v-.5)<u*.75)return '#000000';
+      if(Math.abs((u-v))<.07)return '#007A4D';
+      return v<.33?'#DE3831':v<.66?'#FFFFFF':'#002395';
+    default: return FOCUS_COLORS[code]||'#8FC7FF';
+  }
+}
 function bakeFlatMap(codeOverride,placeOverride){
   var code=codeOverride||summaryState.code;
   if(!flatSharp||!code)return;
@@ -1212,22 +1333,55 @@ function bakeFlatMap(codeOverride,placeOverride){
   var vg=ctx.createRadialGradient(fx,fy,Math.min(w,h)*.26,fx,fy,Math.max(w,h)*.82);
   vg.addColorStop(0,'rgba(2,8,17,0)');vg.addColorStop(1,'rgba(2,8,17,.55)');
   ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
-  // 选中国家：区域色描边 + 柔光
+  // 选中国家：领土内改用国旗配色点阵 + 区域色描边柔光
   var shapes=(typeof COUNTRY_SHAPES!=='undefined'&&COUNTRY_SHAPES&&COUNTRY_SHAPES.countries)?COUNTRY_SHAPES.countries[code]:null;
   if(shapes&&shapes.rings&&shapes.rings.length){
-    ctx.save();
-    ctx.beginPath();
+    var minLon=Infinity,maxLon=-Infinity,minLat=Infinity,maxLat=-Infinity;
     shapes.rings.forEach(function(ring){
-      if(ring.length<3)return;
       for(var k=0;k<ring.length;k++){
-        var rx=fx+(ring[k][0]-cLon)*ppd,ry=fy-(ring[k][1]-cLat)*ppd;
-        if(k===0)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+        var lonK=ring[k][0],latK=ring[k][1];
+        if(lonK<minLon)minLon=lonK;if(lonK>maxLon)maxLon=lonK;
+        if(latK<minLat)minLat=latK;if(latK>maxLat)maxLat=latK;
       }
-      ctx.closePath();
     });
-    ctx.fillStyle='rgba('+rc+','+gc+','+bc+',0.105)';ctx.fill();
-    ctx.shadowColor='rgba('+rc+','+gc+','+bc+',0.8)';ctx.shadowBlur=14;
-    ctx.strokeStyle='rgba('+rc+','+gc+','+bc+',0.95)';ctx.lineWidth=mobile?1.05:1.25;ctx.stroke();
+    function traceShape(){
+      ctx.beginPath();
+      shapes.rings.forEach(function(ring){
+        if(ring.length<3)return;
+        for(var k=0;k<ring.length;k++){
+          var rx=fx+(ring[k][0]-cLon)*ppd,ry=fy-(ring[k][1]-cLat)*ppd;
+          if(k===0||Math.abs(ring[k][0]-ring[k-1][0])>120)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+        }
+        ctx.closePath();
+      });
+    }
+    ctx.save();
+    traceShape();
+    ctx.fillStyle='rgba(4,16,29,0.62)';ctx.fill();
+    ctx.clip();
+    var flagSp=mobile?4.7:5.1;
+    var bx0=Math.max(0,fx+(minLon-cLon)*ppd),bx1=Math.min(w,fx+(maxLon-cLon)*ppd);
+    var by0=Math.max(0,fy-(maxLat-cLat)*ppd),by1=Math.min(h,fy-(minLat-cLat)*ppd);
+    if(bx1-bx0<24||by1-by0<24){bx0=fx+(minLon-cLon)*ppd;bx1=fx+(maxLon-cLon)*ppd;by0=fy-(maxLat-cLat)*ppd;by1=fy-(minLat-cLat)*ppd}
+    for(var fyrow=by0,row3=0;fyrow<=by1+flagSp;fyrow+=flagSp*.866,row3++){
+      for(var fxcol=bx0+(row3&1?flagSp*.5:0)-flagSp;fxcol<=bx1+flagSp;fxcol+=flagSp){
+        var jx2=fxcol+(hashed(fxcol*1.3,fyrow*1.9)-.5)*flagSp*.42;
+        var jy2=fyrow+(hashed(fyrow*1.1,fxcol*1.7)-.5)*flagSp*.42;
+        var llon=toLon(jx2),llat=toLat(jy2);
+        if(llon<minLon||llon>maxLon||llat<minLat||llat>maxLat)continue;
+        var u=(jx2-bx0)/Math.max(1,bx1-bx0);
+        var v=(jy2-by0)/Math.max(1,by1-by0);
+        ctx.fillStyle=flagColorFor(code,u,v);
+        ctx.globalAlpha=.94;
+        var rr2=(.56+hashed(jx2*.7,jy2*1.3)*.42)*(mobile?.94:1);
+        ctx.beginPath();ctx.arc(jx2,jy2,rr2,0,6.2832);ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.save();
+    traceShape();
+    ctx.shadowColor='rgba('+rc+','+gc+','+bc+',0.85)';ctx.shadowBlur=14;
+    ctx.strokeStyle='rgba('+rc+','+gc+','+bc+',0.96)';ctx.lineWidth=mobile?1.05:1.25;ctx.stroke();
     ctx.restore();
   }
   // 烘焙柔焦层（一次性 canvas 模糊，避免动画期间 CSS filter 抖动）
@@ -1340,7 +1494,6 @@ function openStoryDialog(link){
   var countryNameEl=country?country.querySelector('.country-name h2'):null;
   var countryName=countryNameEl?countryNameEl.textContent.trim():code;
   var titleEl=item.querySelector('.headline-title');
-  var translationEl=item.querySelector('.translation');
   var originalEl=item.querySelector('.original');
   var summaryEl=item.querySelector('.summary');
   var rankEl=item.querySelector('.rank');
@@ -1356,12 +1509,9 @@ function openStoryDialog(link){
   }
   var kicker=(countryName?countryName+' · ':'')+'新闻摘要';
   $('#story-dialog-kicker').textContent=kicker;
-  var origTitle=titleEl?titleEl.textContent.trim():'';
-  var zhTitle=translationEl?translationEl.textContent.trim():'';
-  $('#story-dialog-title').textContent=zhTitle||origTitle;
-  var originalText=zhTitle?origTitle:(originalEl?originalEl.textContent.trim():'');
-  if(!originalText&&!zhTitle&&titleEl&&titleEl.dataset&&titleEl.dataset.orig&&titleEl.dataset.orig!==origTitle)originalText=titleEl.dataset.orig;
-  if(zhTitle&&originalEl){var extraOrig=originalEl.textContent.trim();if(extraOrig&&extraOrig!==origTitle)originalText=origTitle+' / '+extraOrig;}
+  var primaryTitle=titleEl?titleEl.textContent.trim():'';
+  $('#story-dialog-title').textContent=primaryTitle;
+  var originalText=originalEl?originalEl.textContent.trim():'';
   var originalNode=$('#story-dialog-original');
   originalNode.textContent=originalText;originalNode.hidden=!originalText;
   var summaryText=summaryEl?summaryEl.textContent.trim():'';
@@ -1372,7 +1522,8 @@ function openStoryDialog(link){
   emptyNode.textContent=hasSource?'这条标题暂无摘要，可查看事件档案或读原文。':'这条标题暂无摘要，可查看事件档案。';
   $('#story-dialog-meta').textContent=metaBits.join(' · ');
   var archive=$('#story-dialog-archive');
-  archive.href=eventId?'event.html?e='+encodeURIComponent(eventId):'event.html';
+  var rankText=rankEl?rankEl.textContent.trim():'';
+  archive.href=eventId?'event.html?e='+encodeURIComponent(eventId)+(code?'&back='+encodeURIComponent(code)+'&rank='+encodeURIComponent(rankText):''):'event.html';
   var sourceBtn=$('#story-dialog-source');
   if(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||'')){sourceBtn.href=sourceLink.getAttribute('href');sourceBtn.hidden=false}else{sourceBtn.hidden=true;sourceBtn.removeAttribute('href')}
   if(playback.active)pausePlayback(true);
@@ -1383,6 +1534,8 @@ function openStoryDialog(link){
 function bindSurface(){
   choices.forEach(function(a){a.addEventListener('click',function(event){event.preventDefault();selectCountry(a.dataset.code,true)})});
   if($('#brand'))$('#brand').addEventListener('click',function(event){event.preventDefault();worldView()});
+  var originalToggle=$('#original-toggle');
+  if(originalToggle)originalToggle.addEventListener('click',function(){body.classList.toggle('hide-original');var on=body.classList.contains('hide-original');originalToggle.textContent=on?'显示原文':'只看中文';originalToggle.setAttribute('aria-pressed',on?'true':'false');});
   if(worldViewButton)worldViewButton.addEventListener('click',worldView);
   if(globeToggle)globeToggle.addEventListener('click',toggleGlobeMode);
   if(playButton)playButton.addEventListener('click',startPlayback);
@@ -1451,6 +1604,19 @@ function bindSurface(){
   setTimeout(function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureUi)},0);
 }
 
+function resumeSummaryFromUrl(){
+  var params;
+  try{params=new URLSearchParams(location.search)}catch(err){return}
+  var code=(params.get('summary')||'').toUpperCase();
+  if(!code||!BY_CODE[code])return;
+  var rank=params.get('rank')||'';
+  if(activeCode!==code)selectCountry(code,true);
+  var sel='.country[data-code="'+code+'"] .headline'+(rank?'[data-rank="'+rank+'"]':'')+' .headline-link';
+  var link=document.querySelector(sel);
+  if(!link&&rank)link=document.querySelector('.country[data-code="'+code+'"] .headline .headline-link');
+  if(link)setTimeout(function(){if(!summaryState.open)openStoryDialog(link)},380);
+  try{history.replaceState(null,'',location.pathname+(location.hash||('#'+code)))}catch(err){}
+}
 function initialize(){
   createLabels();createSummaryDom();bindSurface();
   if(activeCode){
@@ -1463,6 +1629,7 @@ function initialize(){
   else{try{initScene()}catch(error){console.error(error);failScene('当前浏览器无法显示三维地球，请通过国家列表阅读。')}}
   if(!sceneAvailable&&!body.classList.contains('is-ready'))body.classList.add('is-ready');
   measureUi();
+  resumeSummaryFromUrl();
 }
 initialize();
 })();

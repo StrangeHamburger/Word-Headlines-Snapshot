@@ -283,3 +283,82 @@ body.is-summary-open .summary-edge{opacity:1}
   .brand{font-size:16px}
   .country-name h2,.overview-header .country-name h2{letter-spacing:-.02em}
 }
+
+/* ─────────────── 设计稿改版：中文优先 / 亚洲优先 / 标记前置 ─────────────── */
+body.hide-original .original,
+body.hide-original .overview-event-original,
+body.hide-original .overview-country-original { display: none !important; }
+
+.direct-tag {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 9px;
+  color: var(--sun); font-family: var(--sans); font-size: 11px; letter-spacing: .03em;
+}
+.direct-tag::before { content: ""; width: 5px; height: 5px; border: 1px solid currentColor; transform: rotate(45deg); opacity: .8; }
+
+.country-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.badge {
+  border: 1px solid rgba(143, 199, 255, .24); border-radius: 999px;
+  background: rgba(143, 199, 255, .055); color: var(--muted);
+  font-size: 11px; line-height: 1.4; overflow: hidden;
+}
+.badge summary {
+  display: inline-flex; align-items: center; gap: 7px; list-style: none;
+  padding: 6px 12px; cursor: pointer; white-space: nowrap; color: inherit;
+}
+.badge summary::-webkit-details-marker { display: none; }
+.badge summary::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .85; }
+.badge summary:hover { color: var(--paper); }
+.badge.is-sun { border-color: rgba(232, 179, 75, .34); background: rgba(232, 179, 75, .075); color: var(--sun); }
+.badge.is-info { border-color: rgba(143, 199, 255, .3); background: rgba(143, 199, 255, .06); color: var(--signal); }
+.badge.is-alert { border-color: rgba(224, 112, 92, .4); background: rgba(224, 112, 92, .08); color: #f08976; }
+.badge[open] {
+  flex: 1 1 100%; order: 99; border-radius: 10px;
+  background: rgba(4, 16, 29, .65); color: var(--muted);
+}
+.badge[open] summary { padding-bottom: 8px; border-bottom: 1px solid rgba(143, 199, 255, .12); color: var(--paper); }
+.badge-body { display: block; padding: 10px 13px 12px; font-size: 12px; line-height: 1.75; }
+.badge-body strong { display: block; color: var(--paper); font-weight: 550; margin-bottom: 3px; }
+.badge-body span { display: block; color: rgba(170, 185, 200, .72); margin-top: 3px; }
+
+.overview-regions { display: flex; flex-direction: column; gap: 20px; }
+.overview-region-title {
+  display: flex; align-items: center; gap: 9px; margin-bottom: 7px;
+  color: rgba(170, 185, 200, .55); font-size: 10px; font-weight: 600; letter-spacing: .14em;
+}
+.overview-region-title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sun); opacity: .8; }
+.overview-region:nth-child(2) .overview-region-title::before { background: var(--signal); }
+.overview-region:nth-child(3) .overview-region-title::before { background: #b69cff; }
+.overview-region:nth-child(4) .overview-region-title::before { background: #42d6c5; }
+.overview-region:nth-child(5) .overview-region-title::before { background: #e8a754; }
+.overview-event-original {
+  display: block; margin-top: 5px; color: rgba(170, 185, 200, .56);
+  font-family: var(--sans); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.overview-country { align-items: start; }
+.overview-country-original {
+  grid-column: 2; display: block; margin-top: 3px; color: rgba(170, 185, 200, .46);
+  font-family: var(--sans); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.overview-country-title { font-family: var(--serif); font-size: 13.5px; color: rgba(243, 246, 248, .74); }
+.overview-country:hover .overview-country-title { color: var(--signal); }
+
+.index-region {
+  align-self: center; flex: 0 0 auto; margin: 0 3px 0 8px;
+  color: rgba(170, 185, 200, .42); font-size: 9px; letter-spacing: .12em;
+  writing-mode: vertical-rl; pointer-events: none;
+}
+.country-index { gap: 0; }
+
+@media (max-width: 760px) {
+  .index-region {
+    display: inline-flex; align-items: center;
+    margin: 0 1px 0 7px; font-size: 8px; letter-spacing: .04em;
+    writing-mode: horizontal-tb;
+  }
+  .country-choice { min-width: 42px; padding-left: 8px; padding-right: 8px; }
+  .choice-divider { margin: 0 4px; }
+  .badge summary { padding: 6px 10px; font-size: 10.5px; }
+  .country-badges { margin-top: 15px; gap: 6px; }
+  .overview-country-original { display: none; }
+  .direct-tag { font-size: 10.5px; }
+}

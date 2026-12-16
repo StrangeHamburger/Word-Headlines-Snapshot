@@ -36,6 +36,23 @@
   a { color:var(--accent); }
   footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); font-size:.8rem; color:var(--muted); }
   .mark { background:var(--card); border-left:3px solid var(--accent); padding:10px 16px; margin:16px 0; font-size:.9rem; }
+  /* 设计稿：统一深色观测站主题 */
+  :root { --night:#020811; --serif:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif; --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; --accent:#8fc7ff; --paper:#f3f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; --accent:#8fc7ff; } }
+  body { background:radial-gradient(ellipse 80% 55% at 18% 0%,rgba(24,55,96,.42),transparent 62%),var(--night); color:var(--fg); font-family:var(--sans); }
+  .wrap { max-width:840px; padding:88px 20px 72px; }
+  h1 { font-family:var(--serif); font-size:clamp(34px,4.5vw,50px); font-weight:600; letter-spacing:-.035em; line-height:1.08; }
+  h2 { font-family:var(--serif); font-size:21px; font-weight:600; margin:38px 0 12px; padding-top:20px; border-top-color:var(--line); }
+  p,li { color:rgba(226,233,242,.84); }
+  .lede { color:var(--muted); }
+  .card { background:linear-gradient(155deg,rgba(12,32,52,.86),rgba(5,17,30,.7)); border-color:var(--line); }
+  .card p { color:var(--muted); }
+  th,td { border-bottom-color:rgba(255,255,255,.075); }
+  th { color:var(--muted); letter-spacing:.05em; }
+  a { color:var(--signal); text-underline-offset:3px; }
+  a:hover { color:var(--paper); }
+  footer { border-top-color:var(--line); color:var(--muted); }
+  .mark { background:rgba(232,179,75,.06); border-left-color:var(--sun,#e8b34b); }
 </style>
 </head>
 <body>
@@ -45,7 +62,7 @@
 
   <div class="card">
     <p><b>它不是新闻阅读器。</b>没有图片、不转载正文全文，也不做推荐。只做一件事：让同一时间点上不同地方的选题差异可见。</p>
-    <p>本期：<b>17 个国家</b> · 255 条标题 · 177 个事件簇</p>
+    <p>本期：<b>17 个国家</b> · 255 条标题 · 203 个事件簇</p>
   </div>
 
   <h2>数据来源</h2>

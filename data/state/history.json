@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-16T07:34:22.752Z",
+  "updatedAt": "2026-12-16T12:42:41.693Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -3531,6 +3531,352 @@
           "countries": [
             "CN",
             "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-16T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.081,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.071,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.11,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.045,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.085,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.175,
+          "band": "clear"
+        },
+        "ID": {
+          "jsd": 0.081,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.038,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.118,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.104,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_34ed48a96e",
+          "titles": [
+            "As G20 Summit Ends, Trump Blames Zelensky for Uk",
+            "Trump sides with Putin after G20, ‘doesn’t know’",
+            "Trump bristles at corruption question and offers"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "DE",
+            "FR",
+            "GB",
+            "ID",
+            "IT",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_d23155ee55",
+          "titles": [
+            "Ukraine and Russia begin second day of biggest p",
+            "US envoys Kushner and Witkoff attend Russia-Ukra",
+            "Россия и Украина начали самый масштабный обмен п"
+          ],
+          "countries": [
+            "ES",
+            "GB",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_5bacae1559",
+          "titles": [
+            "Ukraine war briefing: Zelenskyy says he would st",
+            "EXCLUSIVE: Zelenskiy says he would step down if ",
+            "Guerra Ucraina Russia, Zelensky: \"Pronto a farmi"
+          ],
+          "countries": [
+            "CN",
+            "DE",
+            "GB",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_d77fd4ac84",
+          "titles": [
+            "U.S. immigration officer charged with murder of ",
+            "Immigration officer charged with homicide over A",
+            "Witness who filmed killing of Alex Pretti calls "
+          ],
+          "countries": [
+            "CA",
+            "ES",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_fb43da2b0d",
+          "titles": [
+            "Putin in, Zelenskyy out: Is Russia’s isolation e",
+            "Putin in, Zelenskyy out: Is Russia’s isolation e",
+            "Putin in, Zelenskyy out: Is Russia’s isolation e"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_55dbec2a6f",
+          "titles": [
+            "Affaire Nvidia : Jensen Huang reconnaît d'autres",
+            "Em audiência sigilosa, CEO da Nvidia admite ter ",
+            "Nvidia CEO Huang acknowledged more affairs with "
+          ],
+          "countries": [
+            "BR",
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_e00138759e",
+          "titles": [
+            "Cuba anuncia el indulto de 709 presos por Navida",
+            "Cuba anuncia el indulto de 709 presos por Navida",
+            "Kuba will mehr als 700 Gefangene begnadigen"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_a641e4e095",
+          "titles": [
+            "台湾指導者を支持せずと米大統領 米中首脳会談、中国外務省が発表",
+            "15:34:57【特朗普在中美元首会晤中称美方对台政策不变 外交部回应】",
+            "台湾の外交部、トランプ氏発言巡り「事実歪曲」と中国外務省に反論 「認知戦の一環」"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_7094f5eebe",
+          "titles": [
+            "Rescuers in India race to reach dozens trapped u",
+            "India coal mine blast toll rises to 18, hopes of",
+            "Australian joins Indian coalmine disaster rescue"
+          ],
+          "countries": [
+            "AU",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_000da35939",
+          "titles": [
+            "Chip war thaw? Xi-Trump strike surprise cooperat",
+            "Nella cena tra Xi e Trump dopo il G20 spuntano l",
+            "트럼프·시진핑, 반도체 협력 합의... \"中에 더 많은 반도체 수출\""
+          ],
+          "countries": [
+            "IN",
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_916cdaeacd",
+          "titles": [
+            "Trump critica Canadá e México por parceria comer",
+            "“No necesitamos nada de México ni de Canadá”, as",
+            "Estados Unidos endurece sus reproches comerciale"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_2c2460b8e9",
+          "titles": [
+            "Russian missile attack kills seven in Kyiv, Zele",
+            "Russland überzieht Ukraine nach Ende des G20-Gip",
+            "ВС РФ ударили по «Южмашу», ТЭЦ в Киеве и сухогру"
+          ],
+          "countries": [
+            "DE",
+            "IN",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_477cce9763",
+          "titles": [
+            "G20 Summit: Trump rejects global AI safeguards a",
+            "Trump says he’s open to AI guardrail talks but r"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_8a0c6d484a",
+          "titles": [
+            "イスラエル新首相、アラブ系国民への「人種差別的」暴力取り締まりを表明 ネタニヤフ派の暴走受け(A",
+            "内塔尼亚胡刚卸任新政府就翻旧账 街头反攻启动"
+          ],
+          "countries": [
+            "CN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_d3266938e0",
+          "titles": [
+            "Modi unterzeichnet EU-Freihandelsabkommen: Zölle",
+            "Modi in Brussels: What’s on the agenda as EU, In"
+          ],
+          "countries": [
+            "DE",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_c9179f19e1",
+          "titles": [
+            "2 air traffic controllers fired after jet-truck ",
+            "Usa, scontro jet-camion all'aeroporto LaGuardia:"
+          ],
+          "countries": [
+            "CA",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_1c0ae47e58",
+          "titles": [
+            "Highlands County deputy and wife face charges af",
+            "Un mapache mató a una bebé en una guardería de F"
+          ],
+          "countries": [
+            "CA",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_108caae9a2",
+          "titles": [
+            "No 10 launches inquiry after leak of UK ambassad",
+            "«Trump è più angry bird che anatra zoppa, la sua"
+          ],
+          "countries": [
+            "GB",
+            "IT"
           ],
           "days": 1,
           "lastDate": "2026-12-16"

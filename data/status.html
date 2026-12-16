@@ -43,18 +43,37 @@
   .alert { margin:12px 0 0; padding:10px 14px; border-left:3px solid #b3462f; background:var(--card); font-size:.85rem; }
   footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); }
   a { color:inherit; }
+  /* 设计稿：统一深色观测站主题 */
+  :root { --night:#020811; --serif:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif; --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; --paper:#f3f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; } }
+  body { background:radial-gradient(ellipse 80% 55% at 18% 0%,rgba(24,55,96,.46),transparent 62%),var(--night,#020811); color:var(--fg); font-family:var(--sans); }
+  .wrap { max-width:1040px; padding:88px 20px 70px; }
+  h1 { font-family:var(--serif); font-size:clamp(32px,4.2vw,48px); font-weight:600; letter-spacing:-.035em; line-height:1.08; }
+  h2 { font-family:var(--serif); font-size:20px; font-weight:600; margin:34px 0 12px; }
+  .sub { color:var(--muted); }
+  .top { background:linear-gradient(155deg,rgba(12,32,52,.86),rgba(5,17,30,.7)); border-color:var(--line); }
+  .top div { color:var(--muted); }
+  .top b { color:var(--paper); font-family:var(--mono); font-size:1.25rem; }
+  table { background:var(--card); border-color:var(--line); }
+  th { color:var(--muted); letter-spacing:.06em; }
+  th,td { border-bottom-color:rgba(255,255,255,.075); }
+  .screening .top { background:rgba(7,21,34,.75); }
+  .alert { border-left-color:#e8b34b; background:var(--card); }
+  footer { border-top-color:var(--line); }
+  a { color:var(--signal); text-decoration:none; }
+  a:hover { color:var(--paper); text-decoration:underline; text-underline-offset:4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>数据状态</h1>
-  <p class="sub">最近一次运行 12/16 15:34（北京时间） · 下次 12/17 00:00</p>
+  <p class="sub">最近一次运行 12/16 20:42（北京时间） · 下次 12/17 00:00</p>
 
   <div class="top">
     <div>总体<b>正常</b></div>
     <div>有效国家<b>17 / 17</b></div>
     <div>翻译<b>openai</b></div>
-    <div>本月翻译字符<b>15,545 / 400,000</b></div>
+    <div>本月翻译字符<b>19,272 / 400,000</b></div>
   </div>
 
   <h2>各国抓取</h2>
@@ -64,170 +83,170 @@
 <tr>
         <td><span class="flag">🇺🇸</span>美国<span class="code">US</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>187</td>
+        <td>171</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇧🇷</span>巴西<span class="code">BR</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>74</td>
+        <td>392</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇨🇦</span>加拿大<span class="code">CA</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>57</td>
+        <td>80</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇲🇽</span>墨西哥<span class="code">MX</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>419</td>
+        <td>79</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇬🇧</span>英国<span class="code">GB</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>59</td>
+        <td>49</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇩🇪</span>德国<span class="code">DE</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>621</td>
+        <td>64</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇫🇷</span>法国<span class="code">FR</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>465</td>
+        <td>70</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇮🇹</span>意大利<span class="code">IT</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>388</td>
+        <td>54</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇪🇸</span>西班牙<span class="code">ES</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>59</td>
+        <td>75</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇷🇺</span>俄罗斯<span class="code">RU</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>492</td>
+        <td>77</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇯🇵</span>日本<span class="code">JP</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>602</td>
+        <td>52</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇰🇷</span>韩国<span class="code">KR</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>551</td>
+        <td>56</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇮🇳</span>印度<span class="code">IN</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>468</td>
+        <td>56</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇮🇩</span>印尼<span class="code">ID</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>381</td>
+        <td>373</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇨🇳</span>中国<span class="code">CN</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>62</td>
+        <td>6</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇦🇺</span>澳大利亚<span class="code">AU</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>523</td>
+        <td>366</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
 <tr>
         <td><span class="flag">🇿🇦</span>南非<span class="code">ZA</span></td>
         <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
-        <td>12/16 15:34</td>
+        <td>12/16 20:42</td>
         <td>200</td>
         <td>15</td>
-        <td>359</td>
+        <td>61</td>
         <td>0</td>
         <td class="note"></td>
       </tr>
@@ -239,7 +258,7 @@
     <div class="top">
       <div>模式<b>记录并发布（soft 不剔除，hard 整簇剔除）</b></div>
       <div>hard 命中<b>1</b></div>
-      <div>soft 命中<b>0 / 告警线 5</b></div>
+      <div>soft 命中<b>1 / 告警线 5</b></div>
       <div>剔除簇 / 条目<b>1 / 1</b></div>
     </div>
     

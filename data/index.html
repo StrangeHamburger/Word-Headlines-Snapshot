@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>世界头条切片 · 17 国头条样本 12/16 14:00</title>
-<meta name="description" content="17 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。更新于 12/16 14:00（北京时间）。">
+<title>世界头条切片 · 17 国头条样本 12/16 20:00</title>
+<meta name="description" content="17 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。更新于 12/16 20:00（北京时间）。">
 <meta name="theme-color" content="#020811">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="世界头条切片">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="世界头条切片 · 17 国头条样本 12/16 14:00">
-<meta property="og:description" content="17 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。更新于 12/16 14:00（北京时间）。">
+<meta property="og:title" content="世界头条切片 · 17 国头条样本 12/16 20:00">
+<meta property="og:description" content="17 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。更新于 12/16 20:00（北京时间）。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2305060A%22%2F%3E%3Cpath%20d%3D%22M11.2%203%204.8%2013%22%20stroke%3D%22%23E8562F%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <style>:root{--night:#020811;--paper:#F3F6F8;--muted:#AAB9C8;--signal:#8FC7FF;--sun:#E8B34B;--sans:"Avenir Next","Noto Sans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
@@ -299,6 +299,85 @@ body.is-summary-open .summary-edge{opacity:1}
   .brand{font-size:16px}
   .country-name h2,.overview-header .country-name h2{letter-spacing:-.02em}
 }
+
+/* ─────────────── 设计稿改版：中文优先 / 亚洲优先 / 标记前置 ─────────────── */
+body.hide-original .original,
+body.hide-original .overview-event-original,
+body.hide-original .overview-country-original { display: none !important; }
+
+.direct-tag {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 9px;
+  color: var(--sun); font-family: var(--sans); font-size: 11px; letter-spacing: .03em;
+}
+.direct-tag::before { content: ""; width: 5px; height: 5px; border: 1px solid currentColor; transform: rotate(45deg); opacity: .8; }
+
+.country-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+.badge {
+  border: 1px solid rgba(143, 199, 255, .24); border-radius: 999px;
+  background: rgba(143, 199, 255, .055); color: var(--muted);
+  font-size: 11px; line-height: 1.4; overflow: hidden;
+}
+.badge summary {
+  display: inline-flex; align-items: center; gap: 7px; list-style: none;
+  padding: 6px 12px; cursor: pointer; white-space: nowrap; color: inherit;
+}
+.badge summary::-webkit-details-marker { display: none; }
+.badge summary::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .85; }
+.badge summary:hover { color: var(--paper); }
+.badge.is-sun { border-color: rgba(232, 179, 75, .34); background: rgba(232, 179, 75, .075); color: var(--sun); }
+.badge.is-info { border-color: rgba(143, 199, 255, .3); background: rgba(143, 199, 255, .06); color: var(--signal); }
+.badge.is-alert { border-color: rgba(224, 112, 92, .4); background: rgba(224, 112, 92, .08); color: #f08976; }
+.badge[open] {
+  flex: 1 1 100%; order: 99; border-radius: 10px;
+  background: rgba(4, 16, 29, .65); color: var(--muted);
+}
+.badge[open] summary { padding-bottom: 8px; border-bottom: 1px solid rgba(143, 199, 255, .12); color: var(--paper); }
+.badge-body { display: block; padding: 10px 13px 12px; font-size: 12px; line-height: 1.75; }
+.badge-body strong { display: block; color: var(--paper); font-weight: 550; margin-bottom: 3px; }
+.badge-body span { display: block; color: rgba(170, 185, 200, .72); margin-top: 3px; }
+
+.overview-regions { display: flex; flex-direction: column; gap: 20px; }
+.overview-region-title {
+  display: flex; align-items: center; gap: 9px; margin-bottom: 7px;
+  color: rgba(170, 185, 200, .55); font-size: 10px; font-weight: 600; letter-spacing: .14em;
+}
+.overview-region-title::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sun); opacity: .8; }
+.overview-region:nth-child(2) .overview-region-title::before { background: var(--signal); }
+.overview-region:nth-child(3) .overview-region-title::before { background: #b69cff; }
+.overview-region:nth-child(4) .overview-region-title::before { background: #42d6c5; }
+.overview-region:nth-child(5) .overview-region-title::before { background: #e8a754; }
+.overview-event-original {
+  display: block; margin-top: 5px; color: rgba(170, 185, 200, .56);
+  font-family: var(--sans); font-size: 12px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.overview-country { align-items: start; }
+.overview-country-original {
+  grid-column: 2; display: block; margin-top: 3px; color: rgba(170, 185, 200, .46);
+  font-family: var(--sans); font-size: 11px; line-height: 1.55; overflow-wrap: anywhere;
+}
+.overview-country-title { font-family: var(--serif); font-size: 13.5px; color: rgba(243, 246, 248, .74); }
+.overview-country:hover .overview-country-title { color: var(--signal); }
+
+.index-region {
+  align-self: center; flex: 0 0 auto; margin: 0 3px 0 8px;
+  color: rgba(170, 185, 200, .42); font-size: 9px; letter-spacing: .12em;
+  writing-mode: vertical-rl; pointer-events: none;
+}
+.country-index { gap: 0; }
+
+@media (max-width: 760px) {
+  .index-region {
+    display: inline-flex; align-items: center;
+    margin: 0 1px 0 7px; font-size: 8px; letter-spacing: .04em;
+    writing-mode: horizontal-tb;
+  }
+  .country-choice { min-width: 42px; padding-left: 8px; padding-right: 8px; }
+  .choice-divider { margin: 0 4px; }
+  .badge summary { padding: 6px 10px; font-size: 10.5px; }
+  .country-badges { margin-top: 15px; gap: 6px; }
+  .overview-country-original { display: none; }
+  .direct-tag { font-size: 10.5px; }
+}
 </style>
 </head>
 <body>
@@ -306,11 +385,11 @@ body.is-summary-open .summary-edge{opacity:1}
 <div id="globe-labels" aria-hidden="true"></div>
 <div id="scrim" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true"><span>世界头条切片</span><small>12/16 14:00</small><i></i></div>
+<div id="intro" aria-hidden="true"><span>世界头条切片</span><small>12/16 20:00</small><i></i></div>
 <header class="topbar">
   <a class="brand" id="brand" href="index.html" title="返回世界视图"><span class="brand-zh">世界头条切片</span><span class="brand-en">World Headlines</span></a>
-  <div class="snapshot"><span>本次快照</span><time>12/16 14:00</time><small>17 / 17 国样本</small></div>
-  <nav class="header-links" aria-label="站点"><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
+  <div class="snapshot"><span>本次快照</span><time>12/16 20:00</time><small>17 / 17 国样本</small></div>
+  <nav class="header-links" aria-label="站点"><button class="text-button" id="original-toggle" type="button" aria-pressed="false" title="隐藏原文，只看中文">只看中文</button><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
 </header>
 
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
@@ -318,18 +397,193 @@ body.is-summary-open .summary-edge{opacity:1}
   <section class="story-panel" aria-label="国家头条"><section class="overview-panel" id="overview-panel" aria-labelledby="overview-title">
   <header class="country-header overview-header">
     <div class="country-name"><h2 id="overview-title">世界总览</h2><span class="country-code">WORLD</span></div>
-    <p class="country-context">17 国样本 · 51 条头条 · 24 件多国同报</p>
+    <p class="country-context">17 国样本 · 51 条头条 · 18 件多国同报</p>
     <button class="play-snapshot" id="play-snapshot" type="button"><span class="play-icon" aria-hidden="true"></span>播放本期</button>
   </header>
   <section class="overview-section" aria-labelledby="overview-events-title">
     <h3 class="overview-section-title" id="overview-events-title">多国同报</h3>
-    <ol class="overview-events"><li class="overview-event is-lead" data-event="evt_023afd7127"><button class="overview-event-link" type="button" data-event="evt_023afd7127"><span class="overview-rank">09</span><span class="overview-event-body"><span class="overview-event-title">Trump rejects AI global rules, says U.S., China will decide next steps - National</span><span class="overview-event-meta"><strong>9 国样本同报</strong>　加拿大、英国、德国、法国、西班牙、日本、韩国、印度、澳大利亚</span></span></button></li><li class="overview-event" data-event="evt_6292f61238"><button class="overview-event-link" type="button" data-event="evt_6292f61238"><span class="overview-rank">09</span><span class="overview-event-body"><span class="overview-event-title">Divisions over Ukraine overshadow Trump&#39;s G20 summit</span><span class="overview-event-translation" lang="zh-CN">乌克兰问题上的分歧令特朗普的二十国集团峰会蒙上阴影</span><span class="overview-event-meta"><strong>9 国样本同报</strong>　美国、英国、法国、意大利、日本、韩国、印尼、中国、南非</span></span></button></li><li class="overview-event" data-event="evt_9aaa30a7a3"><button class="overview-event-link" type="button" data-event="evt_9aaa30a7a3"><span class="overview-rank">06</span><span class="overview-event-body"><span class="overview-event-title">Energia e IA dominam segundo dia de debates no G-20; Trump e Lula se reunirão com Xi Jinping</span><span class="overview-event-meta"><strong>6 国样本同报</strong>　巴西、加拿大、德国、意大利、印度、中国</span></span></button></li><li class="overview-event" data-event="evt_d23155ee55"><button class="overview-event-link" type="button" data-event="evt_d23155ee55"><span class="overview-rank">06</span><span class="overview-event-body"><span class="overview-event-title">Russia and Ukraine say they&#39;ve exchanged 500 prisoners from each side in the first stage of a swap</span><span class="overview-event-meta"><strong>6 国样本同报</strong>　美国、英国、俄罗斯、日本、韩国、印度</span></span></button></li><li class="overview-event" data-event="evt_60d70bfb38"><button class="overview-event-link" type="button" data-event="evt_60d70bfb38"><span class="overview-rank">05</span><span class="overview-event-body"><span class="overview-event-title">On Trump’s Own Turf, Canada, Mexico and Brazil Seek to Reduce Reliance on U.S.</span><span class="overview-event-meta"><strong>5 国样本同报</strong>　美国、巴西、墨西哥、日本、印度</span></span></button></li></ol>
+    <ol class="overview-events"><li class="overview-event is-lead" data-event="evt_34ed48a96e"><button class="overview-event-link" type="button" data-event="evt_34ed48a96e"><span class="overview-rank">10</span><span class="overview-event-body"><span class="overview-event-title">特朗普对腐败问题恼火并提出亲普京的重大论点：其G20新闻发布会要点</span><span class="overview-event-original" lang="und">Trump bristles at corruption question and offers a big pro-Putin talking point: Takeaways from his G20 news conference</span><span class="overview-event-meta"><strong>10 国样本同报</strong>　日本、印尼、美国、巴西、英国、德国、法国、意大利、俄罗斯、澳大利亚</span></span></button></li><li class="overview-event" data-event="evt_d23155ee55"><button class="overview-event-link" type="button" data-event="evt_d23155ee55"><span class="overview-rank">06</span><span class="overview-event-body"><span class="overview-event-title">俄罗斯与乌克兰启动最大规模换俘</span><span class="overview-event-original" lang="und">Россия и Украина начали самый масштабный обмен пленными</span><span class="overview-event-meta"><strong>6 国样本同报</strong>　日本、韩国、美国、英国、西班牙、俄罗斯</span></span></button></li><li class="overview-event" data-event="evt_5bacae1559"><button class="overview-event-link" type="button" data-event="evt_5bacae1559"><span class="overview-rank">05</span><span class="overview-event-body"><span class="overview-event-title">泽连斯基:若我离任能换取俄乌停火,愿意立即辞职</span><span class="overview-event-meta"><strong>5 国样本同报</strong>　中国、美国、英国、德国、意大利</span></span></button></li><li class="overview-event" data-event="evt_d77fd4ac84"><button class="overview-event-link" type="button" data-event="evt_d77fd4ac84"><span class="overview-rank">04</span><span class="overview-event-body"><span class="overview-event-title">拍摄亚历克斯·普雷蒂被杀过程的目击者称对联邦特工的谋杀指控是“正义”</span><span class="overview-event-original" lang="und">Witness who filmed killing of Alex Pretti calls murder charges against federal agent ‘justice’</span><span class="overview-event-meta"><strong>4 国样本同报</strong>　美国、加拿大、英国、西班牙</span></span></button></li><li class="overview-event" data-event="evt_a641e4e095"><button class="overview-event-link" type="button" data-event="evt_a641e4e095"><span class="overview-rank">03</span><span class="overview-event-body"><span class="overview-event-title">15:34:57【特朗普在中美元首会晤中称美方对台政策不变 外交部回应】</span><span class="overview-event-meta"><strong>3 国样本同报</strong>　中国、日本、澳大利亚</span></span></button></li></ol>
   </section>
   <section class="overview-section" aria-labelledby="overview-countries-title">
-    <h3 class="overview-section-title" id="overview-countries-title">各国头条</h3>
-    <ul class="overview-countries"><li><a class="overview-country" href="#US" data-code="US"><span class="overview-country-name">美国</span><span class="overview-country-title" lang="en">An immigration officer is charged with murder for shooting Alex Pretti in Minneapolis</span><span class="overview-country-translation" lang="zh-CN">一名移民局官员因在明尼阿波利斯枪杀亚历克斯·普雷蒂被控谋杀</span></a></li><li><a class="overview-country" href="#BR" data-code="BR"><span class="overview-country-name">巴西</span><span class="overview-country-title" lang="pt">Escala 5x2: hora extra fica mais cara a partir desta quarta; calculadora do g1 mostra como fica</span><span class="overview-country-translation" lang="zh-CN">5x2阶梯：本周三起加班费更贵；g1计算器展示如何计算</span></a></li><li><a class="overview-country" href="#CA" data-code="CA"><span class="overview-country-name">加拿大</span><span class="overview-country-title" lang="en">Prepare for major cyberattacks with strong passwords, offline backups, cash on hand, says federal government</span><span class="overview-country-translation" lang="zh-CN">联邦政府表示，请用强密码、离线备份和手头现金为重大网络攻击做好准备</span></a></li><li><a class="overview-country" href="#MX" data-code="MX"><span class="overview-country-name">墨西哥</span><span class="overview-country-title" lang="es">Detienen en Veracruz a Silem García, vocero de La Luz del Mundo</span><span class="overview-country-translation" lang="zh-CN">墨西哥韦拉克鲁斯州逮捕“世界之光”教会发言人西莱姆·加西亚</span></a></li><li><a class="overview-country" href="#GB" data-code="GB"><span class="overview-country-name">英国</span><span class="overview-country-title" lang="en">BBC to be funded by all households as Burnham rules out collecting licence fee from council tax</span><span class="overview-country-translation" lang="zh-CN">伯纳姆排除从市政税中征收电视牌照费，BBC将由所有家庭出资</span></a></li><li><a class="overview-country" href="#DE" data-code="DE"><span class="overview-country-name">德国</span><span class="overview-country-title" lang="de">G20-Gipfel: G20-Abschlusspapier erwähnt weder Ukrainekrieg noch Klimaschutz</span><span class="overview-country-translation" lang="zh-CN">二十国集团峰会：二十国集团闭幕文件既未提及乌克兰战争也未提及气候保护</span></a></li><li><a class="overview-country" href="#FR" data-code="FR"><span class="overview-country-name">法国</span><span class="overview-country-title" lang="fr">Cette dernière procédure désespérée à laquelle se raccroche Le Pen</span><span class="overview-country-translation" lang="zh-CN">勒庞抓住的这最后一道绝望程序</span></a></li><li><a class="overview-country" href="#IT" data-code="IT"><span class="overview-country-name">意大利</span><span class="overview-country-title" lang="it">Lavrov a Merz, ti invio materiale su cosa fa il regime nazista di Zelensky</span><span class="overview-country-translation" lang="zh-CN">拉夫罗夫致梅尔茨：我向你发送关于泽连斯基纳粹政权所作所为的材料</span></a></li><li><a class="overview-country" href="#ES" data-code="ES"><span class="overview-country-name">西班牙</span><span class="overview-country-title" lang="es">El PSOE exige a Feijóo dar &quot;todas las explicaciones necesarias&quot; y pedir perdón tras la condena de Fernández Díaz</span><span class="overview-country-translation" lang="zh-CN">费尔南德斯·迪亚斯被判刑后，西班牙工人社会党要求费霍作出“一切必要解释”并道歉</span></a></li><li><a class="overview-country" href="#RU" data-code="RU"><span class="overview-country-name">俄罗斯</span><span class="overview-country-title" lang="ru">Трамп назвал Зеленского плохим лидером и призвал провести выборы на Украине</span><span class="overview-country-translation" lang="zh-CN">特朗普称泽连斯基是糟糕的领导人，并呼吁乌克兰举行选举</span></a></li><li><a class="overview-country" href="#JP" data-code="JP"><span class="overview-country-name">日本</span><span class="overview-country-title" lang="ja">米中首脳会談でトランプ氏「台湾の指導者の考えや行動を支持しない」、習主席に理解示す...新華社報道(読売新聞オンライン)</span><span class="overview-country-translation" lang="zh-CN">日中首脑会谈中特朗普表示“不支持台湾领导人的想法和行动”，向习主席表示理解……新华社报道（读卖新闻在线）</span></a></li><li><a class="overview-country" href="#KR" data-code="KR"><span class="overview-country-name">韩国</span><span class="overview-country-title" lang="ko">윤상도 서울북부지법원장 사의...조희대 탄핵소추 이후 처음</span><span class="overview-country-translation" lang="zh-CN">尹相道首尔北部地方法院院长辞职……赵熙大弹劾追诉后首次</span></a></li><li><a class="overview-country" href="#IN" data-code="IN"><span class="overview-country-name">印度</span><span class="overview-country-title" lang="en">IPL 2027 Auction: 18 new names added to register; 4 players removed</span><span class="overview-country-translation" lang="zh-CN">IPL 2027拍卖：18个新名字加入注册名单；4名球员被移除</span></a></li><li><a class="overview-country" href="#ID" data-code="ID"><span class="overview-country-name">印尼</span><span class="overview-country-title" lang="id">Amran Perintahkan Gudang Logistik Papua Dibuka Tanpa Tunggu Izin Jakarta</span><span class="overview-country-translation" lang="zh-CN">阿姆兰下令无需等待雅加达批准即开放巴布亚后勤仓库</span></a></li><li><a class="overview-country" href="#CN" data-code="CN"><span class="overview-country-name">中国</span><span class="overview-country-title" lang="zh">习近平出席美国总统特朗普举行的晚宴</span></a></li><li><a class="overview-country" href="#AU" data-code="AU"><span class="overview-country-name">澳大利亚</span><span class="overview-country-title" lang="en">James Ruse reclaims HSC crown as public selective schools rise up the ranks</span><span class="overview-country-translation" lang="zh-CN">詹姆斯·鲁斯重夺HSC桂冠，公立精英学校排名上升</span></a></li><li><a class="overview-country" href="#ZA" data-code="ZA"><span class="overview-country-name">南非</span><span class="overview-country-title" lang="en">Rape law in South Africa declared unconstitutional, and SARS coming after people working and living overseas</span><span class="overview-country-translation" lang="zh-CN">南非强奸法被裁定违宪，南非税务局将追查在海外工作和生活的人</span></a></li></ul>
+    <h3 class="overview-section-title" id="overview-countries-title">各国头条 · 亚洲优先</h3>
+    <div class="overview-regions"><div class="overview-region"><div class="overview-region-title">亚洲 · 5</div><ul class="overview-countries"><li><a class="overview-country" href="#CN" data-code="CN"><span class="overview-country-name">中国</span><span class="overview-country-title" lang="zh">G20峰会观察:美方掌握三大议程,中国配合度与美国新国会牵制受瞩目</span></a></li><li><a class="overview-country" href="#JP" data-code="JP"><span class="overview-country-name">日本</span><span class="overview-country-title" lang="zh-CN">美国总统称不支持台湾领导人 中美首脑会谈，中国外交部发布</span><span class="overview-country-original" lang="ja">台湾指導者を支持せずと米大統領 米中首脳会談、中国外務省が発表</span></a></li><li><a class="overview-country" href="#KR" data-code="KR"><span class="overview-country-name">韩国</span><span class="overview-country-title" lang="zh-CN">“看不到底”，李在明政府陷入跛脚鸭危机……“需转变总统风格与国政基调”</span><span class="overview-country-original" lang="ko">‘바닥이 안 보인다’, 이재명 정부 레임덕 위기···“대통령 스타일·국정기조 전환해야”</span></a></li><li><a class="overview-country" href="#IN" data-code="IN"><span class="overview-country-name">印度</span><span class="overview-country-title" lang="zh-CN">莫迪访问布鲁塞尔：欧盟与印度即将签署贸易协定，议程有哪些？</span><span class="overview-country-original" lang="en">Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?</span></a></li><li><a class="overview-country" href="#ID" data-code="ID"><span class="overview-country-name">印尼</span><span class="overview-country-title" lang="zh-CN">延妮·瓦希德披露在科瓦尼办公室被锁至深夜的经过</span><span class="overview-country-original" lang="id">Yenny Wahid Ungkap Kronologi Digembok di Kantor Kowani hingga Tengah Malam</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">美洲 · 4</div><ul class="overview-countries"><li><a class="overview-country" href="#US" data-code="US"><span class="overview-country-name">美国</span><span class="overview-country-title" lang="zh-CN">拍摄亚历克斯·普雷蒂被杀过程的目击者称对联邦特工的谋杀指控是“正义”</span><span class="overview-country-original" lang="en">Witness who filmed killing of Alex Pretti calls murder charges against federal agent ‘justice’</span></a></li><li><a class="overview-country" href="#BR" data-code="BR"><span class="overview-country-name">巴西</span><span class="overview-country-title" lang="zh-CN">卢拉庆祝5x2工作制本周三启动：“我希望所有企业家都能理解”</span><span class="overview-country-original" lang="pt">Lula celebra início da escala 5x2, nesta quarta: &#39;Espero que todos os empresários compreendam&#39;</span></a></li><li><a class="overview-country" href="#CA" data-code="CA"><span class="overview-country-name">加拿大</span><span class="overview-country-title" lang="zh-CN">特朗普称美国“可能”与加拿大达成协议，卡尼称无进展</span><span class="overview-country-original" lang="en">Trump says U.S. will ‘probably’ make Canada deal as Carney says no progress</span></a></li><li><a class="overview-country" href="#MX" data-code="MX"><span class="overview-country-name">墨西哥</span><span class="overview-country-title" lang="zh-CN">韦拉克鲁斯州逮捕世界之光教会发言人西莱姆·加西亚</span><span class="overview-country-original" lang="es">Detienen en Veracruz a Silem García, vocero de La Luz del Mundo</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">欧洲 · 6</div><ul class="overview-countries"><li><a class="overview-country" href="#GB" data-code="GB"><span class="overview-country-name">英国</span><span class="overview-country-title" lang="zh-CN">伯纳姆透露：每户将缴纳150英镑税以取代BBC牌照费 | ITV新闻</span><span class="overview-country-original" lang="en">Every household to pay £150 levy to replace BBC licence fee, Burnham reveals | ITV News</span></a></li><li><a class="overview-country" href="#DE" data-code="DE"><span class="overview-country-name">德国</span><span class="overview-country-title" lang="zh-CN">曼努埃拉·施韦西希希望与胡贝图斯·海尔共同领导社民党</span><span class="overview-country-original" lang="de">Manuela Schwesig will SPD mit Hubertus Heil führen</span></a></li><li><a class="overview-country" href="#FR" data-code="FR"><span class="overview-country-name">法国</span><span class="overview-country-title" lang="zh-CN">向吉内特·科林卡致敬的全国悼念：国民联盟，一个侮辱记忆的政党</span><span class="overview-country-original" lang="fr">Hommage national à Ginette Kolinka : le RN, parti de l’outrage à la mémoire</span></a></li><li><a class="overview-country" href="#IT" data-code="IT"><span class="overview-country-name">意大利</span><span class="overview-country-title" lang="zh-CN">被否定的外交：普京如何破坏每一次谈判转机</span><span class="overview-country-original" lang="it">La diplomazia negata: così Putin ha boicottato ogni svolta negoziale</span></a></li><li><a class="overview-country" href="#ES" data-code="ES"><span class="overview-country-name">西班牙</span><span class="overview-country-title" lang="zh-CN">对人民党非法融资黑暗时期的具有历史意义的判决，该时期始于阿斯纳尔、延续至拉霍伊</span><span class="overview-country-original" lang="es">Condena histórica por una etapa negra de financiación ilegal en el PP que Aznar comenzó y Rajoy continuó</span></a></li><li><a class="overview-country" href="#RU" data-code="RU"><span class="overview-country-name">俄罗斯</span><span class="overview-country-title" lang="zh-CN">彼尔姆边疆区发布导弹危险警报：还有哪些地区仍处于特别管制状态</span><span class="overview-country-original" lang="ru">Ракетная опасность объявлена на территории Прикамья: где еще действует особый режим</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">大洋洲 · 1</div><ul class="overview-countries"><li><a class="overview-country" href="#AU" data-code="AU"><span class="overview-country-name">澳大利亚</span><span class="overview-country-title" lang="zh-CN">詹姆斯·鲁斯重夺HSC桂冠，公立精英学校排名上升</span><span class="overview-country-original" lang="en">James Ruse reclaims HSC crown as public selective schools rise up the ranks</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">非洲 · 1</div><ul class="overview-countries"><li><a class="overview-country" href="#ZA" data-code="ZA"><span class="overview-country-name">南非</span><span class="overview-country-title" lang="zh-CN">“重置议程”：卡查利亚呼吁由姆赫瓦纳齐领导的Hawks成为南非的FBI</span><span class="overview-country-original" lang="en">‘Reset agenda’: Cachalia calls for Hawks – now led by Mkhwanazi – to become SA’s FBI</span></a></li></ul></div></div>
   </section>
 </section>
+<article class="country" data-code="CN" data-country="CN" data-region="asia" aria-labelledby="country-CN">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-CN">中国</h2><span class="country-code">CN</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_180431f735" data-place="北京" data-lon="116.41" data-lat="39.9">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="https://www.voachinese.com/a/g20-wei-bizhou-20261215/8236618.html" target="_blank" rel="noopener noreferrer" data-direct-link="true"><span class="headline-title" lang="zh">G20峰会观察:美方掌握三大议程,中国配合度与美国新国会牵制受瞩目</span></a>
+    <span class="direct-tag">↗ 原文直达 · 不翻译 / 不摘要</span>
+    <div class="source-line"><a class="source" href="https://www.voachinese.com/a/g20-wei-bizhou-20261215/8236618.html" target="_blank" rel="noopener noreferrer">美国之音</a><span class="domain">voachinese.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_48a5881a64" data-place="北京" data-lon="116.41" data-lat="39.9">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="https://china.cnr.cn/gdgg/20261216/t20261216_527906273.shtml" target="_blank" rel="noopener noreferrer" data-direct-link="true"><span class="headline-title" lang="zh">甘肃会宁5.8级地震救灾工作有序开展 临时安置点群众生活有保障</span></a>
+    <span class="direct-tag">↗ 原文直达 · 不翻译 / 不摘要</span>
+    <div class="source-line"><a class="source" href="https://china.cnr.cn/gdgg/20261216/t20261216_527906273.shtml" target="_blank" rel="noopener noreferrer">中国之声</a><span class="domain">china.cnr.cn</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_5bacae1559" data-place="北京" data-lon="116.41" data-lat="39.9">
+  <span class="rank" aria-label="本国第 4 条">4</span>
+  <div class="story">
+    <a class="headline-link" href="https://mil.ifeng.com/c/8yuA0ijmE1k" target="_blank" rel="noopener noreferrer" data-direct-link="true"><span class="headline-title" lang="zh">泽连斯基:若我离任能换取俄乌停火,愿意立即辞职</span></a>
+    <span class="direct-tag">↗ 原文直达 · 不翻译 / 不摘要</span>
+    <div class="source-line"><a class="source" href="https://mil.ifeng.com/c/8yuA0ijmE1k" target="_blank" rel="noopener noreferrer">凤凰网</a><span class="domain">mil.ifeng.com</span></div>
+
+  </div>
+</li></ol>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.038 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
+</article>
+<article class="country" data-code="JP" data-country="JP" data-region="asia" aria-labelledby="country-JP">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-JP">日本</h2><span class="country-code">JP</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_a641e4e095" data-place="东京" data-lon="139.69" data-lat="35.68">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_a641e4e095"><span class="headline-title" lang="zh-CN">美国总统称不支持台湾领导人 中美首脑会谈，中国外交部发布</span><span class="original" lang="ja">台湾指導者を支持せずと米大統領 米中首脳会談、中国外務省が発表</span><span class="summary">据中国外交部发布，美国总统特朗普与中国国家主席习近平15日在佛罗里达州迈阿密举行会谈，这是今年配合二十国集团峰会举行的第四次美中首脑会谈。习近平就台湾问题说明中方立场，特朗普表示美国政策不变，并表明不支持台湾领导人的想法和行动，美国总统就台湾领导人作出评价属异例。会谈还涉及日本和朝鲜半岛问题。美国有向台湾出售140亿美元武器的计划，中方对此反对，台湾方面担忧特朗普的表态会影响该计划。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.47news.jp/15387202.html" target="_blank" rel="noopener noreferrer">47NEWS</a><span class="domain">47news.jp</span></div>
+    <button class="related" type="button" data-event="evt_a641e4e095" aria-pressed="false">3 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_f42128e34d" data-place="东京" data-lon="139.69" data-lat="35.68">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_f42128e34d"><span class="headline-title" lang="zh-CN">美国避开巴西发表宣言，针对中国回避“不必要的出口管制”——G20峰会闭幕，未能达成全体一致</span><span class="original" lang="ja">中国念頭「不必要な輸出規制」回避 米国がブラジル抜きで宣言―G20サミット閉幕、全会一致ならず</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.jiji.com/jc/article?k" target="_blank" rel="noopener noreferrer">時事ドットコム</a><span class="domain">jiji.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_f72fbec52d" data-place="东京" data-lon="139.69" data-lat="35.68">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_f72fbec52d"><span class="headline-title" lang="zh-CN">立宪民主党羽田等人将于16日下午提交退党申请 正协调组建新党</span><span class="original" lang="ja">立憲・羽田氏ら、16日午後にも離党届を提出 新党結成へ調整</span><span class="summary">立憲民主党の羽田次郎参院議員が16日午後にも離党届を提出する意向であることが関係者への取材で判明した。このほか4人の立憲所属議員も離党届を出す方向で、いずれも小沢一郎元衆院議員が率いるグループ「一清会」のメンバー。新党結成に向け最終調整するとみられる。</span></a>
+
+    <div class="source-line"><a class="source" href="https://mainichi.jp/articles/20261216/k00/00m/010/039000c" target="_blank" rel="noopener noreferrer">毎日新聞</a><span class="domain">mainichi.jp</span></div>
+
+  </div>
+</li></ol>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.045 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
+</article>
+<article class="country" data-code="KR" data-country="KR" data-region="asia" aria-labelledby="country-KR">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-KR">韩国</h2><span class="country-code">KR</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_e4c14b4e14" data-place="首尔" data-lon="126.97" data-lat="37.57">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_e4c14b4e14"><span class="headline-title" lang="zh-CN">“看不到底”，李在明政府陷入跛脚鸭危机……“需转变总统风格与国政基调”</span><span class="original" lang="ko">‘바닥이 안 보인다’, 이재명 정부 레임덕 위기···“대통령 스타일·국정기조 전환해야”</span><span class="summary">韩国舆论指出，在国会推动弹劾最高法院院长赵熙大、总统李在明强行任命行政安全部长官韩俊浩后，李在明政府民意基础动摇，陷入“跛脚鸭”危机。16日公布的两项民调显示，李在明国政支持率分别为29.4%和29.8%，跌破被视为政权运营“马其诺防线”的30%。专家分析，短期诱因是弹劾与人事任命，长期则源于6·3地方选举、8·17民主党全党大会后支持层内部分裂，以及房价急涨、股市下跌导致中间层流失。专家警告，若支持率跌破25%，可能出现“沉默的螺旋”效应，短期内难以恢复，政府需转变总统风格与国政基调。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.khan.co.kr/article/202612161755001" target="_blank" rel="noopener noreferrer">경향신문</a><span class="domain">khan.co.kr</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_acab2907a3" data-place="首尔" data-lon="126.97" data-lat="37.57">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_acab2907a3"><span class="headline-title" lang="zh-CN">“复制粘贴时局宣言言论”一天后“道歉”……因弹劾逆风而放低姿态的民主党</span><span class="original" lang="ko">‘시국선언문 복붙 발언’ 하루 만에 “사과”...탄핵 역풍에 몸낮춘 민주</span><span class="summary">韩国共同民主党在推进弹劾大法院院长赵熙大后，因大学界时局宣言扩散等反弹，于16日表示将倾听青年声音并接连道歉，此前有议员称学生宣言是“复制粘贴”引发争议。同日民调显示，李在明总统国政支持率29.8%、民主党支持率29.3%，均跌至20%区间最低。民主党还放缓司法改革相关立法速度，并因难以招募弹劾案代理人而陷入困境，党内危机感扩散。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.hani.co.kr/arti/politics/politics_general/1292355.html" target="_blank" rel="noopener noreferrer">한겨레</a><span class="domain">hani.co.kr</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_1d079c323a" data-place="首尔" data-lon="126.97" data-lat="37.57">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_1d079c323a"><span class="headline-title" lang="zh-CN">李总统与习近平会谈16分钟 “请求中国为朝鲜半岛和平发挥作用”</span><span class="original" lang="ko">이 대통령, 시진핑과 16분 회동 “한반도 평화에 중국 역할 당부”</span><span class="summary">韩国总统李在明15日在美国迈阿密出席二十国集团（G20）领导人会议期间，与中国国家主席习近平举行约16分钟的简短会晤，这是他上月18日在深圳举行韩中首脑会谈后时隔一个月再次会面。李在明强调维护朝鲜半岛和东北亚和平稳定的重要性，并请中方为朝鲜半岛和平共存继续作出建设性努力；习近平表示将继续为地区和世界和平稳定作出善意努力，并希望与李在明保持密切合作。李在明还表示期待推进明年韩中建交35周年相关交流项目。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.hani.co.kr/arti/politics/bluehouse/1292361.html" target="_blank" rel="noopener noreferrer">한겨레</a><span class="domain">hani.co.kr</span></div>
+
+  </div>
+</li></ol>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body"><span>差异值 0.085 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
+</article>
+<article class="country" data-code="IN" data-country="IN" data-region="asia" aria-labelledby="country-IN">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-IN">印度</h2><span class="country-code">IN</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_d3266938e0" data-place="新德里" data-lon="77.21" data-lat="28.61">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_d3266938e0"><span class="headline-title" lang="zh-CN">莫迪访问布鲁塞尔：欧盟与印度即将签署贸易协定，议程有哪些？</span><span class="original" lang="en">Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?</span><span class="summary">印度总理莫迪将于周三前往布鲁塞尔，在为期两天访问的首日与欧盟签署一项被称为“协议之母”的自由贸易协定。该协定覆盖约20亿人口，代表近27万亿美元的共同市场和全球约25%的GDP，将削减或降低印度对欧出口99%、欧盟对印出口97%商品的关税，年贸易额达1800亿美元且无到期日。此次是莫迪十年来首次访问布鲁塞尔，也是其访问捷克、加拿大和美国后四国之行的最后一站。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.aljazeera.com/economy/2026/12/16/modi-in-brussels-whats-on-the-agenda-as-eu-india-set-to-sign-trade-deal" target="_blank" rel="noopener noreferrer">Al Jazeera</a><span class="domain">aljazeera.com</span></div>
+    <button class="related" type="button" data-event="evt_d3266938e0" aria-pressed="false">2 国样本同报</button>
+  </div>
+</li>
+<li class="headline" data-event="evt_9568de0563" data-place="新德里" data-lon="77.21" data-lat="28.61">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_9568de0563"><span class="headline-title" lang="zh-CN">印美贸易协定：双方从5000亿美元协议中获得什么？</span><span class="original" lang="en">India-US trade deal: What do both sides gain from the $500bn pact?</span><span class="summary">印度与美国在佛罗里达G20峰会上签署贸易协议，印度承诺未来五年购买价值5000亿美元的美国商品，包括能源、飞机及发动机、技术产品、GPU、数据中心设备和焦煤，特朗普特别提到波音飞机采购。双方称双边贸易协议第一阶段已“实质完成”，目标到2030年将货物与服务年贸易额从2025年约2400亿美元增至5000亿美元以上。作为回报，印度希望美国降低或取消额外关税并扩大出口准入，但最终关税税率取决于美方调查结果，预计2027年初敲定，专家认为协议对华盛顿更有利。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cmge3ld1vvxdo" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_7094f5eebe" data-place="新德里" data-lon="77.21" data-lat="28.61">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_7094f5eebe"><span class="headline-title" lang="zh-CN">印度煤矿爆炸死亡人数升至18人，生还希望渐趋渺茫</span><span class="original" lang="en">India coal mine blast toll rises to 18, hopes of survivors fade</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.reuters.com/world/asia-pacific/india-coal-mine-blast-death-toll-rises-8-army-joins-rescue-effort-2026-12-16/" target="_blank" rel="noopener noreferrer">Reuters</a><span class="domain">reuters.com</span></div>
+    <button class="related" type="button" data-event="evt_7094f5eebe" aria-pressed="false">3 国样本同报</button>
+  </div>
+</li></ol>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程明显不同</summary><div class="badge-body">更关注冲突与安全<span>差异值 0.175 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
+</article>
+<article class="country" data-code="ID" data-country="ID" data-region="asia" aria-labelledby="country-ID">
+  <header class="country-header">
+    <div class="country-name"><h2 id="country-ID">印尼</h2><span class="country-code">ID</span></div>
+    <p class="country-context">本次快照中的 3 条头条</p>
+  </header>
+  <ol class="headlines">
+<li class="headline" data-event="evt_e24dfa8752" data-place="雅加达" data-lon="106.85" data-lat="-6.21">
+  <span class="rank" aria-label="本国第 1 条">1</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_e24dfa8752"><span class="headline-title" lang="zh-CN">延妮·瓦希德披露在科瓦尼办公室被锁至深夜的经过</span><span class="original" lang="id">Yenny Wahid Ungkap Kronologi Digembok di Kantor Kowani hingga Tengah Malam</span><span class="summary">印尼妇女大会特别会议版总主席Yenny Wahid称，她与同事在雅加达中区Menteng的Kowani办公室被锁至午夜。她说，锁门从下午约16时至17时开始，直至午夜12时，起因是自上午起聚集在办公室前的人群。当天Kowani正为12月22日母亲节举行协调会议，但有人阻拦并喊叫，还发生殴打，一名Kowani成员受伤，74岁的Silvi Gordon Mogot摔倒头部撞地。目前其他成员正协助伤者办理验伤，Yenny表示将采取法律行动。</span></a>
+
+    <div class="source-line"><a class="source" href="https://news.detik.com/berita/d-8801074/yenny-wahid-ungkap-kronologi-digembok-di-kantor-kowani-hingga-tengah-malam" target="_blank" rel="noopener noreferrer">detikNews</a><span class="domain">news.detik.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_ae186ed39b" data-place="雅加达" data-lon="106.85" data-lat="-6.21">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_ae186ed39b"><span class="headline-title" lang="zh-CN">谁将接替阿姆兰担任农业部长？穆扎尼这样说</span><span class="original" lang="id">Siapa Pengganti Amran di Posisi Mentan? Ini Kata Muzani</span><span class="summary">安迪·阿姆兰·苏莱曼出任副总统后，农业部长职位空缺。人民协商会议主席、大印尼行动党荣誉委员会主席艾哈迈德·穆扎尼在访问埃及开罗期间表示，他尚未讨论阿姆兰的继任者及候选人名单，并强调任命农业部长完全属于总统普拉博沃·苏比安托的权限。穆扎尼称普拉博沃对具备接任能力的人选有充分参考，但自己尚不清楚具体人选。对于国家营养局局长、前农业部副部长苏达约诺可能接任的传闻，穆扎尼回应说所有人都有机会，包括总统最终任命的任何人。</span></a>
+
+    <div class="source-line"><a class="source" href="https://news.detik.com/berita/d-8800364/siapa-pengganti-amran-di-posisi-mentan-ini-kata-muzani" target="_blank" rel="noopener noreferrer">detikNews</a><span class="domain">news.detik.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_b039cd2019" data-place="雅加达" data-lon="106.85" data-lat="-6.21">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_b039cd2019"><span class="headline-title" lang="zh-CN">普拉博沃“突破”他国元首直接与特朗普对话</span><span class="original" lang="id">Prabowo “Menembus” Kepala Negara Lain untuk Bicara Langsung dengan Trump</span><span class="summary">印尼总统普拉博沃在迈阿密G20峰会第三场会议结束后，试图直接与美国总统特朗普交谈。当时特朗普被芬兰总统斯图布、印度总理莫迪等其他国家领导人围住，普拉博沃多次寻找空隙，最终站到特朗普身旁并与其握手交谈。报道称两人交谈内容不明，特朗普随后拍了拍普拉博沃的肩膀并指向某处，还移动了美国桌牌。交谈时间不长，特朗普随后继续与斯图布和新加坡总理黄循财交谈。</span></a>
+
+    <div class="source-line"><a class="source" href="https://nasional.kompas.com/read/2026/12/16/11501171/prabowo-menembus-kepala-negara-lain-untuk-bicara-langsung-dengan-trump" target="_blank" rel="noopener noreferrer">Kompas.com</a><span class="domain">nasional.kompas.com</span></div>
+
+  </div>
+</li></ol>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body"><span>差异值 0.081 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
+</article>
 <article class="country" data-code="US" data-country="US" data-region="americas" aria-labelledby="country-US">
   <header class="country-header">
     <div class="country-name"><h2 id="country-US">美国</h2><span class="country-code">US</span></div>
@@ -339,28 +593,31 @@ body.is-summary-open .summary-edge{opacity:1}
 <li class="headline" data-event="evt_d77fd4ac84" data-place="华盛顿" data-lon="-77.04" data-lat="38.9">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_d77fd4ac84"><span class="headline-title" lang="en">An immigration officer is charged with murder for shooting Alex Pretti in Minneapolis</span><span class="translation" lang="zh-CN">一名移民局官员因在明尼阿波利斯枪杀亚历克斯·普雷蒂被控谋杀</span></a>
-    <div class="source-line"><a class="source" href="https://apnews.com/article/immigration-shooting-charges-pretti-13f220fdaea462e9448726674133181d" target="_blank" rel="noopener noreferrer">AP News</a><span class="domain">apnews.com</span></div>
-    <button class="related" type="button" data-event="evt_d77fd4ac84" aria-pressed="false">3 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_d77fd4ac84"><span class="headline-title" lang="zh-CN">拍摄亚历克斯·普雷蒂被杀过程的目击者称对联邦特工的谋杀指控是“正义”</span><span class="original" lang="en">Witness who filmed killing of Alex Pretti calls murder charges against federal agent ‘justice’</span><span class="summary">明尼阿波利斯居民斯特拉·卡尔森在1月24日亚历克斯·普雷蒂被联邦特工枪杀时就在几步之外，并拍下了现场视频。周二，明尼苏达州检方以二级谋杀罪起诉44岁的边境巡逻队特工赫苏斯·奥乔亚，这是特朗普政府今年移民执法行动中首次有联邦特工因执勤致死面临谋杀指控。卡尔森表示对起诉感到震惊，称这是重要的一天，但也提醒前路漫长。视频显示37岁的普雷蒂在帮助被推倒的女子时遭特工制服、喷胡椒喷雾并被开枪打死。另一名特工雷蒙多·古铁雷斯尚未被起诉，部分原因是联邦政府拒绝提供其陈述。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.mprnews.org/story/2026/12/16/witness-to-alex-pretti-shooting-reacts-after-border-patrol-agent-charged-with-murder" target="_blank" rel="noopener noreferrer">MPR News</a><span class="domain">mprnews.org</span></div>
+    <button class="related" type="button" data-event="evt_d77fd4ac84" aria-pressed="false">4 国样本同报</button>
   </div>
 </li>
-<li class="headline" data-event="evt_6292f61238" data-place="迈阿密" data-lon="-80.19" data-lat="25.76">
+<li class="headline" data-event="evt_5ad51f8cdc" data-place="旧金山" data-lon="-122.42" data-lat="37.77">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_6292f61238"><span class="headline-title" lang="en">Divisions over Ukraine overshadow Trump&#39;s G20 summit</span><span class="translation" lang="zh-CN">乌克兰问题上的分歧令特朗普的二十国集团峰会蒙上阴影</span><span class="summary">特朗普在迈阿密多拉尔高尔夫度假村和马拉戈庄园主办G20峰会，热情接待习近平并设私人晚宴，拉夫罗夫也获握手欢迎，而普京仅以视频致辞。普京称乌克兰战争是保护自决的行动而非入侵，英法德加领导人批评他是冲突发起者并要求停战。特朗普为普京辩护称“需要双方配合”，泽连斯基也须努力，自称中立调解者；英国政府回应称“只有一个侵略者”。拉夫罗夫在晚宴上与鲁比奥、万斯等特朗普核心圈人士交谈，凸显美欧在乌克兰问题上的分歧。</span></a>
-    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cmn80wx6p4x6o" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
-    <button class="related" type="button" data-event="evt_6292f61238" aria-pressed="false">9 国样本同报</button>
-  </div>
-</li>
-<li class="headline" data-event="evt_aa54990a12" data-place="旧金山" data-lon="-122.42" data-lat="37.77">
-  <span class="rank" aria-label="本国第 3 条">3</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_aa54990a12"><span class="headline-title" lang="en">Off-duty CBP officer feared for his and daughter&#39;s life before fatally shooting educator in San Francisco, police say</span><span class="translation" lang="zh-CN">警方称，旧金山一名休班海关与边境保护局官员在枪杀一名教育工作者前担心自己和女儿的生命安全</span><span class="summary">旧金山警察局长勒夫周二表示，一名休班的美国海关与边境保护局官员在旧金山一起路怒事件中拨打911，随后开枪打死市教育工作者奥利维亚·金·奎因。警方公布了奎因车上的行车记录仪视频，显示她与这名官员对峙，喊叫并说“我要杀了你”，还尾随其车辆；警方还披露奎因此前曾因类似路怒和鲁莽驾驶事件被吊销驾照。勒夫称，该官员在日落区驾车离开时告诉调度员，他担心自己和车上幼女的生命安全；奎因随后走到其车旁用伞敲打车辆，该官员从驾驶座车窗开枪。该官员留在现场配合调查，警方未正式公布其身份，勒夫确认他与一名前旧金山警员有亲属关系。</span></a>
-    <div class="source-line"><a class="source" href="https://www.cbsnews.com/sanfrancisco/news/san-francisco-cbp-shooting-border-patrol-officer-educator-killed/" target="_blank" rel="noopener noreferrer">CBS News</a><span class="domain">cbsnews.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_5ad51f8cdc"><span class="headline-title" lang="zh-CN">完整行车记录仪视频显示旧金山教育工作者奥利维亚·金·奎因被跟踪并威胁杀死海关与边境保护局官员，随后遭致命枪击</span><span class="original" lang="en">Full dashcam video shows San Francisco educator Olivia Kim Quinn followed, threatened to kill CBP officer before fatal shooting</span><span class="summary">旧金山警方公布行车记录仪视频，显示教育工作者奥利维亚·金·奎因在路怒事件中多次辱骂并威胁要杀死另一名司机，随后下车用雨伞击打对方车辆，数秒后被一名休班的美国海关与边境保护局官员开枪击毙。该官员事发前已报警称被跟踪并担心生命安全，事后向警方表示奎因尾随其数个街区并威胁要杀他，他担心自己或后座年幼女儿受到伤害。警方称相关威胁已获视频独立佐证，该官员使用公务配枪，尚未被捕，案件涉及自卫主张，将由旧金山地区检察官进行法律分析。调查还发现奎因2023年8月曾因危险驾驶被提交驾照复检，导致驾照被吊销。</span></a>
+
+    <div class="source-line"><a class="source" href="https://abc7news.com/post/new-video-shows-moments-before-san-francisco-educator-olivia-kim-quinn-was-fatally-shot-off-duty-border-patrol-agent/20165966/" target="_blank" rel="noopener noreferrer">ABC7 Bay Area</a><span class="domain">abc7news.com</span></div>
 
   </div>
+</li>
+<li class="headline" data-event="evt_34ed48a96e" data-place="迈阿密" data-lon="-80.19" data-lat="25.76">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_34ed48a96e"><span class="headline-title" lang="zh-CN">特朗普对腐败问题恼火并提出亲普京的重大论点：其G20新闻发布会要点</span><span class="original" lang="en">Trump bristles at corruption question and offers a big pro-Putin talking point: Takeaways from his G20 news conference</span><span class="summary">特朗普在迈阿密G20峰会闭幕记者会上回应CNN关于外国领导人入住其度假村是否涉及腐败的提问时情绪激动，称“我不是腐败的人”，并否认存在腐败问题。他还称普京比泽连斯基更想达成和平协议，这与国务卿鲁比奥私下认为普京无意和平的报道相矛盾。部分领导人入住其酒店支付400至900美元房费，特朗普还安排他们前往其另一处物业参加晚宴。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.cnn.com/2026/12/15/politics/g20-news-conference-trump-takeaways" target="_blank" rel="noopener noreferrer">CNN</a><span class="domain">cnn.com</span></div>
+    <button class="related" type="button" data-event="evt_34ed48a96e" aria-pressed="false">10 国样本同报</button>
+  </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.081 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="BR" data-country="BR" data-region="americas" aria-labelledby="country-BR">
   <header class="country-header">
@@ -368,31 +625,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_e93aeaf8d3" data-place="巴西利亚" data-lon="-47.88" data-lat="-15.79">
+<li class="headline" data-event="evt_86d4bf8b18" data-place="巴西利亚" data-lon="-47.88" data-lat="-15.79">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_e93aeaf8d3"><span class="headline-title" lang="pt">Escala 5x2: hora extra fica mais cara a partir desta quarta; calculadora do g1 mostra como fica</span><span class="translation" lang="zh-CN">5x2阶梯：本周三起加班费更贵；g1计算器展示如何计算</span><span class="summary">巴西5x2工作制于12月16日（周三）开始实施，每周工时从44小时减至42小时且不减薪，导致加班费上涨。g1推出计算器，输入税前工资、每月加班时数和加班附加比例，即可估算各过渡阶段的加班收入。此阶段每日工作8小时24分钟，每周保证至少连续24小时休息。律师Silvia Rebello Monteiro指出，企业面临的挑战是“重新安排班次并消化每小时加班成本的上升”。过渡计划预计到2027年12月还将进一步缩短工时。</span></a>
-    <div class="source-line"><a class="source" href="https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/16/hora-extra-calculadora-5x2.ghtml" target="_blank" rel="noopener noreferrer">G1</a><span class="domain">g1.globo.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_86d4bf8b18"><span class="headline-title" lang="zh-CN">卢拉庆祝5x2工作制本周三启动：“我希望所有企业家都能理解”</span><span class="original" lang="pt">Lula celebra início da escala 5x2, nesta quarta: &#39;Espero que todos os empresários compreendam&#39;</span><span class="summary">巴西总统卢拉16日上午从迈阿密G20峰会后返回巴西利亚，在空军基地录制视频并在社交媒体发布，庆祝5x2工作制当天正式生效，称这是6x1工作制的终结，并希望所有企业家理解劳动者需要更多休息。此前一天，巴西联邦最高法院结束了对四项质疑新工时过渡规则诉讼的审理，维持国会制定的规则：雇主可将每周42小时的中间工时分配到5个工作日，每日最长8小时24分钟，超出8小时的24分钟不计加班费。</span></a>
+
+    <div class="source-line"><a class="source" href="https://g1.globo.com/politica/noticia/2026/12/16/lula-celebra-inicio-da-escala-5x2-que-comeca-nesta-quarta-espero-que-empresarios-compreendam.ghtml" target="_blank" rel="noopener noreferrer">G1</a><span class="domain">g1.globo.com</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_361d597265" data-place="圣保罗" data-lon="-46.63" data-lat="-23.55">
+<li class="headline" data-event="evt_916cdaeacd" data-place="巴西利亚" data-lon="-47.88" data-lat="-15.79">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_361d597265"><span class="headline-title" lang="pt">Lula ignora chegada de Trump no G20 e não levanta para cumprimentá-lo</span><span class="translation" lang="zh-CN">卢拉无视特朗普抵达二十国集团峰会，未起身与其打招呼</span><span class="summary">12月15日，在迈阿密举行的G20峰会上，巴西总统卢拉在特朗普经过时保持坐姿、低头写字，未起身与其打招呼，两人当时没有互动。此前一天，卢拉在峰会演讲中批评将关税作为政治施压工具，称接受国家间关税歧视等于把贸易当武器，这与特朗普政府的贸易政策相悖。2025年7月，特朗普曾宣布对巴西产品加征最高50%的关税，并将其与博索纳罗案审判挂钩。据《圣保罗页报》报道，卢拉还是出席峰会的G20成员国领导人中唯一未参加特朗普14日晚在马拉戈庄园所设晚宴的人。</span></a>
-    <div class="source-line"><a class="source" href="https://www.poder360.com.br/poder-governo/lula-ignora-chegada-de-trump-no-g20-e-nao-levanta-para-cumprimenta-lo/" target="_blank" rel="noopener noreferrer">Poder360</a><span class="domain">poder360.com.br</span></div>
+    <a class="headline-link" href="event.html?e=evt_916cdaeacd"><span class="headline-title" lang="zh-CN">专家称卢拉在G20上孤立巴西并可能招致美国报复</span><span class="original" lang="pt">Lula isola Brasil no G20 e arrisca retaliação dos EUA, dizem especialistas</span><span class="summary">巴西总统卢拉出席在美国佛罗里达州结束的G20领导人峰会，因与特朗普政府存在分歧，成为唯一未签署白宫发布“多拉尔宣言”的与会成员，中国、俄罗斯、印度、加拿大和墨西哥等均签署了该文件。巴西还宣布与加拿大、墨西哥建立战略伙伴关系，并讨论深化对华双边关系。卢拉缺席特朗普在马拉戈举办的晚宴，且未起身向特朗普致意引发关注。卢拉称G20“浮夸”且决策缺乏可操作性，并批评G20关于扩大新兴国家在国际货币基金组织和世界银行参与度的承诺未落实。专家质疑其外交策略，警告对抗美国可能带来政治和经济后果。</span></a>
 
+    <div class="source-line"><a class="source" href="https://www.cnnbrasil.com.br/internacional/lula-isola-brasil-no-g20-e-arrisca-retaliacao-dos-eua-dizem-especialistas/" target="_blank" rel="noopener noreferrer">CNN Brasil</a><span class="domain">cnnbrasil.com.br</span></div>
+    <button class="related" type="button" data-event="evt_916cdaeacd" aria-pressed="false">3 国样本同报</button>
   </div>
 </li>
-<li class="headline" data-event="evt_faecad5149" data-place="米纳斯吉拉斯" data-lon="-44" data-lat="-18.5">
+<li class="headline" data-event="evt_23aa5cadfd" data-place="巴西利亚" data-lon="-47.88" data-lat="-15.79">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_faecad5149"><span class="headline-title" lang="pt">Caso Master: PF encontra R$ 407 mil em espécie e boné &#39;In DV We trust&#39; em fase de operação que mirou Ibaneis</span><span class="translation" lang="zh-CN">Master案：联邦警察在针对伊巴内斯的行动阶段查获40.7万雷亚尔现金和一顶写有“In DV We trust”的帽子</span><span class="summary">巴西联邦警察在针对前联邦区区长伊巴内斯·罗沙的行动中查获47万雷亚尔现金、22块名表和4辆汽车，另有尚未清点的美元；还发现一顶写有“In DV we trust”的帽子，指涉Master银行老板丹尼尔·沃卡罗，但未予扣押。警方在皮奥伊、圣保罗、马拉尼昂、联邦区和米纳斯吉拉斯五州执行11份由最高法院签发的搜查令，调查2025年巴西利亚银行收购Master银行的交易，指控伊巴内斯干预该行治理。伊巴内斯被禁止出境，须在24小时内交出护照，并不得与其他被调查者交谈。</span></a>
-    <div class="source-line"><a class="source" href="https://oglobo.globo.com/politica/noticia/2026/12/15/caso-master-pf-encontra-r-407-mil-em-especie-e-bone-in-dv-we-trust-em-fase-de-operacao-que-mirou-ibaneis.ghtml" target="_blank" rel="noopener noreferrer">O GLOBO</a><span class="domain">oglobo.globo.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_23aa5cadfd"><span class="headline-title" lang="zh-CN">法钦提出异议并投票推翻量刑指南中减轻博索纳罗刑罚的条款</span><span class="original" lang="pt">Fachin abre divergência e vota para derrubar trecho da Dosimetria, que reduz a pena de Bolsonaro</span><span class="summary">巴西联邦最高法院院长法钦15日在虚拟全体会议上就《量刑执行法》合宪性审理提出异议，反对该法中将服刑满六分之一（约16.7%）即可申请变更服刑制度的规定。此前莫赖斯、卡门·卢西亚、努内斯·马克斯、扎宁、吉尔马·门德斯、托福利和迪诺已投票支持该法有效，其中迪诺附保留意见，目前票数为7比1。法钦主张，因暴力或严重威胁犯罪（包括危害民主罪）被判刑者，初犯须服满25%、累犯须服满30%方可变更制度，并认为参议院修改后未退回众议院，程序上违宪。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.cartacapital.com.br/justica/fachin-abre-divergencia-e-vota-para-derrubar-trecho-da-dosimetria-que-reduz-a-pena-de-bolsonaro/" target="_blank" rel="noopener noreferrer">CartaCapital</a><span class="domain">cartacapital.com.br</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.069 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="CA" data-country="CA" data-region="americas" aria-labelledby="country-CA">
   <header class="country-header">
@@ -400,31 +660,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_dfae8161bd" data-place="渥太华" data-lon="-75.7" data-lat="45.42">
+<li class="headline" data-event="evt_2223b5ed65" data-place="渥太华" data-lon="-75.7" data-lat="45.42">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_dfae8161bd"><span class="headline-title" lang="en">Prepare for major cyberattacks with strong passwords, offline backups, cash on hand, says federal government</span><span class="translation" lang="zh-CN">联邦政府表示，请用强密码、离线备份和手头现金为重大网络攻击做好准备</span></a>
-    <div class="source-line"><a class="source" href="https://www.cbc.ca/news/politics/cyberattack-checklist-canada-9.7462735" target="_blank" rel="noopener noreferrer">CBC</a><span class="domain">cbc.ca</span></div>
+    <a class="headline-link" href="event.html?e=evt_2223b5ed65"><span class="headline-title" lang="zh-CN">特朗普称美国“可能”与加拿大达成协议，卡尼称无进展</span><span class="original" lang="en">Trump says U.S. will ‘probably’ make Canada deal as Carney says no progress</span><span class="summary">美国总统特朗普在迈阿密G20闭幕记者会上表示，美国“大概会”与加拿大达成协议，但称美国不需要加拿大的汽车、石油和木材，并称加拿大“占了美国便宜”。数小时前，加拿大总理卡尼表示，自上月APEC峰会以来美加贸易谈判没有进展，既未前进也未后退，加方不会为“避免更坏结果”而签署糟糕协议。美国贸易代表格里尔称，汽车、钢铁和铝的北美贸易处理方式仍有未决问题。若1月1日前未达成协议，特朗普威胁将汽车关税从25%提高到50%。</span></a>
+
+    <div class="source-line"><a class="source" href="https://globalnews.ca/news/12194087/donald-trump-trade-deal-canada-mark-carney-no-progress/" target="_blank" rel="noopener noreferrer">Global News</a><span class="domain">globalnews.ca</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_916cdaeacd" data-place="渥太华" data-lon="-75.7" data-lat="45.42">
+<li class="headline" data-event="evt_1556390e8a" data-place="渥太华" data-lon="-75.7" data-lat="45.42">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_916cdaeacd"><span class="headline-title" lang="en">Trump says Canada ‘ripping us off,’ but predicts U.S. will make trade deal</span><span class="translation" lang="zh-CN">特朗普称加拿大“占我们便宜”，但预测美国将达成贸易协议</span><span class="summary">特朗普称加拿大“占我们便宜”，但预测美国将达成贸易协议。该报道于2026年12月14日发布，12月15日晚更新。</span></a>
-    <div class="source-line"><a class="source" href="https://www.ctvnews.ca/world/trumps-tariffs/article/trump-says-canada-ripping-us-off-but-predicts-us-will-make-trade-deal/" target="_blank" rel="noopener noreferrer">CTV News</a><span class="domain">ctvnews.ca</span></div>
-    <button class="related" type="button" data-event="evt_916cdaeacd" aria-pressed="false">2 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_1556390e8a"><span class="headline-title" lang="zh-CN">在国外出生，持加拿大护照？2027年在美国边境会遇到什么</span><span class="original" lang="en">Born abroad, Canadian passport? What to expect at the U.S. border in 2027</span><span class="summary">美国自2026年1月1日起实施的旅行限制涉及39个国家的国民及持特定巴勒斯坦权力机构证件者，其中伊朗、海地、叙利亚、阿富汗等19国国民面临全面入境暂停，尼日利亚、古巴、委内瑞拉等20国面临部分签证类别限制。加拿大政府表示，持有效加拿大护照的加拿大公民（含双重国籍者）不受这些限制。但移民律师指出，护照通常标明出生地，若出生地属于受限国家，边境官员可能据此追加问询、送入二次检查，甚至拒绝入境；律师已见到此前顺利赴美、近期却被拒入境的案例。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.ctvnews.ca/canada/article/born-abroad-canadian-passport-what-to-expect-at-the-us-border-in-2027/" target="_blank" rel="noopener noreferrer">CTV News</a><span class="domain">ctvnews.ca</span></div>
+
   </div>
 </li>
-<li class="headline" data-event="evt_8be4e19b37" data-place="蒙特利尔" data-lon="-73.57" data-lat="45.5">
+<li class="headline" data-event="evt_c9179f19e1" data-place="渥太华" data-lon="-75.7" data-lat="45.42">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_8be4e19b37"><span class="headline-title" lang="en">2 air traffic controllers fired after deadly Air Canada crash at LaGuardia</span><span class="translation" lang="zh-CN">拉瓜迪亚机场加拿大航空致命坠机事故后两名空中交通管制员被解雇</span><span class="summary">美国交通部监察长办公室在备忘录中宣布，两名空中交通管制员因在3月22日拉瓜迪亚机场致命空难当晚提前一小时离开塔台而被解雇，另有四名员工因工时卡欺诈调查被解雇。当晚一架从蒙特利尔飞来的加拿大航空CRJ900客机撞上穿越跑道的消防车，机上76人，两名飞行员Antoine Forest（30岁）和Mackenzie Gunther（24岁）遇难，39人被送医，其中6人伤势严重。这是拉瓜迪亚机场34年来首起致命空难，国家运输安全委员会仍在调查，最终原因报告预计明年发布。</span></a>
-    <div class="source-line"><a class="source" href="https://globalnews.ca/news/12194270/laguardia-controllers-fired-air-canada-crash/" target="_blank" rel="noopener noreferrer">Global News</a><span class="domain">globalnews.ca</span></div>
-    <button class="related" type="button" data-event="evt_8be4e19b37" aria-pressed="false">2 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_c9179f19e1"><span class="headline-title" lang="zh-CN">喷气机与卡车相撞致两名加拿大航空飞行员死亡后，两名空中交通管制员被解雇</span><span class="original" lang="en">2 air traffic controllers fired after jet-truck crash that killed 2 Air Canada pilots</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.cbc.ca/news/world/laguardia-controllers-fired-deadly-crash-9.7463378" target="_blank" rel="noopener noreferrer">CBC</a><span class="domain">cbc.ca</span></div>
+    <button class="related" type="button" data-event="evt_c9179f19e1" aria-pressed="false">2 国样本同报</button>
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.071 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="MX" data-country="MX" data-region="americas" aria-labelledby="country-MX">
   <header class="country-header">
@@ -432,10 +695,11 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_1751f8fa9d" data-place="墨西哥城" data-lon="-99.13" data-lat="19.43">
+<li class="headline" data-event="evt_e616d256b6" data-place="墨西哥城" data-lon="-99.13" data-lat="19.43">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_1751f8fa9d"><span class="headline-title" lang="es">Detienen en Veracruz a Silem García, vocero de La Luz del Mundo</span><span class="translation" lang="zh-CN">墨西哥韦拉克鲁斯州逮捕“世界之光”教会发言人西莱姆·加西亚</span></a>
+    <a class="headline-link" href="event.html?e=evt_e616d256b6"><span class="headline-title" lang="zh-CN">韦拉克鲁斯州逮捕世界之光教会发言人西莱姆·加西亚</span><span class="original" lang="es">Detienen en Veracruz a Silem García, vocero de La Luz del Mundo</span></a>
+
     <div class="source-line"><a class="source" href="https://www.jornada.com.mx/noticia/2026/12/15/politica/detienen-en-veracruz-a-vocero-de-la-luz-del-mundo" target="_blank" rel="noopener noreferrer">La Jornada</a><span class="domain">jornada.com.mx</span></div>
 
   </div>
@@ -443,20 +707,22 @@ body.is-summary-open .summary-edge{opacity:1}
 <li class="headline" data-event="evt_916cdaeacd" data-place="墨西哥城" data-lon="-99.13" data-lat="19.43">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_916cdaeacd"><span class="headline-title" lang="es">Ve Trump viable pacto con México; busca revertir déficit</span><span class="translation" lang="zh-CN">特朗普认为与墨西哥达成协议可行；寻求扭转逆差</span><span class="summary">美国总统特朗普在G20领导人峰会后举行记者会，表示愿意与墨西哥达成协议，并寻求扭转美国对墨贸易逆差。报道未披露协议的具体内容、谈判进展或相关数字。</span></a>
-    <div class="source-line"><a class="source" href="https://www.reforma.com/ve-trump-viable-pacto-con-mexico-busca-revertir-deficit/ar3333773" target="_blank" rel="noopener noreferrer">Reforma</a><span class="domain">reforma.com</span></div>
-    <button class="related" type="button" data-event="evt_916cdaeacd" aria-pressed="false">2 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_916cdaeacd"><span class="headline-title" lang="zh-CN">特朗普保证：“我们不需要墨西哥或加拿大的任何东西”</span><span class="original" lang="es">“No necesitamos nada de México ni de Canadá”, asegura Trump</span><span class="summary">在G20领导人峰会后，美国总统特朗普表示美国不需要墨西哥和加拿大的任何东西，但认为仍有可能与两国达成协议以削减美国贸易逆差，甚至实现顺差，不过未说明协议条款或时间表。他称与墨西哥总统辛鲍姆和加拿大总理卡尼关系良好，并批评美加贸易条件，称美国不需要加拿大的汽车和石油。此前，墨西哥、加拿大和巴西宣布建立三边合作框架，涵盖打击贩毒、非法武器贩运和犯罪组织金融结构等六个战略领域，并计划于2027年再次举行领导人会议。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.unotv.com/internacional/no-necesitamos-nada-de-mexico-ni-de-canada-asegura-trump-preve-posible-acuerdo-comercial/" target="_blank" rel="noopener noreferrer">UnoTV</a><span class="domain">unotv.com</span></div>
+    <button class="related" type="button" data-event="evt_916cdaeacd" aria-pressed="false">3 国样本同报</button>
   </div>
 </li>
-<li class="headline" data-event="evt_277f83cd9c" data-place="墨西哥城" data-lon="-99.13" data-lat="19.43">
-  <span class="rank" aria-label="本国第 3 条">3</span>
+<li class="headline" data-event="evt_3c52b1c17f" data-place="新莱昂" data-lon="-100.32" data-lat="25.67">
+  <span class="rank" aria-label="本国第 4 条">4</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_277f83cd9c"><span class="headline-title" lang="es">Sentencian al ‘Góber Precioso’: Condenan a Mario Marín a 6 años de cárcel por tortura a Lydia Cacho</span><span class="translation" lang="zh-CN">“优雅州长”被判刑：马里奥·马林因对莉迪亚·卡乔施以酷刑被判6年监禁</span></a>
-    <div class="source-line"><a class="source" href="https://www.elfinanciero.com.mx/estados/2026/12/15/sentencian-al-gober-precioso-condenan-a-mario-marin-a-6-anos-de-carcel-por-tortura-a-lydia-cacho/" target="_blank" rel="noopener noreferrer">El Financiero</a><span class="domain">elfinanciero.com.mx</span></div>
+    <a class="headline-link" href="event.html?e=evt_3c52b1c17f"><span class="headline-title" lang="zh-CN">萨穆埃尔·加西亚、罗查·莫亚和瓜达卢佩·塔德伊：金融情报部门冻结五个州16人的账户</span><span class="original" lang="es">Samuel García, Rocha Moya y Guadalupe Taddei: UIF bloquea cuentas de 16 personas en cinco estados</span><span class="summary">墨西哥金融情报单位确认冻结新莱昂州州长萨穆埃尔·加西亚、锡那罗亚州休假州长鲁本·罗查·莫亚以及国家选举委员会前主席瓜达卢佩·塔德伊的账户。该机构称，罗查·莫亚和塔德伊分别自2026年5月和11月起已被列入被冻结人员名单。此次措施共针对16人，包括8名自然人和8名法人，分布于全国多个州，其中7人此前已在名单中。财政部表示，经财务分析后作出上述决定，但未公布官员姓名，以尊重无罪推定和正当程序。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.elfinanciero.com.mx/nacional/2026/12/15/samuel-garcia-rocha-moya-y-guadalupe-taddei-uif-bloquea-cuentas-de-16-personas-en-cinco-estados/" target="_blank" rel="noopener noreferrer">El Financiero</a><span class="domain">elfinanciero.com.mx</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body">更关注经济与市场<span>差异值 0.094 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details></div>
 </article>
 <article class="country" data-code="GB" data-country="GB" data-region="europe" aria-labelledby="country-GB">
   <header class="country-header">
@@ -464,31 +730,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_8a131f4261" data-place="伦敦" data-lon="-0.13" data-lat="51.51">
+<li class="headline" data-event="evt_34186b57fd" data-place="伦敦" data-lon="-0.13" data-lat="51.51">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_8a131f4261"><span class="headline-title" lang="en">BBC to be funded by all households as Burnham rules out collecting licence fee from council tax</span><span class="translation" lang="zh-CN">伯纳姆排除从市政税中征收电视牌照费，BBC将由所有家庭出资</span><span class="summary">英国首相伯纳姆宣布，BBC电视牌照费将从180英镑降至150英镑，并改为向所有家庭普遍征收，不再仅限于观看直播电视或使用iPlayer的家庭。他排除了通过市政税或所得税征收的方案，仍由TV Licensing负责收费和追缴欠费。伯纳姆称这是牌照费历史上首次下调，并认为普遍缴费可简化执法、降低征收成本；文化大臣丽莎·南迪将于周三公布更多细节，包括对无力支付者的帮扶措施。</span></a>
-    <div class="source-line"><a class="source" href="https://www.theguardian.com/media/2026/dec/16/bbc-licence-fee-all-households-universal-levy-cut-150-burnham" target="_blank" rel="noopener noreferrer">The Guardian</a><span class="domain">theguardian.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_34186b57fd"><span class="headline-title" lang="zh-CN">伯纳姆透露：每户将缴纳150英镑税以取代BBC牌照费 | ITV新闻</span><span class="original" lang="en">Every household to pay £150 levy to replace BBC licence fee, Burnham reveals | ITV News</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.itv.com/news/2026-12-16/every-household-to-pay-150-levy-to-replace-bbc-licence-fee-burnham-reveals" target="_blank" rel="noopener noreferrer">ITVX</a><span class="domain">itv.com</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_0483d27904" data-place="伦敦" data-lon="-0.13" data-lat="51.51">
+<li class="headline" data-event="evt_f2d604aa30" data-place="伦敦" data-lon="-0.13" data-lat="51.51">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_0483d27904"><span class="headline-title" lang="en">No 10 launches inquiry after leak of UK ambassador&#39;s Trump memo</span><span class="translation" lang="zh-CN">英国驻美大使涉特朗普备忘录泄露后，唐宁街10号启动调查</span><span class="summary">英国首相府已就英国驻美大使克里斯蒂安·特纳爵士一份备忘录遭泄露展开调查。该备忘录称特朗普与普京的“友谊”阻碍了结束乌克兰战争的进展，并将特朗普形容为“更像愤怒的小鸟而非跛脚鸭”。首相发言人表示高度重视泄密事件，并称首相仍信任该大使；外交大臣米利班德称泄密“令人深感担忧”，将紧急调查，但表示特纳不会辞职。泄密发生之际，各国领导人正齐聚迈阿密，围绕如何解决乌克兰战争仍存紧张。</span></a>
-    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cmwy943w1dryo" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_f2d604aa30"><span class="headline-title" lang="zh-CN">汤米·罗宾逊因针对记者的骚扰活动被判缓刑</span><span class="original" lang="en">Tommy Robinson given suspended sentence for campaign of harassment against journalists</span><span class="summary">极右翼活动人士汤米·罗宾逊（本名斯蒂芬·亚克斯利-列侬）因针对《每日邮报》记者的骚扰活动被判处12个月监禁、缓刑两年。他于10月被裁定两项骚扰致人恐惧暴力罪名成立，周三在南华克刑事法院出庭。庭审获悉，罗宾逊在网上分享一名记者家人的照片，并称已“标记并锁定”三名报道其涉嫌影响2024年绍斯波特谋杀案后骚乱的记者，相关指控涉及记者安德鲁·扬和雅各布·迪恩胡伯，记者及家人曾逃离住所。法官卡瓦纳表示，判刑并非针对其身份或政治社会观点，报道令其尴尬或无法控制叙事，不能成为骚扰活动的正当理由。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.theguardian.com/uk-news/2026/dec/16/tommy-robinson-suspended-entence-harassment-journalists" target="_blank" rel="noopener noreferrer">The Guardian</a><span class="domain">theguardian.com</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_6292f61238" data-place="伦敦" data-lon="-0.13" data-lat="51.51">
+<li class="headline" data-event="evt_108caae9a2" data-place="伦敦" data-lon="-0.13" data-lat="51.51">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_6292f61238"><span class="headline-title" lang="en">‘The pure Trump show’: US rebuffs Ukraine in fractious G20 summit</span><span class="translation" lang="zh-CN">“纯粹的特朗普秀”：美国在争吵不断的二十国集团峰会上冷落乌克兰</span></a>
-    <div class="source-line"><a class="source" href="https://www.ft.com/content/a48e3ec1-2ed8-470f-9516-ae628b0fdf6c?syn-25a6b1a6" target="_blank" rel="noopener noreferrer">Financial Times</a><span class="domain">ft.com</span></div>
-    <button class="related" type="button" data-event="evt_6292f61238" aria-pressed="false">9 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_108caae9a2"><span class="headline-title" lang="zh-CN">英国大使特朗普备忘录泄露后唐宁街10号启动调查</span><span class="original" lang="en">No 10 launches inquiry after leak of UK ambassador&#39;s Trump memo</span><span class="summary">英国政府已就驻美大使克里斯蒂安·特纳爵士一份备忘录遭泄露展开调查。该备忘录称特朗普与普京的“友谊”阻碍了结束乌克兰战争的进展，并将特朗普形容为“更像愤怒的小鸟而非跛脚鸭”。首相发言人表示高度重视泄密事件，首相伯纳姆仍对大使保持信任；外交大臣米利班德称泄密“令人深感担忧”，将紧急调查，但表示特纳不会辞职。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cmwy943w1dryo" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
+    <button class="related" type="button" data-event="evt_108caae9a2" aria-pressed="false">2 国样本同报</button>
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.057 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="DE" data-country="DE" data-region="europe" aria-labelledby="country-DE">
   <header class="country-header">
@@ -496,31 +765,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_9aaa30a7a3" data-place="柏林" data-lon="13.4" data-lat="52.52">
+<li class="headline" data-event="evt_ed42dfbe53" data-place="柏林" data-lon="13.4" data-lat="52.52">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_9aaa30a7a3"><span class="headline-title" lang="de">G20-Gipfel: G20-Abschlusspapier erwähnt weder Ukrainekrieg noch Klimaschutz</span><span class="translation" lang="zh-CN">二十国集团峰会：二十国集团闭幕文件既未提及乌克兰战争也未提及气候保护</span></a>
-    <div class="source-line"><a class="source" href="https://www.zeit.de/politik/ausland/2026-12/g20-gipfel-miami-abschlusserklaerung-donald-trump-klimawandel" target="_blank" rel="noopener noreferrer">DIE ZEIT</a><span class="domain">zeit.de</span></div>
-    <button class="related" type="button" data-event="evt_9aaa30a7a3" aria-pressed="false">6 国样本同报</button>
-  </div>
-</li>
-<li class="headline" data-event="evt_039100ae51" data-place="萨克森-安哈尔特" data-lon="11.63" data-lat="52.13">
-  <span class="rank" aria-label="本国第 3 条">3</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_039100ae51"><span class="headline-title" lang="de">BSW will AfD-Antrag zur Kündigung der Medienstaatsverträge zustimmen - n-tv.de</span><span class="translation" lang="zh-CN">BSW将投票支持AfD关于终止媒体国家条约的动议 - n-tv.de</span><span class="summary">萨克森-安哈尔特州AfD提出终止媒体国家条约的申请，BSW议会党团主席托马斯·舒尔策在党团磋商后宣布将投赞成票，使该申请几乎确定获得多数支持。该申请拟于2029年12月31日终止条约，并设立委员会处理相关问题。若获通过，MDR将损失约1.6亿欧元、占其缴费资助预算的四分之一，首席律师预计需裁减约1000名固定和自由员工，多数在萨安州。州议会将于周三审议该申请，左翼党和绿党表示反对。</span></a>
-    <div class="source-line"><a class="source" href="https://www.n-tv.de/politik/BSW-will-AfD-Antrag-unterstuetzen-Mehrheit-fuer-Kuendigung-der-Medienstaatsvertraege-so-gut-wie-sicher-id31644431.html" target="_blank" rel="noopener noreferrer">n-tv.de</a><span class="domain">n-tv.de</span></div>
+    <a class="headline-link" href="event.html?e=evt_ed42dfbe53"><span class="headline-title" lang="zh-CN">曼努埃拉·施韦西希希望与胡贝图斯·海尔共同领导社民党</span><span class="original" lang="de">Manuela Schwesig will SPD mit Hubertus Heil führen</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.zeit.de/politik/deutschland/2026-12/manuela-schwesig-spd-vorsitz-partei-hubertus-heil" target="_blank" rel="noopener noreferrer">DIE ZEIT</a><span class="domain">zeit.de</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_ebf039d70c" data-place="柏林" data-lon="13.4" data-lat="52.52">
-  <span class="rank" aria-label="本国第 4 条">4</span>
+<li class="headline" data-event="evt_23561f1561" data-place="柏林" data-lon="13.4" data-lat="52.52">
+  <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_ebf039d70c"><span class="headline-title" lang="de">Kein direkter Facharztzugang und weniger Alkohol So wollen Linnemanns Experten das Gesundheitssystem retten</span><span class="translation" lang="zh-CN">不设直接专科医生就诊渠道并减少饮酒：林内曼的专家们想这样拯救医疗体系</span><span class="summary">德国卫生部长卡斯滕·林内曼表示，他将在圣诞节期间详细阅读卫生财政委员会的第二份报告。该委员会专家提出改革建议，包括取消患者直接就诊专科医生的通道，以及减少酒精消费，以拯救德国医疗体系。报道未披露具体措施的实施时间或预计节省金额。</span></a>
-    <div class="source-line"><a class="source" href="https://www.tagesspiegel.de/politik/kein-direkter-facharztzugang-und-weniger-alkohol-so-wollen-linnemanns-experten-das-gesundheitssystem-retten-16412000.html" target="_blank" rel="noopener noreferrer">Tagesspiegel</a><span class="domain">tagesspiegel.de</span></div>
+    <a class="headline-link" href="event.html?e=evt_23561f1561"><span class="headline-title" lang="zh-CN">医保机构面临大改革：最高400欧元自付额和新收费</span><span class="original" lang="de">Krankenkassen vor großem Umbau: Bis zu 400 Euro Selbstbehalt und neue Gebühren</span><span class="summary">由联邦政府任命的健康财务委员会提出76项改革建议，以长期稳定医保缴费。建议包括自2035年起对法定参保人设每年200至400欧元自付额、建立补充资本积累型健康保障、加强患者就诊专科医生的引导，并由国家用税收全额承担与保险无关的支出。委员会测算，若不进一步改革，法定医保2029年将再出现40亿欧元资金缺口，2030年增至77亿欧元，2040年达约810亿欧元，平均缴费率或从17.5%升至20.2%。卫生部长林内曼表示，联盟党与社民党将于2027年第一季度讨论落实建议。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.welt.de/politik/deutschland/article6b21168d21942aee3d534cf7/krankenkassen-vor-grossem-umbau-bis-zu-400-euro-selbstbehalt-und-neue-gebuehren.html" target="_blank" rel="noopener noreferrer">WELT</a><span class="domain">welt.de</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_27e8b7b6f3" data-place="柏林" data-lon="13.4" data-lat="52.52">
+  <span class="rank" aria-label="本国第 3 条">3</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_27e8b7b6f3"><span class="headline-title" lang="zh-CN">G20峰会历史上首次闭幕声明只字未提气候变化</span><span class="original" lang="de">Erstmals in der Geschichte des Treffens G20-Abschlusserklärung ohne ein Wort zum Klimawandel</span><span class="summary">在美国总统特朗普主办的迈阿密G20峰会上发布的闭幕文件首次未提及气候变化，也未明确提及俄罗斯对乌克兰的战争，这是G20峰会历史上的首次。文件以会址命名为“多拉宣言”，因巴西拒绝同意而未能作为官方G20声明发布，其余与会成员均表示同意。文件明确赞扬了特朗普领导下美国主席国“让G20再次伟大”的贡献。峰会能源议题聚焦廉价可靠的能源供应，乌克兰战争仅在增长与放松管制的工作会议上被临时讨论，欧洲国家试图阻止相关表述但未成功。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.tagesspiegel.de/internationales/dpa-erstmals-in-der-geschichte-des-treffens-g20-abschlusserklarung-ohne-ein-wort-zum-klimawandel-16413731.html" target="_blank" rel="noopener noreferrer">Tagesspiegel</a><span class="domain">tagesspiegel.de</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.069 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details></div>
 </article>
 <article class="country" data-code="FR" data-country="FR" data-region="europe" aria-labelledby="country-FR">
   <header class="country-header">
@@ -528,31 +800,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_b2d55d96f8" data-place="巴黎" data-lon="2.35" data-lat="48.86">
+<li class="headline" data-event="evt_a990d9826f" data-place="巴黎" data-lon="2.35" data-lat="48.86">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_b2d55d96f8"><span class="headline-title" lang="fr">Cette dernière procédure désespérée à laquelle se raccroche Le Pen</span><span class="translation" lang="zh-CN">勒庞抓住的这最后一道绝望程序</span><span class="summary">法国最高法院12月16日将审议玛丽娜·勒庞在国民阵线欧洲议员助理案中提交的优先合宪性问题。勒庞在一审被判有罪、上诉后罪名维持，被判处15个月不得参选（已执行完毕）及一年电子手环监禁，她已向最高法院上诉，并主张挪用欧洲公共资金罪不适用于欧洲议员、涉案资金不属于公共资金。若最高法院认定该问题新颖或严肃，将转交宪法委员会，程序最多冻结三个月，使最高法院对案件的实质审理无法在4月总统选举首轮前进行。但相关论点在一审和上诉中均已被驳回，法官认为该问题不严肃。</span></a>
+    <a class="headline-link" href="event.html?e=evt_a990d9826f"><span class="headline-title" lang="zh-CN">向吉内特·科林卡致敬的全国悼念：国民联盟，一个侮辱记忆的政党</span><span class="original" lang="fr">Hommage national à Ginette Kolinka : le RN, parti de l’outrage à la mémoire</span><span class="summary">法国大屠杀幸存者吉内特·科林卡于12月9日在巴黎去世，享年101岁，共和国将于12月17日为其举行全国悼念仪式，由马克龙总统主持，议员受邀出席。其家人坚决反对国民联盟代表参加，称她生前不愿听人谈论极右翼。国民联盟领导人玛丽娜·勒庞拒绝这一要求，称全国悼念不能排除部分国民，并称家属可以拒绝悼念。报道还提到，2017年该党曾低调出席西蒙娜·韦伊的悼念活动，2024年回避了巴丹特的悼念，2026年接受了马克·布洛赫家属的拒绝。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.lemonde.fr/idees/article/2026/12/16/hommage-national-a-ginette-kolinka-le-rn-parti-de-la-memoire-outragee_6822175_3232.html" target="_blank" rel="noopener noreferrer">Le Monde.fr</a><span class="domain">lemonde.fr</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_33ad33703b" data-place="巴黎" data-lon="2.35" data-lat="48.86">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_33ad33703b"><span class="headline-title" lang="zh-CN">勒庞抓住的这最后一道绝望程序</span><span class="original" lang="fr">Cette dernière procédure désespérée à laquelle se raccroche Le Pen</span><span class="summary">法国最高法院12月16日将审查玛丽娜·勒庞在国民阵线欧洲议员助理案中提交的优先合宪性问题。勒庞在一审和上诉中均被认定有罪，被判15个月不得参选（已执行完毕）及一年电子手环监禁，她已向最高法院上诉，并主张挪用欧洲公共资金罪不适用于欧洲议员、相关款项不属于“公共资金”。若最高法院认定问题“新颖”或“严肃”，将转交宪法委员会，程序最多冻结三个月，使最高法院对案情的审理无法在4月总统选举首轮前进行；但类似主张此前在一审和上诉中均被驳回，法官认为该问题不“严肃”。</span></a>
+
     <div class="source-line"><a class="source" href="https://www.huffingtonpost.fr/politique/article/dans-l-affaire-des-assistants-parlementaire-marine-le-pen-joue-gros-avec-cette-ultime-tentative_374732.html" target="_blank" rel="noopener noreferrer">Le HuffPost</a><span class="domain">huffingtonpost.fr</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_c1df03ffa1" data-place="巴黎" data-lon="2.35" data-lat="48.86">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_c1df03ffa1"><span class="headline-title" lang="fr">Hommage à Ginette Kolinka : l’insistance du RN provoque l’indignation et le malaise</span><span class="translation" lang="zh-CN">向吉内特·科林卡致敬：国民联盟的坚持引发愤慨与不安</span><span class="summary">法国总统府定于12月17日在巴黎荣军院为奥斯维辛-比克瑙集中营最后幸存者之一吉内特·科林卡举行国家悼念仪式，她于12月9日去世，享年101岁，近三十年来持续走进学校向年轻一代讲述大屠杀历史。围绕极右翼国民联盟代表是否出席，争议近日升温：科林卡家族坚决反对该党代表参加，而国民联盟仍要求出席并对可能被排除表示愤慨。科林卡的儿媳埃莱娜·科林卡对此表示震惊，并暗示家族可能不参加悼念活动，她称老人直到最后一口气都不愿听到该党。</span></a>
-    <div class="source-line"><a class="source" href="https://www.lemonde.fr/politique/article/2026/12/16/l-insistance-du-rn-a-se-rendre-a-l-hommage-a-ginette-kolinka-suscite-l-indignation-et-le-malaise-nier-les-valeurs-vehiculees-par-ce-parti-c-est-insulter-l-histoire-insulter-les-morts_6822141_823448.html" target="_blank" rel="noopener noreferrer">Le Monde.fr</a><span class="domain">lemonde.fr</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_6292f61238" data-place="巴黎" data-lon="2.35" data-lat="48.86">
+<li class="headline" data-event="evt_77deab456d" data-place="巴黎" data-lon="2.35" data-lat="48.86">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_6292f61238"><span class="headline-title" lang="fr">Au G20 de Miami, Donald Trump fait étalage de sa proximité avec Vladimir Poutine, au grand dam des Européens</span><span class="translation" lang="zh-CN">在迈阿密G20峰会上，唐纳德·特朗普大秀与弗拉基米尔·普京的亲密关系，令欧洲人极为不满</span><span class="summary">12月15日，特朗普在迈阿密G20峰会闭幕记者会上公开抨击乌克兰总统泽连斯基，指责其阻碍基辅与莫斯科之间的“和平”，而泽连斯基并未受邀出席。特朗普称泽连斯基在与普京首次通话时提出收回克里米亚和加入北约两项要求，并称这些要求“早在普京之前就不可能实现”，似乎采信了莫斯科关于北约包围俄罗斯的说法。报道称，这是特朗普自2025年2月28日在白宫椭圆形办公室公开羞辱泽连斯基以来，对其表现出的最强烈敌意，令欧洲方面不满。</span></a>
-    <div class="source-line"><a class="source" href="https://www.lemonde.fr/international/article/2026/12/16/au-g20-de-miami-donald-trump-fait-etalage-de-sa-proximite-avec-vladimir-poutine_6822135_3210.html" target="_blank" rel="noopener noreferrer">Le Monde.fr</a><span class="domain">lemonde.fr</span></div>
-    <button class="related" type="button" data-event="evt_6292f61238" aria-pressed="false">9 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_77deab456d"><span class="headline-title" lang="zh-CN">直播。2027年预算：左翼党团在国民议会提交的两项不信任动议再次失败</span><span class="original" lang="fr">DIRECT. Budget 2027: nouvel échec des deux motions de censure déposées par les groupes de gauche à l&#39;Assemblée nationale</span><span class="summary">法国国民议会就2027年预算案支出部分动用49.3条款后，左翼团体提出的两项不信任动议均遭否决。社会党提出的动议仅获169票赞成，未达288票门槛；生态主义者、不屈法国和共产党议员提出的动议仅获145票赞成，政府因此再次过关，2027年社会保障预算支出部分获通过。整套文本仍需国民议会表决，预计周五可能再次动用49.3条款。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.bfmtv.com/politique/elections/presidentielle/direct-budget-2027-le-gouvernement-face-a-quatre-nouvelles-motions-de-censure-a-l-assemblee-nationale_LN-202612160113.html" target="_blank" rel="noopener noreferrer">BFM</a><span class="domain">bfmtv.com</span></div>
+
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　更关注政治与治理</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body"><span>差异值 0.08 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="IT" data-country="IT" data-region="europe" aria-labelledby="country-IT">
   <header class="country-header">
@@ -560,31 +835,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_9aaa30a7a3" data-place="罗马" data-lon="12.5" data-lat="41.9">
+<li class="headline" data-event="evt_69b4b250b5" data-place="罗马" data-lon="12.5" data-lat="41.9">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_9aaa30a7a3"><span class="headline-title" lang="it">Lavrov a Merz, ti invio materiale su cosa fa il regime nazista di Zelensky</span><span class="translation" lang="zh-CN">拉夫罗夫致梅尔茨：我向你发送关于泽连斯基纳粹政权所作所为的材料</span><span class="summary">俄罗斯外长拉夫罗夫回应德国总理弗里德里希·梅尔茨的批评。梅尔茨此前一天指责拉夫罗夫并劝其不要谈论纳粹主义。拉夫罗夫表示，他将向梅尔茨发送材料，以展示“泽连斯基纳粹政权”的所作所为。</span></a>
-    <div class="source-line"><a class="source" href="https://www.ansa.it/sito/notizie/topnews/2026/12/15/lavrov-a-merz-ti-invio-materiale-su-cosa-fa-il-regime-nazista-di-zelensky_d6e7c162-fa40-48d7-b52a-f98a287cec1a.html" target="_blank" rel="noopener noreferrer">ANSA</a><span class="domain">ansa.it</span></div>
-    <button class="related" type="button" data-event="evt_9aaa30a7a3" aria-pressed="false">6 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_69b4b250b5"><span class="headline-title" lang="zh-CN">被否定的外交：普京如何破坏每一次谈判转机</span><span class="original" lang="it">La diplomazia negata: così Putin ha boicottato ogni svolta negoziale</span><span class="summary">报道称，普京对“谈判”的理解与泽连斯基及欧洲不同，近五年来和平进程及恢复和平的每次尝试都因此受阻。文章以罗马为发稿地，提出应直接向普京追问“谈判”的定义，并指出若他如实回答，就能看清和平为何在近五年间不断破灭的框架。报道未给出具体数字或结果。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.repubblica.it/politica/2026/12/16/news/guerra_ucraina_come_putin_ha_boicottato_negoziati-425798286/" target="_blank" rel="noopener noreferrer">la Repubblica</a><span class="domain">repubblica.it</span></div>
+
   </div>
 </li>
-<li class="headline" data-event="evt_6292f61238" data-place="罗马" data-lon="12.5" data-lat="41.9">
+<li class="headline" data-event="evt_93e3b7c72d" data-place="罗马" data-lon="12.5" data-lat="41.9">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_6292f61238"><span class="headline-title" lang="it">G20, Trump: «Putin vuole l&#39;accordo, Zelensky no perché ha tanti soldi dall&#39;Europa. Per la pace bastano 10 minuti». E nella dichiarazione finale l&#39;Ucraina non viene menzionata</span><span class="translation" lang="zh-CN">G20，特朗普：“普京想要达成协议，泽连斯基不想，因为他从欧洲拿了那么多钱。实现和平只需10分钟”。最终声明中未提及乌克兰</span><span class="summary">美国总统特朗普在佛罗里达州多拉尔度假村举行的G20峰会闭幕记者会上称，普京希望达成协议，而泽连斯基因从欧洲获得大量资金而不太愿意，并表示实现和平“只需10分钟”。他称若没有自己，可能爆发第三次世界大战，并称其他国家“知道是我们说了算”。泽连斯基此前对路透社表示，若有助于结束战争，他愿放弃权力并参加乌克兰选举，特朗普回应称“那他就应该这么做”。峰会最终文件《多拉尔宣言》未提及乌克兰，仅对能源和农产品贸易持续中断表示关切，并强调自由、安全、可预测的航行对支持持久增长至关重要。</span></a>
-    <div class="source-line"><a class="source" href="https://www.corriere.it/esteri/26_dicembre_16/g20-trump-putin-vuole-l-accordo-zelensky-no-perche-ha-tanti-soldi-dall-europa-033e9660-24e1-4a51-a5f3-51aa3c81cxlk.shtml" target="_blank" rel="noopener noreferrer">Corriere della Sera</a><span class="domain">corriere.it</span></div>
-    <button class="related" type="button" data-event="evt_6292f61238" aria-pressed="false">9 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_93e3b7c72d"><span class="headline-title" lang="zh-CN">悲伤的阵营｜施莱因仍紧抱孔特，但众多左翼人士已准备抛弃她</span><span class="original" lang="it">Il campo triste | Schlein si aggrappa ancora a Conte, ma c’è tanta sinistra pronta a scaricarla</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.linkiesta.it/2026/12/schlein-si-aggrappa-ancora-a-conte-ma-ce-tanta-sinistra-pronta-a-scaricarla/" target="_blank" rel="noopener noreferrer">Linkiesta.it</a><span class="domain">linkiesta.it</span></div>
+
   </div>
 </li>
-<li class="headline" data-event="evt_dedfc27a9a" data-place="米兰" data-lon="9.19" data-lat="45.46">
+<li class="headline" data-event="evt_0049871a21" data-place="米兰" data-lon="9.19" data-lat="45.46">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_dedfc27a9a"><span class="headline-title" lang="it">Maria Sole Barbieri: “Il video della rapina l’ho postato per esorcizzare, è fondamentale reagire”</span><span class="translation" lang="zh-CN">玛丽亚·索莱·巴尔别里：“我发布抢劫视频是为了驱邪，反击至关重要”</span><span class="summary">米兰女子玛丽亚·索莱·巴尔比耶里在自家遭遇抢劫后，将抢劫视频发布到网上，称这样做是为了“驱散”恐惧，并强调“必须做出反应”。她表示自己肋骨骨折，但当晚仍要出门，因为“必须反击”。报道未披露抢劫的具体经过、涉案人员及案件处理结果。</span></a>
-    <div class="source-line"><a class="source" href="https://milano.repubblica.it/cronaca/2026/12/15/news/maria_sole_barbieri_ruscica_rapina_milano_intervista-425798001/" target="_blank" rel="noopener noreferrer">la Repubblica</a><span class="domain">milano.repubblica.it</span></div>
+    <a class="headline-link" href="event.html?e=evt_0049871a21"><span class="headline-title" lang="zh-CN">米兰百万大劫案，一对企业家夫妇被囚禁家中。我们了解到了什么</span><span class="original" lang="it">Rapina milionaria a Milano, coppia di imprenditori sequestrata in casa. Cosa sappiamo</span><span class="summary">12月14日傍晚约18时，五名蒙面持枪歹徒闯入米兰圣西罗区一处别墅，用扎带捆绑了健身网红玛丽亚·索莱·巴尔别里及其丈夫、企业家安德烈亚·鲁希卡，并持枪威胁二人打开保险柜。歹徒抢走10万欧元现金及价值可能超过100万欧元的珠宝首饰后逃离。当时保姆与夫妇的一名孩子躲在楼上床下，听到动静后报警。宪兵赶到时歹徒仍在屋内，随后从后门逃走，途中撞上多辆汽车，最终在西部环城公路入口弃车徒步逃入田野。整个抢劫持续约半小时，警方正在追捕五名在逃嫌疑人。</span></a>
+
+    <div class="source-line"><a class="source" href="https://tg24.sky.it/cronaca/2026/12/16/rapina-villa-milano-ultime-notizie" target="_blank" rel="noopener noreferrer">Sky TG24</a><span class="domain">tg24.sky.it</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程与多数国家接近</summary><div class="badge-body"><span>差异值 0.057 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="ES" data-country="ES" data-region="europe" aria-labelledby="country-ES">
   <header class="country-header">
@@ -592,31 +870,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_9c0998b515" data-place="马德里" data-lon="-3.7" data-lat="40.42">
+<li class="headline" data-event="evt_8300aac07b" data-place="马德里" data-lon="-3.7" data-lat="40.42">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_9c0998b515"><span class="headline-title" lang="es">El PSOE exige a Feijóo dar &quot;todas las explicaciones necesarias&quot; y pedir perdón tras la condena de Fernández Díaz</span><span class="translation" lang="zh-CN">费尔南德斯·迪亚斯被判刑后，西班牙工人社会党要求费霍作出“一切必要解释”并道歉</span><span class="summary">西班牙国家法院因“厨房行动”判处前内政大臣豪尔赫·费尔南德斯·迪亚斯及其前安全国务秘书弗朗西斯科·马丁内斯12年3个月监禁。社会党要求人民党主席阿尔韦托·努涅斯·费霍作出“一切必要解释”并向公民道歉，称判决“有力”，虽未判定人民党为法人有罪，但不抹去该行动的目的及其受益者。社会党指出，判决梳理了人民党的账外账目，认为该行动旨在阻止该党“B账”文件进入司法程序。</span></a>
-    <div class="source-line"><a class="source" href="https://cadenaser.com/nacional/2026/12/15/el-psoe-exige-a-feijoo-dar-todas-las-explicaciones-necesarias-y-pedir-perdon-tras-la-condena-de-fernandez-diaz-cadena-ser/" target="_blank" rel="noopener noreferrer">Cadena SER</a><span class="domain">cadenaser.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_8300aac07b"><span class="headline-title" lang="zh-CN">对人民党非法融资黑暗时期的具有历史意义的判决，该时期始于阿斯纳尔、延续至拉霍伊</span><span class="original" lang="es">Condena histórica por una etapa negra de financiación ilegal en el PP que Aznar comenzó y Rajoy continuó</span><span class="summary">西班牙国家法院对“厨房案”作出判决，认定2013至2015年间内政部高层指挥警察实施非法行动，前内政部长费尔南德斯·迪亚斯、其副手马丁内斯及两名警界高官皮诺和比利亚雷霍因掩盖、泄露秘密和挪用公款获重刑。案件源于前人民党财务主管巴尔塞纳斯自1990年至2009年记录的“B账”，涉及近800万欧元非法捐款，用于支付党内高层额外薪酬和总部翻修，该机制在阿斯纳尔和拉霍伊任内持续运作。警方曾以每月2000欧元收买巴尔塞纳斯家司机，对其及家人进行监视，企图销毁相关证据。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.eldiario.es/politica/condena-historica-etapa-negra-financiacion-ilegal-pp-aznar-comenzo-rajoy-continuo_129_13738617.html" target="_blank" rel="noopener noreferrer">elDiario.es</a><span class="domain">eldiario.es</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_7f9f272050" data-place="马德里" data-lon="-3.7" data-lat="40.42">
+<li class="headline" data-event="evt_16b6ddc14c" data-place="马德里" data-lon="-3.7" data-lat="40.42">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_7f9f272050"><span class="headline-title" lang="es">El alcalde de Córdoba ve &quot;sorprendente&quot; la reapertura de la vía del tren tras haber &quot;anomalías&quot;</span><span class="translation" lang="zh-CN">科尔多瓦市长认为在出现“异常情况”后重新开放铁路线“令人惊讶”</span><span class="summary">科尔多瓦市长何塞·玛丽亚·贝利多（人民党）周二表示，周一公布的马德里至安达卢西亚铁路线路检查结果显示“发现新的异常”，而次日就传来线路重新开放的消息，这令他感到“惊讶”。他同时主张“优先考虑安全”，并称目前“没有任何保证表明该线路不再受到质疑”。</span></a>
-    <div class="source-line"><a class="source" href="https://www.burgosconecta.es/nacional/alcalde-crdoba-sorprendente-reapertura-tren-tras-haber-20261215143546-vi.html" target="_blank" rel="noopener noreferrer">BURGOSconecta</a><span class="domain">burgosconecta.es</span></div>
+    <a class="headline-link" href="event.html?e=evt_16b6ddc14c"><span class="headline-title" lang="zh-CN">欧洲检察官办公室要求欧洲议会取消Vox党领袖豪尔赫·布克萨德的豁免权以接受调查</span><span class="original" lang="es">La Fiscalía Europea pide a la Eurocámara levantar la inmunidad al líder de Vox Jorge Buxadé para ser investigado</span><span class="summary">欧洲检察官办公室已请求欧洲议会取消西班牙极右翼政党Vox欧洲议会党团负责人豪尔赫·布克萨德议员的豁免权，以便调查涉嫌公共采购欺诈和挪用资金的违规行为。欧洲议会议长梅措拉周四在全会开始时宣布此事，并称申请已转交法律事务委员会处理。Vox称已知晓检方拟调查其党团地方助理合同，但仅通过议会服务部门获知调查对象，未收到其他通知；该党坚称所有合同均合法，并称调查意图是桑切斯政府对唯一对其腐败提起诉讼的政党的迫害。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.eldiario.es/politica/fiscalia-europea-pide-eurocamara-levantar-inmunidad-lider-vox-jorge-buxade-investigado_1_13739940.html" target="_blank" rel="noopener noreferrer">elDiario.es</a><span class="domain">eldiario.es</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_1d55b64e41" data-place="巴塞罗那" data-lon="2.17" data-lat="41.39">
+<li class="headline" data-event="evt_8e7f6e047d" data-place="巴塞罗那" data-lon="2.17" data-lat="41.39">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_1d55b64e41"><span class="headline-title" lang="es">Sánchez irá este miércoles a Barcelona a la capilla ardiente de Pasqual Maragall</span><span class="translation" lang="zh-CN">桑切斯将于本周三前往巴塞罗那参加帕斯夸尔·马拉加尔的灵堂吊唁</span></a>
+    <a class="headline-link" href="event.html?e=evt_8e7f6e047d"><span class="headline-title" lang="zh-CN">桑切斯将于本周三前往巴塞罗那参加帕斯夸尔·马拉加尔的灵堂</span><span class="original" lang="es">Sánchez irá este miércoles a Barcelona a la capilla ardiente de Pasqual Maragall</span></a>
+
     <div class="source-line"><a class="source" href="https://www.elperiodico.com/es/politica/20261215/pedro-sanchez-pasqual-maragall-capilla-ardiente-barcelona-137507916" target="_blank" rel="noopener noreferrer">El Periódico</a><span class="domain">elperiodico.com</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">2</span></summary><div class="notes-body"><p><strong>本期未包含</strong>　‘The pure Trump show’: US rebuffs Ukraine in fractious G20 summit<span>9 国在报 · 仅指本国前 15 条样本</span></p><p><strong>议程略有差异</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body">更关注移民与边境<span>差异值 0.1 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="RU" data-country="RU" data-region="europe" aria-labelledby="country-RU">
   <header class="country-header">
@@ -624,191 +905,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_5bacae1559" data-place="莫斯科" data-lon="37.62" data-lat="55.75">
+<li class="headline" data-event="evt_9286b323f4" data-place="莫斯科" data-lon="37.62" data-lat="55.75">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_5bacae1559"><span class="headline-title" lang="ru">Трамп назвал Зеленского плохим лидером и призвал провести выборы на Украине</span><span class="translation" lang="zh-CN">特朗普称泽连斯基是糟糕的领导人，并呼吁乌克兰举行选举</span><span class="summary">美国总统特朗普在迈阿密G20峰会后的记者会上称泽连斯基是“糟糕的总统”，并呼吁乌克兰举行选举。他回应泽连斯基有关愿为冲突让步而辞职的表态时说“那他就该这么做”，并称泽连斯基应参加选举，不能永远延续冲突而不选举。特朗普还提到乌克兰的领土损失及约百万死伤者，称乌方失去的主要是沿海地区，如今只剩敖德萨一处出海口；他指责泽连斯基要求归还克里米亚和加入北约是不现实的，并称欧洲提供的资金使泽连斯基无需达成协议。</span></a>
-    <div class="source-line"><a class="source" href="https://www.vedomosti.ru/politics/articles/2026/12/16/1421172-tramp-nazval-zelenskogo-plohim" target="_blank" rel="noopener noreferrer">Ведомости</a><span class="domain">vedomosti.ru</span></div>
-    <button class="related" type="button" data-event="evt_5bacae1559" aria-pressed="false">4 国样本同报</button>
-  </div>
-</li>
-<li class="headline" data-event="evt_2c2460b8e9" data-place="莫斯科" data-lon="37.62" data-lat="55.75">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_2c2460b8e9"><span class="headline-title" lang="ru">Российские войска оставили Киев без электричества</span><span class="translation" lang="zh-CN">俄军使基辅断电</span><span class="summary">俄罗斯武装力量对乌克兰能源基础设施实施了一系列精确打击，目标包括基辅的热电厂2号和苏梅州的变电站。此外，第聂伯罗彼得罗夫斯克州组装无人机和“萨普桑”战术导弹的车间、第聂伯罗的导弹组装工业企业以及黑海海域的一艘干货船也被摧毁。报道称，这些打击使基辅失去电力供应。</span></a>
-    <div class="source-line"><a class="source" href="https://ura.news/news/1053153375" target="_blank" rel="noopener noreferrer">URA.RU</a><span class="domain">ura.news</span></div>
-    <button class="related" type="button" data-event="evt_2c2460b8e9" aria-pressed="false">3 国样本同报</button>
-  </div>
-</li>
-<li class="headline" data-event="evt_a301e16142" data-place="莫斯科" data-lon="37.62" data-lat="55.75">
-  <span class="rank" aria-label="本国第 4 条">4</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_a301e16142"><span class="headline-title" lang="ru">Бразилия не признала совместную декларацию по итогам саммита G20</span><span class="translation" lang="zh-CN">巴西不承认G20峰会联合声明</span><span class="summary">巴西政府不承认二十国集团领导人峰会通过的联合宣言，巴西外交部指出，G20主席国将一系列重要国际议题排除在讨论之外，并称创始成员国南非在整个2026年未被邀请参与工作。巴方表示，宣言未提及气候变化、能源转型、可再生能源和可持续发展，其中关于全球供应链强迫劳动的条款意在为美国依据贸易法301条款发起的调查及单边关税正名，包括对巴西征收的12.5%关税。此次G20峰会于12月14日至15日在佛罗里达举行，俄方代表团由外长拉夫罗夫率领。</span></a>
-    <div class="source-line"><a class="source" href="https://www.vedomosti.ru/politics/news/2026/12/16/1421170-braziliya-ne-priznala" target="_blank" rel="noopener noreferrer">Ведомости</a><span class="domain">vedomosti.ru</span></div>
+    <a class="headline-link" href="event.html?e=evt_9286b323f4"><span class="headline-title" lang="zh-CN">彼尔姆边疆区发布导弹危险警报：还有哪些地区仍处于特别管制状态</span><span class="original" lang="ru">Ракетная опасность объявлена на территории Прикамья: где еще действует особый режим</span><span class="summary">12月16日上午，彼尔姆边疆区启动导弹危险警报，当地通过俄紧急情况部统一预警系统向居民发布通知。此前，乌里扬诺夫斯克州、萨马拉州和奔萨州已宣布实施特别管制措施。</span></a>
+
+    <div class="source-line"><a class="source" href="https://ura.news/news/1053153314" target="_blank" rel="noopener noreferrer">URA.RU</a><span class="domain">ura.news</span></div>
 
   </div>
-</li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　更关注冲突与安全</p></div></details>
-</article>
-<article class="country" data-code="JP" data-country="JP" data-region="asia" aria-labelledby="country-JP">
-  <header class="country-header">
-    <div class="country-name"><h2 id="country-JP">日本</h2><span class="country-code">JP</span></div>
-    <p class="country-context">本次快照中的 3 条头条</p>
-  </header>
-  <ol class="headlines">
-<li class="headline" data-event="evt_023afd7127" data-place="东京" data-lon="139.69" data-lat="35.68">
-  <span class="rank" aria-label="本国第 1 条">1</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_023afd7127"><span class="headline-title" lang="ja">米中首脳会談でトランプ氏「台湾の指導者の考えや行動を支持しない」、習主席に理解示す...新華社報道(読売新聞オンライン)</span><span class="translation" lang="zh-CN">日中首脑会谈中特朗普表示“不支持台湾领导人的想法和行动”，向习主席表示理解……新华社报道（读卖新闻在线）</span><span class="summary">据新华社报道，15日晚在迈阿密举行的美中首脑会谈中，特朗普表示“不支持台湾领导人的想法和行动”，对将赖清德视为“独立势力”的习近平表示理解。习近平呼吁两国继续维护5月达成的“建设性战略稳定关系”，特朗普提出愿扩大对华半导体出口，双方就半导体领域合作达成一致。会谈还涉及日本和朝鲜半岛问题，习近平对高市政权防卫政策表示关切，并可能向特朗普说明了本月初与金正恩会谈的内容。</span></a>
-    <div class="source-line"><a class="source" href="https://news.yahoo.co.jp/articles/2066325df2d0f4da31b5f3374f6a4afe000b11f1" target="_blank" rel="noopener noreferrer">Yahoo!ニュース</a><span class="domain">news.yahoo.co.jp</span></div>
-    <button class="related" type="button" data-event="evt_023afd7127" aria-pressed="false">9 国样本同报</button>
-  </div>
 </li>
-<li class="headline" data-event="evt_6292f61238" data-place="东京" data-lon="139.69" data-lat="35.68">
+<li class="headline" data-event="evt_d23155ee55" data-place="莫斯科" data-lon="37.62" data-lat="55.75">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_6292f61238"><span class="headline-title" lang="ja">中国念頭「不要な輸出規制」回避 米国がブラジル抜きで宣言―G20サミット閉幕、全会一致ならず</span><span class="translation" lang="zh-CN">针对中国回避“不必要的出口管制” 美国撇开巴西发表宣言——G20峰会闭幕，未能达成全体一致</span></a>
-    <div class="source-line"><a class="source" href="https://www.jiji.com/jc/article?k" target="_blank" rel="noopener noreferrer">時事ドットコム</a><span class="domain">jiji.com</span></div>
-    <button class="related" type="button" data-event="evt_6292f61238" aria-pressed="false">9 国样本同报</button>
+    <a class="headline-link" href="event.html?e=evt_d23155ee55"><span class="headline-title" lang="zh-CN">俄罗斯与乌克兰启动最大规模换俘</span><span class="original" lang="ru">Россия и Украина начали самый масштабный обмен пленными</span><span class="summary">俄罗斯与乌克兰在白俄罗斯开始进行最大规模的战俘交换，这是阿布扎比达成的协议的一部分。俄方谈判代表团团长梅金斯基表示，超过1000名俄方军人当天返回家园，并感谢美国谈判代表惠特科夫和库什纳推动进程。交换在俄乌美11月恢复的三方谈判框架下进行，前一天双方已进行第一阶段交换，各移交500名军人，地点为白俄罗斯戈梅利区“新古塔”口岸。特朗普在与普京通话后曾表示，双方将各归还1702人。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.vedomosti.ru/politics/news/2026/12/16/1421278-samii-masshtabnii-obmen" target="_blank" rel="noopener noreferrer">Ведомости</a><span class="domain">vedomosti.ru</span></div>
+    <button class="related" type="button" data-event="evt_d23155ee55" aria-pressed="false">6 国样本同报</button>
   </div>
 </li>
-<li class="headline" data-event="evt_4cff9f84a2" data-place="东京" data-lon="139.69" data-lat="35.68">
+<li class="headline" data-event="evt_7233a93dea" data-place="莫斯科" data-lon="37.62" data-lat="55.75">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_4cff9f84a2"><span class="headline-title" lang="ja">自衛隊員の「私的訓練」常態化、防衛省は実態把握せず...「所属部隊の訓練物足りず」1万~数万円払い参加</span><span class="translation" lang="zh-CN">自卫队员“私人训练”常态化，防卫省未掌握实际情况……“所属部队训练不足”支付1万至数万日元参加</span><span class="summary">读卖新闻采访确认，部分自卫官参加民间“私人训练”已成常态。9月在长野县松本市山中，陆上自卫队6名队员参加由陆自OB公司代表主办的私人训练，一名20多岁三等陆尉死亡，训练中使用鞭子和竹刀，并有头套袋忍受讯问的行为。参加队员称因所属部队训练不足而自费参加，每次花费1万至数万日元。此类训练无报告义务，防卫省未掌握实际情况；另有自卫队和警察OB主办的私人训练，每年有数十名现役队员参加。</span></a>
-    <div class="source-line"><a class="source" href="https://www.yomiuri.co.jp/national/20261216-GYT1T00037/" target="_blank" rel="noopener noreferrer">読売新聞</a><span class="domain">yomiuri.co.jp</span></div>
+    <a class="headline-link" href="event.html?e=evt_7233a93dea"><span class="headline-title" lang="zh-CN">国家杜马请求普京永久纪念捷尔任斯基</span><span class="original" lang="ru">Госдума попросила Путина увековечить память Дзержинского</span><span class="summary">俄罗斯国家杜马通过决议，向总统普京发出呼吁，请求考虑成立组织委员会以纪念全俄肃反委员会首任主席捷尔任斯基。出席的420名议员全部投赞成票。呼吁书称，捷尔任斯基在建立安全机构、构建打击犯罪体系、发展工业和交通基础设施以及救助失去父母的儿童等方面作出重要贡献，但其多方面成就对当代人而言鲜为人知。该呼吁书由国家杜马家庭保护委员会起草，委员会主席、俄共议员奥斯塔尼娜12月15日发言强调，捷尔任斯基是国家儿童保护政策的奠基人。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.vedomosti.ru/politics/news/2026/12/15/1420962-pamyati-dzerzhinskogo" target="_blank" rel="noopener noreferrer">Ведомости</a><span class="domain">vedomosti.ru</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程明显不同</strong>　更关注经济与市场</p></div></details>
-</article>
-<article class="country" data-code="KR" data-country="KR" data-region="asia" aria-labelledby="country-KR">
-  <header class="country-header">
-    <div class="country-name"><h2 id="country-KR">韩国</h2><span class="country-code">KR</span></div>
-    <p class="country-context">本次快照中的 3 条头条</p>
-  </header>
-  <ol class="headlines">
-<li class="headline" data-event="evt_49e5cfe965" data-place="首尔" data-lon="126.97" data-lat="37.57">
-  <span class="rank" aria-label="本国第 1 条">1</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_49e5cfe965"><span class="headline-title" lang="ko">윤상도 서울북부지법원장 사의...조희대 탄핵소추 이후 처음</span><span class="translation" lang="zh-CN">尹相道首尔北部地方法院院长辞职……赵熙大弹劾追诉后首次</span><span class="summary">首尔北部地方法院院长尹相道于14日向大法院表明辞意，这是国会通过对大法院院长赵熙大的弹劾追诉案后，首位现任法院院长表明辞职意向。据报道，尹相道此前曾对弹劾追诉推进及“司法三法”（审判诉愿、歪曲法律罪、大法官增员）表达反对立场，并对仁川地方法院富川支院法官成灿容在法院内部网批评现政权司法改革的文章表示共鸣。尹相道出身全北益山，1998年以水原地方法院法官身份就任，历任首尔中央地方法院部长法官、大田地方法院及大田家庭法院天安支院长等职，并曾在法院行政处担任政策研究审议官和司法政策审议官。</span></a>
-    <div class="source-line"><a class="source" href="https://www.hani.co.kr/arti/society/society_general/1292237.html" target="_blank" rel="noopener noreferrer">한겨레</a><span class="domain">hani.co.kr</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_a561f737ec" data-place="首尔" data-lon="126.97" data-lat="37.57">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_a561f737ec"><span class="headline-title" lang="ko">&quot;외신 &#39;들을수록 정치 보복&#39;&quot; 보도 쏟아지자...노종면 &quot;비겁함 역겨워&quot;</span><span class="translation" lang="zh-CN">“外媒称‘越听越像是政治报复’”报道铺天盖地后……卢宗面“懦弱令人作呕”</span><span class="summary">多家外媒集中报道称，韩国总统李在明在访美期间与特朗普会面时，特朗普提及韩美同盟现代化、驻韩美军基地土地所有权及韩美联合军演等问题，并称“听起来像政治报复”。报道称，李在明当场未作反驳，仅表示“韩美同盟是韩国外交安全政策的基础”。韩国总统室随后回应称，特朗普的相关发言是“假设性提问”，并非要求。</span></a>
-    <div class="source-line"><a class="source" href="https://www.hankyung.com/article/202612162553H" target="_blank" rel="noopener noreferrer">한국경제</a><span class="domain">hankyung.com</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_2e3d6ef011" data-place="首尔" data-lon="126.97" data-lat="37.57">
-  <span class="rank" aria-label="本国第 3 条">3</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_2e3d6ef011"><span class="headline-title" lang="ko">이 대통령, 19일 트럼프와 마이애미서 정상회담...“한반도 평화 공조방안 논의”</span><span class="translation" lang="zh-CN">李总统19日将在迈阿密与特朗普举行首脑会谈……“讨论韩半岛和平合作方案”</span><span class="summary">韩国总统李在明将于当地时间18日下午4时在美国佛罗里达州迈阿密马阿拉歌度假村与美国总统特朗普举行首脑会谈，会谈时间为韩国时间19日上午6时。国家安保室长魏圣洛15日在迈阿密新闻中心表示，李在明应特朗普邀请再次访美，双方将广泛讨论战时作战指挥权移交、核动力潜艇建造、对美投资、朝美对话及朝鲜半岛和平等主要议题。这是李在明政府成立后的第四次韩美首脑会谈，也是特朗普第二任期首次邀请亚洲国家领导人到其私宅举行会谈。</span></a>
-    <div class="source-line"><a class="source" href="https://www.khan.co.kr/article/202612160941011" target="_blank" rel="noopener noreferrer">경향신문</a><span class="domain">khan.co.kr</span></div>
-
-  </div>
-</li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　</p></div></details>
-</article>
-<article class="country" data-code="IN" data-country="IN" data-region="asia" aria-labelledby="country-IN">
-  <header class="country-header">
-    <div class="country-name"><h2 id="country-IN">印度</h2><span class="country-code">IN</span></div>
-    <p class="country-context">本次快照中的 3 条头条</p>
-  </header>
-  <ol class="headlines">
-<li class="headline" data-event="evt_bb55320f69" data-place="新德里" data-lon="77.21" data-lat="28.61">
-  <span class="rank" aria-label="本国第 1 条">1</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_bb55320f69"><span class="headline-title" lang="en">IPL 2027 Auction: 18 new names added to register; 4 players removed</span><span class="translation" lang="zh-CN">IPL 2027拍卖：18个新名字加入注册名单；4名球员被移除</span></a>
-    <div class="source-line"><a class="source" href="https://www.cricbuzz.com/cricket-news/141299/ipl-2027-auction-18-new-names-added-to-register-4-players-removed" target="_blank" rel="noopener noreferrer">Cricbuzz</a><span class="domain">cricbuzz.com</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_9568de0563" data-place="新德里" data-lon="77.21" data-lat="28.61">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_9568de0563"><span class="headline-title" lang="en">India-US trade deal: What do both sides gain from the $500bn pact?</span><span class="translation" lang="zh-CN">印美贸易协议：双方从5000亿美元协议中获得什么？</span></a>
-    <div class="source-line"><a class="source" href="https://www.bbc.com/news/articles/cmge3ld1vvxdo" target="_blank" rel="noopener noreferrer">BBC</a><span class="domain">bbc.com</span></div>
-    <button class="related" type="button" data-event="evt_9568de0563" aria-pressed="false">2 国样本同报</button>
-  </div>
-</li>
-<li class="headline" data-event="evt_a9bd0011dc" data-place="新德里" data-lon="77.21" data-lat="28.61">
-  <span class="rank" aria-label="本国第 3 条">3</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_a9bd0011dc"><span class="headline-title" lang="en">Bengal mine explosion LIVE updates: Death toll rises to 18 as rescue efforts continue; unease grows among families</span><span class="translation" lang="zh-CN">孟加拉煤矿爆炸实时更新：死亡人数升至18人，救援工作持续；家属不安情绪加剧</span></a>
-    <div class="source-line"><a class="source" href="https://www.thehindu.com/news/national/west-bengal/west-bengal-coal-mine-explosion-asansol-blast-rescue-operations-death-toll-live-updates-december-16-2026/article71820747.ece" target="_blank" rel="noopener noreferrer">The Hindu</a><span class="domain">thehindu.com</span></div>
-    <button class="related" type="button" data-event="evt_a9bd0011dc" aria-pressed="false">3 国样本同报</button>
-  </div>
-</li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　更关注经济与市场</p></div></details>
-</article>
-<article class="country" data-code="ID" data-country="ID" data-region="asia" aria-labelledby="country-ID">
-  <header class="country-header">
-    <div class="country-name"><h2 id="country-ID">印尼</h2><span class="country-code">ID</span></div>
-    <p class="country-context">本次快照中的 3 条头条</p>
-  </header>
-  <ol class="headlines">
-<li class="headline" data-event="evt_5ecf3b6ca7" data-place="雅加达" data-lon="106.85" data-lat="-6.21">
-  <span class="rank" aria-label="本国第 1 条">1</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_5ecf3b6ca7"><span class="headline-title" lang="id">Amran Perintahkan Gudang Logistik Papua Dibuka Tanpa Tunggu Izin Jakarta</span><span class="translation" lang="zh-CN">阿姆兰下令无需等待雅加达批准即开放巴布亚后勤仓库</span><span class="summary">副总统安迪·阿姆兰·苏莱曼表示，巴布亚骚乱后的后勤援助已发放给民众，基本生活物资已送达仍流离失所的居民。他在雅加达副总统府召开协调会后说，已下令打开巴布亚的后勤援助仓库，无需等待雅加达中央政府的许可，许可随后补办，并强调这是人道主义问题，必须快速行动。他上周访问巴布亚时还与当地地方首长协调，要求加强援助物资发放的安保，并称当地官员形容为“后勤洪流”。</span></a>
-    <div class="source-line"><a class="source" href="https://news.detik.com/berita/d-8800418/amran-perintahkan-gudang-logistik-papua-dibuka-tanpa-tunggu-izin-jakarta" target="_blank" rel="noopener noreferrer">detikNews</a><span class="domain">news.detik.com</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_ab8a2ec9ee" data-place="雅加达" data-lon="106.85" data-lat="-6.21">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_ab8a2ec9ee"><span class="headline-title" lang="id">Profil Kombes Rio Wahyu Anggoro: Peraih Hoegeng Awards, Kini Tersangka Kasus Makar</span><span class="translation" lang="zh-CN">里奥·瓦赫尤·安戈罗警监简介：霍根奖得主，现为叛国案嫌疑人</span></a>
-    <div class="source-line"><a class="source" href="https://nasional.kompas.com/read/2026/12/16/11101731/profil-kombes-rio-wahyu-anggoro-peraih-hoegeng-awards-kini-tersangka-kasus" target="_blank" rel="noopener noreferrer">Kompas.com</a><span class="domain">nasional.kompas.com</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_4da46a086c" data-place="雅加达" data-lon="106.85" data-lat="-6.21">
-  <span class="rank" aria-label="本国第 3 条">3</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_4da46a086c"><span class="headline-title" lang="id">Kronologi Penyekapan Yenny Wahid dan Pengurus Kowani</span><span class="translation" lang="zh-CN">延妮·瓦希德及科瓦尼协会理事遭拘禁事件经过</span></a>
-    <div class="source-line"><a class="source" href="https://www.cnnindonesia.com/nasional/20261216083250-12-1439396/kronologi-penyekapan-yenny-wahid-dan-pengurus-kowani" target="_blank" rel="noopener noreferrer">CNN Indonesia</a><span class="domain">cnnindonesia.com</span></div>
-
-  </div>
-</li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　</p></div></details>
-</article>
-<article class="country" data-code="CN" data-country="CN" data-region="asia" aria-labelledby="country-CN">
-  <header class="country-header">
-    <div class="country-name"><h2 id="country-CN">中国</h2><span class="country-code">CN</span></div>
-    <p class="country-context">本次快照中的 3 条头条</p>
-  </header>
-  <ol class="headlines">
-<li class="headline" data-event="evt_282f89c3a4" data-place="北京" data-lon="116.41" data-lat="39.9">
-  <span class="rank" aria-label="本国第 1 条">1</span>
-  <div class="story">
-    <a class="headline-link" href="https://www.news.cn/world/20261216/44d97d60311f4fb3820c914806ce7844/c.html" target="_blank" rel="noopener noreferrer" data-direct-link="true"><span class="headline-title" lang="zh">习近平出席美国总统特朗普举行的晚宴</span></a>
-    <div class="source-line"><a class="source" href="https://www.news.cn/world/20261216/44d97d60311f4fb3820c914806ce7844/c.html" target="_blank" rel="noopener noreferrer">新华网</a><span class="domain">news.cn</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_9aaa30a7a3" data-place="北京" data-lon="116.41" data-lat="39.9">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="https://www.voachinese.com/a/g20-summit-first-day-recap-20261215/8235221.html" target="_blank" rel="noopener noreferrer" data-direct-link="true"><span class="headline-title" lang="zh">G20峰会结束首日议程:聚焦贸易、战争与和平、超级智能</span></a>
-    <div class="source-line"><a class="source" href="https://www.voachinese.com/a/g20-summit-first-day-recap-20261215/8235221.html" target="_blank" rel="noopener noreferrer">美国之音</a><span class="domain">voachinese.com</span></div>
-
-  </div>
-</li>
-<li class="headline" data-event="evt_5bacae1559" data-place="北京" data-lon="116.41" data-lat="39.9">
-  <span class="rank" aria-label="本国第 3 条">3</span>
-  <div class="story">
-    <a class="headline-link" href="https://www.news.cn/world/20261216/513d2528bf614bacae202a01b3ad2e3f/c.html" target="_blank" rel="noopener noreferrer" data-direct-link="true"><span class="headline-title" lang="zh">英媒:泽连斯基称如能停战愿下台且不再参选</span></a>
-    <div class="source-line"><a class="source" href="https://www.news.cn/world/20261216/513d2528bf614bacae202a01b3ad2e3f/c.html" target="_blank" rel="noopener noreferrer">新华网</a><span class="domain">news.cn</span></div>
-
-  </div>
-</li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body"><span>差异值 0.11 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details></div>
 </article>
 <article class="country" data-code="AU" data-country="AU" data-region="oceania" aria-labelledby="country-AU">
   <header class="country-header">
@@ -816,31 +940,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_d58cd8d9a6" data-place="堪培拉" data-lon="149.13" data-lat="-35.28">
+<li class="headline" data-event="evt_25dbca7daa" data-place="堪培拉" data-lon="149.13" data-lat="-35.28">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_d58cd8d9a6"><span class="headline-title" lang="en">James Ruse reclaims HSC crown as public selective schools rise up the ranks</span><span class="translation" lang="zh-CN">詹姆斯·鲁斯重夺HSC桂冠，公立精英学校排名上升</span></a>
+    <a class="headline-link" href="event.html?e=evt_25dbca7daa"><span class="headline-title" lang="zh-CN">詹姆斯·鲁斯重夺HSC桂冠，公立精英学校排名上升</span><span class="original" lang="en">James Ruse reclaims HSC crown as public selective schools rise up the ranks</span></a>
+
     <div class="source-line"><a class="source" href="https://www.smh.com.au/national/nsw/james-ruse-reclaims-hsc-crown-as-public-selective-schools-rise-up-the-ranks-20261216-p61meu.html" target="_blank" rel="noopener noreferrer">SMH.com.au</a><span class="domain">smh.com.au</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_e612705d57" data-place="堪培拉" data-lon="149.13" data-lat="-35.28">
+<li class="headline" data-event="evt_3d2f18fed2" data-place="布里斯班" data-lon="153.03" data-lat="-27.47">
   <span class="rank" aria-label="本国第 2 条">2</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_e612705d57"><span class="headline-title" lang="en">‘REMAIN VIGILANT’: Woolies reacts to expert’s terrifying data find</span><span class="translation" lang="zh-CN">“保持警惕”：伍尔沃斯回应专家的惊人数据发现</span></a>
-    <div class="source-line"><a class="source" href="https://www.news.com.au/finance/cyberattacks-live/live-coverage/27588df9df472d3a9f3eb60bb3954360" target="_blank" rel="noopener noreferrer">News.com.au</a><span class="domain">news.com.au</span></div>
+    <a class="headline-link" href="event.html?e=evt_3d2f18fed2"><span class="headline-title" lang="zh-CN">死因研讯获悉男子被发现死于巴厘岛泳池前曾参加12小时吸毒派对 - ABC新闻与头条 – 澳大利亚广播公司</span><span class="original" lang="en">Inquest hears of 12-hour drug-fuelled party before man found dead in Bali pool - ABC News &amp; Headlines – Australian Broadcasting Corporation</span><span class="summary">布里斯班验尸官法庭正在审理23岁阳光海岸男子拜伦·哈多（Byron Haddow）之死。2025年5月26日，他与三名朋友在巴厘岛仓古一处别墅通宵饮酒并吸食可卡因和MDMA近12小时后，于次日上午9时38分被发现昏迷在泳池深水区。证人杰德·卢卡斯称，她与朋友当晚9时30分抵达别墅，哈多整夜反复进出泳池；她曾抱着哈多的身体，直到25分钟后急救人员赶到才松手，随后三人离开，哈多被宣告死亡。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.abc.net.au/news/2026-12-16/qld-byron-haddow-inquest-bali-pool/107506728" target="_blank" rel="noopener noreferrer">ABC News &amp; Headlines – Australian Broadcasting Corporation</a><span class="domain">abc.net.au</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_df92842192" data-place="堪培拉" data-lon="149.13" data-lat="-35.28">
+<li class="headline" data-event="evt_def224d27b" data-place="维多利亚" data-lon="144.96" data-lat="-37.81">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_df92842192"><span class="headline-title" lang="en">Trump team slam Albanese over renewables ‘exaggeration’</span><span class="translation" lang="zh-CN">特朗普团队抨击阿尔巴尼斯夸大可再生能源</span><span class="summary">在G20峰会上，澳大利亚总理阿尔巴尼斯称澳可再生能源占比约50%，并称其政府正推进雪山水电计划、民众广泛采用太阳能板和电池。美国能源部长赖特当场反驳，称阿尔巴尼斯混淆了能源与电力，实际是50%的电力来自可再生能源，而澳大利亚90%的一次能源来自石油、天然气和煤炭。赖特还称全球电力仅占一次能源的20%，煤炭仍是最大电力来源并将持续数十年。特朗普政府已退出巴黎气候谈判，德国总理默茨称今年土耳其-澳大利亚气候谈判“失败”。</span></a>
-    <div class="source-line"><a class="source" href="https://thenightly.com.au/australia/trump-administration-accuses-anthony-albanese-of-exaggerating-australias-renewable-energy-at-g20-c-23306140" target="_blank" rel="noopener noreferrer">The Nightly</a><span class="domain">thenightly.com.au</span></div>
+    <a class="headline-link" href="event.html?e=evt_def224d27b"><span class="headline-title" lang="zh-CN">警方继续在巴拉瑞特附近搜寻失踪少女 - ABC新闻与头条 – 澳大利亚广播公司</span><span class="original" lang="en">Police continue search for missing teenage girl near Ballarat - ABC News &amp; Headlines – Australian Broadcasting Corporation</span><span class="summary">维多利亚州警方仍在搜寻17岁失踪女孩Miley。她于12月14日下午约2点从巴拉瑞特附近Miners Rest的Raglan Street家中离开，此后未再出现。警方称她因智力障碍，能力相当于幼童，十分脆弱，且离家时未带手机等物品。警方已在州紧急服务局协助下在Miners Rest地区展开大规模地面搜索，并动用警用航空队和无人机，但未找到线索，也不掌握其行进方向。警方公布了她的照片，呼吁知情者联系巴拉瑞特警察局或灭罪热线，并提醒遇到她时采取温和方式。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.abc.net.au/news/2026-12-16/police-search-for-missing-teenage-girl-miner-rest/107507118" target="_blank" rel="noopener noreferrer">ABC News &amp; Headlines – Australian Broadcasting Corporation</a><span class="domain">abc.net.au</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程与多数国家接近</strong>　更关注气候与能源</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body">更关注科技与 AI<span>差异值 0.118 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details><details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details></div>
 </article>
 <article class="country" data-code="ZA" data-country="ZA" data-region="africa" aria-labelledby="country-ZA">
   <header class="country-header">
@@ -848,31 +975,34 @@ body.is-summary-open .summary-edge{opacity:1}
     <p class="country-context">本次快照中的 3 条头条</p>
   </header>
   <ol class="headlines">
-<li class="headline" data-event="evt_33f5df5cb2" data-place="比勒陀利亚" data-lon="28.19" data-lat="-25.75">
+<li class="headline" data-event="evt_22d82bc59a" data-place="比勒陀利亚" data-lon="28.19" data-lat="-25.75">
   <span class="rank" aria-label="本国第 1 条">1</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_33f5df5cb2"><span class="headline-title" lang="en">Rape law in South Africa declared unconstitutional, and SARS coming after people working and living overseas</span><span class="translation" lang="zh-CN">南非强奸法被裁定违宪，南非税务局将追查在海外工作和生活的人</span></a>
-    <div class="source-line"><a class="source" href="https://businesstech.co.za/news/5-things/888914/rape-law-in-south-africa-declared-unconstitutional-and-sars-coming-after-people-working-and-living-overseas/" target="_blank" rel="noopener noreferrer">BusinessTech</a><span class="domain">businesstech.co.za</span></div>
-    <button class="related" type="button" data-event="evt_33f5df5cb2" aria-pressed="false">2 国样本同报</button>
-  </div>
-</li>
-<li class="headline" data-event="evt_590a8f8f4c" data-place="比勒陀利亚" data-lon="28.19" data-lat="-25.75">
-  <span class="rank" aria-label="本国第 2 条">2</span>
-  <div class="story">
-    <a class="headline-link" href="event.html?e=evt_590a8f8f4c"><span class="headline-title" lang="en">Cremation of slain footballer Thando Mngomeni halted as burial dispute goes back to the table</span><span class="translation" lang="zh-CN">遇害足球运动员坦多·姆戈梅尼的遗体火化被叫停，安葬争议重回谈判桌</span><span class="summary">南非被杀害足球运动员坦多·姆恩戈梅尼的火化已被叫停，其安葬争议重新回到协商桌上。报道称，相关方将就安葬安排继续讨论，火化程序暂缓进行。</span></a>
-    <div class="source-line"><a class="source" href="https://www.news24.com/southafrica/news/cremation-of-slain-footballer-thando-mngomeni-halted-as-burial-dispute-goes-back-to-the-table-20261215/" target="_blank" rel="noopener noreferrer">News24</a><span class="domain">news24.com</span></div>
+    <a class="headline-link" href="event.html?e=evt_22d82bc59a"><span class="headline-title" lang="zh-CN">“重置议程”：卡查利亚呼吁由姆赫瓦纳齐领导的Hawks成为南非的FBI</span><span class="original" lang="en">‘Reset agenda’: Cachalia calls for Hawks – now led by Mkhwanazi – to become SA’s FBI</span><span class="summary">南非议员卡查利亚呼吁将鹰队（Hawks）改造为南非版联邦调查局（FBI），并称该机构现由姆赫瓦纳齐领导。报道称，卡查利亚提出“重置议程”，主张对鹰队进行改革。报道未提供改革的具体措施、时间表或结果。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.news24.com/southafrica/crime-and-courts/reset-agenda-cachalia-calls-for-hawks-now-led-by-mkhwanazi-to-become-sas-fbi-20261216/" target="_blank" rel="noopener noreferrer">News24</a><span class="domain">news24.com</span></div>
 
   </div>
 </li>
-<li class="headline" data-event="evt_41cac624ff" data-place="比勒陀利亚" data-lon="28.19" data-lat="-25.75">
+<li class="headline" data-event="evt_f1367fc8fe" data-place="比勒陀利亚" data-lon="28.19" data-lat="-25.75">
+  <span class="rank" aria-label="本国第 2 条">2</span>
+  <div class="story">
+    <a class="headline-link" href="event.html?e=evt_f1367fc8fe"><span class="headline-title" lang="zh-CN">国际足联洲际杯 | 马梅洛迪日落队迎来命运之战</span><span class="original" lang="en">FIFA Intercontinental Cup | Mamelodi Sundowns&#39; date with destiny</span><span class="summary">南非俱乐部马梅洛迪日落将于周三在卡塔尔举行的国际足联洲际杯决赛中对阵欧洲冠军巴黎圣日耳曼，成为首支闯入该项赛事决赛的南非球队。日落队曾于2016年首次夺得非洲冠军联赛冠军，目前拥有两座非洲冠军联赛奖杯，其所有者已将持续征服非洲冠军联赛列为优先目标。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.enca.com/sport/fifa-intercontinental-cup-mamelodi-sundowns-date-destiny" target="_blank" rel="noopener noreferrer">eNCA</a><span class="domain">enca.com</span></div>
+
+  </div>
+</li>
+<li class="headline" data-event="evt_b12a182fb2" data-place="比勒陀利亚" data-lon="28.19" data-lat="-25.75">
   <span class="rank" aria-label="本国第 3 条">3</span>
   <div class="story">
-    <a class="headline-link" href="event.html?e=evt_41cac624ff"><span class="headline-title" lang="en">Level 5 severe storm warning for two provinces in South Africa – flooding, heavy wind, hail and lightning damage</span><span class="translation" lang="zh-CN">南非两省发布5级严重风暴预警——洪水、强风、冰雹和雷击灾害</span></a>
-    <div class="source-line"><a class="source" href="https://businesstech.co.za/news/trending/888767/level-5-severe-storm-warning-for-two-provinces-in-south-africa-flooding-heavy-wind-hail-and-lightning-damage/" target="_blank" rel="noopener noreferrer">BusinessTech</a><span class="domain">businesstech.co.za</span></div>
+    <a class="headline-link" href="event.html?e=evt_b12a182fb2"><span class="headline-title" lang="zh-CN">更新 | 律师和辩护人被控策划贿赂治安法官以释放贝宁逃犯</span><span class="original" lang="en">UPDATE | Attorney and advocate accused of plot to bribe magistrate for release of Benin fugitive</span><span class="summary">报道称，一名律师兼维权人士被指控策划贿赂治安法官，以促使一名贝宁逃犯获释。该报道未提供更多案件细节、涉案人员姓名、贿赂金额或案件进展。</span></a>
+
+    <div class="source-line"><a class="source" href="https://www.news24.com/southafrica/crime-and-courts/attorney-and-advocate-accused-of-plot-to-bribe-magistrate-for-release-of-benin-fugitive-20261215/" target="_blank" rel="noopener noreferrer">News24</a><span class="domain">news24.com</span></div>
 
   </div>
 </li></ol>
-  <details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">1</span></summary><div class="notes-body"><p><strong>议程略有差异</strong>　</p></div></details>
+  <div class="country-badges" aria-label="样本注记"><details class="badge is-info"><summary>议程略有差异</summary><div class="badge-body"><span>差异值 0.104 · 基线 16 国</span><span>这是描述性指标，不代表立场。</span></div></details></div>
 </article></section>
   <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
   <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
@@ -912,16 +1042,16 @@ body.is-summary-open .summary-edge{opacity:1}
   </div>
   <p class="sr-only" id="scene-description" aria-live="polite"></p>
 </main>
-<nav class="country-index" aria-label="选择国家"><a class="country-choice" href="#US" data-code="US" aria-current="false"><span>美国</span></a><a class="country-choice" href="#BR" data-code="BR" aria-current="false"><span>巴西</span></a><a class="country-choice" href="#CA" data-code="CA" aria-current="false"><span>加拿大</span></a><a class="country-choice" href="#MX" data-code="MX" aria-current="false"><span>墨西哥</span></a><i class="choice-divider" aria-hidden="true"></i><a class="country-choice" href="#GB" data-code="GB" aria-current="false"><span>英国</span></a><a class="country-choice" href="#DE" data-code="DE" aria-current="false"><span>德国</span></a><a class="country-choice" href="#FR" data-code="FR" aria-current="false"><span>法国</span></a><a class="country-choice" href="#IT" data-code="IT" aria-current="false"><span>意大利</span></a><a class="country-choice" href="#ES" data-code="ES" aria-current="false"><span>西班牙</span></a><a class="country-choice" href="#RU" data-code="RU" aria-current="false"><span>俄罗斯</span></a><i class="choice-divider" aria-hidden="true"></i><a class="country-choice" href="#JP" data-code="JP" aria-current="false"><span>日本</span></a><a class="country-choice" href="#KR" data-code="KR" aria-current="false"><span>韩国</span></a><a class="country-choice" href="#IN" data-code="IN" aria-current="false"><span>印度</span></a><a class="country-choice" href="#ID" data-code="ID" aria-current="false"><span>印尼</span></a><a class="country-choice" href="#CN" data-code="CN" aria-current="false"><span>中国</span></a><i class="choice-divider" aria-hidden="true"></i><a class="country-choice" href="#AU" data-code="AU" aria-current="false"><span>澳大利亚</span></a><i class="choice-divider" aria-hidden="true"></i><a class="country-choice" href="#ZA" data-code="ZA" aria-current="false"><span>南非</span></a><i class="nav-cursor" aria-hidden="true"></i></nav>
+<nav class="country-index" aria-label="选择国家"><span class="index-region" aria-hidden="true">亚洲</span><a class="country-choice" href="#CN" data-code="CN" aria-current="false"><span>中国</span></a><a class="country-choice" href="#JP" data-code="JP" aria-current="false"><span>日本</span></a><a class="country-choice" href="#KR" data-code="KR" aria-current="false"><span>韩国</span></a><a class="country-choice" href="#IN" data-code="IN" aria-current="false"><span>印度</span></a><a class="country-choice" href="#ID" data-code="ID" aria-current="false"><span>印尼</span></a><i class="choice-divider" aria-hidden="true"></i><span class="index-region" aria-hidden="true">美洲</span><a class="country-choice" href="#US" data-code="US" aria-current="false"><span>美国</span></a><a class="country-choice" href="#BR" data-code="BR" aria-current="false"><span>巴西</span></a><a class="country-choice" href="#CA" data-code="CA" aria-current="false"><span>加拿大</span></a><a class="country-choice" href="#MX" data-code="MX" aria-current="false"><span>墨西哥</span></a><i class="choice-divider" aria-hidden="true"></i><span class="index-region" aria-hidden="true">欧洲</span><a class="country-choice" href="#GB" data-code="GB" aria-current="false"><span>英国</span></a><a class="country-choice" href="#DE" data-code="DE" aria-current="false"><span>德国</span></a><a class="country-choice" href="#FR" data-code="FR" aria-current="false"><span>法国</span></a><a class="country-choice" href="#IT" data-code="IT" aria-current="false"><span>意大利</span></a><a class="country-choice" href="#ES" data-code="ES" aria-current="false"><span>西班牙</span></a><a class="country-choice" href="#RU" data-code="RU" aria-current="false"><span>俄罗斯</span></a><i class="choice-divider" aria-hidden="true"></i><span class="index-region" aria-hidden="true">大洋洲</span><a class="country-choice" href="#AU" data-code="AU" aria-current="false"><span>澳大利亚</span></a><i class="choice-divider" aria-hidden="true"></i><span class="index-region" aria-hidden="true">非洲</span><a class="country-choice" href="#ZA" data-code="ZA" aria-current="false"><span>南非</span></a><i class="nav-cursor" aria-hidden="true"></i></nav>
 <script src="assets/immersive/three.min.js"></script>
 <script src="assets/immersive/OrbitControls.js"></script>
 <script src="assets/immersive/country-arcs.js"></script>
 <script src="assets/immersive/country-shapes.js"></script>
 <script>
-var POINTS=[{"code":"US","name":"美国","lon":-98,"lat":39},{"code":"BR","name":"巴西","lon":-51,"lat":-10},{"code":"CA","name":"加拿大","lon":-106,"lat":56},{"code":"MX","name":"墨西哥","lon":-102,"lat":23},{"code":"GB","name":"英国","lon":-2,"lat":54},{"code":"DE","name":"德国","lon":10,"lat":51},{"code":"FR","name":"法国","lon":2,"lat":47},{"code":"IT","name":"意大利","lon":12,"lat":42},{"code":"ES","name":"西班牙","lon":-4,"lat":40},{"code":"RU","name":"俄罗斯","lon":100,"lat":61},{"code":"JP","name":"日本","lon":138,"lat":36},{"code":"KR","name":"韩国","lon":128,"lat":36},{"code":"IN","name":"印度","lon":78,"lat":22},{"code":"ID","name":"印尼","lon":113,"lat":-2},{"code":"CN","name":"中国","lon":104,"lat":36},{"code":"AU","name":"澳大利亚","lon":133,"lat":-25},{"code":"ZA","name":"南非","lon":24,"lat":-29}];
-var EVENT_LINKS={"evt_d77fd4ac84":{"label":"一名移民局官员因在明尼阿波利斯枪杀亚历克斯·普雷蒂被控谋杀","original":"An immigration officer is charged with murder for shooting Alex Pretti in Minneapolis","translation":"一名移民局官员因在明尼阿波利斯枪杀亚历克斯·普雷蒂被控谋杀","count":3,"codes":["US","CA","GB"]},"evt_6292f61238":{"label":"乌克兰问题上的分歧令特朗普的二十国集团峰会蒙上阴影","original":"Divisions over Ukraine overshadow Trump's G20 summit","translation":"乌克兰问题上的分歧令特朗普的二十国集团峰会蒙上阴影","count":9,"codes":["US","GB","FR","IT","JP","KR","ID","CN","ZA"]},"evt_5bacae1559":{"label":"EXCLUSIVE: Zelenskiy says he would be willing to step down if Russia ends the war","original":"EXCLUSIVE: Zelenskiy says he would be willing to step down if Russia ends the war","translation":"","count":4,"codes":["US","DE","RU","CN"]},"evt_4e4fd99658":{"label":"Grand jury rejected Justice Dept. attempt to prosecute James Comey, judge says","original":"Grand jury rejected Justice Dept. attempt to prosecute James Comey, judge says","translation":"","count":2,"codes":["US","CA"]},"evt_5ee1b7f1cd":{"label":"Trump calls Crimea the ‘heart of Ukraine,’ while pillorying Zelenskyy","original":"Trump calls Crimea the ‘heart of Ukraine,’ while pillorying Zelenskyy","translation":"","count":3,"codes":["US","BR","AU"]},"evt_8be4e19b37":{"label":"Two LaGuardia airport controllers fired for leaving work early on night of deadly plane smash","original":"Two LaGuardia airport controllers fired for leaving work early on night of deadly plane smash","translation":"","count":2,"codes":["US","CA"]},"evt_d23155ee55":{"label":"Russia and Ukraine say they've exchanged 500 prisoners from each side in the first stage of a swap","original":"Russia and Ukraine say they've exchanged 500 prisoners from each side in the first stage of a swap","translation":"","count":6,"codes":["US","GB","RU","JP","KR","IN"]},"evt_55dbec2a6f":{"label":"Nvidia CEO Huang acknowledged more affairs with foreigners, sources say","original":"Nvidia CEO Huang acknowledged more affairs with foreigners, sources say","translation":"","count":3,"codes":["US","FR","IN"]},"evt_60d70bfb38":{"label":"On Trump’s Own Turf, Canada, Mexico and Brazil Seek to Reduce Reliance on U.S.","original":"On Trump’s Own Turf, Canada, Mexico and Brazil Seek to Reduce Reliance on U.S.","translation":"","count":5,"codes":["US","BR","MX","JP","IN"]},"evt_efb161ce23":{"label":"Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.","original":"Nvidia Stock: Hold Your Breath and Sell. The Stock Could Drop to $100.","translation":"","count":2,"codes":["US","IT"]},"evt_9aaa30a7a3":{"label":"Energia e IA dominam segundo dia de debates no G-20; Trump e Lula se reunirão com Xi Jinping","original":"Energia e IA dominam segundo dia de debates no G-20; Trump e Lula se reunirão com Xi Jinping","translation":"","count":6,"codes":["BR","CA","DE","IT","IN","CN"]},"evt_e00138759e":{"label":"Venezuela concede anistia a cerca de 1.200 pessoas, incluindo 300 presos políticos","original":"Venezuela concede anistia a cerca de 1.200 pessoas, incluindo 300 presos políticos","translation":"","count":4,"codes":["BR","MX","DE","ES"]},"evt_4ee834a924":{"label":"Análise: Mesmo com atritos comerciais, Xi recebe tratamento especial no G20","original":"Análise: Mesmo com atritos comerciais, Xi recebe tratamento especial no G20","translation":"","count":3,"codes":["BR","RU","CN"]},"evt_916cdaeacd":{"label":"特朗普称加拿大“占我们便宜”，但预测美国将达成贸易协议","original":"Trump says Canada ‘ripping us off,’ but predicts U.S. will make trade deal","translation":"特朗普称加拿大“占我们便宜”，但预测美国将达成贸易协议","count":2,"codes":["CA","MX"]},"evt_023afd7127":{"label":"Trump rejects AI global rules, says U.S., China will decide next steps - National","original":"Trump rejects AI global rules, says U.S., China will decide next steps - National","translation":"","count":9,"codes":["CA","GB","DE","FR","ES","JP","KR","IN","AU"]},"evt_f42128e34d":{"label":"Nursery’s pet raccoon kills four-month-old baby","original":"Nursery’s pet raccoon kills four-month-old baby","translation":"","count":2,"codes":["GB","JP"]},"evt_2c2460b8e9":{"label":"Russland überzieht Ukraine nach Ende des G20-Gipfels mit massiven Luftschlägen","original":"Russland überzieht Ukraine nach Ende des G20-Gipfels mit massiven Luftschlägen","translation":"","count":3,"codes":["DE","FR","RU"]},"evt_c9c780b3ed":{"label":"Quartiers repris, espoir pour la population civile : à Port-au-Prince, les Salvadoriens mènent la guerre contre les gangs","original":"Quartiers repris, espoir pour la population civile : à Port-au-Prince, les Salvadoriens mènent la guerre contre les gangs","translation":"","count":2,"codes":["FR","IT"]},"evt_a9bd0011dc":{"label":"Suben a 18 los muertos en una mina india donde decenas siguen atrapados tras 63 horas - EFE - Agencia de noticias","original":"Suben a 18 los muertos en una mina india donde decenas siguen atrapados tras 63 horas - EFE - Agencia de noticias","translation":"","count":3,"codes":["ES","IN","CN"]},"evt_028b209081":{"label":"高市首相、習近平主席に甘粛省の地震巡り「日本から支援の必要は」...習氏からは謝意と状況の説明","original":"高市首相、習近平主席に甘粛省の地震巡り「日本から支援の必要は」...習氏からは謝意と状況の説明","translation":"","count":3,"codes":["JP","KR","CN"]},"evt_9568de0563":{"label":"インド、米国から80兆円相当の製品購入 貿易交渉で「大筋合意」","original":"インド、米国から80兆円相当の製品購入 貿易交渉で「大筋合意」","translation":"","count":2,"codes":["JP","IN"]},"evt_33f5df5cb2":{"label":"SC flags lacuna in rape law under BNS, asks Centre to examine exclusion of male victims","original":"SC flags lacuna in rape law under BNS, asks Centre to examine exclusion of male victims","translation":"","count":2,"codes":["IN","ZA"]},"evt_282f89c3a4":{"label":"Trump Sambut Xi Jinping untuk Makan Malam: My Friend, How Are You?","original":"Trump Sambut Xi Jinping untuk Makan Malam: My Friend, How Are You?","translation":"","count":2,"codes":["ID","CN"]},"evt_f7cf9d1042":{"label":"Eisenkot Bentuk Komisi Selidiki Serangan 7 Oktober, Netanyahu Kesal","original":"Eisenkot Bentuk Komisi Selidiki Serangan 7 Oktober, Netanyahu Kesal","translation":"","count":2,"codes":["ID","CN"]}};
-var SNAPSHOT_SLOT="2026-12-16T06:00:00.000Z";
-var COUNTRY_COUNTS={"US":3,"BR":3,"CA":3,"MX":3,"GB":3,"DE":3,"FR":3,"IT":3,"ES":3,"RU":3,"JP":3,"KR":3,"IN":3,"ID":3,"CN":3,"AU":3,"ZA":3};
+var POINTS=[{"code":"CN","name":"中国","lon":104,"lat":36},{"code":"JP","name":"日本","lon":138,"lat":36},{"code":"KR","name":"韩国","lon":128,"lat":36},{"code":"IN","name":"印度","lon":78,"lat":22},{"code":"ID","name":"印尼","lon":113,"lat":-2},{"code":"US","name":"美国","lon":-98,"lat":39},{"code":"BR","name":"巴西","lon":-51,"lat":-10},{"code":"CA","name":"加拿大","lon":-106,"lat":56},{"code":"MX","name":"墨西哥","lon":-102,"lat":23},{"code":"GB","name":"英国","lon":-2,"lat":54},{"code":"DE","name":"德国","lon":10,"lat":51},{"code":"FR","name":"法国","lon":2,"lat":47},{"code":"IT","name":"意大利","lon":12,"lat":42},{"code":"ES","name":"西班牙","lon":-4,"lat":40},{"code":"RU","name":"俄罗斯","lon":100,"lat":61},{"code":"AU","name":"澳大利亚","lon":133,"lat":-25},{"code":"ZA","name":"南非","lon":24,"lat":-29}];
+var EVENT_LINKS={"evt_5bacae1559":{"label":"泽连斯基:若我离任能换取俄乌停火,愿意立即辞职","original":"泽连斯基:若我离任能换取俄乌停火,愿意立即辞职","translation":"泽连斯基:若我离任能换取俄乌停火,愿意立即辞职","count":5,"codes":["CN","US","GB","DE","IT"]},"evt_a641e4e095":{"label":"15:34:57【特朗普在中美元首会晤中称美方对台政策不变 外交部回应】","original":"15:34:57【特朗普在中美元首会晤中称美方对台政策不变 外交部回应】","translation":"15:34:57【特朗普在中美元首会晤中称美方对台政策不变 外交部回应】","count":3,"codes":["CN","JP","AU"]},"evt_8a0c6d484a":{"label":"内塔尼亚胡刚卸任新政府就翻旧账 街头反攻启动","original":"内塔尼亚胡刚卸任新政府就翻旧账 街头反攻启动","translation":"内塔尼亚胡刚卸任新政府就翻旧账 街头反攻启动","count":2,"codes":["CN","JP"]},"evt_34ed48a96e":{"label":"特朗普对腐败问题恼火并提出亲普京的重大论点：其G20新闻发布会要点","original":"Trump bristles at corruption question and offers a big pro-Putin talking point: Takeaways from his G20 news conference","translation":"特朗普对腐败问题恼火并提出亲普京的重大论点：其G20新闻发布会要点","count":10,"codes":["JP","ID","US","BR","GB","DE","FR","IT","RU","AU"]},"evt_d23155ee55":{"label":"俄罗斯与乌克兰启动最大规模换俘","original":"Россия и Украина начали самый масштабный обмен пленными","translation":"俄罗斯与乌克兰启动最大规模换俘","count":6,"codes":["JP","KR","US","GB","ES","RU"]},"evt_000da35939":{"label":"트럼프·시진핑, 반도체 협력 합의... \"中에 더 많은 반도체 수출\"","original":"트럼프·시진핑, 반도체 협력 합의... \"中에 더 많은 반도체 수출\"","translation":"","count":3,"codes":["KR","IN","IT"]},"evt_d3266938e0":{"label":"莫迪访问布鲁塞尔：欧盟与印度即将签署贸易协定，议程有哪些？","original":"Modi in Brussels: What’s on the agenda as EU, India set to sign trade deal?","translation":"莫迪访问布鲁塞尔：欧盟与印度即将签署贸易协定，议程有哪些？","count":2,"codes":["IN","DE"]},"evt_7094f5eebe":{"label":"印度煤矿爆炸死亡人数升至18人，生还希望渐趋渺茫","original":"India coal mine blast toll rises to 18, hopes of survivors fade","translation":"印度煤矿爆炸死亡人数升至18人，生还希望渐趋渺茫","count":3,"codes":["IN","US","AU"]},"evt_2c2460b8e9":{"label":"Russian missile attack kills seven in Kyiv, Zelenskiy says Moscow hurting peace efforts","original":"Russian missile attack kills seven in Kyiv, Zelenskiy says Moscow hurting peace efforts","translation":"","count":3,"codes":["IN","DE","RU"]},"evt_477cce9763":{"label":"G20 Summit: Trump rejects global AI safeguards as world leaders raise concerns","original":"G20 Summit: Trump rejects global AI safeguards as world leaders raise concerns","translation":"","count":2,"codes":["IN","US"]},"evt_d77fd4ac84":{"label":"拍摄亚历克斯·普雷蒂被杀过程的目击者称对联邦特工的谋杀指控是“正义”","original":"Witness who filmed killing of Alex Pretti calls murder charges against federal agent ‘justice’","translation":"拍摄亚历克斯·普雷蒂被杀过程的目击者称对联邦特工的谋杀指控是“正义”","count":4,"codes":["US","CA","GB","ES"]},"evt_fb43da2b0d":{"label":"Putin in, Zelenskyy out: Is Russia’s isolation ending at the G20?","original":"Putin in, Zelenskyy out: Is Russia’s isolation ending at the G20?","translation":"","count":3,"codes":["US","CA","GB"]},"evt_55dbec2a6f":{"label":"Nvidia CEO Huang acknowledged more affairs with foreigners, sources say","original":"Nvidia CEO Huang acknowledged more affairs with foreigners, sources say","translation":"","count":3,"codes":["US","BR","FR"]},"evt_916cdaeacd":{"label":"专家称卢拉在G20上孤立巴西并可能招致美国报复","original":"Lula isola Brasil no G20 e arrisca retaliação dos EUA, dizem especialistas","translation":"专家称卢拉在G20上孤立巴西并可能招致美国报复","count":3,"codes":["BR","CA","MX"]},"evt_c9179f19e1":{"label":"喷气机与卡车相撞致两名加拿大航空飞行员死亡后，两名空中交通管制员被解雇","original":"2 air traffic controllers fired after jet-truck crash that killed 2 Air Canada pilots","translation":"喷气机与卡车相撞致两名加拿大航空飞行员死亡后，两名空中交通管制员被解雇","count":2,"codes":["CA","IT"]},"evt_1c0ae47e58":{"label":"Highlands County deputy and wife face charges after pet raccoon kills 4-month-old at home day care","original":"Highlands County deputy and wife face charges after pet raccoon kills 4-month-old at home day care","translation":"","count":2,"codes":["CA","ES"]},"evt_e00138759e":{"label":"Cuba anuncia el indulto de 709 presos por Navidad en plena tensión con EE.UU.","original":"Cuba anuncia el indulto de 709 presos por Navidad en plena tensión con EE.UU.","translation":"","count":3,"codes":["MX","DE","ES"]},"evt_108caae9a2":{"label":"英国大使特朗普备忘录泄露后唐宁街10号启动调查","original":"No 10 launches inquiry after leak of UK ambassador's Trump memo","translation":"英国大使特朗普备忘录泄露后唐宁街10号启动调查","count":2,"codes":["GB","IT"]}};
+var SNAPSHOT_SLOT="2026-12-16T12:00:00.000Z";
+var COUNTRY_COUNTS={"CN":3,"JP":3,"KR":3,"IN":3,"ID":3,"US":3,"BR":3,"CA":3,"MX":3,"GB":3,"DE":3,"FR":3,"IT":3,"ES":3,"RU":3,"AU":3,"ZA":3};
 var VALID_COUNTRIES=17;
 var IMMERSIVE_ASSET_BASE="assets/immersive/";
 (function(){
@@ -951,6 +1081,7 @@ var eventView=null,eventShotCache={};
 var scene=null,camera=null,renderer=null,controls=null,loader=null,manager=null,raycaster=null,pointer=null;
 var scheduleUpgrade=null;
 var earth=null,cloudMesh=null,atmosphere=null,atmosphereGlow=null,galaxy=null,stars=null,starMat=null,borderLines=null,borderMat=null,arcGroup=null,rippleMap=null;
+var territoryGroup=null,territoryCode=null;
 var markerMeshes=[],hitMeshes=[],ripples=[];
 var sceneAvailable=false,sceneStarted=false,sceneFailed=false,hasGeo=true;
 var ui={panel:null,nav:null,topbar:null,location:null,summary:null};
@@ -1119,6 +1250,33 @@ function starTexture(){
   var c=document.createElement('canvas');c.width=c.height=32;var x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.65)');g.addColorStop(1,'rgba(255,255,255,0)');
   x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c)
+}
+
+function updateTerritory(){
+  if(!territoryGroup)return;
+  var code=activeCode||null;
+  if(territoryCode===code)return;
+  territoryCode=code;
+  territoryGroup.children.slice().forEach(function(obj){
+    territoryGroup.remove(obj);
+    if(obj.geometry)obj.geometry.dispose();
+    if(obj.material)obj.material.dispose();
+  });
+  if(!code)return;
+  var shapes=(typeof COUNTRY_SHAPES!=='undefined'&&COUNTRY_SHAPES&&COUNTRY_SHAPES.countries)?COUNTRY_SHAPES.countries[code]:null;
+  if(!shapes||!shapes.rings)return;
+  var accent=(REGIONS[code]||[])[1]||'#8FC7FF';
+  shapes.rings.forEach(function(ring){
+    if(!ring||ring.length<3)return;
+    var pts=ring.map(function(c){return latLon(c[0],c[1],1.0135)});
+    var geom=new THREE.BufferGeometry().setFromPoints(pts);
+    var mat=new THREE.LineBasicMaterial({color:new THREE.Color(accent),transparent:true,opacity:.95,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+    var line=new THREE.LineLoop(geom,mat);line.renderOrder=6;territoryGroup.add(line);
+    var pts2=ring.map(function(c){return latLon(c[0],c[1],1.021)});
+    var geom2=new THREE.BufferGeometry().setFromPoints(pts2);
+    var mat2=new THREE.LineBasicMaterial({color:new THREE.Color(accent),transparent:true,opacity:.32,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending});
+    var line2=new THREE.LineLoop(geom2,mat2);line2.renderOrder=5;territoryGroup.add(line2);
+  });
 }
 
 function updateMarkers(now){
@@ -1711,6 +1869,7 @@ function initScene(){
   });
 
   arcGroup=new THREE.Group();scene.add(arcGroup);
+  territoryGroup=new THREE.Group();scene.add(territoryGroup);
 
   controls.addEventListener('start',function(){markInteraction();if(playback.active)pausePlayback(true);if(cameraTween)cameraTween=null;clearHover();hideHint()});
   controls.addEventListener('change',function(){if(!cameraTween)updateLabels()});
@@ -1821,6 +1980,8 @@ function animate(now){
   controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   controls.autoRotateSpeed=.28;
   controls.update();
+  updateTerritory();
+  if(territoryGroup)territoryGroup.visible=!summaryActive()&&!!activeCode;
   if(cameraTween){
     var ct=cameraTween,t=Math.min(1,(now-ct.start)/ct.duration),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     var q=new THREE.Quaternion().slerp(ct.rotation,e);
@@ -2038,6 +2199,96 @@ function prebakeHeadline(item){
   if(!summaryState.landData){loadLandMask(function(){if(!summaryState.open)prebakeHeadline(item)});return;}
   bakeFlatMap(code,place);
 }
+
+function flagColorFor(code,u,v){
+  u=Math.max(0,Math.min(1,u));v=Math.max(0,Math.min(1,v));
+  function disc(cx,cy,r){var dx=u-cx,dy=v-cy;return dx*dx+dy*dy<r*r}
+  function starDot(cx,cy,r){var dx=u-cx,dy=v-cy;return dx*dx+dy*dy<r*r}
+  switch(code){
+    case 'CN':
+      if(u<.34&&v<.46){
+        if(starDot(.11,.13,.065)||starDot(.225,.065,.035)||starDot(.275,.16,.042)||starDot(.22,.265,.035)||starDot(.12,.265,.035))return '#FFDE59';
+      }
+      return '#DE2910';
+    case 'RU': return v<1/3?'#FFFFFF':v<2/3?'#0039A6':'#D52B1E';
+    case 'US':
+      if(u<.4&&v<7/13){
+        var cols=6,rows=5;
+        var row=Math.min(rows-1,Math.floor(v/(7/13)*rows));
+        var col=Math.min(cols-1,Math.floor(u/.4*cols));
+        for(var rr=-1;rr<=1;rr++){
+          var rindex=row+rr;if(rindex<0||rindex>=rows)continue;
+          for(var cc=-1;cc<=1;cc++){
+            var cindex=col+cc;if(cindex<0||cindex>=cols)continue;
+            var cx=((cindex+(rindex&1?.5:0)+.25)/cols)*.4;
+            if(cx>.39)continue;
+            var cy=((rindex+.5)/rows)*(7/13);
+            if((u-cx)*(u-cx)+(v-cy)*(v-cy)<.00018)return '#FFFFFF';
+          }
+        }
+        return '#3C3B6E';
+      }
+      return Math.floor(v*13)%2===0?'#B22234':'#FFFFFF';
+    case 'GB':
+      if(Math.abs(u-.5)<.05||Math.abs(v-.5)<.05)return '#C8102E';
+      if(Math.abs(u-v)<.04||Math.abs(u+v-1)<.04)return '#FFFFFF';
+      return '#012169';
+    case 'JP': return disc(.5,.5,.17)?'#BC002D':'#FFFFFF';
+    case 'KR': {
+      var dx=u-.5,dy=v-.5,r2=dx*dx+dy*dy;
+      if(r2<.029){var curve=-.085*Math.sin(dx/.17*Math.PI);return dy<curve?'#CD2E3A':'#0047A0'}
+      var sx=(u<.5?-1:1),sy=(v<.5?-1:1),lx=(u-.5)*sx,ly=(v-.5)*sy;
+      var rad=(lx+ly)/Math.SQRT2,tang=(-lx+ly)/Math.SQRT2;
+      if(Math.abs(tang)<.115&&rad>.28&&rad<.48){
+        if((rad>.285&&rad<.315)||(rad>.355&&rad<.385)||(rad>.425&&rad<.455))return '#111111';
+      }
+      return '#FFFFFF';
+    }
+    case 'IN':
+      if(disc(.5,.5,.055))return '#000080';
+      return v<.333?'#FF9933':v<.666?'#FFFFFF':'#138808';
+    case 'ID': return v<.5?'#CE1126':'#FFFFFF';
+    case 'BR':
+      if(Math.abs(u-.5)*1.15+Math.abs(v-.5)*1.25<.38){
+        if(disc(.5,.5,.085)){
+          if(Math.abs((v-.5)+(u-.5)*.62)<.013)return '#FFFFFF';
+          return '#002776';
+        }
+        return '#FFDF00';
+      }
+      return '#009C3B';
+    case 'CA':
+      if(u>.28&&u<.72){
+        var ldx=u-.5,ldy=v-.5,lrad=Math.sqrt(ldx*ldx+ldy*ldy);
+        var lang=Math.atan2(ldy,ldx);
+        var leafR=.072+.032*Math.cos(5*(lang+Math.PI/2));
+        if(lrad<leafR&&lrad>.012)return '#D80621';
+        return '#FFFFFF';
+      }
+      return '#D80621';
+    case 'MX':
+      if(disc(.5,.5,.07))return '#7A5230';
+      return u<1/3?'#006847':u<2/3?'#FFFFFF':'#CE1126';
+    case 'DE': return v<1/3?'#111111':v<2/3?'#DD0000':'#FFCE00';
+    case 'FR': return u<1/3?'#0055A4':u<2/3?'#FFFFFF':'#EF4135';
+    case 'IT': return u<1/3?'#009246':u<2/3?'#FFFFFF':'#CE2B37';
+    case 'ES':
+      if(disc(.34,.5,.045))return '#AA151B';
+      return v>.25&&v<.75?'#F1BF00':'#AA151B';
+    case 'AU':
+      if(u<.46&&v<.46){
+        if(Math.abs(u-.23)<.035||Math.abs(v-.23)<.035)return '#FFFFFF';
+        if(Math.abs(u-v)<.03||Math.abs(u+v-.46)<.03)return '#C8102E';
+        return '#012169';
+      }
+      return (Math.floor(u*19)+Math.floor(v*19))%11===0?'#FFFFFF':'#00247D';
+    case 'ZA':
+      if(u<.3&&Math.abs(v-.5)<u*.75)return '#000000';
+      if(Math.abs((u-v))<.07)return '#007A4D';
+      return v<.33?'#DE3831':v<.66?'#FFFFFF':'#002395';
+    default: return FOCUS_COLORS[code]||'#8FC7FF';
+  }
+}
 function bakeFlatMap(codeOverride,placeOverride){
   var code=codeOverride||summaryState.code;
   if(!flatSharp||!code)return;
@@ -2138,22 +2389,55 @@ function bakeFlatMap(codeOverride,placeOverride){
   var vg=ctx.createRadialGradient(fx,fy,Math.min(w,h)*.26,fx,fy,Math.max(w,h)*.82);
   vg.addColorStop(0,'rgba(2,8,17,0)');vg.addColorStop(1,'rgba(2,8,17,.55)');
   ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
-  // 选中国家：区域色描边 + 柔光
+  // 选中国家：领土内改用国旗配色点阵 + 区域色描边柔光
   var shapes=(typeof COUNTRY_SHAPES!=='undefined'&&COUNTRY_SHAPES&&COUNTRY_SHAPES.countries)?COUNTRY_SHAPES.countries[code]:null;
   if(shapes&&shapes.rings&&shapes.rings.length){
-    ctx.save();
-    ctx.beginPath();
+    var minLon=Infinity,maxLon=-Infinity,minLat=Infinity,maxLat=-Infinity;
     shapes.rings.forEach(function(ring){
-      if(ring.length<3)return;
       for(var k=0;k<ring.length;k++){
-        var rx=fx+(ring[k][0]-cLon)*ppd,ry=fy-(ring[k][1]-cLat)*ppd;
-        if(k===0)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+        var lonK=ring[k][0],latK=ring[k][1];
+        if(lonK<minLon)minLon=lonK;if(lonK>maxLon)maxLon=lonK;
+        if(latK<minLat)minLat=latK;if(latK>maxLat)maxLat=latK;
       }
-      ctx.closePath();
     });
-    ctx.fillStyle='rgba('+rc+','+gc+','+bc+',0.105)';ctx.fill();
-    ctx.shadowColor='rgba('+rc+','+gc+','+bc+',0.8)';ctx.shadowBlur=14;
-    ctx.strokeStyle='rgba('+rc+','+gc+','+bc+',0.95)';ctx.lineWidth=mobile?1.05:1.25;ctx.stroke();
+    function traceShape(){
+      ctx.beginPath();
+      shapes.rings.forEach(function(ring){
+        if(ring.length<3)return;
+        for(var k=0;k<ring.length;k++){
+          var rx=fx+(ring[k][0]-cLon)*ppd,ry=fy-(ring[k][1]-cLat)*ppd;
+          if(k===0||Math.abs(ring[k][0]-ring[k-1][0])>120)ctx.moveTo(rx,ry);else ctx.lineTo(rx,ry);
+        }
+        ctx.closePath();
+      });
+    }
+    ctx.save();
+    traceShape();
+    ctx.fillStyle='rgba(4,16,29,0.62)';ctx.fill();
+    ctx.clip();
+    var flagSp=mobile?4.7:5.1;
+    var bx0=Math.max(0,fx+(minLon-cLon)*ppd),bx1=Math.min(w,fx+(maxLon-cLon)*ppd);
+    var by0=Math.max(0,fy-(maxLat-cLat)*ppd),by1=Math.min(h,fy-(minLat-cLat)*ppd);
+    if(bx1-bx0<24||by1-by0<24){bx0=fx+(minLon-cLon)*ppd;bx1=fx+(maxLon-cLon)*ppd;by0=fy-(maxLat-cLat)*ppd;by1=fy-(minLat-cLat)*ppd}
+    for(var fyrow=by0,row3=0;fyrow<=by1+flagSp;fyrow+=flagSp*.866,row3++){
+      for(var fxcol=bx0+(row3&1?flagSp*.5:0)-flagSp;fxcol<=bx1+flagSp;fxcol+=flagSp){
+        var jx2=fxcol+(hashed(fxcol*1.3,fyrow*1.9)-.5)*flagSp*.42;
+        var jy2=fyrow+(hashed(fyrow*1.1,fxcol*1.7)-.5)*flagSp*.42;
+        var llon=toLon(jx2),llat=toLat(jy2);
+        if(llon<minLon||llon>maxLon||llat<minLat||llat>maxLat)continue;
+        var u=(jx2-bx0)/Math.max(1,bx1-bx0);
+        var v=(jy2-by0)/Math.max(1,by1-by0);
+        ctx.fillStyle=flagColorFor(code,u,v);
+        ctx.globalAlpha=.94;
+        var rr2=(.56+hashed(jx2*.7,jy2*1.3)*.42)*(mobile?.94:1);
+        ctx.beginPath();ctx.arc(jx2,jy2,rr2,0,6.2832);ctx.fill();
+      }
+    }
+    ctx.restore();
+    ctx.save();
+    traceShape();
+    ctx.shadowColor='rgba('+rc+','+gc+','+bc+',0.85)';ctx.shadowBlur=14;
+    ctx.strokeStyle='rgba('+rc+','+gc+','+bc+',0.96)';ctx.lineWidth=mobile?1.05:1.25;ctx.stroke();
     ctx.restore();
   }
   // 烘焙柔焦层（一次性 canvas 模糊，避免动画期间 CSS filter 抖动）
@@ -2266,7 +2550,6 @@ function openStoryDialog(link){
   var countryNameEl=country?country.querySelector('.country-name h2'):null;
   var countryName=countryNameEl?countryNameEl.textContent.trim():code;
   var titleEl=item.querySelector('.headline-title');
-  var translationEl=item.querySelector('.translation');
   var originalEl=item.querySelector('.original');
   var summaryEl=item.querySelector('.summary');
   var rankEl=item.querySelector('.rank');
@@ -2282,12 +2565,9 @@ function openStoryDialog(link){
   }
   var kicker=(countryName?countryName+' · ':'')+'新闻摘要';
   $('#story-dialog-kicker').textContent=kicker;
-  var origTitle=titleEl?titleEl.textContent.trim():'';
-  var zhTitle=translationEl?translationEl.textContent.trim():'';
-  $('#story-dialog-title').textContent=zhTitle||origTitle;
-  var originalText=zhTitle?origTitle:(originalEl?originalEl.textContent.trim():'');
-  if(!originalText&&!zhTitle&&titleEl&&titleEl.dataset&&titleEl.dataset.orig&&titleEl.dataset.orig!==origTitle)originalText=titleEl.dataset.orig;
-  if(zhTitle&&originalEl){var extraOrig=originalEl.textContent.trim();if(extraOrig&&extraOrig!==origTitle)originalText=origTitle+' / '+extraOrig;}
+  var primaryTitle=titleEl?titleEl.textContent.trim():'';
+  $('#story-dialog-title').textContent=primaryTitle;
+  var originalText=originalEl?originalEl.textContent.trim():'';
   var originalNode=$('#story-dialog-original');
   originalNode.textContent=originalText;originalNode.hidden=!originalText;
   var summaryText=summaryEl?summaryEl.textContent.trim():'';
@@ -2298,7 +2578,8 @@ function openStoryDialog(link){
   emptyNode.textContent=hasSource?'这条标题暂无摘要，可查看事件档案或读原文。':'这条标题暂无摘要，可查看事件档案。';
   $('#story-dialog-meta').textContent=metaBits.join(' · ');
   var archive=$('#story-dialog-archive');
-  archive.href=eventId?'event.html?e='+encodeURIComponent(eventId):'event.html';
+  var rankText=rankEl?rankEl.textContent.trim():'';
+  archive.href=eventId?'event.html?e='+encodeURIComponent(eventId)+(code?'&back='+encodeURIComponent(code)+'&rank='+encodeURIComponent(rankText):''):'event.html';
   var sourceBtn=$('#story-dialog-source');
   if(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||'')){sourceBtn.href=sourceLink.getAttribute('href');sourceBtn.hidden=false}else{sourceBtn.hidden=true;sourceBtn.removeAttribute('href')}
   if(playback.active)pausePlayback(true);
@@ -2309,6 +2590,8 @@ function openStoryDialog(link){
 function bindSurface(){
   choices.forEach(function(a){a.addEventListener('click',function(event){event.preventDefault();selectCountry(a.dataset.code,true)})});
   if($('#brand'))$('#brand').addEventListener('click',function(event){event.preventDefault();worldView()});
+  var originalToggle=$('#original-toggle');
+  if(originalToggle)originalToggle.addEventListener('click',function(){body.classList.toggle('hide-original');var on=body.classList.contains('hide-original');originalToggle.textContent=on?'显示原文':'只看中文';originalToggle.setAttribute('aria-pressed',on?'true':'false');});
   if(worldViewButton)worldViewButton.addEventListener('click',worldView);
   if(globeToggle)globeToggle.addEventListener('click',toggleGlobeMode);
   if(playButton)playButton.addEventListener('click',startPlayback);
@@ -2377,6 +2660,19 @@ function bindSurface(){
   setTimeout(function(){if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measureUi)},0);
 }
 
+function resumeSummaryFromUrl(){
+  var params;
+  try{params=new URLSearchParams(location.search)}catch(err){return}
+  var code=(params.get('summary')||'').toUpperCase();
+  if(!code||!BY_CODE[code])return;
+  var rank=params.get('rank')||'';
+  if(activeCode!==code)selectCountry(code,true);
+  var sel='.country[data-code="'+code+'"] .headline'+(rank?'[data-rank="'+rank+'"]':'')+' .headline-link';
+  var link=document.querySelector(sel);
+  if(!link&&rank)link=document.querySelector('.country[data-code="'+code+'"] .headline .headline-link');
+  if(link)setTimeout(function(){if(!summaryState.open)openStoryDialog(link)},380);
+  try{history.replaceState(null,'',location.pathname+(location.hash||('#'+code)))}catch(err){}
+}
 function initialize(){
   createLabels();createSummaryDom();bindSurface();
   if(activeCode){
@@ -2389,6 +2685,7 @@ function initialize(){
   else{try{initScene()}catch(error){console.error(error);failScene('当前浏览器无法显示三维地球，请通过国家列表阅读。')}}
   if(!sceneAvailable&&!body.classList.contains('is-ready'))body.classList.add('is-ready');
   measureUi();
+  resumeSummaryFromUrl();
 }
 initialize();
 })();
