@@ -113,6 +113,7 @@ test('审计页包含成员原文、转义、非 LLM 警告与统计脚本', () 
   assert.ok(html.includes('同一事件'));
   assert.ok(html.includes('不同事件'));
   assert.ok(html.includes('id="progress"'));
+  assert.ok(html.includes('scrollIntoView'), '导出后应滚动到导出框，避免用户以为没反应');
   assert.ok(html.includes('localStorage'));
   assert.ok(html.includes('data-event="evt_a"'));
   assert.ok(!html.includes('（不是 LLM 分组）'));

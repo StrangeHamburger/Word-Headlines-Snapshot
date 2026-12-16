@@ -238,8 +238,11 @@ const AUDIT_JS = `
     out.summary = { total: cards.length, correct: correct, wrong: wrong, unsure: unsure, unjudged: unjudged,
       precision: decided > 0 ? Number((correct / decided).toFixed(3)) : null };
     var box = document.getElementById('export-box');
+    var text = document.getElementById('export-text');
     box.classList.add('open');
-    document.getElementById('export-text').value = JSON.stringify(out, null, 2);
+    text.value = JSON.stringify(out, null, 2);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    try { text.focus({ preventScroll: true }); } catch (e) {}
   });
   document.getElementById('reset-btn').addEventListener('click', function(){
     if (!confirm('清空本页所有判定？')) return;
@@ -305,13 +308,13 @@ ${AUDIT_JS}
       <button type="button" id="reset-btn">清空</button>
     </div>
   </div>
-  <p class="sub">验收参考：已判定簇的精确率 ≥ 0.90，同时人工抽查召回是否明显优于向量路径（拉丁 0.512 / 跨文字 0.722）。拿不准不计入精确率分母。</p>
-  ${cards}
   <div class="export" id="export-box">
     <p class="sub">把下面的 JSON 存进 docs/ 或贴进审计记录：</p>
     <textarea id="export-text" readonly></textarea>
     <div class="actions"><button type="button" id="copy-btn">全选复制</button></div>
   </div>
+  <p class="sub">验收参考：已判定簇的精确率 ≥ 0.90，同时人工抽查召回是否明显优于向量路径（拉丁 0.512 / 跨文字 0.722）。拿不准不计入精确率分母。</p>
+  ${cards}
 </div>
 ${bootstrap}
 </body>
