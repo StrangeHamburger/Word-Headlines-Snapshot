@@ -21,7 +21,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-import { createScreen, validateRuleset } from '../lib/screen.mjs';
+import { createScreen, mergeRulesets, validateRuleset } from '../lib/screen.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -74,13 +74,7 @@ async function loadRuleset() {
   }
   const local = await readJsonIfExists(localPath);
 
-  const merged = {
-    version: base.version ?? 1,
-    rules: [...(base.rules || []), ...((local && local.rules) || [])],
-    whitelist: {
-      terms: [...(base.whitelist?.terms || []), ...((local && local.whitelist?.terms) || [])],
-    },
-  };
+  const merged = mergeRulesets(base, local);
 
   return { merged, baseCount: (base.rules || []).length, localCount: (local?.rules || []).length, hasLocal: Boolean(local) };
 }

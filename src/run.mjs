@@ -37,7 +37,7 @@ import {
   tauFor,
 } from './lib/constants.mjs';
 import { parseRss, tryDecodeOldLink, classifyLink, splitTitleSuffix, LINK_FORM } from './lib/rss.mjs';
-import { createScreen } from './lib/screen.mjs';
+import { createScreen, mergeRulesets } from './lib/screen.mjs';
 import { buildEntityIndex, clusterItems, clustersFromGroups } from './lib/cluster.mjs';
 import { createLlmMatcher } from './lib/match-llm.mjs';
 import { createEmbedder, cosine } from './lib/embed.mjs';
@@ -278,7 +278,15 @@ async function main() {
   const feeds = JSON.parse(await readFile(path.join(ROOT, opts.config), 'utf8'));
   const countries = (feeds.countries || []).filter((country) => country.enabled !== false);
 
-  const ruleset = JSON.parse(await readFile(path.join(ROOT, 'src/config/sensitive.json'), 'utf8'));
+  const baseRuleset = JSON.parse(await readFile(path.join(ROOT, 'src/config/sensitive.json'), 'utf8'));
+  let localRuleset = null;
+  try {
+    localRuleset = JSON.parse(await readFile(path.join(ROOT, 'src/config/sensitive.local.json'), 'utf8'));
+  } catch {
+    localRuleset = null;
+  }
+  const ruleset = mergeRulesets(baseRuleset, localRuleset);
+  log(`内容筛查：全局 ${baseRuleset.rules?.length || 0} 条 + 本地 ${localRuleset?.rules?.length || 0} 条`);
   const entitiesConfig = JSON.parse(await readFile(path.join(ROOT, 'src/config/entities.json'), 'utf8'));
   const entitiesOf = buildEntityIndex(entitiesConfig);
   const { screen, screenCluster } = createScreen(ruleset);

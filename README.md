@@ -158,7 +158,9 @@ node src/scripts/screen-preview.mjs           # 对最近一次抓取做预检
 2. **剔除发生在指标计算之前**，并从 rank 16 起回补，保持每国样本 15 条。
 3. **`hard` 规则必须少而准。** 它会被自动剔除、不经人工；误杀直接改变共识数字。
 
-规则写 `src/config/sensitive.json`（通用）与 `src/config/sensitive.local.json`（地域性，**已 gitignore**，仓库不放具体词条清单）。
+规则写 `src/config/sensitive.json`（通用）与 `src/config/sensitive.local.json`（地域性，**已 gitignore**，仓库不放具体词条清单）。`run.mjs` 与 `screen-preview.mjs` 都会在运行时合并本地规则。
+
+GitHub Actions 的快照任务支持从仓库 Secret 读取 `SENSITIVE_LOCAL_JSON`：在 Settings → Secrets and variables → Actions 新建名为 `SENSITIVE_LOCAL_JSON` 的 Secret，内容为 `sensitive.local.json` 的完整 JSON；工作流会在生成快照前写入该文件。未配置时只使用全局规则。本地运行时直接把规则放在 `src/config/sensitive.local.json` 即可。
 
 **筛查不解决备案。** 它降低的是内容级与传播侧风险；备案审的是"境外新闻聚合"这个站点性质。别在对外材料里暗示"筛过就等于合规"。
 

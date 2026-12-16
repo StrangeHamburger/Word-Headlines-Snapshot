@@ -73,6 +73,17 @@ jobs:
       - name: 单元测试
         run: npm test
 
+      - name: 写入本地内容筛查规则（可选）
+        env:
+          SENSITIVE_LOCAL_JSON: ${{ secrets.SENSITIVE_LOCAL_JSON }}
+        run: |
+          if [ -n "$SENSITIVE_LOCAL_JSON" ]; then
+            printf '%s' "$SENSITIVE_LOCAL_JSON" > src/config/sensitive.local.json
+            echo "已从 SENSITIVE_LOCAL_JSON 写入本地规则"
+          else
+            echo "未配置 SENSITIVE_LOCAL_JSON，仅使用全局规则"
+          fi
+
       - name: 生成快照
         env:
           HF_ENDPOINT: ${{ vars.HF_ENDPOINT }}

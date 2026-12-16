@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createScreen, validateRuleset } from '../../src/lib/screen.mjs';
+import { createScreen, mergeRulesets, validateRuleset } from '../../src/lib/screen.mjs';
 
 const ruleset = {
   rules: [
@@ -118,4 +118,13 @@ test('仓库自带的规则文件合法，且默认不含 hard 规则', async ()
   assert.deepEqual(validateRuleset(parsed), []);
   const hard = (parsed.rules || []).filter((rule) => rule.severity === 'hard');
   assert.equal(hard.length, 0, '默认规则集不应自动剔除任何内容');
+});
+
+test('mergeRulesets 合并全局与本地规则，运行时与预检口径一致', () => {
+  const base = { version: 1, rules: [{ id: 'a', severity: 'soft', terms: ['x'] }], whitelist: { terms: ['ok'] } };
+  const local = { rules: [{ id: 'b', severity: 'hard', terms: ['y'] }], whitelist: { terms: ['ok2'] } };
+  const merged = mergeRulesets(base, local);
+  assert.deepEqual(merged.rules.map((r) => r.id), ['a', 'b']);
+  assert.deepEqual(merged.whitelist.terms, ['ok', 'ok2']);
+  assert.deepEqual(mergeRulesets(base, null).rules.map((r) => r.id), ['a']);
 });

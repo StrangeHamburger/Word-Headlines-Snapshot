@@ -160,6 +160,17 @@ export function createScreen(ruleset = {}) {
   return { screen, screenCluster, ruleCount: rules.length, forEachRule: (fn) => rules.forEach(fn) };
 }
 
+/** 合并全局规则与本地地域性规则（本地文件不入库）。 */
+export function mergeRulesets(base, local) {
+  return {
+    version: base?.version ?? local?.version ?? 1,
+    rules: [...(base?.rules || []), ...(local?.rules || [])],
+    whitelist: {
+      terms: [...(base?.whitelist?.terms || []), ...(local?.whitelist?.terms || [])],
+    },
+  };
+}
+
 /** 校验规则文件结构，返回问题列表（空数组表示没问题）。 */
 export function validateRuleset(ruleset) {
   const problems = [];
@@ -194,6 +205,9 @@ export function validateRuleset(ruleset) {
       }
     } else if (!Array.isArray(rule.terms) || rule.terms.length === 0) {
       problems.push(`${where} 需要非空的 terms 数组`);
+    }
+    if (rule.langs !== undefined && (!Array.isArray(rule.langs) || rule.langs.some((lang) => typeof lang !== 'string'))) {
+      problems.push(`${where}.langs 必须是字符串数组`);
     }
   });
   return problems;
