@@ -16,6 +16,7 @@ import { readFile } from 'node:fs/promises';
 import {
   T_MATCH,
   T_MATCH_CJK,
+  T_MATCH_ZH_RU,
   SIM_MODE,
   STAR_SECOND_PASS,
   GATE_COS,
@@ -63,11 +64,23 @@ export function isCrossScript(a, b) {
   return scriptOf(a) !== scriptOf(b);
 }
 
-/** 这一对条目该用哪个合并阈值。 */
-export function thresholdFor(a, b, sameScript = T_MATCH, crossScript = T_MATCH_CJK) {
+/**
+ * 这一对条目该用哪个合并阈值。
+ * 涉及中文或俄语的跨文字对单独用 T_MATCH_ZH_RU；其余仍走 T_MATCH_CJK。
+ */
+export function thresholdFor(
+  a,
+  b,
+  sameScript = T_MATCH,
+  crossScript = T_MATCH_CJK,
+  zhRuCrossScript = T_MATCH_ZH_RU,
+) {
   const ta = a.title || a.titleOriginal || '';
   const tb = b.title || b.titleOriginal || '';
-  return isCrossScript(ta, tb) ? crossScript : sameScript;
+  if (!isCrossScript(ta, tb)) return sameScript;
+  const langs = [a.lang, b.lang].map((lang) => String(lang || '').toLowerCase());
+  if (langs.includes('zh') || langs.includes('ru')) return zhRuCrossScript;
+  return crossScript;
 }
 
 function normalize(text) {
@@ -324,7 +337,7 @@ function groupBySingleLinkage(enriched, ctx) {
       const cos = ctx.cosine(a, b);
       if (Number.isNaN(cos)) continue;
       if (cos < ctx.prefilterCos && !hasEntityOverlap(a, b)) continue;
-      if (isMatch(scorePair(cos, a, b, ctx), thresholdFor(a, b, ctx.threshold, ctx.thresholdCjk))) uf.union(i, j);
+      if (isMatch(scorePair(cos, a, b, ctx), thresholdFor(a, b, ctx.threshold, ctx.thresholdCjk, ctx.thresholdZhRu))) uf.union(i, j);
     }
   }
   const groups = new Map();
@@ -368,7 +381,7 @@ function groupByStar(enriched, ctx) {
       if (cos < ctx.prefilterCos && !hasEntityOverlap(leader, item)) continue;
 
       const signals = scorePair(cos, leader, item, ctx);
-      if (!isMatch(signals, thresholdFor(leader, item, ctx.threshold, ctx.thresholdCjk))) continue;
+      if (!isMatch(signals, thresholdFor(leader, item, ctx.threshold, ctx.thresholdCjk, ctx.thresholdZhRu))) continue;
       if (signals.sim > best) {
         best = signals.sim;
         target = cluster;
@@ -393,7 +406,7 @@ function groupByStar(enriched, ctx) {
           if (Number.isNaN(cos)) continue;
           if (cos < ctx.prefilterCos && !hasEntityOverlap(member, item)) continue;
           const signals = scorePair(cos, member, item, ctx);
-          if (!isMatch(signals, thresholdFor(member, item, ctx.threshold, ctx.thresholdCjk))) continue;
+          if (!isMatch(signals, thresholdFor(member, item, ctx.threshold, ctx.thresholdCjk, ctx.thresholdZhRu))) continue;
           if (signals.sim > best) {
             best = signals.sim;
             target = other;
@@ -463,6 +476,7 @@ export function clusterItems(items, options = {}) {
     cosine: options.cosine || defaultCosine,
     threshold: options.threshold ?? T_MATCH,
     thresholdCjk: options.thresholdCjk ?? T_MATCH_CJK,
+    thresholdZhRu: options.thresholdZhRu ?? T_MATCH_ZH_RU,
     prefilterCos: options.prefilterCos ?? PREFILTER_COS,
     simMode: options.simMode ?? SIM_MODE,
     secondPass: options.secondPass ?? STAR_SECOND_PASS,
@@ -498,6 +512,7 @@ export function clustersFromGroups(items, groups, options = {}) {
     cosine: options.cosine || defaultCosine,
     threshold: options.threshold ?? T_MATCH,
     thresholdCjk: options.thresholdCjk ?? T_MATCH_CJK,
+    thresholdZhRu: options.thresholdZhRu ?? T_MATCH_ZH_RU,
     prefilterCos: options.prefilterCos ?? PREFILTER_COS,
     simMode: options.simMode ?? SIM_MODE,
     secondPass: false,

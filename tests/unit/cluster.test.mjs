@@ -284,7 +284,7 @@ test('阈值分叉：跨文字 0.79 不合并', () => {
   assert.equal(clusters.length, 2, '0.79 低于跨文字阈值 0.80');
 });
 
-test('文字系统：西里尔 ↔ 拉丁算跨文字，走 0.80 阈值', () => {
+test('文字系统：西里尔 ↔ 拉丁算跨文字；涉及中俄的跨文字对走 0.84 阈值', () => {
   assert.equal(scriptOf('Путин прибыл в Пекин'), 'cyrillic');
   assert.equal(scriptOf('Putin arrives in Beijing'), 'latin');
   assert.equal(scriptOf('普京抵达北京'), 'cjk');
@@ -294,8 +294,17 @@ test('文字系统：西里尔 ↔ 拉丁算跨文字，走 0.80 阈值', () => 
     { id: 'ru', country: 'RU', lang: 'ru', title: 'Путин прибыл в Пекин' },
     { id: 'en', country: 'US', lang: 'en', title: 'Putin arrives in Beijing' },
   ];
-  const clusters = clusterItems(items, { cosine: tableCosine({ 'en|ru': 0.82 }), entitiesOf: () => new Set() });
-  assert.equal(clusters.length, 1, '西里尔 ↔ 拉丁 0.82 应走跨文字阈值合并');
+  const below = clusterItems(items, { cosine: tableCosine({ 'en|ru': 0.82 }), entitiesOf: () => new Set() });
+  assert.equal(below.length, 2, '俄语 ↔ 拉丁 0.82 低于 zh/ru 跨文字阈值 0.84');
+  const above = clusterItems(items, { cosine: tableCosine({ 'en|ru': 0.84 }), entitiesOf: () => new Set() });
+  assert.equal(above.length, 1, '俄语 ↔ 拉丁 0.84 应合并');
+
+  const cn = [
+    { id: 'cn', country: 'CN', lang: 'zh', title: '普京抵达北京' },
+    { id: 'en', country: 'US', lang: 'en', title: 'Putin arrives in Beijing' },
+  ];
+  assert.equal(clusterItems(cn, { cosine: tableCosine({ 'cn|en': 0.82 }), entitiesOf: () => new Set() }).length, 2);
+  assert.equal(clusterItems(cn, { cosine: tableCosine({ 'cn|en': 0.84 }), entitiesOf: () => new Set() }).length, 1);
 
   const same = [
     { id: 'ru1', country: 'RU', lang: 'ru', title: 'Путин прибыл в Пекин' },

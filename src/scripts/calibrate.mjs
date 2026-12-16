@@ -551,6 +551,7 @@ async function main() {
         const clustered = clusterItems(snapshotItems, {
           threshold,
           thresholdCjk,
+          thresholdZhRu: thresholdCjk,
           simMode: opts.sim,
           entitiesOf,
           secondPass: STAR_SECOND_PASS,

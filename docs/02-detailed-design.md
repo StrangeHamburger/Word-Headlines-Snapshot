@@ -2191,12 +2191,14 @@ localStorage 暂存、实时簇级精确率、导出 JSON），并带非 LLM 快
 - **中国源特殊口径**：`DIRECT_ONLY_COUNTRIES = new Set(['CN'])`。只展示原标题 + 来源 + 时间 + 直达原文链接；
   不送翻译、不抓正文、不生成摘要，首页点击标题直接跳转已还原的真实原文（仍遵守 `linkDecoded` 守卫，
   解不出真实域名就不给链接）。关于页、README 与事件档案同步说明。
-- **文字系统**：`cluster.mjs` 新增 `scriptOf()` / `hasCyrillic()`，西里尔 ↔ 拉丁按跨文字处理，走
-  `T_MATCH_CJK`（暂用跨文字阈值，尚无 ru 标注）；`silent.mjs` 的跨文字守卫也改按 `scriptOf` 判断。
+- **文字系统**：`cluster.mjs` 新增 `scriptOf()` / `hasCyrillic()`，西里尔 ↔ 拉丁按跨文字处理；
+  `silent.mjs` 的跨文字守卫也改按 `scriptOf` 判断。2026-12-16 用 100 对中俄跨文字人工标注标定
+  `T_MATCH_ZH_RU = 0.84`（逐对 P=1.000/R=0.571，簇级 P=1.000/R=0.357；详见
+  `docs/cnru-calibration.md`），日韩等其他跨文字对仍用 `T_MATCH_CJK = 0.80`。
   `embed.mjs` 的降级 tokenize 补西里尔词；实体与筛查正则改为 Unicode 字母数字边界，并补俄罗斯及俄语别名。
 - **前端与地图**：`home.mjs` 补 CN/RU 坐标，`immersive.js` 补地区色、取景跨度与国家简介，
   `country-shapes.js` 用 world-atlas 补 CN/RU 简化多边形，`place.mjs` 补两国首都与主要城市。
-- **门槛与容量**：`ALGORITHM_VERSION` 升至 `1.0.0-dev.5`；17 国使 60% 共识门槛由 9 升至 11、
+- **门槛与容量**：`ALGORITHM_VERSION` 升至 `1.0.0-dev.6`；17 国使 60% 共识门槛由 9 升至 11、
   未包含 `tau` 由 6 升至 7，议程偏移基线也随之变化；`match-llm.mjs` 的 `MAX_ITEMS` 由 260 提至 360
   （17×15=255 已贴近旧上限）。`qa-home.mjs` 改为从配置读取国家数。
 - **仍待完成**：CN/RU 的 `probe` 实测与一致率/精确率人工校准（现有 78 对跨文字标注只有日韩↔拉丁，
