@@ -750,7 +750,7 @@ async function main() {
 
   // 排序：region 顺序 → country.order
   // 注意：2026-12-16 起样本国从 15 增至 17（新增 CN / RU），分母与共识/未包含门槛随之变化。
-  const regionOrder = ['americas', 'europe', 'asia', 'oceania', 'africa'];
+  const regionOrder = ['asia', 'americas', 'europe', 'oceania', 'africa'];
   outputCountries.sort((a, b) => {
     const byRegion = regionOrder.indexOf(a.region) - regionOrder.indexOf(b.region);
     if (byRegion !== 0) return byRegion;

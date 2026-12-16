@@ -205,6 +205,25 @@ ${headMeta({
   .alert { margin:12px 0 0; padding:10px 14px; border-left:3px solid #b3462f; background:var(--card); font-size:.85rem; }
   footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); }
   a { color:inherit; }
+  /* 设计稿：统一深色观测站主题 */
+  :root { --night:#020811; --serif:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif; --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; --paper:#f3f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; } }
+  body { background:radial-gradient(ellipse 80% 55% at 18% 0%,rgba(24,55,96,.46),transparent 62%),var(--night,#020811); color:var(--fg); font-family:var(--sans); }
+  .wrap { max-width:1040px; padding:88px 20px 70px; }
+  h1 { font-family:var(--serif); font-size:clamp(32px,4.2vw,48px); font-weight:600; letter-spacing:-.035em; line-height:1.08; }
+  h2 { font-family:var(--serif); font-size:20px; font-weight:600; margin:34px 0 12px; }
+  .sub { color:var(--muted); }
+  .top { background:linear-gradient(155deg,rgba(12,32,52,.86),rgba(5,17,30,.7)); border-color:var(--line); }
+  .top div { color:var(--muted); }
+  .top b { color:var(--paper); font-family:var(--mono); font-size:1.25rem; }
+  table { background:var(--card); border-color:var(--line); }
+  th { color:var(--muted); letter-spacing:.06em; }
+  th,td { border-bottom-color:rgba(255,255,255,.075); }
+  .screening .top { background:rgba(7,21,34,.75); }
+  .alert { border-left-color:#e8b34b; background:var(--card); }
+  footer { border-top-color:var(--line); }
+  a { color:var(--signal); text-decoration:none; }
+  a:hover { color:var(--paper); text-decoration:underline; text-underline-offset:4px; }
 </style>
 </head>
 <body>

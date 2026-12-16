@@ -199,12 +199,12 @@ test('翻译与原文字段同时保留，便于核对', () => {
   assert.ok(html.includes('Opposition gewinnt knapp'));
 });
 
-test('没有 translation 字段的旧快照也能在原文下方显示中文译文', () => {
+test('中文译文做主标题，原文作为副标题保留', () => {
   const snapshot = makeSnapshot();
   assert.equal(snapshot.countries[0].items[0].translation, undefined);
   const html = renderHtml(snapshot);
-  assert.ok(html.includes('class="translation" lang="zh-CN">反对党以微弱优势获胜</span>'), '译文放在原文标题下方');
-  assert.ok(html.includes('Opposition gewinnt knapp'), '原文标题保留');
+  assert.ok(html.includes('class="headline-title" lang="zh-CN">反对党以微弱优势获胜</span>'), '中文译文做主标题');
+  assert.ok(html.includes('class="original" lang="de">Opposition gewinnt knapp</span>'), '原文做副标题保留');
 });
 
 test('渲染结果不含指控性词（D27）', () => {
@@ -356,7 +356,8 @@ test('突变国家显示「较上次突变」，没突变的不显示', () => {
   };
   const html = renderHtml(shifted);
   assert.ok(html.includes('较上次突变'));
-  assert.ok(html.includes('class="c-shift"'));
+  assert.ok(html.includes('class="badge is-alert"'), '较上次突变做成国家顶部可展开徽标');
+  assert.ok(html.includes('class="country-badges"'));
 });
 
 test('同一时间窗里的「突变」不挂到页面上（手动重跑会全变）', () => {

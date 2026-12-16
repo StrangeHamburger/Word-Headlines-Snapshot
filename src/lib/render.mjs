@@ -21,14 +21,18 @@ const BANNED_WORDS = ['沉默', '封锁', '审查'];
  */
 export function renderEventHtml(snapshot) {
   const events = {};
+  const countryOrder = new Map((snapshot.countries || []).map((country, index) => [country.code, index]));
   for (const country of snapshot.countries) {
     for (const item of country.items) {
       if (!events[item.eventId]) events[item.eventId] = { entries: [], days: 1 };
       const event = events[item.eventId];
+      const primary = item.titleDisplay && item.titleDisplay !== item.titleOriginal ? item.titleDisplay : (item.lang === 'zh' ? item.titleOriginal : '');
       event.entries.push({
         code: country.code,
         name: country.name,
         title: item.titleOriginal,
+        titleDisplay: item.titleDisplay || item.titleOriginal,
+        zh: primary || '',
         lang: item.lang,
         publisher: item.publisher,
         url: item.linkDecoded && /^https?:\/\//.test(item.url || '') ? item.url : null,
@@ -53,7 +57,7 @@ export function renderEventHtml(snapshot) {
       if (!previous || entry.rank < previous.rank) byCountry.set(entry.code, entry);
     }
     out[id] = {
-      entries: [...byCountry.values()].sort((a, b) => a.rank - b.rank),
+      entries: [...byCountry.values()].sort((a, b) => (countryOrder.get(a.code) ?? 99) - (countryOrder.get(b.code) ?? 99) || a.rank - b.rank),
       days: event.days,
       missing: validCountries.filter((country) => !reporting.includes(country.code)),
       totalValid: validCountries.length,
@@ -79,7 +83,8 @@ ${headMeta({
     <span class="archive-label">事件档案</span>
     <span class="meta">${escapeHtml(formatSlot(snapshot.generatedAt, true))} 北京</span>
     <nav class="bar-nav" aria-label="站点">
-      <a class="back" href="index.html">← 返回首页</a>
+      <button class="lnk e-toggle" id="original-toggle" type="button" aria-pressed="false">只看中文</button>
+      <a class="back" id="back-link" href="index.html">← 返回首页</a>
       <a class="lnk" href="about.html">方法</a>
       <a class="lnk" href="status.html">状态</a>
       <a class="lnk" href="about.html#credits">素材</a>
@@ -181,9 +186,13 @@ const EVENT_CSS = `
   .event-empty{padding:40px 0;color:var(--muted);font-size:13px}
   @media(max-width:700px){.bar{padding:0 16px;gap:12px;min-height:60px}.archive-label,.meta{display:none}.brand{font-size:13px}.bar-nav{gap:12px;margin-left:auto}.back{font-size:11px}.lnk{font-size:10px}.wrap{padding:30px 18px 64px}h1{font-size:34px}.sub{font-size:12px;margin:16px 0 26px}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fact{padding:14px 8px}.fact:first-child{padding-left:0}.fact+.fact{padding-left:12px}.fact b{font-size:24px}.fact span{font-size:8px;letter-spacing:.05em}.event-tools{align-items:center;gap:10px}.event-tools,.event-search{width:auto}.event-search{flex:1}.event-search input{font-size:12px}.e-title{font-size:20px}.index a{grid-template-columns:48px minmax(0,1fr) 14px;gap:9px;padding:15px 0}.index-title{font-size:15px}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  .e-toggle{border:0;background:none;padding:0;cursor:pointer;font:inherit}
+  .e-original-title{margin-top:-12px;font-family:var(--serif);color:var(--muted)}
+  .e-original{margin:4px 0 0;color:rgba(170,185,200,.64);font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  .e-title{font-family:var(--serif)}
+  body.hide-original .e-original,body.hide-original .e-original-title{display:none!important}
+  a.e-title:hover{color:var(--signal);text-decoration:underline}
 `;
-;
-
 const EVENT_JS = `
 (function () {
   function esc(s) {
@@ -222,7 +231,17 @@ const EVENT_JS = `
   }
 
   var root = document.getElementById('root');
-  var id = new URLSearchParams(location.search).get('e');
+  var searchParams = new URLSearchParams(location.search);
+  var backLink = document.getElementById('back-link');
+  var backCode = searchParams.get('back');
+  if (backLink && backCode) {
+    var backRank = searchParams.get('rank') || '';
+    backLink.textContent = '← 返回摘要';
+    backLink.href = 'index.html?summary=' + encodeURIComponent(backCode)
+      + (backRank ? '&rank=' + encodeURIComponent(backRank) : '')
+      + '#' + encodeURIComponent(backCode);
+  }
+  var id = searchParams.get('e');
 
   if (!id || !EVENTS[id]) {
     var keys = Object.keys(EVENTS).sort(function (a, b) {
@@ -233,7 +252,8 @@ const EVENT_JS = `
     html += '<div class="event-tools"><label class="event-search">搜索事件<input id="index-filter" type="search" placeholder="输入标题关键词"></label><span class="event-count" id="index-visible">' + Math.min(keys.length, 60) + ' 个结果</span></div>';
     html += '<div class="index">' + keys.slice(0, 60).map(function (key) {
       var ev = EVENTS[key];
-      var label = ev.entries[0] ? ev.entries[0].title : key;
+      var zhEntry = ev.entries.find(function (e) { return e.zh; });
+      var label = zhEntry ? zhEntry.zh : (ev.entries[0] ? ev.entries[0].title : key);
       return '<a href="?e=' + encodeURIComponent(key) + '" data-search="' + esc(String(label).toLocaleLowerCase()) + '"><span class="index-count">' + ev.entries.length + ' 国</span><span class="index-title">' + esc(label) + '</span><span class="index-arrow">↗</span></a>';
     }).join('') + '</div></div>';
     root.innerHTML = html;
@@ -243,9 +263,13 @@ const EVENT_JS = `
 
   var ev = EVENTS[id];
   var top = ev.entries[0];
+  var zhTop = ev.entries.find(function (e) { return e.zh; });
+  var mainTitle = zhTop ? zhTop.zh : top.title;
+  var originalMain = zhTop && zhTop.title !== zhTop.zh ? zhTop.title : '';
   var html = '<div class="wrap">';
   html += '<p class="kicker">同一件事 · ' + ev.entries.length + ' 国在报</p>';
-  html += '<h1>' + esc(top.title) + '</h1>';
+  html += '<h1>' + esc(mainTitle) + '</h1>';
+  if (originalMain) html += '<p class="sub e-original-title" lang="und">' + esc(originalMain) + '</p>';
   html += '<p class="sub">以下是这件事在各国被报道时的原始标题与来源。标题由各家媒体拟定，不代表本站立场。</p>';
   html += '<div class="facts">';
   html += '<div class="fact"><b>' + ev.entries.length + '</b><span>国家在报</span></div>';
@@ -256,12 +280,15 @@ const EVENT_JS = `
   html += '<div class="event-tools"><label class="event-search">筛选国家或来源<input id="entry-filter" type="search" placeholder="例如：德国 / Reuters"></label><span class="event-count" id="entry-visible">' + ev.entries.length + ' 个结果</span></div>';
   html += '<ul class="list">';
   ev.entries.forEach(function (entry) {
-    var searchText = [entry.code, entry.name, entry.publisher, entry.title].join(' ').toLocaleLowerCase();
+    var searchText = [entry.code, entry.name, entry.publisher, entry.title, entry.titleDisplay, entry.zh].join(' ').toLocaleLowerCase();
+    var entryPrimary = entry.zh || entry.title;
+    var entryOriginal = entry.zh && entry.title !== entry.zh ? entry.title : '';
     html += '<li class="entry" data-search="' + esc(searchText) + '">';
     html += '<div class="e-head"><span class="entry-code">' + esc(entry.code) + '</span><b>' + esc(entry.name) + '</b><span>本国第 ' + entry.rank + ' 条</span></div>';
     html += entry.url
-      ? '<a class="e-title" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">' + esc(entry.title) + '</a>'
-      : '<span class="e-title">' + esc(entry.title) + '</span>';
+      ? '<a class="e-title" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">' + esc(entryPrimary) + '</a>'
+      : '<span class="e-title">' + esc(entryPrimary) + '</span>';
+    if (entryOriginal) html += '<p class="e-original" lang="' + esc(entry.lang || 'und') + '">' + esc(entryOriginal) + '</p>';
     if (entry.summary) html += '<p class="e-sum">' + esc(entry.summary) + '</p>';
     html += '<div class="e-src">' + esc(entry.publisher || '') +
       (entry.url ? ' · <a href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">读原文</a>' : ' · 未取到原文链接') +
@@ -280,6 +307,13 @@ const EVENT_JS = `
   html += '</div>';
   root.innerHTML = html;
   bindFilter('entry-filter', '.entry', 'entry-visible');
-  document.title = top.title.slice(0, 40) + ' · 事件档案';
+  document.title = mainTitle.slice(0, 40) + ' · 事件档案';
+  var originalToggle = document.getElementById('original-toggle');
+  if (originalToggle) originalToggle.addEventListener('click', function () {
+    document.body.classList.toggle('hide-original');
+    var on = document.body.classList.contains('hide-original');
+    originalToggle.textContent = on ? '显示原文' : '只看中文';
+    originalToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
 })();
 `;

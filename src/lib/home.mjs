@@ -14,7 +14,7 @@ import { escapeHtml, formatSlot, hostOf, jsJson } from './render-utils.mjs';
 import { resolvePlace } from './place.mjs';
 
 const REGION_LABEL = {
-  americas: '美洲', europe: '欧洲', asia: '亚洲', oceania: '大洋洲', africa: '非洲', others: '其他',
+  asia: '亚洲', americas: '美洲', europe: '欧洲', oceania: '大洋洲', africa: '非洲', others: '其他',
 };
 const BAND_LABEL = { close: '与多数国家接近', slight: '略有差异', clear: '明显不同' };
 
@@ -41,9 +41,8 @@ function displayItemsOf(country) {
 }
 
 /**
- * 标题的双语呈现：主标题始终保留原语言标题；有中文译文时放在下方 `.translation`。
- * 生产管线（translate.mjs）翻译成功时 titleDisplay 为中文译文、titleOriginal 为原文；
- * 未配置翻译或翻译失败时两者相同，此时不渲染译文行。
+ * 标题的双语呈现：有中文译文时中文做主标题，原文作为可隐藏的副标题 `.original`；
+ * 中国源不翻译，直接用原标题。
  */
 function itemTitles(item) {
   const original = item.titleOriginal || item.titleDisplay || '';
@@ -71,9 +70,12 @@ function renderHeadline(country, item, index, eventLinks) {
     titleStart = eventHref ? `<a class="headline-link" href="${escapeHtml(eventHref)}">` : '<div class="headline-link">';
     titleEnd = eventHref ? '</a>' : '</div>';
   }
-  const translationHtml = !directOnly && translation
-    ? `<span class="translation" lang="zh-CN">${escapeHtml(translation)}</span>`
+  const primary = translation || original;
+  const primaryLang = translation ? 'zh-CN' : lang;
+  const originalHtml = !directOnly && translation
+    ? `<span class="original" lang="${escapeHtml(lang)}">${escapeHtml(original)}</span>`
     : '';
+  const directTag = directOnly ? '<span class="direct-tag">↗ 原文直达 · 不翻译 / 不摘要</span>' : '';
   const summaryHtml = !directOnly && item.summary ? `<span class="summary">${escapeHtml(item.summary)}</span>` : '';
   const place = resolvePlace(item, country);
   const publisher = item.publisher || hostOf(url) || '';
@@ -98,7 +100,8 @@ function renderHeadline(country, item, index, eventLinks) {
 <li class="headline" data-event="${escapeHtml(eventId)}" data-place="${escapeHtml(place.label)}" data-lon="${escapeHtml(place.lon)}" data-lat="${escapeHtml(place.lat)}">
   <span class="rank" aria-label="本国第 ${escapeHtml(rank)} 条">${escapeHtml(rank)}</span>
   <div class="story">
-    ${titleStart}<span class="headline-title" lang="${escapeHtml(lang)}">${escapeHtml(original)}</span>${translationHtml}${summaryHtml}${titleEnd}
+    ${titleStart}<span class="headline-title" lang="${escapeHtml(primaryLang)}">${escapeHtml(primary)}</span>${originalHtml}${summaryHtml}${titleEnd}
+    ${directTag}
     <div class="source-line">${source}${domainHtml}${publishedHtml}${streakHtml}</div>
     ${relatedHtml}
   </div>
@@ -111,27 +114,27 @@ function renderCountry(country, snapshot, eventLinks) {
   const failed = country.status?.ok === false;
   const rows = items.map((item, index) => renderHeadline(country, item, index, eventLinks)).join('');
 
-  const notes = [];
+  const badges = [];
   const silent = country.silentEvent;
   if (silent) {
     const validN = country.status?.itemsValid ?? (country.items || []).length;
     const partial = silent.partialSample ? '，样本不完整' : '';
-    notes.push(
-      `<p><strong>本期未包含</strong>　${escapeHtml(silent.labelZh || silent.label || '')}<span>${escapeHtml(silent.reportingCountries)} 国在报 · 仅指本国前 ${escapeHtml(validN)} 条样本${escapeHtml(partial)}</span></p>`,
+    badges.push(
+      `<details class="badge is-sun"><summary>本期未包含</summary><div class="badge-body"><strong>${escapeHtml(silent.labelZh || silent.label || '')}</strong><span>${escapeHtml(silent.reportingCountries)} 国在报 · 仅指本国前 ${escapeHtml(validN)} 条样本${escapeHtml(partial)}</span></div></details>`,
     );
   }
   const offset = country.agendaOffset;
   if (offset) {
-    notes.push(
-      `<p><strong>议程${escapeHtml(BAND_LABEL[offset.band] || offset.band || '')}</strong>　${escapeHtml(offset.note || '')}</p>`,
+    badges.push(
+      `<details class="badge is-info"><summary>议程${escapeHtml(BAND_LABEL[offset.band] || offset.band || '')}</summary><div class="badge-body">${escapeHtml(offset.note || '')}${offset.value != null ? `<span>差异值 ${escapeHtml(offset.value)} · 基线 ${escapeHtml(offset.baselineCountries)} 国</span>` : ''}<span>这是描述性指标，不代表立场。</span></div></details>`,
     );
   }
   const shift = country.suddenShift;
   if (shift && shift.isShift === true && shift.comparedTo !== snapshot.slot) {
-    notes.push('<p><strong class="c-shift">较上次突变</strong>　事件集合与议题结构均明显变化</p>');
+    badges.push('<details class="badge is-alert"><summary>较上次突变</summary><div class="badge-body">事件集合与议题结构均明显变化</div></details>');
   }
-  const notesHtml = notes.length
-    ? `<details class="sample-notes" aria-label="样本注记"><summary>样本注记<span class="notes-count">${notes.length}</span></summary><div class="notes-body">${notes.join('')}</div></details>`
+  const notesHtml = badges.length
+    ? `<div class="country-badges" aria-label="样本注记">${badges.join('')}</div>`
     : '';
   const empty = failed ? '本期未取到数据' : '本期没有可展示的条目';
   const content = rows ? `<ol class="headlines">${rows}</ol>` : `<p class="empty">${empty}</p>`;
@@ -155,13 +158,21 @@ function buildEventLinks(countries) {
       if (!eventId || (item.consensusCount || 0) < 2) continue;
       const titles = itemTitles(item);
       const event = eventLinks[eventId] || {
-        label: titles.translation || titles.original,
+        label: titles.original,
         original: titles.original,
-        translation: titles.translation,
+        translation: '',
         count: 0,
         codes: [],
       };
       eventLinks[eventId] = event;
+      if (!event.translation) {
+        const zh = titles.translation || (item.lang === 'zh' ? titles.original : '');
+        if (zh) {
+          event.translation = zh;
+          event.label = zh;
+          event.original = titles.original;
+        }
+      }
       event.count = Math.max(event.count, item.consensusCount || 0);
       if (!event.codes.includes(country.code)) event.codes.push(country.code);
     }
@@ -183,29 +194,44 @@ export function renderHtml(snapshot, options = {}) {
     const codes = (event.codes || []).filter((code) => countryNames[code]);
     const names = codes.map((code) => countryNames[code]).join('、');
     const lead = index === 0 ? ' is-lead' : '';
-    const mainTitle = event.original || event.label;
-    const translationHtml = event.translation
-      ? `<span class="overview-event-translation" lang="zh-CN">${escapeHtml(event.translation)}</span>`
+    const mainTitle = event.translation || event.original || event.label;
+    const originalHtml = event.translation && event.original && event.original !== event.translation
+      ? `<span class="overview-event-original" lang="und">${escapeHtml(event.original)}</span>`
       : '';
-    return `<li class="overview-event${lead}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${translationHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
+    return `<li class="overview-event${lead}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
   });
 
-  const overviewCountryRows = countries.map((country) => {
-    const code = escapeHtml(country.code);
-    const items = displayItemsOf(country);
-    let titleHtml;
-    if (items.length > 0) {
-      const { original, translation, lang } = itemTitles(items[0]);
-      const translationHtml = translation
-        ? `<span class="overview-country-translation" lang="zh-CN">${escapeHtml(translation)}</span>`
-        : '';
-      titleHtml = `<span class="overview-country-title" lang="${escapeHtml(lang)}">${escapeHtml(original)}</span>${translationHtml}`;
-    } else {
-      const emptyText = country.status?.ok === false ? '本期未取到数据' : '本期没有可展示的条目';
-      titleHtml = `<span class="overview-country-title empty">${emptyText}</span>`;
+  const overviewCountryGroups = [];
+  for (const country of countries) {
+    const region = regionOf(country);
+    let group = overviewCountryGroups[overviewCountryGroups.length - 1];
+    if (!group || group.region !== region) {
+      group = { region, items: [] };
+      overviewCountryGroups.push(group);
     }
-    return `<li><a class="overview-country" href="#${code}" data-code="${code}"><span class="overview-country-name">${escapeHtml(country.name)}</span>${titleHtml}</a></li>`;
-  });
+    group.items.push(country);
+  }
+  const overviewCountryRows = overviewCountryGroups.map((group) => {
+    const rows = group.items.map((country) => {
+      const code = escapeHtml(country.code);
+      const items = displayItemsOf(country);
+      let titleHtml;
+      if (items.length > 0) {
+        const { original, translation, lang } = itemTitles(items[0]);
+        const primary = translation || original;
+        const primaryLang = translation ? 'zh-CN' : lang;
+        const originalHtml = translation
+          ? `<span class="overview-country-original" lang="${escapeHtml(lang)}">${escapeHtml(original)}</span>`
+          : '';
+        titleHtml = `<span class="overview-country-title" lang="${escapeHtml(primaryLang)}">${escapeHtml(primary)}</span>${originalHtml}`;
+      } else {
+        const emptyText = country.status?.ok === false ? '本期未取到数据' : '本期没有可展示的条目';
+        titleHtml = `<span class="overview-country-title empty">${emptyText}</span>`;
+      }
+      return `<li><a class="overview-country" href="#${code}" data-code="${code}"><span class="overview-country-name">${escapeHtml(country.name)}</span>${titleHtml}</a></li>`;
+    }).join('');
+    return `<div class="overview-region"><div class="overview-region-title">${escapeHtml(REGION_LABEL[group.region] || '其他')} · ${group.items.length}</div><ul class="overview-countries">${rows}</ul></div>`;
+  }).join('');
 
   const totalHeadlines = Object.values(countryCounts).reduce((sum, count) => sum + count, 0);
   const playHtml = overviewEventRows.length
@@ -222,8 +248,8 @@ export function renderHtml(snapshot, options = {}) {
     <ol class="overview-events">${overviewEventRows.join('')}</ol>
   </section>
   <section class="overview-section" aria-labelledby="overview-countries-title">
-    <h3 class="overview-section-title" id="overview-countries-title">各国头条</h3>
-    <ul class="overview-countries">${overviewCountryRows.join('')}</ul>
+    <h3 class="overview-section-title" id="overview-countries-title">各国头条 · 亚洲优先</h3>
+    <div class="overview-regions">${overviewCountryRows}</div>
   </section>
 </section>`;
 
@@ -240,8 +266,11 @@ export function renderHtml(snapshot, options = {}) {
       const divider = previousRegion !== null && region !== previousRegion
         ? '<i class="choice-divider" aria-hidden="true"></i>'
         : '';
+      const regionTag = region !== previousRegion
+        ? `<span class="index-region" aria-hidden="true">${escapeHtml(REGION_LABEL[region] || '其他')}</span>`
+        : '';
       previousRegion = region;
-      return `${divider}<a class="country-choice" href="#${code}" data-code="${code}" aria-current="false"><span>${escapeHtml(country.name)}</span></a>`;
+      return `${divider}${regionTag}<a class="country-choice" href="#${code}" data-code="${code}" aria-current="false"><span>${escapeHtml(country.name)}</span></a>`;
     })
     .join('');
 
@@ -276,7 +305,7 @@ ${meta}
 <header class="topbar">
   <a class="brand" id="brand" href="index.html" title="返回世界视图"><span class="brand-zh">世界头条切片</span><span class="brand-en">World Headlines</span></a>
   <div class="snapshot"><span>本次快照</span><time>${escapeHtml(slotLabel)}</time><small>${valid} / ${total} 国样本</small></div>
-  <nav class="header-links" aria-label="站点"><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
+  <nav class="header-links" aria-label="站点"><button class="text-button" id="original-toggle" type="button" aria-pressed="false" title="隐藏原文，只看中文">只看中文</button><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
 </header>
 ${consensusHtml}
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
