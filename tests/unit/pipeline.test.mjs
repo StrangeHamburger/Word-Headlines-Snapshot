@@ -164,6 +164,19 @@ test('中国源页面会渲染对应的 3D 点位与国家索引', () => {
   assert.ok(html.includes('data-code="CN"'));
 });
 
+test('首页摘要纸面结构与同源设计稿资源齐全', () => {
+  const html = renderHtml(makeSnapshot());
+  for (const cls of ['sheet-masthead', 'sheet-headline', 'sheet-footer', 'translation-note']) {
+    assert.ok(html.includes(`class="${cls}"`), `缺少摘要纸面结构：${cls}`);
+  }
+  assert.ok(html.includes('id="draft-translation-note"'));
+  assert.match(html, /<link rel="stylesheet" href="assets\/immersive\/draft\.css\?v=[a-f0-9]+">/);
+  assert.match(html, /<script src="assets\/immersive\/draft\.js\?v=[a-f0-9]+"><\/script>/);
+  assert.match(html, /<script src="assets\/immersive\/guide\.js\?v=[a-f0-9]+"><\/script>/);
+  assert.ok(html.includes('var DIRECT_ONLY_CODES='), '原文直达口径需要随页面数据注入，不能写死在脚本里');
+  assert.ok(html.includes('var TOPIC_LABELS='), '主题标签需要随 topics.json 注入，新增主题可自动适配');
+});
+
 test('共识条不带宽链接（D18）', () => {
   const snapshot = makeSnapshot();
   snapshot.topConsensus = {
@@ -325,9 +338,9 @@ test('页面零第三方请求：脚本与纹理只走同源 assets/immersive/',
     assert.match(tag, /src="assets\/immersive\/[^"]+"/, `脚本必须是同源本地资源：${tag}`);
   }
   assert.ok(scripts.some((tag) => tag.includes('src="assets/immersive/three.min.js"')));
-  // favicon 是内联 data: URI；<link> 只允许这一种，不能指向任何外部地址
+  // favicon 是内联 data: URI；样式只允许同源 assets/immersive/draft.css，不能指向任何外部地址
   for (const tag of html.match(/<link\b[^>]*>/gi) || []) {
-    assert.match(tag, /href="data:/, `link 只允许内联 data: URI：${tag}`);
+    assert.match(tag, /href="(?:data:|assets\/immersive\/draft\.css\?v=)/, `link 只允许内联 data: URI 或同源样式：${tag}`);
   }
 });
 
@@ -392,7 +405,7 @@ test('没有脚本时也有可读的降级样式', () => {
   assert.ok(html.includes('html:not(.js) .intro') || html.includes('html:not(.js) #intro'), '无 JS 时不显示加载遮罩');
 });
 
-test('标题里的 </script> 作为文本转义，页面只留两个脚本块', () => {
+test('标题里的 </script> 作为文本转义，页面脚本标签数量固定', () => {
   const snapshot = makeSnapshot();
   snapshot.countries[0].items[0].titleOriginal = 'x</script><script>alert(1)</script>';
   snapshot.countries[0].items[0].titleDisplay = snapshot.countries[0].items[0].titleOriginal;
@@ -401,7 +414,7 @@ test('标题里的 </script> 作为文本转义，页面只留两个脚本块', 
   assert.ok(!html.includes('<script>alert(1)'), '原始字符串不能出现在页面里');
   assert.ok(html.includes('&lt;/script&gt;'), '标题按实体转义');
   assert.equal((html.match(/<script\b/g) || []).length, (html.match(/<\/script>/g) || []).length, 'script 开合标签数量一致');
-  assert.equal((html.match(/<\/script>/g) || []).length, 6, '只允许 1 个内联引导 + 4 个同源脚本 + 1 个主脚本');
+  assert.equal((html.match(/<\/script>/g) || []).length, 8, '只允许 1 个内联引导 + 4 个同源库脚本 + 1 个主脚本 + 2 个同源交互脚本');
 });
 
 // ---------------------------------------------------------------- 事件档案页

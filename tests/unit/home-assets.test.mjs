@@ -13,7 +13,7 @@ const ASSET_ROOT = fileURLToPath(new URL('../../src/assets/immersive/', import.m
 
 test('生产首页同源资源与三档纹理齐全，单档不膨胀', () => {
   const required = [
-    'three.min.js', 'OrbitControls.js', 'country-arcs.js', 'country-shapes.js', 'immersive.css', 'immersive.js', 'ATTRIBUTION.md',
+    'three.min.js', 'OrbitControls.js', 'country-arcs.js', 'country-shapes.js', 'immersive.css', 'immersive.js', 'draft.css', 'draft.js', 'guide.js', 'ATTRIBUTION.md',
     'textures/earth-day-1k.jpg', 'textures/earth-day-2k.jpg', 'textures/earth-day-4k.jpg',
     'textures/earth-night-1k.jpg', 'textures/earth-night-2k.jpg', 'textures/earth-night-4k.jpg',
     'textures/earth-normal-1k.jpg', 'textures/earth-normal-2k.jpg',
@@ -40,7 +40,7 @@ test('首页引用的同源脚本路径都存在', () => {
     countries: [{ code: 'DE', name: '德国', region: 'europe', status: { ok: true }, displayItems: [], items: [] }],
   };
   const html = renderHtml(snapshot);
-  const srcs = [...html.matchAll(/<script[^>]+src="(assets\/immersive\/[^"]+)"/g)].map((m) => m[1]);
+  const srcs = [...html.matchAll(/<script[^>]+src="(assets\/immersive\/[^"]+)"/g)].map((m) => m[1].split('?')[0]);
   assert.ok(srcs.length >= 3, '应加载 three.js、OrbitControls 与国界脚本');
   for (const src of srcs) {
     const rel = src.replace(/^assets\/immersive\//, '');
@@ -52,7 +52,7 @@ test('publishHomeAssets 会把运行时资源复制到输出目录', async () =>
   const outDir = await mkdtemp(path.join(os.tmpdir(), 'whs-home-assets-'));
   try {
     await publishHomeAssets(outDir);
-    for (const rel of ['three.min.js', 'country-arcs.js', 'country-shapes.js', 'textures/earth-day-1k.jpg', 'textures/earth-day-2k.jpg', 'textures/earth-day-4k.jpg', 'ATTRIBUTION.md']) {
+    for (const rel of ['three.min.js', 'country-arcs.js', 'country-shapes.js', 'immersive.js', 'draft.css', 'draft.js', 'guide.js', 'textures/earth-day-1k.jpg', 'textures/earth-day-2k.jpg', 'textures/earth-day-4k.jpg', 'ATTRIBUTION.md']) {
       assert.ok(existsSync(path.join(outDir, 'assets', 'immersive', rel)), `发布后缺少：${rel}`);
     }
   } finally {

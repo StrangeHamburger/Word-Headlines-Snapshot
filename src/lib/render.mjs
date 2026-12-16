@@ -6,6 +6,7 @@
 import { SITE_NAME, headMeta } from './site.mjs';
 import { escapeHtml, flagEmoji, formatSlot, jsJson } from './render-utils.mjs';
 import { renderHtml } from './home.mjs';
+import { DRAFT_CSS_TAG, DRAFT_JS_TAG } from './draft-assets.mjs';
 
 export { escapeHtml, flagEmoji, formatSlot, renderHtml };
 
@@ -75,6 +76,7 @@ ${headMeta({
   themeColor: '#020811',
 })}
 <style>${EVENT_CSS}</style>
+${DRAFT_CSS_TAG}
 </head>
 <body>
 <div class="app">
@@ -96,6 +98,7 @@ ${headMeta({
 var EVENTS = ${jsJson(out)};
 ${EVENT_JS}
 </script>
+${DRAFT_JS_TAG}
 </body>
 </html>`;
 }

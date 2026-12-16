@@ -10,6 +10,7 @@
 
 import { CONTACT_EMAIL, CONTACT_URL } from './constants.mjs';
 import { headMeta } from './site.mjs';
+import { DRAFT_CSS_TAG, DRAFT_JS_TAG } from './draft-assets.mjs';
 
 function escapeHtml(value) {
   return String(value ?? '').replace(
@@ -91,6 +92,7 @@ ${headMeta({
   footer { border-top-color:var(--line); color:var(--muted); }
   .mark { background:rgba(232,179,75,.06); border-left-color:var(--sun,#e8b34b); }
 </style>
+${DRAFT_CSS_TAG}
 </head>
 <body>
 <div class="wrap">
@@ -170,6 +172,7 @@ ${headMeta({
     <p>本站自动生成，人工不介入当日内容选择。</p>
   </footer>
 </div>
+${DRAFT_JS_TAG}
 </body>
 </html>`;
 }

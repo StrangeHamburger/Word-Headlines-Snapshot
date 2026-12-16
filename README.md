@@ -65,8 +65,9 @@ CI 每 12 小时生成一次，就是现在真正会发布的东西：
 生产首页源文件都在仓库内，不再保留设计阶段 mockup 与单文件预览稿：
 
 - 结构 / 数据装配：`src/lib/home.mjs`
-- 样式与交互：`src/assets/immersive/immersive.css`、`immersive.js`
-- 同源运行时资源：`src/assets/immersive/`（Three.js、OrbitControls、国界数据、1K·2K·4K 压缩纹理）
+- 样式与交互：`src/assets/immersive/immersive.css`、`immersive.js`（首页主脚本）；`draft.css`、`draft.js`、`guide.js`（全站「轨道编辑台」覆盖层与动态导览，由设计稿同步）
+- 同源运行时资源：`src/assets/immersive/`（Three.js、OrbitControls、国界数据、1K·2K·4K 压缩纹理、设计稿覆盖层）
+- 资源版本：`src/lib/draft-assets.mjs` 对覆盖层资源计算内容哈希，自动生成 `draft.css?v=…` / `draft.js?v=…` / `guide.js?v=…` 引用
 - 资源发布：`src/lib/home-assets.mjs` 在构建时把上述资源复制到 `data/assets/immersive/`
 - 素材来源与许可：`src/assets/immersive/ATTRIBUTION.md` 与站内 `about.html#credits`
 

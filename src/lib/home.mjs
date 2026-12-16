@@ -6,10 +6,12 @@
  * 不请求任何第三方字体、脚本、图片或地图瓦片。
  */
 
+import { readFileSync } from 'node:fs';
 import { DISPLAY_ITEMS, CONSECUTIVE_TAG, DIRECT_ONLY_COUNTRIES } from './constants.mjs';
 import { SITE_NAME, headMeta } from './site.mjs';
 import { HOME_CSS } from './home-css.mjs';
 import { HOME_JS } from './home-js.mjs';
+import { DRAFT_CSS_TAG, DRAFT_JS_TAG, GUIDE_JS_TAG } from './draft-assets.mjs';
 import { escapeHtml, formatSlot, hostOf, jsJson } from './render-utils.mjs';
 import { resolvePlace } from './place.mjs';
 
@@ -27,6 +29,17 @@ const GEO = {
 };
 
 const ASSET_BASE = 'assets/immersive/';
+
+function readTopicLabels() {
+  try {
+    const cfg = JSON.parse(readFileSync(new URL('../config/topics.json', import.meta.url), 'utf8'));
+    return Object.fromEntries((cfg.topics || []).filter((t) => t && t.id).map((t) => [t.id, t.zh || t.id]));
+  } catch {
+    return {};
+  }
+}
+const CLIENT_TOPIC_LABELS = readTopicLabels();
+const CLIENT_DIRECT_ONLY_CODES = [...DIRECT_ONLY_COUNTRIES].map((code) => String(code).toUpperCase());
 
 function regionOf(country) {
   return Object.hasOwn(REGION_LABEL, country.region) ? country.region : 'others';
@@ -295,6 +308,7 @@ export function renderHtml(snapshot, options = {}) {
 ${meta}
 <script>document.documentElement.classList.add('js')</script>
 <style>${HOME_CSS}</style>
+${DRAFT_CSS_TAG}
 </head>
 <body>
 <div id="universe" role="region" aria-label="本次快照的三维地球"></div>
@@ -314,24 +328,32 @@ ${consensusHtml}
   <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
   <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
   <aside class="summary-drawer" id="story-dialog" aria-labelledby="story-dialog-title" aria-hidden="true">
-    <div class="story-dialog-top">
-      <span class="story-dialog-kicker" id="story-dialog-kicker"></span>
-      <button class="story-dialog-close" id="story-dialog-close" type="button" aria-label="关闭摘要">×</button>
+    <div class="sheet-masthead">
+      <div class="story-dialog-top">
+        <span class="story-dialog-kicker" id="story-dialog-kicker"></span>
+        <span class="sheet-folio" aria-hidden="true">OBSERVATORY · NOTE</span>
+        <button class="story-dialog-close" id="story-dialog-close" type="button" aria-label="关闭摘要">×</button>
+      </div>
     </div>
-    <h2 class="story-dialog-title" id="story-dialog-title"></h2>
-    <p class="story-dialog-original" id="story-dialog-original" hidden></p>
+    <div class="sheet-headline">
+      <h2 class="story-dialog-title" id="story-dialog-title"></h2>
+      <p class="story-dialog-original" id="story-dialog-original" hidden></p>
+      <p class="translation-note" id="draft-translation-note" hidden></p>
+    </div>
     <section class="story-dialog-summary" id="story-dialog-summary" hidden>
       <span class="story-dialog-label">机器摘要</span>
       <p id="story-dialog-summary-text"></p>
     </section>
     <p class="story-dialog-empty" id="story-dialog-empty" hidden>这条标题暂无摘要，可查看事件档案或读原文。</p>
-    <p class="story-dialog-meta" id="story-dialog-meta"></p>
-    <div class="story-dialog-actions">
-      <a class="story-dialog-primary" id="story-dialog-archive" href="event.html">查看事件档案</a>
-      <a class="story-dialog-secondary" id="story-dialog-source" href="#" target="_blank" rel="noopener noreferrer" hidden>读原文</a>
-      <button class="story-dialog-dismiss" id="story-dialog-dismiss" type="button">关闭</button>
+    <div class="sheet-footer">
+      <p class="story-dialog-meta" id="story-dialog-meta"></p>
+      <div class="story-dialog-actions">
+        <a class="story-dialog-primary" id="story-dialog-archive" href="event.html">查看事件档案</a>
+        <a class="story-dialog-secondary" id="story-dialog-source" href="#" target="_blank" rel="noopener noreferrer" hidden>读原文</a>
+        <button class="story-dialog-dismiss" id="story-dialog-dismiss" type="button">关闭</button>
+      </div>
+      <p class="story-dialog-note">摘要由机器生成，可能不准确；原文以来源页面为准。</p>
     </div>
-    <p class="story-dialog-note">摘要由机器生成，可能不准确；原文以来源页面为准。</p>
   </aside>
   <div class="hover-label" id="hover-label" aria-hidden="true"></div>
   <div id="gesture-hint" class="gesture-hint" aria-hidden="true"><span class="hint-desktop"><span class="dot"></span>拖动旋转<span class="sep">·</span>滚轮缩放<span class="sep">·</span>点击国家</span><span class="hint-mobile"><span class="dot"></span>拖动旋转<span class="sep">·</span>双指缩放<span class="sep">·</span>点按国家</span></div>
@@ -361,8 +383,12 @@ var SNAPSHOT_SLOT=${jsJson(snapshot.slot || '')};
 var COUNTRY_COUNTS=${jsJson(countryCounts)};
 var VALID_COUNTRIES=${valid};
 var IMMERSIVE_ASSET_BASE=${jsJson(ASSET_BASE)};
+var DIRECT_ONLY_CODES=${jsJson(CLIENT_DIRECT_ONLY_CODES)};
+var TOPIC_LABELS=${jsJson(CLIENT_TOPIC_LABELS)};
 ${HOME_JS}
 </script>
+${DRAFT_JS_TAG}
+${GUIDE_JS_TAG}
 </body>
 </html>`.replace(/[ \t]+$/gm, '');
 }

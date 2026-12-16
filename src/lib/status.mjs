@@ -8,6 +8,7 @@
 
 import { MONTH_CHAR_LIMIT } from './translate.mjs';
 import { headMeta } from './site.mjs';
+import { DRAFT_CSS_TAG, DRAFT_JS_TAG } from './draft-assets.mjs';
 
 /** 两次运行间隔（§3）：06:00 / 16:00 UTC。 */
 const RUN_HOURS = [6, 16];
@@ -225,6 +226,7 @@ ${headMeta({
   a { color:var(--signal); text-decoration:none; }
   a:hover { color:var(--paper); text-decoration:underline; text-underline-offset:4px; }
 </style>
+${DRAFT_CSS_TAG}
 </head>
 <body>
 <div class="wrap">
@@ -256,6 +258,7 @@ ${rows}
     <p><a href="index.html">← 回到首页</a> · <a href="about.html">关于本站</a></p>
   </footer>
 </div>
+${DRAFT_JS_TAG}
 </body>
 </html>`;
 }
