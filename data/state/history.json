@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-16T06:08:53.414Z",
+  "updatedAt": "2026-12-16T06:20:51.024Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -3103,105 +3103,104 @@
       "slot": "2026-12-16T06:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.069,
+          "jsd": 0.04,
           "band": "close"
         },
         "BR": {
-          "jsd": 0.06,
+          "jsd": 0.055,
           "band": "close"
         },
         "CA": {
-          "jsd": 0.086,
+          "jsd": 0.098,
           "band": "slight"
         },
         "MX": {
-          "jsd": 0.039,
+          "jsd": 0.063,
           "band": "close"
         },
         "GB": {
-          "jsd": 0.069,
-          "band": "close"
+          "jsd": 0.088,
+          "band": "slight"
         },
         "DE": {
-          "jsd": 0.085,
+          "jsd": 0.078,
           "band": "close"
         },
         "FR": {
-          "jsd": 0.11,
+          "jsd": 0.101,
           "band": "slight"
         },
         "IT": {
-          "jsd": 0.058,
+          "jsd": 0.05,
           "band": "close"
         },
         "ES": {
-          "jsd": 0.124,
+          "jsd": 0.122,
           "band": "clear"
         },
         "RU": {
-          "jsd": 0.144,
-          "band": "clear"
+          "jsd": 0.102,
+          "band": "slight"
         },
         "JP": {
-          "jsd": 0.07,
+          "jsd": 0.065,
           "band": "close"
         },
         "KR": {
-          "jsd": 0.087,
+          "jsd": 0.089,
           "band": "slight"
         },
         "IN": {
-          "jsd": 0.177,
+          "jsd": 0.162,
           "band": "clear"
         },
         "ID": {
-          "jsd": 0.053,
+          "jsd": 0.057,
           "band": "close"
         },
         "CN": {
-          "jsd": 0.094,
+          "jsd": 0.097,
           "band": "slight"
         },
         "AU": {
-          "jsd": 0.072,
+          "jsd": 0.091,
           "band": "close"
         },
         "ZA": {
-          "jsd": 0.08,
-          "band": "slight"
+          "jsd": 0.073,
+          "band": "close"
         }
       },
       "events": [
         {
-          "id": "evt_d23155ee55",
+          "id": "evt_d77fd4ac84",
           "titles": [
-            "Russia and Ukraine conduct largest prisoner swap",
-            "Russia and Ukraine exchange more than 3,400 pris",
-            "Russia, Ukraine Agree On Biggest Prisoner Swap I"
+            "Border Patrol agent charged with murder in death",
+            "U.S. Border Patrol agent charged in shooting dea",
+            "Immigration officer charged with homicide over A"
           ],
           "countries": [
-            "FR",
+            "AU",
+            "CA",
+            "ES",
             "GB",
-            "IN",
-            "JP",
-            "RU",
             "US"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_d77fd4ac84",
+          "id": "evt_d23155ee55",
           "titles": [
-            "Border Patrol agent charged with murder in death",
-            "U.S. immigration officer charged with murder of ",
-            "Acusado de asesinato el agente antiinmigración q"
+            "Russia and Ukraine exchange more than 3,400 pris",
+            "« Un énorme écho positif dans la société ukraini",
+            "Russia, Ukraine Agree On Biggest Prisoner Swap I"
           ],
           "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "ES",
+            "FR",
+            "IN",
+            "JP",
+            "RU",
             "US"
           ],
           "days": 1,
@@ -3225,49 +3224,50 @@
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_99123efd31",
+          "id": "evt_60d70bfb38",
           "titles": [
-            "Au G20 de Miami, Donald Trump fait étalage de sa",
-            "EN DIRECT, G20 de Miami : intelligence artificie",
-            "G20 : Trump «rejette catégoriquement» toute régu"
+            "Brasil, Canadá y México anuncian alianza sobre c",
+            "Canada, Brazil, Mexico to deepen trade ties afte",
+            "トランプ関税に反発のブラジル・カナダ・メキシコ、貿易や重要鉱物など6分野での協力枠組みで合意"
           ],
           "countries": [
-            "FR",
-            "ID",
-            "IT",
+            "BR",
+            "JP",
             "KR",
-            "ZA"
+            "MX",
+            "US"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_6a33094f66",
+          "id": "evt_d854972125",
           "titles": [
-            "北京称中美元首晚宴达成重要共识 习近平提台湾问题",
-            "トランプ大統領と習近平主席、会談開始...G20サミット終了後の米フロリダ州マイアミで",
-            "Trump Sambut Xi Jinping untuk Makan Malam: My Fr"
-          ],
-          "countries": [
-            "CN",
-            "ID",
-            "IN",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_92cfd886c8",
-          "titles": [
-            "Trump says Putin wants to end Ukraine war and Ze",
+            "Trump beendet G20-Gipfel mit Paukenschlag – und ",
             "Trump sides with Putin after G20, ‘doesn’t know’",
-            "Трамп назвал Зеленского плохим лидером и призвал"
+            "Au G20 de Miami, Donald Trump fait étalage de sa"
           ],
           "countries": [
             "AU",
-            "BR",
-            "RU",
+            "CN",
+            "DE",
+            "FR",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_efb161ce23",
+          "titles": [
+            "L’action Nvidia a perdu 50% de sa valeur depuis ",
+            "Nvidia Stock: Hold Your Breath and Sell. The Sto",
+            "Nvidia dimezza la capitalizzazione dai massimi s"
+          ],
+          "countries": [
+            "FR",
+            "IT",
+            "JP",
             "US"
           ],
           "days": 1,
@@ -3278,55 +3278,55 @@
           "titles": [
             "Divisions over Ukraine overshadow Trump's G20 su",
             "Divisions over Ukraine overshadow Trump's G20 su",
-            "川普加深与泽伦斯基裂痕 俄乌战争抢占G20峰会焦点"
+            "'우크라이나 둘러싼 의견 대립'으로 빛바랜 트럼프의 G20 정상회의"
           ],
           "countries": [
-            "CN",
             "GB",
+            "KR",
             "US"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_efb161ce23",
+          "id": "evt_deabc7ac63",
           "titles": [
-            "L’action Nvidia a perdu 50% de sa valeur depuis ",
-            "Nvidia dimezza la capitalizzazione dai massimi s",
-            "Nvidia Stock: Hold Your Breath and Sell. The Sto"
+            "G20 : Trump «rejette catégoriquement» toute régu",
+            "G20 Summit: Trump rejects global AI safeguards a",
+            "G20: l'allarme Ia sul tavolo di Miami. Ma Trump "
           ],
           "countries": [
             "FR",
-            "IT",
-            "US"
+            "IN",
+            "IT"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_7cd4fa9c8e",
+          "id": "evt_e00138759e",
           "titles": [
-            "L’AfD annonce la création d’un service chargé de",
-            "„Remigration“ und Demokratie-Angriffe: Verfassun",
-            "ドイツ 極右の州首相「強制送還促す部署を新設・難民保護申請者に就労義務」“100日計画実行” 分"
+            "Cuba anuncia perdão a mais de 700 presos após co",
+            "Cuba anuncia el indulto de 709 presos por Navida",
+            "Kuba will mehr als 700 Gefangene begnadigen"
           ],
           "countries": [
+            "BR",
             "DE",
-            "FR",
-            "JP"
+            "ES"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_7f3e0f206e",
+          "id": "evt_019f9a1bcc",
           "titles": [
-            "Putin in, Zelenskyy out: Is Russia’s isolation e",
-            "Putin in, Zelenskyy out: Is Russia’s isolation e"
+            "Trump agrees to give deposition in $10bn BBC law",
+            "Trump to sit for deposition in BBC defamation la"
           ],
           "countries": [
-            "GB",
-            "US"
+            "CA",
+            "GB"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
@@ -3345,67 +3345,27 @@
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_51c9457e0b",
+          "id": "evt_8be4e19b37",
           "titles": [
-            "Nvidia CEO Jensen Huang admits to more affairs w",
-            "Nvidia CEO Huang acknowledged more affairs with "
+            "Two LaGuardia air traffic controllers fired afte",
+            "2 LaGuardia Controllers Fired for Leaving Early "
           ],
           "countries": [
-            "IN",
+            "CA",
             "US"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_115fe8a155",
+          "id": "evt_6a33094f66",
           "titles": [
-            "G20: Trump says he will discuss AI guardrails wi",
-            "PM hopeful of AI guardrails as Trump and Xi meet"
-          ],
-          "countries": [
-            "AU",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_9482a9320a",
-          "titles": [
-            "高市首相と習近平氏が立ち話 G20首脳会議開始前の数分間、複数の輪に入りサシの会話に(産経新聞)",
-            "甘肃地震 日相高市在G20向习近平表达慰问"
+            "北京称中美元首晚宴达成重要共识 习近平提台湾问题",
+            "米大統領 台湾巡り習氏に理解示す"
           ],
           "countries": [
             "CN",
             "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_e00138759e",
-          "titles": [
-            "Cuba anuncia el indulto de 709 presos en plena t",
-            "Cuba anuncia perdão a mais de 700 presos após co"
-          ],
-          "countries": [
-            "BR",
-            "ES"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_7a376e76bc",
-          "titles": [
-            "Ukraine, AI, energy security dominate final day ",
-            "Energy Security, Fossil Fuels, AI: What PM Modi ",
-            "Energia e IA dominam segundo dia de debates no G"
-          ],
-          "countries": [
-            "BR",
-            "IN"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
@@ -3424,28 +3384,67 @@
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_3a376b175c",
+          "id": "evt_5a95e3588e",
           "titles": [
-            "On Trump’s Own Turf, Canada, Mexico and Brazil S",
-            "トランプ関税に反発のブラジル・カナダ・メキシコ、貿易や重要鉱物など6分野での協力枠組みで合意"
+            "Chip war thaw? Xi-Trump strike surprise cooperat",
+            "Trump raises hope of China truce as world leader"
           ],
           "countries": [
-            "JP",
-            "US"
+            "AU",
+            "IN"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
         },
         {
-          "id": "evt_434d27934e",
+          "id": "evt_028b209081",
           "titles": [
-            "Ve Trump viable pacto con México; busca revertir",
-            "Estados Unidos endurece sus reproches comerciale",
-            "Trump says Canada ‘ripping us off,’ but predicts"
+            "高市首相と習近平氏が立ち話 G20首脳会議開始前の数分間、複数の輪に入りサシの会話に(産経新聞)",
+            "中·日 정상 '1분 30초' 대화..지난해 11월 이후 '최장'",
+            "高市首相、習近平主席に甘粛省の地震巡り「日本から支援の必要は」...習氏からは謝意と状況の説明"
           ],
           "countries": [
-            "CA",
-            "MX"
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_7cd4fa9c8e",
+          "titles": [
+            "Allemagne: l'extrême droite crée un service char",
+            "„Remigration“ und Demokratie-Angriffe: Verfassun"
+          ],
+          "countries": [
+            "DE",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_986c463ebf",
+          "titles": [
+            "Após 36 horas, ao menos 50 mineiros seguem preso",
+            "Inde : une chaleur intense complique le sauvetag"
+          ],
+          "countries": [
+            "BR",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_f42128e34d",
+          "titles": [
+            "Nursery’s pet raccoon kills four-month-old baby",
+            "アライグマに襲われて女児死亡 フロリダ州の無許可保育所で飼育(AP通信)"
+          ],
+          "countries": [
+            "GB",
+            "JP"
           ],
           "days": 1,
           "lastDate": "2026-12-16"
