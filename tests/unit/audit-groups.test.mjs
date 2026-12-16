@@ -94,6 +94,15 @@ test('审计收集：minCountries 与 limit 生效', () => {
   assert.deepEqual(collectAuditEvents(sampleSnapshot(), { minCountries: 3 }), []);
 });
 
+test('审计页：快照未保存译文的成员可用外部中文映射补齐', () => {
+  const snapshot = sampleSnapshot();
+  const events = collectAuditEvents(snapshot, { zhMap: { 'Haushalt verabschiedet': '预算获得通过' } });
+  const de = events.find((event) => event.eventId === 'evt_b').members.find((member) => member.country === 'DE');
+  assert.equal(de.titleDisplay, '预算获得通过');
+  const html = renderAuditHtml({ snapshot, events });
+  assert.ok(html.includes('<p class="zh">预算获得通过</p>'));
+});
+
 test('审计页包含成员原文、转义、非 LLM 警告与统计脚本', () => {
   const snapshot = sampleSnapshot();
   snapshot.countries[0].items[0].titleOriginal = '<img src=x onerror=alert(1)>';

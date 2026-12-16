@@ -16,11 +16,12 @@ import { escapeHtml, jsJson } from './render-utils.mjs';
  * 从快照中收集多国事件簇。
  *
  * @param {object} snapshot data/latest.json 形状
- * @param {{minCountries?: number, limit?: number}} options
+ * @param {{minCountries?: number, limit?: number, zhMap?: Record<string,string>}} options
  */
 export function collectAuditEvents(snapshot, options = {}) {
   const minCountries = Math.max(2, Number(options.minCountries ?? 2) || 2);
   const limit = Math.max(0, Number(options.limit ?? 0) || 0);
+  const zhMap = options.zhMap || {};
 
   const byEvent = new Map();
   for (const country of snapshot.countries || []) {
@@ -44,17 +45,20 @@ export function collectAuditEvents(snapshot, options = {}) {
 
       const code = country.code || '';
       if (!event.countryMap.has(code)) event.countryMap.set(code, { code, name: country.name || code });
-      if (item.translation || (item.titleDisplay && item.titleDisplay !== item.titleOriginal)) {
-        event.labelZh = item.titleDisplay || event.labelZh;
-      }
+      const original = item.titleOriginal || '';
+      const existingZh = item.translation?.title
+        || (item.titleDisplay && item.titleDisplay !== original ? item.titleDisplay : null)
+        || zhMap[original]
+        || null;
+      if (existingZh) event.labelZh = existingZh;
       if (item.matchConfidence != null) {
         event.cohesion = event.cohesion == null ? item.matchConfidence : Math.max(event.cohesion, item.matchConfidence);
       }
       event.members.push({
         country: code,
         countryName: country.name || code,
-        titleOriginal: item.titleOriginal || '',
-        titleDisplay: item.titleDisplay || item.titleOriginal || '',
+        titleOriginal: original,
+        titleDisplay: existingZh || original,
         publisher: item.publisher || '',
         lang: item.lang || '',
         linkDecoded: Boolean(item.linkDecoded),
@@ -67,6 +71,7 @@ export function collectAuditEvents(snapshot, options = {}) {
     .map((event) => {
       const countries = [...event.countryMap.values()];
       const { countryMap, ...rest } = event;
+      if (!rest.labelZh && zhMap[rest.label]) rest.labelZh = zhMap[rest.label];
       return { ...rest, countries, countryCount: countries.length, memberCount: event.members.length };
     })
     .filter((event) => event.countryCount >= minCountries)
