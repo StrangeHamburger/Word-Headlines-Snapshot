@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-15T01:03:16.837Z",
+  "updatedAt": "2026-12-16T05:25:31.724Z",
   "slots": [
     {
       "slot": "2026-12-10T12:00:00.000Z",
@@ -2821,6 +2821,281 @@
           ],
           "days": 1,
           "lastDate": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-16T00:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.08,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.041,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.043,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.074,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.134,
+          "band": "clear"
+        },
+        "IT": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.121,
+          "band": "clear"
+        },
+        "JP": {
+          "jsd": 0.121,
+          "band": "clear"
+        },
+        "KR": {
+          "jsd": 0.049,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.146,
+          "band": "clear"
+        },
+        "ID": {
+          "jsd": 0.055,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.09,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.106,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.077,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_d77fd4ac84",
+          "titles": [
+            "Border Patrol agent charged with murder in death",
+            "U.S. immigration officer charged with murder of ",
+            "Acusado de asesinato el agente antiinmigración q"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "ES",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_d23155ee55",
+          "titles": [
+            "Russia and Ukraine begin largest prisoner exchan",
+            "Russia and Ukraine exchange more than 3,400 pris",
+            "Russia, Ukraine Agree On Biggest Prisoner Swap I"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_5bacae1559",
+          "titles": [
+            "Ukraine war briefing: Zelenskyy says he would st",
+            "EXCLUSIVE: Zelenskiy says he would be willing to",
+            "Missili balistici su Kiev, 7 morti. Zelensky: \"P"
+          ],
+          "countries": [
+            "DE",
+            "GB",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_9482a9320a",
+          "titles": [
+            "习近平出席美国总统特朗普举行的晚宴",
+            "Xi and Trump’s private dinner ends after more th",
+            "トランプ大統領と習近平主席、会談開始...G20サミット終了後の米フロリダ州マイアミで"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_0f122e7837",
+          "titles": [
+            "Бразилия не признала итоговый документ саммита G",
+            "Il governo Lula spiega perché non riconosce la d",
+            "G20閉幕、米国が「ドラル宣言」発表も...ウクライナ侵略や気候変動への言及なくブラジルが署名拒"
+          ],
+          "countries": [
+            "IT",
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_3a376b175c",
+          "titles": [
+            "Lula anuncia parceria com México e Canadá após e",
+            "Canada, Brazil, Mexico to deepen trade ties afte",
+            "トランプ関税に反発のブラジル・カナダ・メキシコ、貿易や重要鉱物など6分野での協力枠組みで合意"
+          ],
+          "countries": [
+            "BR",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_83ef5a2ef6",
+          "titles": [
+            "Divisions over Ukraine overshadow Trump's G20 su",
+            "Divisions over Ukraine overshadow Trump's G20 su"
+          ],
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_7f3e0f206e",
+          "titles": [
+            "Putin in, Zelenskyy out: Is Russia’s isolation e",
+            "Putin in, Zelenskyy out: Is Russia’s isolation e"
+          ],
+          "countries": [
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_4e4fd99658",
+          "titles": [
+            "Grand jury refused to indict ex-FBI chief Comey ",
+            "A grand jury refused to indict James Comey, but "
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_e00138759e",
+          "titles": [
+            "Cuba anuncia el indulto de 709 presos en plena t",
+            "Cuba anuncia perdão a mais de 700 presos após co"
+          ],
+          "countries": [
+            "BR",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_7a376e76bc",
+          "titles": [
+            "Energia e IA dominam segundo dia de debates no G",
+            "Ukraine, AI, energy security dominate final day "
+          ],
+          "countries": [
+            "BR",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_efb161ce23",
+          "titles": [
+            "Nvidia dimezza la capitalizzazione dai massimi s",
+            "Nvidia Stock: Hold Your Breath and Sell. The Sto"
+          ],
+          "countries": [
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_11a1490c79",
+          "titles": [
+            "インド、米国から80兆円相当の製品購入 貿易交渉で「大筋合意」",
+            "India-US trade deal: What do Delhi and Washingto"
+          ],
+          "countries": [
+            "IN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
+        },
+        {
+          "id": "evt_8e5bc97ff3",
+          "titles": [
+            "Israele, Kaja Kallas incontra Lapid e Golan: \"Be",
+            "New Israeli foreign minister promises to crack d"
+          ],
+          "countries": [
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-16"
         }
       ]
     }
