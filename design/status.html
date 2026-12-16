@@ -3,190 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据状态 · 世界头条切片</title>
+<meta name="description" content="国家源的抓取健康度：HTTP 状态、条数、连续失败次数与翻译配额。绿点只代表本次抓取成功，不代表内容质量。">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14140f" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
-<title>数据状态 · 世界头条切片 · 设计稿</title>
-<meta name="description" content="快照数据健康、翻译资源与内容筛查状态。">
-<meta name="theme-color" content="#020811">
-<link rel="stylesheet" href="design.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="世界头条切片">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="数据状态 · 世界头条切片">
+<meta property="og:description" content="国家源的抓取健康度：HTTP 状态、条数、连续失败次数与翻译配额。绿点只代表本次抓取成功，不代表内容质量。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2305060A%22%2F%3E%3Cpath%20d%3D%22M11.2%203%204.8%2013%22%20stroke%3D%22%23E8562F%22%20stroke-width%3D%222.2%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  :root { --bg:#f7f7f5; --fg:#1a1a1a; --muted:#6b6b6b; --line:#e2e2de; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14140f; --fg:#ecece8; --muted:#9a9a93; --line:#2e2e28; --card:#1c1c17; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); line-height:1.6;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:980px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:1.5rem; margin:0 0 6px; }
+  h2 { font-size:1rem; margin:32px 0 10px; }
+  .sub { color:var(--muted); font-size:.85rem; margin:0 0 20px; }
+  .top { display:flex; gap:20px; flex-wrap:wrap; padding:16px 20px; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; }
+  .top div { font-size:.85rem; }
+  .top b { display:block; font-size:1.1rem; font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; background:var(--card);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { font-weight:600; color:var(--muted); font-size:.78rem; }
+  tr:last-child td { border-bottom:none; }
+  .code { color:var(--muted); font-size:.75rem; margin-left:6px; }
+  .flag { margin-right:6px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+  .note { color:var(--muted); }
+  .res { font-size:.85rem; color:var(--muted); }
+  .screening { margin-top:28px; }
+  .screening .top { margin-top:10px; }
+  .alert { margin:12px 0 0; padding:10px 14px; border-left:3px solid #b3462f; background:var(--card); font-size:.85rem; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:.78rem; color:var(--muted); }
+  a { color:inherit; }
+  /* 设计稿：统一深色观测站主题 */
+  :root { --night:#020811; --serif:'Noto Serif SC','Source Han Serif SC','Songti SC','STSong',Georgia,serif; --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif; --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; --paper:#f3f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#020811; --fg:#f3f6f8; --muted:#aab9c8; --line:rgba(143,199,255,.16); --card:#071522; } }
+  body { background:radial-gradient(ellipse 80% 55% at 18% 0%,rgba(24,55,96,.46),transparent 62%),var(--night,#020811); color:var(--fg); font-family:var(--sans); }
+  .wrap { max-width:1040px; padding:88px 20px 70px; }
+  h1 { font-family:var(--serif); font-size:clamp(32px,4.2vw,48px); font-weight:600; letter-spacing:-.035em; line-height:1.08; }
+  h2 { font-family:var(--serif); font-size:20px; font-weight:600; margin:34px 0 12px; }
+  .sub { color:var(--muted); }
+  .top { background:linear-gradient(155deg,rgba(12,32,52,.86),rgba(5,17,30,.7)); border-color:var(--line); }
+  .top div { color:var(--muted); }
+  .top b { color:var(--paper); font-family:var(--mono); font-size:1.25rem; }
+  table { background:var(--card); border-color:var(--line); }
+  th { color:var(--muted); letter-spacing:.06em; }
+  th,td { border-bottom-color:rgba(255,255,255,.075); }
+  .screening .top { background:rgba(7,21,34,.75); }
+  .alert { border-left-color:#e8b34b; background:var(--card); }
+  footer { border-top-color:var(--line); }
+  a { color:var(--signal); text-decoration:none; }
+  a:hover { color:var(--paper); text-decoration:underline; text-underline-offset:4px; }
+</style>
 </head>
-<body class="d-status-page">
-<header class="d-topbar">
-  <a class="d-brand" id="d-brand" href="index.html"><span class="d-brand-zh">世界头条切片</span><span class="d-brand-en">World Headlines</span></a>
-  <div class="d-snapshot"><span>设计稿</span><time>12/16 14:00</time><small>17 / 17 国样本</small></div>
-  <nav class="d-nav" aria-label="站点">
-    
-    <a href="event.html">事件档案</a>
-    <a href="status.html" class="is-active">状态</a>
-    <a href="about.html">方法</a>
-  </nav>
-</header>
-<main class="d-page">
-  <div class="d-page-inner">
-    <header class="d-page-head">
-      <div><span class="d-kicker">DATA HEALTH / 数据状态</span><h1>这一期数据可信吗</h1><p>抓取、翻译与内容筛查的实时口径。绿点只代表抓取成功，不代表内容质量。</p></div>
-      <div class="d-page-tools"><span class="d-fact">状态 <b>正常</b></span><span class="d-fact">下次更新 <b>12/17 00:00</b></span></div>
-    </header>
-    <div class="d-stat-grid">
-      <div class="d-stat is-ok"><b>17 / 17</b><span>有效国家</span></div>
-      <div class="d-stat"><b>255</b><span>条目样本</span></div>
-      <div class="d-stat is-sun"><b>11,748</b><span>本月翻译字符 / 400,000</span></div>
-      <div class="d-stat"><b>12/17 00:00</b><span>下次快照（北京时间）</span></div>
-    </div>
-    <section class="d-panel-card">
-      <div class="d-panel-card-head"><h2>国家健康</h2><span>17 国 · 更新于 12/16 14:20</span></div>
-      <div class="d-table-wrap"><table class="d-table">
-        <thead><tr><th>国家</th><th>状态</th><th>条目</th><th>HTTP</th><th>延迟</th><th>连续失败</th><th>备注</th></tr></thead>
-        <tbody><tr>
-  <td><span class="d-flag">🇨🇳</span>中国 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">CN</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>310 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇯🇵</span>日本 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">JP</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>59 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇰🇷</span>韩国 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">KR</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>62 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇮🇳</span>印度 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">IN</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>68 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇮🇩</span>印尼 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">ID</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>430 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇺🇸</span>美国 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">US</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>197 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇧🇷</span>巴西 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">BR</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>70 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇨🇦</span>加拿大 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">CA</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>273 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇲🇽</span>墨西哥 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">MX</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>464 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇬🇧</span>英国 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">GB</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>327 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇩🇪</span>德国 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">DE</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>471 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇫🇷</span>法国 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">FR</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>138 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇮🇹</span>意大利 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">IT</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>490 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇪🇸</span>西班牙 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">ES</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>473 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇷🇺</span>俄罗斯 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">RU</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>864 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇦🇺</span>澳大利亚 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">AU</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>54 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr><tr>
-  <td><span class="d-flag">🇿🇦</span>南非 <span style="color:var(--faint);font-family:var(--mono);font-size:10px">ZA</span></td>
-  <td><span class="d-status-dot"></span>正常</td>
-  <td>15</td>
-  <td>200</td>
-  <td>423 ms</td>
-  <td>0</td>
-  <td class="note"></td>
-</tr></tbody>
-      </table></div>
-    </section>
-    <section class="d-panel-card">
-      <div class="d-panel-card-head"><h2>内容筛查</h2><span>模式 record · 记录并发布，hard 整簇剔除</span></div>
-      <div class="d-screening-grid">
-        <div><span>hard 命中</span><b>1</b></div>
-        <div><span>soft 命中</span><b>1 / 告警线 5</b></div>
-        <div><span>剔除簇 / 条目</span><b>1 / 1</b></div>
-        <div><span>翻译资源</span><b>openai · 3%</b><div class="d-progress"><i style="width:3%"></i></div></div>
-      </div>
-      <p style="margin:0;padding:0 18px 16px;color:var(--faint);font-size:11px;line-height:1.7">hard 命中在指标计算前按事件簇整簇剔除并回补样本；soft 只记录、不剔除。筛查只降低内容级风险，不改变站点性质，也不等于备案合规。</p>
-    </section>
-    <footer class="d-footer"><span>世界头条切片 · 设计稿</span><span><a href="index.html">← 回到首页</a> · <a href="about.html">方法说明</a></span></footer>
+<body>
+<div class="wrap">
+  <h1>数据状态</h1>
+  <p class="sub">最近一次运行 12/16 14:20（北京时间） · 下次 12/17 00:00</p>
+
+  <div class="top">
+    <div>总体<b>正常</b></div>
+    <div>有效国家<b>17 / 17</b></div>
+    <div>翻译<b>openai</b></div>
+    <div>本月翻译字符<b>11,748 / 400,000</b></div>
   </div>
-</main>
+
+  <h2>各国抓取</h2>
+  <table>
+    <thead><tr><th>国家</th><th>状态</th><th>最近成功</th><th>HTTP</th><th>条数</th><th>耗时(ms)</th><th>连续失败</th><th>备注</th></tr></thead>
+    <tbody>
+<tr>
+        <td><span class="flag">🇨🇳</span>中国<span class="code">CN</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>310</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇯🇵</span>日本<span class="code">JP</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>59</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇰🇷</span>韩国<span class="code">KR</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>62</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇮🇳</span>印度<span class="code">IN</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>68</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇮🇩</span>印尼<span class="code">ID</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>430</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇺🇸</span>美国<span class="code">US</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>197</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇧🇷</span>巴西<span class="code">BR</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>70</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇨🇦</span>加拿大<span class="code">CA</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>273</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇲🇽</span>墨西哥<span class="code">MX</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>464</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇬🇧</span>英国<span class="code">GB</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>327</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇩🇪</span>德国<span class="code">DE</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>471</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇫🇷</span>法国<span class="code">FR</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>138</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇮🇹</span>意大利<span class="code">IT</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>490</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇪🇸</span>西班牙<span class="code">ES</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>473</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇷🇺</span>俄罗斯<span class="code">RU</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>864</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇦🇺</span>澳大利亚<span class="code">AU</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>54</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+<tr>
+        <td><span class="flag">🇿🇦</span>南非<span class="code">ZA</span></td>
+        <td><span class="dot" style="background:#2f7a4d"></span>正常</td>
+        <td>12/16 14:20</td>
+        <td>200</td>
+        <td>15</td>
+        <td>423</td>
+        <td>0</td>
+        <td class="note"></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <section class="screening">
+    <h2>内容筛查</h2>
+    <div class="top">
+      <div>模式<b>记录并发布（soft 不剔除，hard 整簇剔除）</b></div>
+      <div>hard 命中<b>1</b></div>
+      <div>soft 命中<b>1 / 告警线 5</b></div>
+      <div>剔除簇 / 条目<b>1 / 1</b></div>
+    </div>
+    
+    <p class="res">hard 命中在指标计算前按事件簇整簇剔除并回补样本；soft 只记录、不剔除。筛查只降低内容级风险，不改变站点性质，也不等于备案合规。</p>
+  </section>
+
+  <h2>关于这张表</h2>
+  <p class="res">绿点只代表本次抓取成功，不代表内容质量。连续失败次数从上一次状态累积；某国失败时页面会显示它的旧数据并标注。</p>
+  <p class="res">本次运行没有触发国家替换。</p>
+
+  <footer>
+    <p><a href="index.html">← 回到首页</a> · <a href="about.html">关于本站</a></p>
+  </footer>
+</div>
 </body>
 </html>

@@ -1,0 +1,152 @@
+{
+  "_readme": "主题表（§9.1）。temperature 与 floor 见 src/lib/topics.mjs 顶部的实测说明。主题表（§9.1）。锚点是英文短语，只用于生成向量，不在界面出现。跨语言能力来自 embedding 模型本身，所以锚点不必覆盖 15 种语言。",
+  "version": 1,
+  "temperature": 0.02,
+  "topics": [
+    {
+      "id": "conflict",
+      "zh": "冲突与安全",
+      "anchors": [
+        "war breaks out between countries",
+        "ceasefire agreement signed",
+        "missile strike hits city",
+        "military operation launched",
+        "hostages released after negotiation",
+        "armed clashes leave casualties",
+        "troops withdraw from the border",
+        "bombing attack kills civilians"
+      ]
+    },
+    {
+      "id": "politics",
+      "zh": "政治与治理",
+      "anchors": [
+        "national election results announced",
+        "parliament passes a new law",
+        "president addresses the nation",
+        "coalition government formed",
+        "opposition party demands resignation",
+        "impeachment proceedings begin",
+        "referendum vote held",
+        "cabinet reshuffle announced"
+      ]
+    },
+    {
+      "id": "economy",
+      "zh": "经济与市场",
+      "anchors": [
+        "inflation rate rises again",
+        "central bank raises interest rate",
+        "stock market falls sharply",
+        "new tariffs imposed on imports",
+        "unemployment figures released",
+        "budget deficit widens",
+        "currency weakens against dollar",
+        "trade deal signed between countries"
+      ]
+    },
+    {
+      "id": "tech",
+      "zh": "科技与 AI",
+      "anchors": [
+        "artificial intelligence model released",
+        "semiconductor chip export restrictions",
+        "major cyberattack hits companies",
+        "technology startup raises funding",
+        "satellite launched into orbit",
+        "social media platform changes policy",
+        "data privacy breach exposed",
+        "robot automation replaces jobs"
+      ]
+    },
+    {
+      "id": "climate",
+      "zh": "气候与能源",
+      "anchors": [
+        "wildfire spreads across region",
+        "severe flooding displaces residents",
+        "heatwave breaks temperature records",
+        "carbon emissions targets announced",
+        "oil price surges",
+        "hurricane makes landfall",
+        "drought threatens harvest",
+        "renewable energy investment grows"
+      ]
+    },
+    {
+      "id": "society",
+      "zh": "社会与民生",
+      "anchors": [
+        "mass protest fills the streets",
+        "housing costs rise sharply",
+        "teachers strike over pay",
+        "education reform announced",
+        "population decline accelerates",
+        "welfare benefits expanded",
+        "public transport strike disrupts city",
+        "cost of living crisis deepens"
+      ]
+    },
+    {
+      "id": "health",
+      "zh": "健康与医疗",
+      "anchors": [
+        "disease outbreak spreads",
+        "vaccination campaign launched",
+        "hospitals overwhelmed by patients",
+        "drug approval granted by regulator",
+        "health officials issue warning",
+        "medical study finds new treatment",
+        "measles cases rise among children",
+        "healthcare funding cut"
+      ]
+    },
+    {
+      "id": "migration",
+      "zh": "移民与边境",
+      "anchors": [
+        "border crossing tensions rise",
+        "refugees flee to neighboring country",
+        "asylum applications reach record",
+        "deportation flights resume",
+        "visa rules tightened",
+        "migrant boat capsizes at sea",
+        "immigration policy overhaul announced",
+        "border wall construction continues"
+      ]
+    },
+    {
+      "id": "justice",
+      "zh": "司法与犯罪",
+      "anchors": [
+        "court delivers verdict",
+        "corruption investigation opened",
+        "suspect arrested by police",
+        "prison sentence handed down",
+        "fraud trial begins",
+        "prosecutors file charges",
+        "police raid targets criminal network",
+        "appeal court overturns ruling"
+      ]
+    },
+    {
+      "id": "sports",
+      "zh": "体育与文化",
+      "anchors": [
+        "football team wins championship",
+        "olympic games medal ceremony",
+        "film festival award winner announced",
+        "concert tour sells out",
+        "museum exhibition opens",
+        "tennis player wins grand slam",
+        "celebrity wedding attracts media",
+        "music album breaks records"
+      ]
+    },
+    {
+      "id": "other",
+      "zh": "其他",
+      "anchors": []
+    }
+  ]
+}
