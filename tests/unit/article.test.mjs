@@ -219,6 +219,22 @@ test('摘要器：空回复 / 过短都标对应状态并作废，不硬发', as
   });
 });
 
+test('摘要器：略超上限但句子完整的真实概括按句末截断收下', async () => {
+  const longGood =
+    '西班牙两列高速列车周三在托莱多省相撞，已造成至少三十人死亡、数十人重伤，首相宣布全国哀悼三天。' +
+    '救援人员表示伤亡人数可能进一步上升，事故原因仍在调查之中。'.repeat(4);
+  await withSummaryServer((count, req, res) => {
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end(JSON.stringify({ choices: [{ message: { content: longGood } }] }));
+  }, async (endpoint) => {
+    const summarizer = createSummarizer({ apiKey: 'k', endpoint, model: 'm', retryDelayMs: 0, sleep: async () => {} });
+    const detailed = await summarizer.summarizeDetailed({ title: 't', text: '正文' });
+    assert.equal(detailed.status, 'ok');
+    assert.ok(detailed.summary.length >= 40 && detailed.summary.length <= 260);
+    assert.ok(detailed.summary.endsWith('。'));
+  });
+});
+
 test('摘要器：接口瞬时 5xx 重试一次，非瞬时 4xx 不重试', async () => {
   await withSummaryServer((count, req, res) => {
     if (count === 1) {
@@ -269,6 +285,62 @@ test('批量：抓不到正文的条目不写摘要，也不抛错', async () =>
   assert.equal(results.get('https://b.example/2').summary, null);
   assert.equal(results.get('https://b.example/2').status, 'fetch_failed');
   assert.match(results.get('https://b.example/2').error, /403/);
+});
+
+test('批量：非 UTF-8 页面按 meta  charset 解码后再抽取正文', async () => {
+  const latinHtml =
+    '<html><head><meta charset="iso-8859-1"></head><body><article>' +
+    `<p>${'La société française a annoncé mardi un nouveau plan économique pour soutenir les ménages et les entreprises. '.repeat(2)}</p>` +
+    '</article></body></html>';
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(Buffer.from(latinHtml, 'latin1'));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const url = `http://127.0.0.1:${port}/article`;
+
+  try {
+    const seen = [];
+    const results = await enrichArticles(
+      [{ url, titleOriginal: 'FR', linkDecoded: true }],
+      {
+        summarizer: {
+          name: 'fake',
+          summarize: async ({ text }) => {
+            seen.push(text);
+            return '概括';
+          },
+        },
+        concurrency: 1,
+        retries: 0,
+      },
+    );
+    assert.equal(results.get(url).status, 'ok');
+    assert.ok(seen[0].includes('société française'));
+    assert.ok(seen[0].includes('ménages'));
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test('批量：同一条 URL 只抓取一次，结果供重复条目共用', async () => {
+  let calls = 0;
+  const results = await enrichArticles(
+    [
+      { url: 'https://same.example/story', titleOriginal: 'A', linkDecoded: true },
+      { url: 'https://same.example/story', titleOriginal: 'A2', linkDecoded: true },
+    ],
+    {
+      summarizer: { name: 'fake', summarize: async () => '概括' },
+      fetchImpl: async () => {
+        calls += 1;
+        return ARTICLE_HTML;
+      },
+    },
+  );
+  assert.equal(calls, 1);
+  assert.equal(results.get('https://same.example/story').status, 'ok');
 });
 
 test('批量：未解析出真实域名的条目直接跳过，不去抓 Google 中转页', async () => {

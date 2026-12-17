@@ -33,7 +33,7 @@ export const LIMIT_PER_COUNTRY = 15;
 export const CANDIDATE_POOL_EXTRA = 10;
 
 /** 每国展示条数。 */
-export const DISPLAY_ITEMS = 3;
+export const DISPLAY_ITEMS = 5;
 
 /**
  * 只做"原标题 + 直达原文链接"的国家：不机翻、不抓正文、不生成摘要，

@@ -23,7 +23,9 @@ const MIN_BODY_CHARS = 80;
 const MIN_SUMMARY_CHARS = 40;
 const MAX_SUMMARY_CHARS = 260;
 const RETRY_INPUT_CHARS = 1500;
-const SUMMARY_ATTEMPTS = 2;
+/** 内容不合规（空/太短/太长）最多给两次模型机会；瞬时接口错误可多试一次。 */
+const CONTENT_ATTEMPTS = 2;
+const SUMMARY_ATTEMPTS = 3;
 const SUMMARY_TIMEOUT_MS = 45000;
 
 /** 这些标签里的内容一律不算正文。 */
@@ -80,6 +82,9 @@ function collectArticleBodies(node, out, depth = 0) {
   if (typeof node !== 'object') return;
   if (typeof node.articleBody === 'string' && node.articleBody.trim()) {
     out.push(node.articleBody);
+  } else if (Array.isArray(node.articleBody)) {
+    const parts = node.articleBody.filter((part) => typeof part === 'string' && part.trim());
+    if (parts.length > 0) out.push(parts.join('\n'));
   }
   for (const value of Object.values(node)) {
     if (value && typeof value === 'object') collectArticleBodies(value, out, depth + 1);
@@ -177,6 +182,7 @@ const SYSTEM_PROMPT = [
 ].join('\n');
 
 const RETRY_HINT = '这次请把篇幅严格控制在 100 到 200 字，只保留报道里的核心事实，不要铺垫和重复。';
+const SHORT_RETRY_HINT = '这次请补充报道中的关键事实和结果，写成 120 到 200 字、不少于 80 字的中文概括，不要只写一句话。';
 
 function isRetryableError(error) {
   if (typeof error?.status === 'number') return error.status === 429 || error.status >= 500;
@@ -195,8 +201,37 @@ function cleanSummary(content) {
     .replace(/\s+/g, ' ')
     .trim();
   text = text.replace(/^(?:机器摘要|内容摘要|摘要|概括|总结)\s*[:：]\s*/, '');
+  text = text.replace(/^[-*•]\s+/, '');
   text = text.replace(/^["'“”「」『』]+/, '').replace(/["'“”「」『』]+$/, '').trim();
   return text;
+}
+
+function isDegenerateSummary(text) {
+  const compact = String(text || '').replace(/\s+/g, '');
+  if (compact.length === 0) return true;
+  // 模型复读同一个字（如 300 个“啊”）不算有效概括，宁可作废
+  return new Set(compact).size / compact.length < 0.18;
+}
+
+/**
+ * 校验摘要长度。略超上限但句子完整的真实概括，按句末截到上限内收下，
+ * 避免只因为多写半句就整条丢弃；复读/无句读的长文本仍判 model_too_long。
+ */
+function fitSummaryLength(content) {
+  if (content.length < MIN_SUMMARY_CHARS) return null;
+  if (content.length <= MAX_SUMMARY_CHARS) return content;
+  if (isDegenerateSummary(content)) return null;
+
+  const window = content.slice(0, MAX_SUMMARY_CHARS);
+  const boundaryRe = /[。！？!?；;]|\.(?=\s|$)/g;
+  let cut = -1;
+  let match;
+  while ((match = boundaryRe.exec(window)) !== null) cut = match.index + match[0].length;
+  if (cut >= MIN_SUMMARY_CHARS) return window.slice(0, cut).trim();
+
+  const space = window.lastIndexOf(' ');
+  if (space >= MIN_SUMMARY_CHARS) return window.slice(0, space).trim();
+  return null;
 }
 
 /**
@@ -214,14 +249,16 @@ export function createSummarizer(options = {}) {
   let charsUsed = 0;
 
   async function request({ title, text, retryHint }) {
+    const hint = retryHint === 'short' ? SHORT_RETRY_HINT : retryHint === 'long' ? RETRY_HINT : '';
     const response = await fetch(`${endpoint}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${options.apiKey}`, 'content-type': 'application/json' },
       body: JSON.stringify({
         model,
         temperature: 0.2,
+        max_tokens: 512,
         messages: [
-          { role: 'system', content: retryHint ? `${SYSTEM_PROMPT}\n${RETRY_HINT}` : SYSTEM_PROMPT },
+          { role: 'system', content: hint ? `${SYSTEM_PROMPT}\n${hint}` : SYSTEM_PROMPT },
           { role: 'user', content: `标题：${title}\n\n正文：${text}` },
         ],
       }),
@@ -238,10 +275,12 @@ export function createSummarizer(options = {}) {
   }
 
   async function summarizeDetailed({ title, text }) {
-    let input = String(text || '');
-    let retryHint = false;
+    const originalInput = String(text || '');
+    let input = originalInput;
+    let retryHint = '';
     let lastStatus = 'model_failed';
     let lastError = null;
+    let contentAttempts = 0;
 
     for (let attempt = 0; attempt < SUMMARY_ATTEMPTS; attempt += 1) {
       try {
@@ -251,15 +290,15 @@ export function createSummarizer(options = {}) {
         if (!content) {
           lastStatus = 'model_empty';
           lastError = 'model_empty';
-        } else if (content.length > MAX_SUMMARY_CHARS) {
-          lastStatus = 'model_too_long';
-          lastError = 'model_too_long';
-        } else if (content.length < MIN_SUMMARY_CHARS) {
-          lastStatus = 'model_too_short';
-          lastError = 'model_too_short';
         } else {
-          charsUsed += input.length;
-          return { summary: content, status: 'ok', error: null };
+          const fitted = fitSummaryLength(content);
+          if (!fitted) {
+            lastStatus = content.length < MIN_SUMMARY_CHARS ? 'model_too_short' : 'model_too_long';
+            lastError = lastStatus;
+          } else {
+            charsUsed += input.length;
+            return { summary: fitted, status: 'ok', error: null };
+          }
         }
       } catch (error) {
         lastStatus = 'model_failed';
@@ -269,11 +308,18 @@ export function createSummarizer(options = {}) {
 
       if (attempt < SUMMARY_ATTEMPTS - 1) {
         if (lastStatus === 'model_failed') {
-          await sleep(retryDelayMs);
+          await sleep(retryDelayMs * 2 ** attempt);
         } else {
-          // 输出不合法：用压缩后的正文和更明确的篇幅要求重试一次
-          input = input.slice(0, RETRY_INPUT_CHARS);
-          retryHint = true;
+          // 内容不合规：最多再给一次机会，并按失败类型改提示词
+          contentAttempts += 1;
+          if (contentAttempts >= CONTENT_ATTEMPTS) break;
+          if (lastStatus === 'model_too_short' || lastStatus === 'model_empty') {
+            retryHint = 'short';
+            input = originalInput;
+          } else {
+            retryHint = 'long';
+            input = input.slice(0, RETRY_INPUT_CHARS);
+          }
         }
       }
     }
@@ -297,13 +343,38 @@ export function createSummarizer(options = {}) {
   };
 }
 
+function charsetFromContentType(contentType) {
+  const match = /charset\s*=\s*["']?([^\s;"']+)/i.exec(String(contentType || ''));
+  return match ? match[1].trim().toLowerCase() : null;
+}
+
+function sniffMetaCharset(buffer) {
+  const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  const sample = Buffer.from(bytes.subarray(0, 4096)).toString('latin1');
+  const direct = /<meta[^>]+charset\s*=\s*["']?\s*([a-z0-9._-]+)/i.exec(sample);
+  if (direct) return direct[1].toLowerCase();
+  const httpEquiv = /<meta[^>]+content\s*=\s*["'][^"']*charset\s*=\s*([a-z0-9._-]+)/i.exec(sample);
+  return httpEquiv ? httpEquiv[1].toLowerCase() : null;
+}
+
+function decodeHtmlBuffer(buffer, contentType) {
+  const charset = charsetFromContentType(contentType) || sniffMetaCharset(buffer) || 'utf-8';
+  try {
+    return new TextDecoder(charset, { fatal: false }).decode(buffer);
+  } catch {
+    return new TextDecoder('utf-8', { fatal: false }).decode(buffer);
+  }
+}
+
 async function fetchText(url, timeoutMs) {
   const response = await fetch(url, {
     headers: {
       // 表明身份，方便对方站点识别与联系
       'user-agent': USER_AGENT,
-      accept: 'text/html,application/xhtml+xml',
-      'accept-language': 'en-US,en;q=0.9',
+      accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'accept-language': 'en-US,en;q=0.9,zh-CN;q=0.8,*;q=0.6',
+      'cache-control': 'no-cache',
+      pragma: 'no-cache',
     },
     redirect: 'follow',
     signal: AbortSignal.timeout(timeoutMs),
@@ -312,6 +383,10 @@ async function fetchText(url, timeoutMs) {
     const error = new Error(`HTTP ${response.status}`);
     error.status = response.status;
     throw error;
+  }
+  if (typeof response.arrayBuffer === 'function') {
+    const buffer = await response.arrayBuffer();
+    return decodeHtmlBuffer(buffer, response.headers?.get?.('content-type') || '');
   }
   return response.text();
 }
@@ -331,13 +406,22 @@ export async function enrichArticles(items, options = {}) {
   const summarizer = options.summarizer;
   if (!summarizer) return results;
 
-  const targets = items.filter((item) => item.linkDecoded && /^https?:\/\//.test(item.url || ''));
-  if (targets.length === 0) return results;
+  const candidates = items.filter((item) => item.linkDecoded && /^https?:\/\//.test(item.url || ''));
+  if (candidates.length === 0) return results;
 
-  const concurrency = Math.max(1, options.concurrency ?? 3);
-  const timeoutMs = options.timeoutMs ?? 15000;
+  // 同一条 URL 只抓一次：同源转载/同事件共用链接时不重复消耗时间与请求配额
+  const targets = [];
+  const seenUrls = new Set();
+  for (const item of candidates) {
+    if (seenUrls.has(item.url)) continue;
+    seenUrls.add(item.url);
+    targets.push(item);
+  }
+
+  const concurrency = Math.max(1, options.concurrency ?? 4);
+  const timeoutMs = options.timeoutMs ?? 20000;
   const fetchImpl = options.fetchImpl || fetchText;
-  const retries = Math.max(0, options.retries ?? 1);
+  const retries = Math.max(0, options.retries ?? 2);
   const retryDelayMs = options.retryDelayMs ?? 500;
   const sleep = options.sleep || ((ms) => new Promise((resolve) => setTimeout(resolve, ms)));
 

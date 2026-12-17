@@ -13,13 +13,34 @@
  */
 
 const CJK_RE = /[\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+const KANA_RE = /[\u3040-\u30FF]/;
+const HANGUL_RE = /[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]/;
+const CYRILLIC_RE = /[\u0400-\u04FF\u0500-\u052F]/;
+const HAN_RE = /[\u3400-\u4DBF\u4E00-\u9FFF]/;
 
 const SEVERITY_RANK = { soft: 1, hard: 2 };
+
+/**
+ * 按标题文字本身补出语言线索。
+ * 不能只信 RSS 配置的国家语言：日本源里可能出现英文标题，英文源里也可能出现日文/韩文标题。
+ */
+export function detectScriptLangs(text) {
+  const value = String(text ?? '');
+  if (KANA_RE.test(value)) return ['ja'];
+  if (HANGUL_RE.test(value)) return ['ko'];
+  if (CYRILLIC_RE.test(value)) return ['ru'];
+  if (HAN_RE.test(value)) return ['zh', 'ja'];
+  return [];
+}
 
 function normalize(text) {
   return String(text ?? '')
     .normalize('NFKC')
     .toLowerCase()
+    // 弯引号/长破折号统一，避免 “Taiwan’s”、“US–Taiwan” 这类常见排版绕过词条
+    .replace(/[\u2018\u2019\u201B\u2032`´]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB]/g, '"')
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -81,7 +102,13 @@ function compileRule(rule) {
     id: rule.id,
     severity: rule.severity,
     note: rule.note || '',
-    appliesTo: (lang) => langs.includes('*') || langs.includes(String(lang || '').toLowerCase()),
+    appliesTo: (lang) => {
+      if (langs.includes('*')) return true;
+      const value = String(lang || '').toLowerCase();
+      // 兼容 zh-CN / zh-TW / en-US 这类带地区的写法
+      const base = value.split(/[-_]/)[0];
+      return langs.includes(value) || langs.includes(base);
+    },
     test: (text) => matcher(text),
   };
 }
@@ -117,9 +144,15 @@ export function createScreen(ruleset = {}) {
       return { hit: false, severity: null, rules: [], whitelisted: false, normalized };
     }
 
+    const langs = (Array.isArray(lang) ? lang : [lang])
+      .flatMap((value) => String(value || '').split(','))
+      .map((value) => value.trim())
+      .filter(Boolean);
+    if (langs.length === 0) langs.push('');
+
     const hits = [];
     for (const rule of rules) {
-      if (!rule.appliesTo(lang)) continue;
+      if (!langs.some((value) => rule.appliesTo(value))) continue;
       if (rule.test(normalized)) hits.push({ id: rule.id, severity: rule.severity, note: rule.note });
     }
 
@@ -147,7 +180,8 @@ export function createScreen(ruleset = {}) {
   function screenCluster(members) {
     const hits = [];
     for (const member of members || []) {
-      const verdict = screen(member.title, member.lang);
+      const langs = [member.lang, ...detectScriptLangs(member.title)];
+      const verdict = screen(member.title, langs);
       if (verdict.hit) hits.push({ title: member.title, ...verdict });
     }
     if (hits.length === 0) {

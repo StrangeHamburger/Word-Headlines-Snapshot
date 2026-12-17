@@ -116,6 +116,7 @@ export function pickSilentEvent(params) {
         eventId: cluster.eventId,
         label,
         labelZh,
+        lang: cluster.medoid?.lang || cluster.members?.[0]?.lang || 'en',
         reportingCountries: codes.length,
         reportingCodes: codes,
         threshold: tau,

@@ -61,6 +61,18 @@ test('大小写与空白归一化', () => {
   assert.equal(engine.screen('ｂｅｈｅａｄｉｎｇ', 'en').hit, true);
 });
 
+test('弯引号、长破折号与带地区语言码不会让规则漏判', () => {
+  const engine = createScreen({
+    rules: [
+      { id: 'en-tw', kind: 'term', severity: 'hard', langs: ['en'], terms: ["Taiwan's president", 'US-Taiwan'] },
+      { id: 'zh-tw', kind: 'term', severity: 'hard', langs: ['zh'], terms: ['涉台'] },
+    ],
+  });
+  assert.equal(engine.screen('Taiwan’s president visits Pacific allies', 'en-US').severity, 'hard');
+  assert.equal(engine.screen('US–Taiwan talks resume', 'en').severity, 'hard');
+  assert.equal(engine.screen('外交部回应涉台问题', 'zh-CN').severity, 'hard');
+});
+
 test('白名单只压 soft，压不住 hard', () => {
   const engine = createScreen(ruleset);
   const suppressed = engine.screen('beheading whitelisted phrase', 'en');
@@ -85,6 +97,16 @@ test('簇级筛查：任一成员命中则整簇命中', () => {
 
   const clean = engine.screenCluster([{ title: 'Ordinary story', lang: 'en' }]);
   assert.equal(clean.hit, false);
+});
+
+test('簇级筛查按标题文字补语言线索，不受 RSS 语言标签误导', () => {
+  const engine = createScreen({
+    rules: [
+      { id: 'ja-tw', kind: 'term', severity: 'hard', langs: ['ja'], terms: ['台湾問題'] },
+    ],
+  });
+  assert.equal(engine.screenCluster([{ title: '米中会談で台湾問題を協議', lang: 'en' }]).severity, 'hard');
+  assert.equal(engine.screenCluster([{ title: '台湾問題', lang: 'en' }]).severity, 'hard');
 });
 
 test('validateRuleset 找出结构性错误', () => {

@@ -265,7 +265,7 @@ async function main() {
       await sleep(700);
       return { ...result, backToWorld: document.body.classList.contains('is-world-view') && location.hash === '' };
     })()`);
-    check('交互：进入日本并返回世界总览', country.code === 'JP' && country.hash === '#JP' && country.headlines === 3 && country.backToWorld, JSON.stringify({ code: country.code, hash: country.hash, headlines: country.headlines }));
+    check('交互：进入日本并返回世界总览', country.code === 'JP' && country.hash === '#JP' && country.headlines === 5 && country.backToWorld, JSON.stringify({ code: country.code, hash: country.hash, headlines: country.headlines }));
     check('交互：点击标题就地弹出摘要层', country.dialog.open && country.dialog.title.length > 0 && country.dialog.archive.startsWith('event.html?e=') && country.dialog.hashAfterOpen === '#JP' && country.dialog.hasSummaryOrEmpty && country.dialogClosed, JSON.stringify(country.dialog));
 
     const playback = await cdp.evaluate(`(async () => {

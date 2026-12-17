@@ -21,7 +21,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-import { createScreen, mergeRulesets, validateRuleset } from '../lib/screen.mjs';
+import { createScreen, detectScriptLangs, mergeRulesets, validateRuleset } from '../lib/screen.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -65,7 +65,9 @@ async function readJsonIfExists(file) {
 /** 合并全局规则与本地规则（本地文件已 gitignore）。 */
 async function loadRuleset() {
   const basePath = path.join(ROOT, 'src/config/sensitive.json');
-  const localPath = path.join(ROOT, 'src/config/sensitive.local.json');
+  const localPath = process.env.SENSITIVE_LOCAL_PATH
+    ? path.resolve(ROOT, process.env.SENSITIVE_LOCAL_PATH)
+    : path.join(ROOT, 'src/config/sensitive.local.json');
 
   const base = await readJsonIfExists(basePath);
   if (!base) {
@@ -116,7 +118,7 @@ async function main() {
   for (const country of data.countries || []) {
     for (const item of country.items || []) {
       totalItems += 1;
-      const verdict = engine.screen(item.title, country.lang);
+      const verdict = engine.screen(item.title, [country.lang, ...detectScriptLangs(item.title)]);
       if (!verdict.hit) continue;
       rows.push({
         id: hashId(item.title),

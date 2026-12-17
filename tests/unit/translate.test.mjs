@@ -112,11 +112,111 @@ test('OpenAI 兼容：返回条数对不上时整批作废，不冒险错位', a
       apiKey: 'k',
       endpoint: mock.endpoint,
       model: 'm',
+      retryDelayMs: 0,
     });
 
     const result = await translator.translate([{ text: 'a' }, { text: 'b' }]);
     assert.deepEqual(result.texts, [null, null]);
     assert.equal(result.error, 'count_mismatch');
+  } finally {
+    await mock.close();
+  }
+});
+
+test('OpenAI 兼容：坏批次不影响已译好的批次（不再整份作废）', async () => {
+  const mock = await startMock((req, res, body) => {
+    const titles = JSON.parse(body.messages[1].content);
+    if (titles.some((title) => title.startsWith('BAD'))) {
+      res.writeHead(500, { 'content-type': 'application/json' });
+      res.end('{}');
+      return;
+    }
+    replyWith(res, titles.map((title) => `译:${title}`));
+  });
+
+  try {
+    const translator = createTranslator({
+      provider: 'openai',
+      apiKey: 'k',
+      endpoint: mock.endpoint,
+      model: 'm',
+      retryDelayMs: 0,
+    });
+    const entries = Array.from({ length: 22 }, (_, index) => ({
+      text: `${index >= 20 ? 'BAD' : 'OK'} 标题 ${index}`,
+      lang: 'ja',
+    }));
+    const result = await translator.translate(entries);
+
+    assert.equal(result.texts[0], '译:OK 标题 0');
+    assert.equal(result.texts[19], '译:OK 标题 19');
+    assert.equal(result.texts[20], null);
+    assert.equal(result.texts[21], null);
+    assert.match(result.error, /500/);
+    assert.ok(result.chars > 0, '成功批次的字符数仍应计入');
+  } finally {
+    await mock.close();
+  }
+});
+
+test('OpenAI 兼容：瞬时 503 自动重试后恢复，译文不错位', async () => {
+  const mock = await startMock((req, res, body, count) => {
+    const titles = JSON.parse(body.messages[1].content);
+    if (count === 1) {
+      res.writeHead(503, { 'content-type': 'application/json' });
+      res.end('{}');
+      return;
+    }
+    replyWith(res, titles.map((title) => `译:${title}`));
+  });
+
+  try {
+    const translator = createTranslator({
+      provider: 'openai',
+      apiKey: 'k',
+      endpoint: mock.endpoint,
+      model: 'm',
+      retryDelayMs: 0,
+    });
+    const result = await translator.translate([
+      { text: 'first', lang: 'ja' },
+      { text: 'second', lang: 'ko' },
+    ]);
+    assert.deepEqual(result.texts, ['译:first', '译:second']);
+    assert.equal(mock.requests.length, 2);
+    assert.equal(result.error, undefined);
+  } finally {
+    await mock.close();
+  }
+});
+
+test('OpenAI 兼容：批内个别空值或原样复读外文时逐条重译补救', async () => {
+  const mock = await startMock((req, res, body) => {
+    const titles = JSON.parse(body.messages[1].content);
+    if (titles.length > 1) {
+      // 第二条原样返回日文，模拟模型漏翻
+      replyWith(res, [`译:${titles[0]}`, titles[1]]);
+      return;
+    }
+    replyWith(res, [`译:${titles[0]}`]);
+  });
+
+  try {
+    const translator = createTranslator({
+      provider: 'openai',
+      apiKey: 'k',
+      endpoint: mock.endpoint,
+      model: 'm',
+      retryDelayMs: 0,
+    });
+    const result = await translator.translate([
+      { text: 'First headline', lang: 'en' },
+      { text: '米中会談で台湾問題を協議', lang: 'ja' },
+    ]);
+
+    assert.deepEqual(result.texts, ['译:First headline', '译:米中会談で台湾問題を協議']);
+    assert.equal(mock.requests.length, 2, '首轮批量 1 次 + 对漏翻条目的单条补救 1 次');
+    assert.equal(result.error, undefined);
   } finally {
     await mock.close();
   }

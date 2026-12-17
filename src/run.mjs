@@ -21,6 +21,7 @@ import {
   ALGORITHM_VERSION,
   EMBED_MODEL,
   LIMIT_PER_COUNTRY,
+  CANDIDATE_POOL_EXTRA,
   MIN_ITEMS_VALID,
   DENOM_MIN,
   MIN_ITEMS_FULL,
@@ -211,7 +212,9 @@ function buildItems(country, rawItems, opts) {
     });
   }
 
-  return items.slice(0, opts.limit);
+  // 多留一批候选：筛查 hard 剔除后从后面回补，保持每国样本条数
+  const candidateLimit = opts.limit + (opts.limit > 0 ? CANDIDATE_POOL_EXTRA : 0);
+  return items.slice(0, candidateLimit);
 }
 
 /** 抓取 → 解析。 */
@@ -280,8 +283,11 @@ async function main() {
 
   const baseRuleset = JSON.parse(await readFile(path.join(ROOT, 'src/config/sensitive.json'), 'utf8'));
   let localRuleset = null;
+  const localRulesPath = process.env.SENSITIVE_LOCAL_PATH
+    ? path.resolve(ROOT, process.env.SENSITIVE_LOCAL_PATH)
+    : path.join(ROOT, 'src/config/sensitive.local.json');
   try {
-    localRuleset = JSON.parse(await readFile(path.join(ROOT, 'src/config/sensitive.local.json'), 'utf8'));
+    localRuleset = JSON.parse(await readFile(localRulesPath, 'utf8'));
   } catch {
     localRuleset = null;
   }
@@ -339,19 +345,17 @@ async function main() {
     }
   }
 
-  const allItems = perCountry.flatMap((entry) => entry.items);
-  log(`\n合计 ${allItems.length} 条`);
-
-
+  const candidateItems = perCountry.flatMap((entry) => entry.items);
+  log(`\n合计候选 ${candidateItems.length} 条（含筛查回补池，每国最多 ${opts.limit + CANDIDATE_POOL_EXTRA} 条）`);
 
   // ---------------------------------------------------------------- 向量化
   const embedder = await createEmbedder({
     provider: opts.embed,
     model: opts.embedModel,
-    corpus: allItems.map((item) => item.titleOriginal),
+    corpus: candidateItems.map((item) => item.titleOriginal),
   });
-  const vectors = await embedder.embed(allItems.map((item) => item.titleOriginal));
-  allItems.forEach((item, index) => {
+  const vectors = await embedder.embed(candidateItems.map((item) => item.titleOriginal));
+  candidateItems.forEach((item, index) => {
     item.vector = vectors[index];
   });
   log(`向量化完成（${embedder.name}，${embedder.dim} 维）`);
@@ -359,7 +363,7 @@ async function main() {
   // ---------------------------------------------------------------- 主题（§9）
   const topicsConfig = JSON.parse(await readFile(path.join(ROOT, 'src/config/topics.json'), 'utf8'));
   const topicModel = await createTopicModel(topicsConfig, (texts) => embedder.embed(texts));
-  for (const item of allItems) {
+  for (const item of candidateItems) {
     const { topic, topicConfidence } = topicModel.argmax(item.vector);
     item.topic = topic;
     item.topicConfidence = topicConfidence;
@@ -387,14 +391,16 @@ async function main() {
   const wantLlm = opts.match === 'llm' || (opts.match === 'auto' && matcher.enabled);
 
   let clusters = null;
+  let llmGroups = null;
   if (wantLlm) {
     if (!matcher.enabled) {
       matchUnavailable = true;
       log('LLM 分组：缺少密钥，回退向量聚类');
     } else {
-      const grouped = await matcher.group(allItems);
+      const grouped = await matcher.group(candidateItems);
       if (grouped) {
-        clusters = clustersFromGroups(allItems, grouped.groups, {
+        llmGroups = grouped;
+        clusters = clustersFromGroups(candidateItems, grouped.groups, {
           cosine: (a, b) => cosine(a.vector, b.vector),
           entitiesOf,
         });
@@ -411,7 +417,7 @@ async function main() {
   }
 
   if (!clusters) {
-    clusters = clusterItems(allItems, {
+    clusters = clusterItems(candidateItems, {
       cosine: (a, b) => cosine(a.vector, b.vector),
       entitiesOf,
     });
@@ -420,6 +426,7 @@ async function main() {
 
   // ---------------------------------------------------------------- 簇级筛查（指标之前）
   const droppedClusters = new Set();
+  const droppedItemIds = new Set();
   let softHits = 0;
   let hardHits = 0;
   for (const cluster of clusters) {
@@ -427,6 +434,7 @@ async function main() {
     if (!verdict.hit) continue;
     if (verdict.severity === 'hard') {
       droppedClusters.add(cluster);
+      for (const member of cluster.members) droppedItemIds.add(member.id);
       hardHits += 1;
       log(`筛查剔除一簇（hard）：${cluster.members[0]?.titleOriginal?.slice(0, 40)}…`);
     } else {
@@ -439,7 +447,47 @@ async function main() {
     log(`筛查告警：soft 命中 ${softHits} 簇，超过上限 ${MAX_SOFT_HITS}，规则可能过宽（仍照常发布，仅记录）`);
   }
 
-  const keptClusters = clusters.filter((cluster) => !droppedClusters.has(cluster));
+  // 命中 hard 的簇必须从国家条目里真正移除，不能只从 keptClusters 里拿掉：
+  // 否则被剔条目会在后面变成 consensusCount=1 的“独有新闻”，照样出现在页面上。
+  // 移除后从候选池顺序回补，再截回每国样本上限。
+  let removedByScreen = 0;
+  for (const entry of perCountry) {
+    const before = entry.items.length;
+    entry.items = entry.items.filter((item) => !droppedItemIds.has(item.id));
+    removedByScreen += before - entry.items.length;
+    entry.items = entry.items.slice(0, opts.limit);
+  }
+  log(`筛查后回补：移除 ${removedByScreen} 条（${droppedClusters.size} 簇），每国样本截回 ${opts.limit} 条`);
+
+  const allItems = perCountry.flatMap((entry) => entry.items);
+
+  // 候选池参与筛查是为了让跨国的同一敏感事件按簇一起剔除；
+  // 最终样本只保留每国前 N 条，因此共识与血缘必须按最终样本重算，避免“样本外条目”被计入。
+  let keptClusters;
+  if (matchInfo.used === 'llm' && llmGroups) {
+    const finalIndex = new Map(allItems.map((item, index) => [item.id, index]));
+    const finalGroups = [];
+    for (const group of llmGroups.groups) {
+      const mapped = [];
+      for (const candidateIndex of group) {
+        const item = candidateItems[candidateIndex];
+        if (!item) continue;
+        const index = finalIndex.get(item.id);
+        if (index !== undefined) mapped.push(index);
+      }
+      if (mapped.length > 0) finalGroups.push(mapped);
+    }
+    keptClusters = clustersFromGroups(allItems, finalGroups, {
+      cosine: (a, b) => cosine(a.vector, b.vector),
+      entitiesOf,
+    });
+  } else {
+    keptClusters = clusterItems(allItems, {
+      cosine: (a, b) => cosine(a.vector, b.vector),
+      entitiesOf,
+    });
+  }
+  log(`最终样本 ${allItems.length} 条 → ${keptClusters.length} 个簇`);
 
   // ---------------------------------------------------------------- 历史（血缘与分位都用它）
   const historyPath = path.join(path.resolve(ROOT, opts.out), 'state', 'history.json');
@@ -517,6 +565,26 @@ async function main() {
     });
   }
 
+  // 「本期未包含」提前算好：事件标题也要进翻译队列，否则徽标里会露出日文/英文原文。
+  const silentResults = new Map();
+  let suppressedClaims = 0;
+  for (const entry of perCountry) {
+    let silentEvent = null;
+    if (denominator && (entry.itemsFetched ?? entry.items.length) >= MIN_ITEMS_FULL) {
+      const result = pickSilentEvent({
+        countryCode: entry.country.code,
+        items: entry.items,
+        clusters: keptClusters,
+        tau: tauFor(denominator),
+        entitiesOf,
+        cosine,
+      });
+      silentEvent = result.event;
+      suppressedClaims += result.suppressed.length;
+    }
+    silentResults.set(entry.country.code, silentEvent);
+  }
+
   // ---------------------------------------------------------------- 翻译（≤ 展示项 + 共识标签）
   //
   // provider=auto 时按已有的密钥挑一个：有 DeepL 用 DeepL，有 OpenAI 兼容的就用兼容接口，
@@ -532,12 +600,13 @@ async function main() {
     .sort((a, b) => b.reportingCodes.length - a.reportingCodes.length)[0];
 
   const translateTargets = [];
+  const priorityTranslateTargets = [];
   for (const entry of perCountry) {
     const pool = entry.itemsFetched >= MIN_ITEMS_FULL ? entry.items : [];
     const picked = [];
     const usedEvents = new Set();
     for (const item of pool) {
-      // 一个事件最多占一个位置：否则同一事件的不同报道会把 3 条展示位挤满
+      // 一个事件最多占一个位置：否则同一事件的不同报道会把 5 条展示位挤满
       const key = item.eventId;
       if (usedEvents.has(key)) continue;
       usedEvents.add(key);
@@ -575,12 +644,50 @@ async function main() {
       members.find((member) => !/^zh/i.test(String(member.lang || '')) && member.titleOriginal) ||
       members.find((member) => member.titleOriginal);
     if (!pick || translateTargetSet.has(pick)) continue;
-    translateTargets.push(pick);
+    priorityTranslateTargets.push(pick);
     translateTargetSet.add(pick);
     extraConsensusTranslations += 1;
   }
   if (extraConsensusTranslations > 0) {
     log(`多国同报补翻：${extraConsensusTranslations} 个不带展示项的事件簇补送代表标题`);
+  }
+
+  // 未包含徽标与本期共识标签也补翻；同一事件只送一次
+  const silentTargetByEvent = new Map();
+  for (const event of silentResults.values()) {
+    if (!event || !event.label || event.labelZh) continue;
+    if (silentTargetByEvent.has(event.eventId)) continue;
+    const target = { titleOriginal: event.label, lang: event.lang || 'en', silentEvent: event };
+    silentTargetByEvent.set(event.eventId, target);
+    priorityTranslateTargets.push(target);
+  }
+  const consensusTarget = consensusCandidate
+    ? {
+        titleOriginal: consensusCandidate.label,
+        lang: consensusCandidate.medoid?.lang || 'en',
+      }
+    : null;
+  if (consensusTarget) priorityTranslateTargets.push(consensusTarget);
+
+  // 总览/共识/未包含的标题排在最前面先翻，避免后面展示项多时被限流或中途失败连累首屏
+  const translationTargets = [...priorityTranslateTargets, ...translateTargets];
+  const translationResult =
+    translationTargets.length > 0
+      ? await translator.translate(translationTargets.map((item) => ({ text: item.titleOriginal, lang: item.lang })))
+      : { texts: [], provider: translator.name, chars: 0 };
+
+  translationTargets.forEach((item, index) => {
+    const translated = translationResult.texts[index] || null;
+    item.titleDisplay = translated || item.titleOriginal;
+    if (item.silentEvent) item.silentEvent.labelZh = item.titleDisplay || item.titleOriginal;
+  });
+
+  if (translationResult.error) {
+    const failedCount = translationResult.texts.filter((text) => !text).length;
+    log(`翻译有失败：${translationResult.error}${failedCount ? `（${failedCount}/${translationTargets.length} 条保留原文）` : ''}`);
+  }
+  if (consensusTarget) {
+    consensusCandidate.labelZh = consensusTarget.titleDisplay || consensusTarget.titleOriginal;
   }
 
   // 展示项定下来之后才解析链接：目标只有这几十条
@@ -659,28 +766,6 @@ async function main() {
         (failedBreakdown ? `（未成功：${failedBreakdown}）` : ''),
     );
   }
-  if (consensusCandidate) {
-    translateTargets.push({
-      titleOriginal: consensusCandidate.label,
-      lang: consensusCandidate.medoid?.lang || 'en',
-    });
-  }
-
-  const translationResult =
-    translateTargets.length > 0
-      ? await translator.translate(translateTargets.map((item) => ({ text: item.titleOriginal, lang: item.lang })))
-      : { texts: [], provider: translator.name, chars: 0 };
-
-  translateTargets.forEach((item, index) => {
-    const translated = translationResult.texts[index] || null;
-    item.titleDisplay = translated || item.titleOriginal;
-  });
-
-  if (consensusCandidate) {
-    const last = translateTargets[translateTargets.length - 1];
-    consensusCandidate.labelZh = last.titleDisplay || last.titleOriginal;
-  }
-
   // ---------------------------------------------------------------- 议程偏移（§9.3）
   // 横向指标：某国主题分布 vs 其余国家留一平均。历史序列只用于把固定阈值换成该国自己的分位。
   const historyOf = (code) =>
@@ -738,29 +823,12 @@ async function main() {
   }
 
   // ---------------------------------------------------------------- 组装每国结果
-  let suppressedClaims = 0;
   const outputCountries = perCountry.map((entry) => {
     const { country, items, feed } = entry;
     const ok = (entry.itemsFetched ?? items.length) >= MIN_ITEMS_VALID;
     const displayItems = entry.displayItems || [];
     const displayIds = displayItems.map((item) => item.eventId);
-
-    // 未包含：该国没报、但足够多国家在报的簇里挑最大的一个
-    // 未包含：本国确实没报、但足够多国家在报的事件。
-    // 守卫会把"其实报了、只是被归到别的簇"的事件撤掉——宁可不出这个标记，也不能说假话。
-    let silentEvent = null;
-    if (denominator && (entry.itemsFetched ?? items.length) >= MIN_ITEMS_FULL) {
-      const result = pickSilentEvent({
-        countryCode: country.code,
-        items,
-        clusters: keptClusters,
-        tau: tauFor(denominator),
-        entitiesOf,
-        cosine,
-      });
-      silentEvent = result.event;
-      suppressedClaims += result.suppressed.length;
-    }
+    const silentEvent = silentResults.get(country.code) || null;
 
     const directOnly = DIRECT_ONLY_COUNTRIES.has(country.code);
     return {
