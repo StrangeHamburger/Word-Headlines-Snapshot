@@ -207,7 +207,24 @@
           drawer.classList.remove('is-switching-out', 'is-switching-in');
           if (reduce) { doSwitch(); drawer.dataset.lensSwitching = '0'; return; }
           void drawer.offsetWidth;
-          // 两段式镜头切换：旧版面与点阵向左淡出 → 更新国家/文字/点阵 → 新版面从右滑入
+          // 两段式镜头切换：旧 2D 地图向左淡出 → 更新国家/文字/新 2D 地图从右滑入。
+          // 切换期间在 #flatmap 上保留一张旧 2D 地图快照并加不透明底，避免露出后面的 3D 地球。
+          var snap = null;
+          if (flat) {
+            var src = document.getElementById('flatmap-sharp');
+            if (src && src.width) {
+              snap = document.createElement('canvas');
+              snap.className = 'flatmap-lens-snap';
+              snap.width = src.width;
+              snap.height = src.height;
+              try { snap.getContext('2d').drawImage(src, 0, 0); } catch (_) {}
+              flat.appendChild(snap);
+              void snap.offsetWidth;
+              snap.style.opacity = '0';
+              snap.style.transform = 'translateX(-26px) scale(.988)';
+              setTimeout(function () { if (snap && snap.parentNode) snap.parentNode.removeChild(snap); }, 560);
+            }
+          }
           drawer.classList.add('is-switching-out');
           if (flat) flat.classList.add('is-lens-out');
           setTimeout(function () {

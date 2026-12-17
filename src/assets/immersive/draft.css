@@ -4623,11 +4623,19 @@ body.is-summary-open .summary-drawer{transform:none}
 }
 @keyframes lensPaperIn{0%{opacity:0;transform:translateX(36px) scale(.992)}100%{opacity:1;transform:none}}
 #flatmap canvas{will-change:transform,opacity}
-#flatmap.is-lens-out canvas{
+#flatmap.is-lens-out,#flatmap.is-lens-in{
+  background:radial-gradient(circle at 50% 42%,#08203a 0%,#041527 42%,#020811 100%);
+}
+#flatmap > canvas.flatmap-lens-snap{
+  position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;
+  pointer-events:none;will-change:transform,opacity;
+  transition:opacity .44s cubic-bezier(.16,1,.3,1),transform .44s cubic-bezier(.16,1,.3,1);
+}
+#flatmap.is-lens-out > canvas:not(.flatmap-lens-snap){
   opacity:.08!important;transform:translateX(18px) scale(.985)!important;
   transition:opacity .17s ease-in,transform .2s ease-in;
 }
-#flatmap.is-lens-in canvas{animation:lensMapIn .55s cubic-bezier(.16,1,.3,1) both}
+#flatmap.is-lens-in > canvas:not(.flatmap-lens-snap){animation:lensMapIn .55s cubic-bezier(.16,1,.3,1) both}
 @keyframes lensMapIn{0%{opacity:.08;transform:translateX(-22px) scale(1.018)}100%{opacity:1;transform:none}}
 
 /* ==========================================================================

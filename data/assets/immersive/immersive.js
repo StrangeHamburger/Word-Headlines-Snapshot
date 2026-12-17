@@ -60,6 +60,7 @@ var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
 var summaryOriginCode=null;
 var summarySwitched=false;
+var summaryReturning=false;
 var summaryState={open:false,progress:0,target:0,dawn:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null,covered:false};
 var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',RU:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',CN:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
 var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,CN:.84,RU:.62,JP:1.04,KR:1.12};
@@ -508,7 +509,7 @@ function updateTerritory(){
 
 function updateMarkers(now){
   if(!sceneAvailable||!camera)return;
-  if(summaryActive()){POINTS_DATA.forEach(function(p){if(p.marker){p.marker.visible=false;p.ring.visible=false;p.halo.visible=false}});return}
+  if(summaryActive()||summaryReturning){POINTS_DATA.forEach(function(p){if(p.marker){p.marker.visible=false;p.ring.visible=false;p.halo.visible=false}});return}
   var pixelScale=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);
   var world=!activeCode;
   var nowMs=now||0;
@@ -952,6 +953,7 @@ function enterPlaybackChapter(index){
   if(reduce&&playback.cam){playback.arrived=true;fireArrivalHook()}
 }
 function startPlayback(startIndex){
+  summaryReturning=false;
   playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){return !!EVENTS[id]});
   if(!playback.events.length||!playbackBar)return;
   playback.active=true;playback.paused=reduce;playback.manual=false;playback.finished=false;
@@ -1063,6 +1065,7 @@ function showWorldOverview(){
 function selectCountry(code,zoom,keepEvent){
   if(!point(code))return;
   closeStoryDialog(true);
+  summaryReturning=false;
   if(playback.active)stopPlayback(true);
   body.classList.remove('is-world-view');
   swapCountry(code,keepEvent,false);
@@ -1073,6 +1076,7 @@ function selectCountry(code,zoom,keepEvent){
 }
 function worldView(){
   closeStoryDialog(true);
+  summaryReturning=false;
   hideCountryIntro();
   if(playback.active)stopPlayback(true);
   clearHover();
@@ -1082,6 +1086,7 @@ function worldView(){
 function toggleGlobeMode(){
   if(!sceneAvailable||!globeToggle)return;
   closeStoryDialog(true);
+  summaryReturning=false;
   hideCountryIntro();
   var on=!body.classList.contains('is-globe-mode');
   body.classList.toggle('is-globe-mode',on);
@@ -1097,24 +1102,25 @@ function settleControls(){
   controls.enableDamping=false;controls.autoRotate=false;controls.update();
   controls.enableDamping=damping;controls.autoRotate=auto;
 }
-function flyVector(endDir,endDist,world){
+function flyVector(endDir,endDist,world,onDone){
   if(!sceneAvailable||!camera)return;
   settleControls();
   endDir=endDir.clone().normalize();
   var startDir=camera.position.clone().normalize(),startDist=camera.position.length();
-  if(reduce){camera.position.copy(endDir.multiplyScalar(endDist));camera.lookAt(0,0,0);controls.update();cameraTween=null;return}
+  var done=typeof onDone==='function'?onDone:null;
+  if(reduce){camera.position.copy(endDir.multiplyScalar(endDist));camera.lookAt(0,0,0);controls.update();cameraTween=null;if(done)done();return}
   var dot=Math.max(-1,Math.min(1,startDir.dot(endDir))),angle=Math.acos(dot);
-  if(dot>.99995&&Math.abs(startDist-endDist)<.012){cameraTween=null;return}
+  if(dot>.99995&&Math.abs(startDist-endDist)<.012){cameraTween=null;if(done)done();return}
   var rotation=new THREE.Quaternion().setFromUnitVectors(startDir,endDir);
   var startZoomed=startDist<2.2;
-  cameraTween={start:performance.now(),duration:world?Math.min(1500,950+angle*280):(startZoomed?1300:1450),startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist};
+  cameraTween={start:performance.now(),duration:world?Math.min(1500,950+angle*280):(startZoomed?1300:1450),startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist,onDone:done};
   markInteraction();
 }
-function flyTo(code,world,endDistOverride){
+function flyTo(code,world,endDistOverride,onDone){
   if(!sceneAvailable||!camera)return;
   var p=world?null:point(code);if(!world&&!p)return;
   var endDir=world?camera.position.clone().normalize():p.v.clone().normalize();
-  flyVector(endDir,world?worldDistance:(endDistOverride||countryDistance),world);
+  flyVector(endDir,world?worldDistance:(endDistOverride||countryDistance),world,onDone);
 }
 function computeEventShot(codes){
   var points=codes.map(function(code){return BY_CODE[code]}).filter(function(p){return p&&p.v});
@@ -1439,7 +1445,7 @@ function initScene(){
   initArcSystem();
   territoryGroup=new THREE.Group();scene.add(territoryGroup);
 
-  controls.addEventListener('start',function(){markInteraction();if(playback.active)pausePlayback(true);if(cameraTween)cameraTween=null;clearHover();hideHint();labelDragging=true;labelQuietUntil=performance.now()+340});
+  controls.addEventListener('start',function(){markInteraction();if(playback.active)pausePlayback(true);if(cameraTween)cameraTween=null;summaryReturning=false;clearHover();hideHint();labelDragging=true;labelQuietUntil=performance.now()+340});
   controls.addEventListener('end',function(){labelDragging=false;labelQuietUntil=performance.now()+220;updateLabels()});
   controls.addEventListener('change',function(){if(!cameraTween)updateLabels()});
   canvas.addEventListener('pointerdown',function(event){
@@ -1463,7 +1469,7 @@ function initScene(){
   });
   canvas.addEventListener('pointercancel',function(){labelDragging=false;labelQuietUntil=performance.now()+220});
   canvas.addEventListener('pointerleave',clearHover);
-  canvas.addEventListener('wheel',function(){markInteraction();if(playback.active)pausePlayback(true);clearHover();hideHint();labelQuietUntil=performance.now()+380},{passive:true});
+  canvas.addEventListener('wheel',function(){markInteraction();if(playback.active)pausePlayback(true);if(cameraTween)cameraTween=null;summaryReturning=false;clearHover();hideHint();labelQuietUntil=performance.now()+380},{passive:true});
   canvas.addEventListener('dblclick',function(event){if(!hitTest(event))worldView()});
   canvas.addEventListener('keydown',function(event){
     var handled=true,spherical=new THREE.Spherical().setFromVector3(camera.position);
@@ -1604,7 +1610,7 @@ function animate(now){
   controls.autoRotateSpeed=.28;
   controls.update();
   updateTerritory();
-  if(territoryGroup)territoryGroup.visible=!summaryActive()&&!!activeCode;
+  if(territoryGroup)territoryGroup.visible=!summaryActive()&&!summaryReturning&&!!activeCode;
   if(cameraTween){
     var ct=cameraTween,t=Math.min(1,(now-ct.start)/ct.duration),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     var q=new THREE.Quaternion().slerp(ct.rotation,e);
@@ -1613,7 +1619,7 @@ function animate(now){
     var endDist=ct.endDist||(ct.world?worldDistance:countryDistance);
     var dist=ct.startDist+(endDist-ct.startDist)*e+Math.sin(Math.PI*e)*lift;
     camera.position.copy(dir.multiplyScalar(dist));camera.lookAt(0,0,0);
-    if(t>=1){cameraTween=null;controls.update()}
+    if(t>=1){cameraTween=null;controls.update();if(typeof ct.onDone==='function')try{ct.onDone()}catch(_){}}
   }
   if(playback.active&&playback.cam&&!playback.manualCamera)applyPlaybackCamera(now);
   if(camera){
@@ -2185,7 +2191,7 @@ function updateSummary(now,dt){
   var p=summaryState.progress;
   if(reduce){p=summaryState.target;summaryState.progress=p;}
   else if(p<summaryState.target){p=Math.min(summaryState.target,p+dt*1000/1650);summaryState.progress=p;}
-  else if(p>summaryState.target){p=Math.max(summaryState.target,p-dt*1000/1250);summaryState.progress=p;}
+  else if(p>summaryState.target){p=Math.max(summaryState.target,p-dt*1000/1500);summaryState.progress=p;}
   // 先推近到与平面同尺度（0–.52），短暂停顿（.52–.56），再慢慢叠化成平面（.56–.88）
   var pushT=easeInOutQuart(smooth01(p/0.52));
   var flatT=smooth01((p-0.56)/0.32);
@@ -2205,11 +2211,12 @@ function updateSummary(now,dt){
     var dir=endDir;
     if(summaryState.slerpQuat){var q=new THREE.Quaternion().slerp(summaryState.slerpQuat,pushT);dir=startDir.clone().applyQuaternion(q);}
     var dist=startDist+(summaryState.pushedDist-startDist)*pushT;
-    // 手机端退出摘要：平面图缓慢淡成当前国家的 3D 近景，而不是退到远景地球
+    // 手机端摘要统一使用 3D 国家近景距离（2.4）：进入时从当前视角推近到近景再叠出平面图；
+    // 退出时平面图还在完全不透明时就切到该近景，随后淡出露出 3D 国家而不是远景地球。
     var closing=!summaryState.open&&summaryState.target<=0;
-    if(closing&&MOBILE_VIEW&&!reduce){
-      var closeT=easeInOut(1-p);
-      dist=summaryState.pushedDist+(2.4-summaryState.pushedDist)*closeT;
+    if(MOBILE_VIEW&&!reduce){
+      if(closing)dist=2.4;
+      else dist=startDist+(2.4-startDist)*pushT;
     }
     camera.position.copy(dir).multiplyScalar(dist);camera.lookAt(0,0,0);
   }
@@ -2265,18 +2272,37 @@ function finalizeSummary(){
     body.classList.remove('is-world-view');
     if(activeCode!==currentSummaryCode||!document.querySelector('.country.is-current[data-code="'+currentSummaryCode+'"]'))swapCountry(currentSummaryCode,true,false);
     if(sceneAvailable)body.classList.add('is-zoomed');
-    // 平面刚变成当前国家的 3D 近景：紧接着沿球面平滑飞回最初打开摘要的国家，
-    // 旋转与回退距离放在同一段补间里完成，避免任何瞬间拉远的跳变。
-    swapCountry(originSummaryCode,true,false);
-    if(sceneAvailable&&sceneStarted){
-      if(reduce){var rp=point(originSummaryCode);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);if(controls)controls.update();}}
-      else flyTo(originSummaryCode,false,summaryCloseDist);
+    // 平面刚变成当前国家的 3D 近景：紧接着沿球面平滑飞回最初打开摘要的国家。
+    // 飞行期间隐藏标记/领土描边，抵达后再切换国家面板与高亮，避免中途闪出小圆点。
+    var returnOrigin=originSummaryCode;
+    if(sceneAvailable&&sceneStarted&&camera){
+      if(reduce){
+        summaryReturning=false;
+        swapCountry(returnOrigin,true,false);
+        var rp=point(returnOrigin);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);if(controls)controls.update();}
+      } else {
+        summaryReturning=true;
+        flyTo(returnOrigin,false,summaryCloseDist,function(){
+          summaryReturning=false;
+          swapCountry(returnOrigin,true,false);
+          measureUi();
+        });
+      }
+    } else {
+      summaryReturning=false;
+      swapCountry(returnOrigin,true,false);
     }
-  } else if(switched&&sceneAvailable&&sceneStarted){
-    // 切回原国家（或当前就在目标国家）：从近景平滑回到当前国家的标准 3D 视角
-    if(reduce){var cp=point(currentSummaryCode);if(cp&&cp.v&&camera){camera.position.copy(cp.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);if(controls)controls.update();}}
-    else flyTo(currentSummaryCode,false,summaryCloseDist);
-  }
+  } else if(switched&&sceneAvailable&&sceneStarted&&camera){
+    // 切回原国家（或当前就在目标国家）：从近景平滑回到当前国家的中心视角
+    if(reduce){
+      summaryReturning=false;
+      var cp=point(currentSummaryCode);if(cp&&cp.v&&camera){camera.position.copy(cp.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);if(controls)controls.update();}
+    } else {
+      summaryReturning=true;
+      var targetCurrent=currentSummaryCode;
+      flyTo(targetCurrent,false,summaryCloseDist,function(){summaryReturning=false;measureUi();});
+    }
+  } else summaryReturning=false;
   summaryOriginCode=null;summarySwitched=false;
   summaryState.code=null;summaryState.place=null;summaryState.targetDir=null;
   if(summaryTrigger&&summaryTrigger.focus){try{summaryTrigger.focus({preventScroll:true});}catch(_){}}
@@ -2289,6 +2315,7 @@ function langLabelOf(){
   return '原文';
 }
 function openSummaryDrawer(code,place){
+  summaryReturning=false;
   var pt=point(code);
   place=place||{label:pt?pt.name:'',lon:pt?pt.lon:0,lat:pt?pt.lat:0};
   if(summaryState.open&&summaryState.progress>0){
@@ -2337,6 +2364,7 @@ function closeStoryDialog(instant){
   summaryState.open=false;summaryState.target=0;
   body.classList.remove('is-summary-open');
   if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','true');
+  if(focusEl)focusEl.style.opacity='0';
   if(instant||reduce)finalizeSummary();
 }
 function openStoryDialog(link){
