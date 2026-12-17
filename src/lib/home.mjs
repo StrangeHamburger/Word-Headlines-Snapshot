@@ -110,7 +110,7 @@ function renderHeadline(country, item, index, eventLinks) {
   const rank = item.rank || index + 1;
 
   return `
-<li class="headline" data-event="${escapeHtml(eventId)}" data-place="${escapeHtml(place.label)}" data-lon="${escapeHtml(place.lon)}" data-lat="${escapeHtml(place.lat)}">
+<li class="headline" data-event="${escapeHtml(eventId)}" data-rank="${escapeHtml(rank)}" data-place="${escapeHtml(place.label)}" data-lon="${escapeHtml(place.lon)}" data-lat="${escapeHtml(place.lat)}">
   <span class="rank" aria-label="本国第 ${escapeHtml(rank)} 条">${escapeHtml(rank)}</span>
   <div class="story">
     ${titleStart}<span class="headline-title" lang="${escapeHtml(primaryLang)}">${escapeHtml(primary)}</span>${originalHtml}${summaryHtml}${titleEnd}

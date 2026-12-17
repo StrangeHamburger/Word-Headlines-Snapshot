@@ -389,7 +389,7 @@ body.hide-original .overview-country-original { display: none !important; }
   .direct-tag { font-size: 10.5px; }
 }
 </style>
-<link rel="stylesheet" href="assets/immersive/draft.css?v=869adea567">
+<link rel="stylesheet" href="assets/immersive/draft.css?v=6276a6932e">
 </head>
 <body>
 <div id="universe" role="region" aria-label="本次快照的三维地球"></div>
@@ -1132,7 +1132,7 @@ var labelLayerReady=false;
 var lastInteraction=performance.now();
 var lastNow=0,viewOffsetX=0,viewOffsetY=0,viewOffsetTargetX=0,viewOffsetTargetY=0,viewApplied=false;
 var MOBILE_VIEW=window.innerWidth<=760;
-var worldDistance=MOBILE_VIEW?6.9:3.9,countryDistance=MOBILE_VIEW?6.6:2.55;
+var worldDistance=MOBILE_VIEW?6.9:3.68,countryDistance=MOBILE_VIEW?6.6:2.55;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
 var summaryOriginCode=null;
@@ -2243,7 +2243,15 @@ function fitShotToScreen(shot){
   var probe=camera.clone();
   if(Math.abs(viewOffsetTargetX)>.01||Math.abs(viewOffsetTargetY)>.01)probe.setViewOffset(w,h,viewOffsetTargetX,viewOffsetTargetY,w,h);
   else probe.clearViewOffset();
-  var distances=[],baseD=MOBILE_VIEW?worldDistance:3.4;
+  var fovHalf=Math.tan((camera.fov||38)*Math.PI/360);
+  function globeOverflow(distance){
+    var sinR=Math.min(.999,1/Math.max(1.02,distance));
+    var radius=(h/2)*Math.tan(Math.asin(sinR))/fovHalf;
+    var cx=w/2-Math.abs(viewOffsetTargetX||0),cy=h/2-Math.abs(viewOffsetTargetY||0);
+    var leftPad=mobile?6:22;
+    return Math.max(0,leftPad-(cx-radius))+Math.max(0,28-(cy-radius));
+  }
+  var distances=[],baseD=MOBILE_VIEW?worldDistance:3.68;
   [1,1.12,1.24,1.36,1.48,1.62].forEach(function(r){var d=Math.round(baseD*r*100)/100;if(distances.indexOf(d)===-1)distances.push(d)});
   if(shot.distance){var sd=Math.round(Math.min(MOBILE_VIEW?11.5:5.55,Math.max(MOBILE_VIEW?4:2.6,shot.distance))*100)/100;if(distances.indexOf(sd)===-1)distances.push(sd);}
   distances.sort(function(a,b){return a-b});
@@ -2260,6 +2268,7 @@ function fitShotToScreen(shot){
         overflow+=Math.max(0,safe.left-x)+Math.max(0,x-safe.right)+Math.max(0,safe.top-y)+Math.max(0,y-safe.bottom);
       });
       var turn=Math.abs(angles[ai])+Math.abs(angles[bi]);
+      overflow+=globeOverflow(distance)*1.4;
       if(overflow<1){
         var score=distance+turn*.7;
         if(!best||score<best.score)best={dir:dir,distance:distance,score:score};
@@ -2408,12 +2417,12 @@ function initScene(){
       float cloudA=smoothstep(0.06,0.62,cloudC)*0.9;
       // 云影：朝太阳方向偏移采样，强度跟着白昼走
       float cloudShadow=1.0-smoothstep(0.12,0.72,texture2D(cloudMap,cloudUv+sunVec*0.0022).r)*0.30*day;
-      vec3 lights=(pow(night,vec3(1.08))*vec3(1.0,0.84,0.62)*nightBoost+pow(nightSoft,vec3(1.2))*vec3(0.72,0.78,0.9)*nightBoost*0.24)*(1.0-day);
+      vec3 lights=(pow(night,vec3(1.08))*vec3(1.0,0.84,0.62)*nightBoost+pow(nightSoft,vec3(1.2))*vec3(0.72,0.78,0.9)*nightBoost*0.34)*(1.0-day);
       // 云层显式遮挡夜灯（比单纯按透明度混合更彻底）
       lights*=1.0-cloudA*0.92;
       vec3 lit=albedo*(0.035+diffuse*1.13)*cloudShadow;
       lit+=albedo*vec3(0.018,0.027,0.045);
-      vec3 color=lit*day+lights+albedo*vec3(0.055,0.07,0.095)*(1.0-day);
+      vec3 color=lit*day+lights+albedo*vec3(0.085,0.115,0.17)*(1.0-day);
       // 海面太阳耀斑：Cox–Munk 坡度分布（σ²≈0.03，约 5 m/s 风速）乘 Schlick 菲涅尔；用几何法线，海面不做法线扰动。
       // glintGain≈E/π·1/(πσ²)·(1/4) 的倒数关系：与漫反射同一套曝光（漫反射用 albedo·diffuse·1.13，即 E/π=1.13）
       vec3 hv=sunDir+V;vec3 Hm=hv*inversesqrt(max(dot(hv,hv),1e-8));
@@ -2444,7 +2453,7 @@ function initScene(){
       gl_FragColor=vec4(mix(earthSrgb,cloudCol,cloudA),1.0);
     }
   `;
-  earth=new THREE.Mesh(new THREE.SphereGeometry(1,lowPower?128:192,lowPower?96:128),new THREE.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},nightGlowMap:{value:nightGlow},normalMap:{value:normal},specMap:{value:specular},cloudMap:{value:clouds},sunDir:{value:sunDirection},nightBoost:{value:1.25},normalStrength:{value:5.0},glintGain:{value:9.4},cloudShift:{value:0}},vertexShader:earthVert,fragmentShader:earthFrag}));
+  earth=new THREE.Mesh(new THREE.SphereGeometry(1,lowPower?128:192,lowPower?96:128),new THREE.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},nightGlowMap:{value:nightGlow},normalMap:{value:normal},specMap:{value:specular},cloudMap:{value:clouds},sunDir:{value:sunDirection},nightBoost:{value:2.35},normalStrength:{value:5.0},glintGain:{value:9.4},cloudShift:{value:0}},vertexShader:earthVert,fragmentShader:earthFrag}));
   scene.add(earth);
 
   var atmoVert=`
@@ -2579,9 +2588,8 @@ function startScene(){
   var dir;
   if(p)dir=p.v.clone().normalize();
   else{
-    var sum=new THREE.Vector3();
-    POINTS_DATA.forEach(function(pt){if(pt.v&&pt.marker)sum.add(pt.v.clone().normalize())});
-    dir=sum.lengthSq()>.0001?sum.normalize():new THREE.Vector3(0,0,1);
+    // 设计稿：亚洲优先——初始镜头落在东亚/东南亚上空，中国、日本、韩国、印度、印尼同屏
+    dir=latLon(106,22,1).normalize();
   }
   camera.position.copy(dir.multiplyScalar(5.2));camera.lookAt(0,0,0);controls.update();
   body.classList.add('is-ready');
@@ -2608,7 +2616,7 @@ function onResize(){
   clearHover();
   var wasMobile=MOBILE_VIEW;
   MOBILE_VIEW=window.innerWidth<=760;
-  worldDistance=MOBILE_VIEW?6.9:3.4;countryDistance=MOBILE_VIEW?6.6:2.42;
+  worldDistance=MOBILE_VIEW?6.9:3.68;countryDistance=MOBILE_VIEW?6.6:2.42;
   if(controls){controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:5.6;}
   if(wasMobile!==MOBILE_VIEW&&sceneStarted&&sceneAvailable&&camera&&controls&&!summaryActive()){
     if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
@@ -3352,6 +3360,11 @@ function finalizeSummary(){
   summaryTrigger=null;
   measureUi();
 }
+var LANG_LABEL={zh:'中文',ja:'日本語',ko:'한국어',en:'English',fr:'Français',de:'Deutsch',es:'Español',it:'Italiano',ru:'Русский',id:'Bahasa Indonesia',pt:'Português',ar:'العربية'};
+function langLabelOf(){
+  for(var i=0;i<arguments.length;i++){var key=String(arguments[i]||'').toLowerCase().split('-')[0];if(LANG_LABEL[key])return LANG_LABEL[key]}
+  return '原文';
+}
 function openSummaryDrawer(code,place){
   cancelSummaryReturn();
   var pt=point(code);
@@ -3430,6 +3443,7 @@ function openStoryDialog(link){
   var originalText=originalEl?originalEl.textContent.trim():'';
   var originalNode=$('#story-dialog-original');
   originalNode.textContent=originalText;originalNode.hidden=!originalText;
+  originalNode.setAttribute('data-lang-label','原文 · '+(langLabelOf(originalEl?originalEl.getAttribute('lang'):'',titleEl?titleEl.getAttribute('lang'):'')));
   var noteNode=$('#draft-translation-note');if(noteNode){noteNode.hidden=true;noteNode.textContent='';}
   var summaryText=summaryEl?summaryEl.textContent.trim():'';
   var summaryBox=$('#story-dialog-summary'),emptyNode=$('#story-dialog-empty');
@@ -3477,6 +3491,7 @@ function openSummaryData(code,item,eventId,fallbackSummary){
   $('#story-dialog-title').textContent=primary;
   var originalNode=$('#story-dialog-original');
   originalNode.textContent=originalText;originalNode.lang=item.lang||'und';originalNode.hidden=!originalText;
+  originalNode.setAttribute('data-lang-label','原文 · '+langLabelOf(item.lang||''));
   var noteNode=$('#draft-translation-note');
   if(noteNode){
     if(useEventZh){noteNode.hidden=false;noteNode.textContent='中文为同事件聚类标题；该国这条样本暂未单独生成机器译文。';}
@@ -3654,7 +3669,7 @@ window.__WHS_DRAFT__={
 })();
 
 </script>
-<script src="assets/immersive/draft.js?v=869adea567"></script>
-<script src="assets/immersive/guide.js?v=869adea567"></script>
+<script src="assets/immersive/draft.js?v=6276a6932e"></script>
+<script src="assets/immersive/guide.js?v=6276a6932e"></script>
 </body>
 </html>

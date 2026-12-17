@@ -231,38 +231,13 @@
     syncSummaryPaperLayer();
   }
 
-  /* 晨报纸面层：与暗夜摘要同内容双图层，随破晓进度从下往上显影。
-     每一帧都只有「亮字暗底」或「深字亮底」两种可读组合，不会出现灰字灰底的中段。 */
+  /* 摘要只保留一份真实内容。地图转场已经提供空间连续性，不再克隆整棵标题/正文树，
+     避免重复排版、重复可访问性文本与过渡帧闪字。保留函数名以兼容现有调用点。 */
   function syncSummaryPaperLayer() {
     var drawer = document.getElementById('story-dialog');
     if (!drawer) return;
     var layer = drawer.querySelector('.summary-paper-layer');
-    if (!layer) {
-      layer = document.createElement('div');
-      layer.className = 'summary-paper-layer';
-      layer.setAttribute('aria-hidden', 'true');
-      drawer.appendChild(layer);
-    }
-    var frag = document.createDocumentFragment();
-    Array.prototype.forEach.call(drawer.children, function (child) {
-      if (child === layer) return;
-      var c = child.cloneNode(true);
-      if (c.id) {
-        if (c.id === 'story-dialog-summary-text') c.classList.add('clone-summary-text');
-        c.removeAttribute('id');
-      }
-      Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (el) {
-        if (el.id === 'story-dialog-summary-text') el.classList.add('clone-summary-text');
-        el.removeAttribute('id');
-      });
-      Array.prototype.forEach.call(c.querySelectorAll('button,a,input,select,textarea,[tabindex]'), function (el) {
-        el.setAttribute('tabindex', '-1');
-        el.setAttribute('aria-hidden', 'true');
-      });
-      frag.appendChild(c);
-    });
-    layer.textContent = '';
-    layer.appendChild(frag);
+    if (layer) layer.remove();
   }
 
   /* 摘要操作区：主操作显示国家对照数，次操作显示来源域名，配图标与动效 */

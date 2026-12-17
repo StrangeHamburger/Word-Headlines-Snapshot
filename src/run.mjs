@@ -555,6 +555,34 @@ async function main() {
     }
   }
 
+  // 多国同报的事件若没有任何展示项（例如只出现在各国第 4 条之后），
+  // 总览里的事件标题就会退回日文/韩文原文。每簇补翻一条代表标题，
+  // 保证首屏「多国同报」全部有中文；已有展示项入列的簇无需重复送翻。
+  const translateTargetSet = new Set(translateTargets);
+  const consensusEvents = new Map();
+  for (const entry of perCountry) {
+    if (DIRECT_ONLY_COUNTRIES.has(entry.country.code)) continue;
+    for (const item of entry.items || []) {
+      if (!item.eventId || (item.consensusCount || 0) < 2) continue;
+      if (!consensusEvents.has(item.eventId)) consensusEvents.set(item.eventId, []);
+      consensusEvents.get(item.eventId).push(item);
+    }
+  }
+  let extraConsensusTranslations = 0;
+  for (const members of consensusEvents.values()) {
+    if (members.some((member) => translateTargetSet.has(member))) continue;
+    const pick =
+      members.find((member) => !/^zh/i.test(String(member.lang || '')) && member.titleOriginal) ||
+      members.find((member) => member.titleOriginal);
+    if (!pick || translateTargetSet.has(pick)) continue;
+    translateTargets.push(pick);
+    translateTargetSet.add(pick);
+    extraConsensusTranslations += 1;
+  }
+  if (extraConsensusTranslations > 0) {
+    log(`多国同报补翻：${extraConsensusTranslations} 个不带展示项的事件簇补送代表标题`);
+  }
+
   // 展示项定下来之后才解析链接：目标只有这几十条
   await resolveDisplayedLinks(perCountry, opts);
 
