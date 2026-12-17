@@ -389,7 +389,7 @@ body.hide-original .overview-country-original { display: none !important; }
   .direct-tag { font-size: 10.5px; }
 }
 </style>
-<link rel="stylesheet" href="assets/immersive/draft.css?v=87e2429014">
+<link rel="stylesheet" href="assets/immersive/draft.css?v=845513ade6">
 </head>
 <body>
 <div id="universe" role="region" aria-label="本次快照的三维地球"></div>
@@ -3640,6 +3640,9 @@ function finalizeSummary(){
   var needReturn=!!(originSummaryCode&&currentSummaryCode&&originSummaryCode!==currentSummaryCode&&BY_CODE[originSummaryCode]&&BY_CODE[currentSummaryCode]);
   var switched=summarySwitched;
   var summaryCloseDist=MOBILE_VIEW?2.4:countryDistance;
+  var willAnimateReturn=!!((needReturn||switched)&&sceneAvailable&&sceneStarted&&camera&&!reduce);
+  // 清事件会立刻刷新一次标记：先进入返程状态，避免当前国家的圆点/圆环闪一帧。
+  if(willAnimateReturn)summaryReturning=true;
   // 摘要内切换过国家时，保留关闭动画结束时的 3D 近景相机作为下一段动画的起点，不做瞬间重置。
   if(!needReturn&&!switched){
     var pt=currentSummaryCode?point(currentSummaryCode):null;
@@ -3666,8 +3669,8 @@ function finalizeSummary(){
       } else {
         summaryReturning=true;
         flyTo(returnOrigin,false,summaryCloseDist,function(){
-          summaryReturning=false;
           swapCountry(returnOrigin,true,false);
+          summaryReturning=false;
           measureUi();
         });
       }
@@ -4004,7 +4007,7 @@ window.__WHS_DRAFT__={
 })();
 
 </script>
-<script src="assets/immersive/draft.js?v=87e2429014"></script>
-<script src="assets/immersive/guide.js?v=87e2429014"></script>
+<script src="assets/immersive/draft.js?v=845513ade6"></script>
+<script src="assets/immersive/guide.js?v=845513ade6"></script>
 </body>
 </html>

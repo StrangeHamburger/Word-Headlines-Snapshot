@@ -2257,6 +2257,9 @@ function finalizeSummary(){
   var needReturn=!!(originSummaryCode&&currentSummaryCode&&originSummaryCode!==currentSummaryCode&&BY_CODE[originSummaryCode]&&BY_CODE[currentSummaryCode]);
   var switched=summarySwitched;
   var summaryCloseDist=MOBILE_VIEW?2.4:countryDistance;
+  var willAnimateReturn=!!((needReturn||switched)&&sceneAvailable&&sceneStarted&&camera&&!reduce);
+  // 清事件会立刻刷新一次标记：先进入返程状态，避免当前国家的圆点/圆环闪一帧。
+  if(willAnimateReturn)summaryReturning=true;
   // 摘要内切换过国家时，保留关闭动画结束时的 3D 近景相机作为下一段动画的起点，不做瞬间重置。
   if(!needReturn&&!switched){
     var pt=currentSummaryCode?point(currentSummaryCode):null;
@@ -2283,8 +2286,8 @@ function finalizeSummary(){
       } else {
         summaryReturning=true;
         flyTo(returnOrigin,false,summaryCloseDist,function(){
-          summaryReturning=false;
           swapCountry(returnOrigin,true,false);
+          summaryReturning=false;
           measureUi();
         });
       }
