@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T12:41:05.692Z",
+  "updatedAt": "2026-12-17T12:47:17.481Z",
   "slots": [
     {
       "slot": "2026-12-10T18:00:00.000Z",
@@ -4006,75 +4006,96 @@
       "slot": "2026-12-17T12:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.116,
-          "band": "slight"
+          "jsd": 0.127,
+          "band": "clear"
         },
         "BR": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "CA": {
           "jsd": 0.095,
           "band": "slight"
         },
+        "CA": {
+          "jsd": 0.086,
+          "band": "slight"
+        },
         "MX": {
-          "jsd": 0.189,
+          "jsd": 0.219,
           "band": "clear"
         },
         "GB": {
-          "jsd": 0.079,
-          "band": "close"
+          "jsd": 0.086,
+          "band": "slight"
         },
         "DE": {
-          "jsd": 0.07,
-          "band": "close"
+          "jsd": 0.079,
+          "band": "slight"
         },
         "FR": {
-          "jsd": 0.111,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.073,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.075,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.132,
-          "band": "clear"
-        },
-        "JP": {
           "jsd": 0.092,
           "band": "slight"
         },
+        "IT": {
+          "jsd": 0.064,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.081,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.106,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.095,
+          "band": "slight"
+        },
         "KR": {
-          "jsd": 0.074,
+          "jsd": 0.073,
           "band": "slight"
         },
         "IN": {
-          "jsd": 0.087,
-          "band": "close"
+          "jsd": 0.107,
+          "band": "slight"
         },
         "ID": {
-          "jsd": 0.063,
+          "jsd": 0.057,
           "band": "close"
         },
         "CN": {
-          "jsd": 0.09,
+          "jsd": 0.074,
           "band": "slight"
         },
         "AU": {
-          "jsd": 0.065,
+          "jsd": 0.077,
           "band": "close"
         },
         "ZA": {
-          "jsd": 0.128,
-          "band": "clear"
+          "jsd": 0.117,
+          "band": "slight"
         }
       },
       "events": [
+        {
+          "id": "evt_363a68d850",
+          "titles": [
+            "Philippines Vice President Sara Duterte convicte",
+            "Philippine Senate votes to impeach VP Sarah Dute",
+            "Il Senato filippino vota l'impeachment per Sara "
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
         {
           "id": "evt_c76f111bc9",
           "titles": [
@@ -4096,55 +4117,18 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_363a68d850",
-          "titles": [
-            "Sara Duterte, Philippine Vice President, Is Conv",
-            "Philippine Senate votes to impeach VP Sarah Dute",
-            "Il Senato filippino vota l'impeachment per Sara "
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "GB",
-            "ID",
-            "IN",
-            "IT",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_a5fb5e55c5",
-          "titles": [
-            "Security Council fails to break deadlock over ne",
-            "Security Council fails to break deadlock over ne",
-            "À l’ONU, l’élection du prochain Secrétaire génér"
-          ],
-          "countries": [
-            "CA",
-            "CN",
-            "ES",
-            "FR",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
           "id": "evt_87847196b6",
           "titles": [
             "Le G20 à la gloire de Trump a déraillé sur l'Ukr",
             "Trump's embrace of Russia at G20 was not welcome",
-            "Contro “lo spettacolo rivoltante” di Trump al G2"
+            "Trump Blak-blakan Sebut Tak Suka Pemimpin di G20"
           ],
           "countries": [
             "AU",
             "FR",
             "ID",
-            "IT",
-            "MX"
+            "MX",
+            "RU"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
@@ -4152,9 +4136,9 @@
         {
           "id": "evt_647a4eaa7f",
           "titles": [
-            "TikTok écope d'une amende record de 1,9 milliard",
             "Kein ausreichender Kinderschutz: EU-Kommission v",
-            "Bruselas multa a TikTok con 1.900 millones por i"
+            "TikTok écope d'une amende record de 1,9 milliard",
+            "Maximulta Ue da 1,9 miliardi a TikTok, la piatta"
           ],
           "countries": [
             "DE",
@@ -4169,8 +4153,8 @@
           "id": "evt_7405580581",
           "titles": [
             "Death toll rises to 33 in India coal mine explos",
-            "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘",
-            "Bengal mine explosion LIVE: Safety audit to be c"
+            "Bengal mine explosion LIVE: Rescuers to cover an",
+            "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘"
           ],
           "countries": [
             "IN",
@@ -4183,9 +4167,9 @@
         {
           "id": "evt_39df5f3be5",
           "titles": [
+            "Burnham Lays Out a 10-Year Plan for Britain",
             "Burnham says ‘we are backing you as a country’ t",
-            "Burnham Vows to Scrap U.K. House of Lords and Re",
-            "Andy Burnham insists 10-year-plan will show he c"
+            "Burnham Vows to Scrap U.K. House of Lords and Re"
           ],
           "countries": [
             "AU",
@@ -4196,11 +4180,41 @@
           "lastDate": "2026-12-17"
         },
         {
+          "id": "evt_8802372ffb",
+          "titles": [
+            "UN-Soldaten bei israelischem Beschuss getötet",
+            "Israeli military 'inadvertently' strikes UN faci",
+            "4 cascos azules de la ONU mueren en los Altos de"
+          ],
+          "countries": [
+            "DE",
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_a5fb5e55c5",
+          "titles": [
+            "La ONU se encamina hacia un secretario interino ",
+            "Security Council fails to break deadlock over ne",
+            "联合国秘书长选举第11轮投票仍未果 或推举临时领导人"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
           "id": "evt_9d5fe7446b",
           "titles": [
-            "Noch in diesem Jahr: EU will Beitrittsverhandlun",
-            "Guerra Ucraina - Russia. Per Kiev adesione all’U",
-            "Венгрия и Словакия уступили. ЕС согласовал новый"
+            "Guerra Ucraina, il Consiglio Ue adotta ufficialm",
+            "Венгрия и Словакия уступили. ЕС согласовал новый",
+            "Guerra Ucraina - Russia. Per Kiev adesione all’U"
           ],
           "countries": [
             "DE",
@@ -4241,8 +4255,8 @@
         {
           "id": "evt_fadb6cf5ee",
           "titles": [
-            "[속보] 中상무부 \"미중, 무역 휴전 합의 연장할 것\"",
-            "商务部:中美将落实吉隆坡经贸磋商联合安排进一步延期"
+            "新闻加油站|商务部:中美将落实吉隆坡经贸磋商联合安排进一步延期",
+            "[속보] 中상무부 \"미중, 무역 휴전 합의 연장할 것\""
           ],
           "countries": [
             "CN",
@@ -4252,40 +4266,14 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_8802372ffb",
+          "id": "evt_66887ffb51",
           "titles": [
-            "Outcry as four UN peacekeepers killed in direct ",
-            "4 cascos azules de la ONU mueren en los Altos de"
-          ],
-          "countries": [
-            "GB",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_7202f41604",
-          "titles": [
-            "Lula da Silva emerge de la cumbre del G20 como l",
-            "Lula foi coerente e corajoso ao não assinar a de"
+            "Maduro vai pedir que acusações sejam retiradas n",
+            "Ex-Venezuelan President Nicolás Maduro returns t"
           ],
           "countries": [
             "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_ebc5f7352c",
-          "titles": [
-            "Mit Stimmen von AfD und BSW Sachsen-Anhalts Land",
-            "Allemagne : en Saxe-Anhalt, extrême droite et ga"
-          ],
-          "countries": [
-            "DE",
-            "FR"
+            "US"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
@@ -4304,53 +4292,14 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_c792445257",
+          "id": "evt_ebc5f7352c",
           "titles": [
-            "El BCE llega a la penúltima reunión de Lagarde c",
-            "Bank of England set to raise rates even as slowd"
+            "Sachsen-Anhalt: BSW-Fraktionschef Schulze vergle",
+            "Allemagne : en Saxe-Anhalt, extrême droite et ga"
           ],
           "countries": [
-            "ES",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_a34bbb321f",
-          "titles": [
-            "Iran Widens Strikes to Hit Vessels Carrying Ever",
-            "伊朗称霍尔木兹海峡以东两艘油轮发生爆炸"
-          ],
-          "countries": [
-            "CN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_bdc06ae31c",
-          "titles": [
-            "Canadá pide a sus ciudadanos guardar dinero en e",
-            "Australians should ‘only buy what they require’ "
-          ],
-          "countries": [
-            "AU",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_2edc2f82d0",
-          "titles": [
-            "Interim India-US trade deal: India to face 17% t",
-            "EUA e Colômbia fecham acordo para reduzir tarifa"
-          ],
-          "countries": [
-            "BR",
-            "IN"
+            "DE",
+            "FR"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
