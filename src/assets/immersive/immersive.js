@@ -58,6 +58,9 @@ var MOBILE_VIEW=window.innerWidth<=760;
 var worldDistance=MOBILE_VIEW?6.9:3.68,countryDistance=MOBILE_VIEW?6.6:2.55;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
+var summaryOriginCode=null;
+var summaryReturnTimer=0;
+function cancelSummaryReturn(){if(summaryReturnTimer){clearTimeout(summaryReturnTimer);summaryReturnTimer=0;}}
 var summaryState={open:false,progress:0,target:0,dawn:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null,covered:false};
 var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',RU:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',CN:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
 var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,CN:.84,RU:.62,JP:1.04,KR:1.12};
@@ -950,6 +953,7 @@ function enterPlaybackChapter(index){
   if(reduce&&playback.cam){playback.arrived=true;fireArrivalHook()}
 }
 function startPlayback(startIndex){
+  cancelSummaryReturn();
   playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){return !!EVENTS[id]});
   if(!playback.events.length||!playbackBar)return;
   playback.active=true;playback.paused=reduce;playback.manual=false;playback.finished=false;
@@ -1061,6 +1065,7 @@ function showWorldOverview(){
 function selectCountry(code,zoom,keepEvent){
   if(!point(code))return;
   closeStoryDialog(true);
+  cancelSummaryReturn();
   if(playback.active)stopPlayback(true);
   body.classList.remove('is-world-view');
   swapCountry(code,keepEvent,false);
@@ -1071,6 +1076,7 @@ function selectCountry(code,zoom,keepEvent){
 }
 function worldView(){
   closeStoryDialog(true);
+  cancelSummaryReturn();
   hideCountryIntro();
   if(playback.active)stopPlayback(true);
   clearHover();
@@ -1080,6 +1086,7 @@ function worldView(){
 function toggleGlobeMode(){
   if(!sceneAvailable||!globeToggle)return;
   closeStoryDialog(true);
+  cancelSummaryReturn();
   hideCountryIntro();
   var on=!body.classList.contains('is-globe-mode');
   body.classList.toggle('is-globe-mode',on);
@@ -2238,15 +2245,37 @@ function finalizeSummary(){
   if(flatRoot)flatRoot.style.opacity='0';
   if(focusEl)focusEl.style.opacity='0';
   if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','true');
-  var currentSummaryCode=summaryState.code;
-  var pt=currentSummaryCode?point(currentSummaryCode):null;
-  if(pt&&pt.v&&camera){camera.position.copy(pt.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);}
+  var currentSummaryCode=summaryState.code,originSummaryCode=summaryOriginCode;
+  var needReturn=!!(originSummaryCode&&currentSummaryCode&&originSummaryCode!==currentSummaryCode&&BY_CODE[originSummaryCode]&&BY_CODE[currentSummaryCode]);
+  // 摘要内切换过国家时，保留关闭动画结束时的近景镜头作为回程起点；不要先瞬间拉远到国家远景。
+  if(!needReturn){
+    var pt=currentSummaryCode?point(currentSummaryCode):null;
+    if(pt&&pt.v&&camera){camera.position.copy(pt.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);}
+  }
   if(controls){controls.enabled=true;controls.update();}
   if(activeEvent||pinnedEvent)clearEvent();
   clearHover();hideHint();
   suppressHoverEvent=true;
   var release=function(){suppressHoverEvent=false;document.removeEventListener('pointermove',release);};
   document.addEventListener('pointermove',release,{passive:true});
+  cancelSummaryReturn();
+  if(needReturn){
+    body.classList.remove('is-world-view');
+    if(activeCode!==currentSummaryCode||!document.querySelector('.country.is-current[data-code="'+currentSummaryCode+'"]'))swapCountry(currentSummaryCode,true,false);
+    if(sceneAvailable)body.classList.add('is-zoomed');
+    var returnOrigin=originSummaryCode,holdCode=currentSummaryCode;
+    summaryReturnTimer=setTimeout(function(){
+      summaryReturnTimer=0;
+      if(summaryState.open||summaryState.progress>0||playback.active)return;
+      if(activeCode!==holdCode)return;
+      swapCountry(returnOrigin,true,false);
+      if(sceneAvailable&&sceneStarted){
+        if(reduce){var rp=point(returnOrigin);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);if(controls)controls.update();}}
+        else flyTo(returnOrigin,false);
+      }
+    },520);
+  }
+  summaryOriginCode=null;
   summaryState.code=null;summaryState.place=null;summaryState.targetDir=null;
   if(summaryTrigger&&summaryTrigger.focus){try{summaryTrigger.focus({preventScroll:true});}catch(_){}}
   summaryTrigger=null;
@@ -2258,6 +2287,7 @@ function langLabelOf(){
   return '原文';
 }
 function openSummaryDrawer(code,place){
+  cancelSummaryReturn();
   var pt=point(code);
   place=place||{label:pt?pt.name:'',lon:pt?pt.lon:0,lat:pt?pt.lat:0};
   if(summaryState.open&&summaryState.progress>0){
@@ -2352,6 +2382,7 @@ function openStoryDialog(link){
   if(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||'')){sourceBtn.href=sourceLink.getAttribute('href');sourceBtn.hidden=false}else{sourceBtn.hidden=true;sourceBtn.removeAttribute('href')}
   if(playback.active)pausePlayback(true);
   summaryTrigger=link;
+  if(!summaryState.open||summaryState.progress<=0)summaryOriginCode=code||null;
   openSummaryDrawer(code,headlinePlaceOf(item,code));
 }
 
