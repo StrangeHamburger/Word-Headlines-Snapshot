@@ -169,11 +169,19 @@
       stamp.setAttribute('aria-hidden', 'true');
       stamp.innerHTML = stampSvg(i);
 
-      btn.appendChild(top);
-      btn.appendChild(titleEl);
-      btn.appendChild(foot);
-      btn.appendChild(prog);
-      btn.appendChild(stamp);
+      var stub = document.createElement('span');
+      stub.className = 'ticket-stub';
+      stub.appendChild(top);
+      stub.appendChild(prog);
+
+      var body = document.createElement('span');
+      body.className = 'ticket-body';
+      body.appendChild(titleEl);
+      body.appendChild(foot);
+      body.appendChild(stamp);
+
+      btn.appendChild(stub);
+      btn.appendChild(body);
 
       btn.addEventListener('click', function () { startAt(i); });
       btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'touch') return; setPreview(i); });
