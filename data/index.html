@@ -389,7 +389,7 @@ body.hide-original .overview-country-original { display: none !important; }
   .direct-tag { font-size: 10.5px; }
 }
 </style>
-<link rel="stylesheet" href="assets/immersive/draft.css?v=77b0a10868">
+<link rel="stylesheet" href="assets/immersive/draft.css?v=56ea29c29e">
 </head>
 <body>
 <div id="universe" role="region" aria-label="本次快照的三维地球"></div>
@@ -1442,8 +1442,7 @@ var worldDistance=MOBILE_VIEW?6.9:3.68,countryDistance=MOBILE_VIEW?6.6:2.55;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
 var summaryOriginCode=null;
-var summaryReturnTimer=0;
-function cancelSummaryReturn(){if(summaryReturnTimer){clearTimeout(summaryReturnTimer);summaryReturnTimer=0;}}
+var summarySwitched=false;
 var summaryState={open:false,progress:0,target:0,dawn:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null,covered:false};
 var FOCUS_COLORS={US:'#55A7FF',CA:'#55A7FF',MX:'#55A7FF',BR:'#55A7FF',GB:'#B69CFF',DE:'#B69CFF',FR:'#B69CFF',IT:'#B69CFF',ES:'#B69CFF',RU:'#B69CFF',JP:'#FFC35A',KR:'#FFC35A',IN:'#FFC35A',ID:'#FFC35A',CN:'#FFC35A',AU:'#42D6C5',ZA:'#E8A754'};
 var DESKTOP_FIT={US:.82,CA:.78,BR:.82,AU:.80,MX:.92,IN:.92,ID:.88,ZA:.94,GB:1.04,DE:1.04,FR:1.04,IT:1.06,ES:1.02,CN:.84,RU:.62,JP:1.04,KR:1.12};
@@ -2336,7 +2335,6 @@ function enterPlaybackChapter(index){
   if(reduce&&playback.cam){playback.arrived=true;fireArrivalHook()}
 }
 function startPlayback(startIndex){
-  cancelSummaryReturn();
   playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){return !!EVENTS[id]});
   if(!playback.events.length||!playbackBar)return;
   playback.active=true;playback.paused=reduce;playback.manual=false;playback.finished=false;
@@ -2448,7 +2446,6 @@ function showWorldOverview(){
 function selectCountry(code,zoom,keepEvent){
   if(!point(code))return;
   closeStoryDialog(true);
-  cancelSummaryReturn();
   if(playback.active)stopPlayback(true);
   body.classList.remove('is-world-view');
   swapCountry(code,keepEvent,false);
@@ -2459,7 +2456,6 @@ function selectCountry(code,zoom,keepEvent){
 }
 function worldView(){
   closeStoryDialog(true);
-  cancelSummaryReturn();
   hideCountryIntro();
   if(playback.active)stopPlayback(true);
   clearHover();
@@ -2469,7 +2465,6 @@ function worldView(){
 function toggleGlobeMode(){
   if(!sceneAvailable||!globeToggle)return;
   closeStoryDialog(true);
-  cancelSummaryReturn();
   hideCountryIntro();
   var on=!body.classList.contains('is-globe-mode');
   body.classList.toggle('is-globe-mode',on);
@@ -3630,8 +3625,9 @@ function finalizeSummary(){
   if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','true');
   var currentSummaryCode=summaryState.code,originSummaryCode=summaryOriginCode;
   var needReturn=!!(originSummaryCode&&currentSummaryCode&&originSummaryCode!==currentSummaryCode&&BY_CODE[originSummaryCode]&&BY_CODE[currentSummaryCode]);
-  // 摘要内切换过国家时，保留关闭动画结束时的近景镜头作为回程起点；不要先瞬间拉远到国家远景。
-  if(!needReturn){
+  var switched=summarySwitched;
+  // 摘要内切换过国家时，保留关闭动画结束时的 3D 近景相机作为下一段动画的起点，不做瞬间重置。
+  if(!needReturn&&!switched){
     var pt=currentSummaryCode?point(currentSummaryCode):null;
     if(pt&&pt.v&&camera){camera.position.copy(pt.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);}
   }
@@ -3641,24 +3637,23 @@ function finalizeSummary(){
   suppressHoverEvent=true;
   var release=function(){suppressHoverEvent=false;document.removeEventListener('pointermove',release);};
   document.addEventListener('pointermove',release,{passive:true});
-  cancelSummaryReturn();
   if(needReturn){
     body.classList.remove('is-world-view');
     if(activeCode!==currentSummaryCode||!document.querySelector('.country.is-current[data-code="'+currentSummaryCode+'"]'))swapCountry(currentSummaryCode,true,false);
     if(sceneAvailable)body.classList.add('is-zoomed');
-    var returnOrigin=originSummaryCode,holdCode=currentSummaryCode;
-    summaryReturnTimer=setTimeout(function(){
-      summaryReturnTimer=0;
-      if(summaryState.open||summaryState.progress>0||playback.active)return;
-      if(activeCode!==holdCode)return;
-      swapCountry(returnOrigin,true,false);
-      if(sceneAvailable&&sceneStarted){
-        if(reduce){var rp=point(returnOrigin);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);if(controls)controls.update();}}
-        else flyTo(returnOrigin,false);
-      }
-    },520);
+    // 平面刚变成当前国家的 3D 近景：紧接着沿球面平滑飞回最初打开摘要的国家，
+    // 旋转与回退距离放在同一段补间里完成，避免任何瞬间拉远的跳变。
+    swapCountry(originSummaryCode,true,false);
+    if(sceneAvailable&&sceneStarted){
+      if(reduce){var rp=point(originSummaryCode);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);if(controls)controls.update();}}
+      else flyTo(originSummaryCode,false);
+    }
+  } else if(switched&&sceneAvailable&&sceneStarted){
+    // 切回原国家（或当前就在目标国家）：从近景平滑回到当前国家的标准 3D 视角
+    if(reduce){var cp=point(currentSummaryCode);if(cp&&cp.v&&camera){camera.position.copy(cp.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);if(controls)controls.update();}}
+    else flyTo(currentSummaryCode,false);
   }
-  summaryOriginCode=null;
+  summaryOriginCode=null;summarySwitched=false;
   summaryState.code=null;summaryState.place=null;summaryState.targetDir=null;
   if(summaryTrigger&&summaryTrigger.focus){try{summaryTrigger.focus({preventScroll:true});}catch(_){}}
   summaryTrigger=null;
@@ -3670,17 +3665,17 @@ function langLabelOf(){
   return '原文';
 }
 function openSummaryDrawer(code,place){
-  cancelSummaryReturn();
   var pt=point(code);
   place=place||{label:pt?pt.name:'',lon:pt?pt.lon:0,lat:pt?pt.lat:0};
   if(summaryState.open&&summaryState.progress>0){
     summaryState.code=code;summaryState.place=place;summaryLayout(code,place);bakeFlatMap(code,place);
     // 摘要内切换同题国家时，同步把底层地球镜头端点改到新国家：
-    // 关闭摘要时露出的地球已经是澳大利亚，而不是先回日本再跳到澳大利亚。
+    // 关闭摘要时平面图原地变成该国的 3D 近景，不再中途拉远。
+    summarySwitched=true;
     var switchDir=latLon(place.lon,place.lat,1.009).normalize();
     summaryState.targetDir=switchDir;
     summaryState.startDir=switchDir.clone();
-    summaryState.startDist=countryDistance;
+    summaryState.startDist=summaryState.pushedDist;
     summaryState.slerpQuat=null;
     if(camera&&controls){camera.position.copy(switchDir).multiplyScalar(summaryState.pushedDist);camera.lookAt(0,0,0);}
     return;
@@ -3689,6 +3684,7 @@ function openSummaryDrawer(code,place){
   if(activeEvent||pinnedEvent)clearEvent();
   clearHover();hideHint();
   suppressHoverEvent=true;
+  summarySwitched=false;
   summaryState.open=true;summaryState.target=1;summaryState.code=code||null;summaryState.place=place;
   summaryState.progress=reduce?1:0;
   summaryState.startDir=camera?camera.position.clone().normalize():null;
@@ -3973,7 +3969,7 @@ window.__WHS_DRAFT__={
 })();
 
 </script>
-<script src="assets/immersive/draft.js?v=77b0a10868"></script>
-<script src="assets/immersive/guide.js?v=77b0a10868"></script>
+<script src="assets/immersive/draft.js?v=56ea29c29e"></script>
+<script src="assets/immersive/guide.js?v=56ea29c29e"></script>
 </body>
 </html>
