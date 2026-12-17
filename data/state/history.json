@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T12:47:17.481Z",
+  "updatedAt": "2026-12-17T12:56:23.485Z",
   "slots": [
     {
       "slot": "2026-12-10T18:00:00.000Z",
@@ -4006,71 +4006,71 @@
       "slot": "2026-12-17T12:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.127,
-          "band": "clear"
+          "jsd": 0.114,
+          "band": "slight"
         },
         "BR": {
-          "jsd": 0.095,
+          "jsd": 0.093,
           "band": "slight"
         },
         "CA": {
-          "jsd": 0.086,
+          "jsd": 0.109,
           "band": "slight"
         },
         "MX": {
-          "jsd": 0.219,
+          "jsd": 0.227,
           "band": "clear"
         },
         "GB": {
-          "jsd": 0.086,
-          "band": "slight"
+          "jsd": 0.081,
+          "band": "close"
         },
         "DE": {
-          "jsd": 0.079,
+          "jsd": 0.084,
           "band": "slight"
         },
         "FR": {
-          "jsd": 0.092,
+          "jsd": 0.09,
           "band": "slight"
         },
         "IT": {
-          "jsd": 0.064,
-          "band": "close"
+          "jsd": 0.082,
+          "band": "slight"
         },
         "ES": {
-          "jsd": 0.081,
-          "band": "slight"
+          "jsd": 0.074,
+          "band": "close"
         },
         "RU": {
-          "jsd": 0.106,
-          "band": "slight"
+          "jsd": 0.126,
+          "band": "clear"
         },
         "JP": {
-          "jsd": 0.095,
+          "jsd": 0.098,
           "band": "slight"
         },
         "KR": {
-          "jsd": 0.073,
+          "jsd": 0.095,
           "band": "slight"
         },
         "IN": {
-          "jsd": 0.107,
+          "jsd": 0.113,
           "band": "slight"
         },
         "ID": {
-          "jsd": 0.057,
+          "jsd": 0.067,
           "band": "close"
         },
         "CN": {
-          "jsd": 0.074,
+          "jsd": 0.081,
           "band": "slight"
         },
         "AU": {
-          "jsd": 0.077,
+          "jsd": 0.068,
           "band": "close"
         },
         "ZA": {
-          "jsd": 0.117,
+          "jsd": 0.114,
           "band": "slight"
         }
       },
@@ -4078,14 +4078,13 @@
         {
           "id": "evt_363a68d850",
           "titles": [
-            "Philippines Vice President Sara Duterte convicte",
+            "Sara Duterte, Philippine Vice President, Is Conv",
             "Philippine Senate votes to impeach VP Sarah Dute",
             "Il Senato filippino vota l'impeachment per Sara "
           ],
           "countries": [
             "AU",
             "CN",
-            "GB",
             "ID",
             "IN",
             "IT",
@@ -4099,9 +4098,9 @@
         {
           "id": "evt_c76f111bc9",
           "titles": [
-            "Trump Announces Veto of Epstein Files Bill Minut",
-            "Trump vetoes Epstein bill, blocking survivors’ n",
-            "Trump veta una ley que exigía divulgar más docum"
+            "What's in the new Epstein bill and why is Trump ",
+            "What's in the new Epstein bill and why is Trump ",
+            "Trump vetoes Epstein bill, blocking survivors’ n"
           ],
           "countries": [
             "BR",
@@ -4110,7 +4109,6 @@
             "ES",
             "FR",
             "GB",
-            "KR",
             "US"
           ],
           "days": 1,
@@ -4120,15 +4118,16 @@
           "id": "evt_87847196b6",
           "titles": [
             "Le G20 à la gloire de Trump a déraillé sur l'Ukr",
-            "Trump's embrace of Russia at G20 was not welcome",
-            "Trump Blak-blakan Sebut Tak Suka Pemimpin di G20"
+            "G20 leaders diverge from Trump as U.S. and China",
+            "Trump's embrace of Russia at G20 was not welcome"
           ],
           "countries": [
             "AU",
+            "CA",
             "FR",
             "ID",
-            "MX",
-            "RU"
+            "KR",
+            "MX"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
@@ -4136,9 +4135,9 @@
         {
           "id": "evt_647a4eaa7f",
           "titles": [
-            "Kein ausreichender Kinderschutz: EU-Kommission v",
             "TikTok écope d'une amende record de 1,9 milliard",
-            "Maximulta Ue da 1,9 miliardi a TikTok, la piatta"
+            "Kein ausreichender Kinderschutz: EU-Kommission v",
+            "Bruselas multa a TikTok con 1.900 millones por i"
           ],
           "countries": [
             "DE",
@@ -4150,33 +4149,35 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_7405580581",
+          "id": "evt_3ef88527f1",
           "titles": [
-            "Death toll rises to 33 in India coal mine explos",
-            "Bengal mine explosion LIVE: Rescuers to cover an",
-            "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘"
+            "Security Council fails to break deadlock over ne",
+            "Security Council fails to break deadlock over ne",
+            "À l’ONU, l’élection du prochain Secrétaire génér"
           ],
           "countries": [
-            "IN",
-            "JP",
-            "US"
+            "CA",
+            "ES",
+            "FR",
+            "IN"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_39df5f3be5",
+          "id": "evt_d23155ee55",
           "titles": [
-            "Burnham Lays Out a 10-Year Plan for Britain",
-            "Burnham says ‘we are backing you as a country’ t",
-            "Burnham Vows to Scrap U.K. House of Lords and Re"
+            "Ukraine and Russia swap 1,000 more prisoners und",
+            "Ukraine prisoner swap will ‘change perceptions’,",
+            "通讯丨“只想快点拥抱亲人”——俄乌战俘踏上回家路"
           ],
           "countries": [
-            "AU",
+            "CN",
             "GB",
+            "RU",
             "US"
           ],
-          "days": 1,
+          "days": 2,
           "lastDate": "2026-12-17"
         },
         {
@@ -4195,16 +4196,31 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_a5fb5e55c5",
+          "id": "evt_39df5f3be5",
           "titles": [
-            "La ONU se encamina hacia un secretario interino ",
-            "Security Council fails to break deadlock over ne",
-            "联合国秘书长选举第11轮投票仍未果 或推举临时领导人"
+            "UK Leader Burnham Vows to Abolish House of Lords",
+            "Burnham promises to ‘build a more hopeful Britai",
+            "Every household to pay £150 levy to replace BBC "
           ],
           "countries": [
-            "CA",
-            "CN",
-            "ES"
+            "AU",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_7405580581",
+          "titles": [
+            "Death toll rises to 33 in India coal mine explos",
+            "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘",
+            "Bengal mine explosion LIVE: Centre to undertake "
+          ],
+          "countries": [
+            "IN",
+            "JP",
+            "US"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
@@ -4212,9 +4228,9 @@
         {
           "id": "evt_9d5fe7446b",
           "titles": [
-            "Guerra Ucraina, il Consiglio Ue adotta ufficialm",
-            "Венгрия и Словакия уступили. ЕС согласовал новый",
-            "Guerra Ucraina - Russia. Per Kiev adesione all’U"
+            "Noch in diesem Jahr: EU will Beitrittsverhandlun",
+            "Guerra Ucraina - Russia. Per Kiev adesione all’U",
+            "Венгрия и Словакия уступили. ЕС согласовал новый"
           ],
           "countries": [
             "DE",
@@ -4225,18 +4241,31 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_d23155ee55",
+          "id": "evt_7ece6ae78b",
           "titles": [
-            "Russia and Ukraine conduct their biggest prisone",
-            "Ukraine prisoner swap will ‘change perceptions’,",
-            "Семерых жителей Карелии возвратили из украинског"
+            "米中首脳会談、トランプ氏「AIの安全策を協議」...台湾問題は「あまり議論せず」",
+            "Trump is willing to export more chips to China, ",
+            "北京对“习特会”高度评价,但现实情况更为复杂"
           ],
           "countries": [
-            "GB",
-            "RU",
-            "US"
+            "AU",
+            "CN",
+            "JP"
           ],
-          "days": 2,
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_48a58d24ab",
+          "titles": [
+            "La Policía acude a la sede de Vox después de que",
+            "Spagna, perquisizione nella sede di Vox a Madrid"
+          ],
+          "countries": [
+            "ES",
+            "IT"
+          ],
+          "days": 1,
           "lastDate": "2026-12-17"
         },
         {
@@ -4253,27 +4282,14 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_fadb6cf5ee",
+          "id": "evt_cb20334f33",
           "titles": [
-            "新闻加油站|商务部:中美将落实吉隆坡经贸磋商联合安排进一步延期",
-            "[속보] 中상무부 \"미중, 무역 휴전 합의 연장할 것\""
+            "Сенат США запретил импорт авто из КНР: будет ли ",
+            "US-Senat stimmt für Importverbot chinesischer Au"
           ],
           "countries": [
-            "CN",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_66887ffb51",
-          "titles": [
-            "Maduro vai pedir que acusações sejam retiradas n",
-            "Ex-Venezuelan President Nicolás Maduro returns t"
-          ],
-          "countries": [
-            "BR",
-            "US"
+            "DE",
+            "RU"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
@@ -4292,14 +4308,27 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_ebc5f7352c",
+          "id": "evt_809205c2b6",
           "titles": [
-            "Sachsen-Anhalt: BSW-Fraktionschef Schulze vergle",
-            "Allemagne : en Saxe-Anhalt, extrême droite et ga"
+            "Iran Widens Strikes to Hit Vessels Carrying Ever",
+            "伊朗称霍尔木兹海峡以东两艘油轮发生爆炸"
           ],
           "countries": [
-            "DE",
-            "FR"
+            "CN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_805e546868",
+          "titles": [
+            "Canadá pide a sus ciudadanos guardar dinero en e",
+            "Australians should ‘only buy what they require’ "
+          ],
+          "countries": [
+            "AU",
+            "MX"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
