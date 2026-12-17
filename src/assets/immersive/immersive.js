@@ -1110,11 +1110,11 @@ function flyVector(endDir,endDist,world){
   cameraTween={start:performance.now(),duration:world?Math.min(1500,950+angle*280):(startZoomed?1300:1450),startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist};
   markInteraction();
 }
-function flyTo(code,world){
+function flyTo(code,world,endDistOverride){
   if(!sceneAvailable||!camera)return;
   var p=world?null:point(code);if(!world&&!p)return;
   var endDir=world?camera.position.clone().normalize():p.v.clone().normalize();
-  flyVector(endDir,world?worldDistance:countryDistance,world);
+  flyVector(endDir,world?worldDistance:(endDistOverride||countryDistance),world);
 }
 function computeEventShot(codes){
   var points=codes.map(function(code){return BY_CODE[code]}).filter(function(p){return p&&p.v});
@@ -2205,6 +2205,12 @@ function updateSummary(now,dt){
     var dir=endDir;
     if(summaryState.slerpQuat){var q=new THREE.Quaternion().slerp(summaryState.slerpQuat,pushT);dir=startDir.clone().applyQuaternion(q);}
     var dist=startDist+(summaryState.pushedDist-startDist)*pushT;
+    // 手机端退出摘要：平面图缓慢淡成当前国家的 3D 近景，而不是退到远景地球
+    var closing=!summaryState.open&&summaryState.target<=0;
+    if(closing&&MOBILE_VIEW&&!reduce){
+      var closeT=easeInOut(1-p);
+      dist=summaryState.pushedDist+(2.4-summaryState.pushedDist)*closeT;
+    }
     camera.position.copy(dir).multiplyScalar(dist);camera.lookAt(0,0,0);
   }
   var expectedKey=summaryState.code?summaryMapKey(summaryState.code,summaryState.place):'';
@@ -2243,10 +2249,11 @@ function finalizeSummary(){
   var currentSummaryCode=summaryState.code,originSummaryCode=summaryOriginCode;
   var needReturn=!!(originSummaryCode&&currentSummaryCode&&originSummaryCode!==currentSummaryCode&&BY_CODE[originSummaryCode]&&BY_CODE[currentSummaryCode]);
   var switched=summarySwitched;
+  var summaryCloseDist=MOBILE_VIEW?2.4:countryDistance;
   // 摘要内切换过国家时，保留关闭动画结束时的 3D 近景相机作为下一段动画的起点，不做瞬间重置。
   if(!needReturn&&!switched){
     var pt=currentSummaryCode?point(currentSummaryCode):null;
-    if(pt&&pt.v&&camera){camera.position.copy(pt.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);}
+    if(pt&&pt.v&&camera){camera.position.copy(pt.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);}
   }
   if(controls){controls.enabled=true;controls.update();}
   if(activeEvent||pinnedEvent)clearEvent();
@@ -2262,13 +2269,13 @@ function finalizeSummary(){
     // 旋转与回退距离放在同一段补间里完成，避免任何瞬间拉远的跳变。
     swapCountry(originSummaryCode,true,false);
     if(sceneAvailable&&sceneStarted){
-      if(reduce){var rp=point(originSummaryCode);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);if(controls)controls.update();}}
-      else flyTo(originSummaryCode,false);
+      if(reduce){var rp=point(originSummaryCode);if(rp&&rp.v&&camera){camera.position.copy(rp.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);if(controls)controls.update();}}
+      else flyTo(originSummaryCode,false,summaryCloseDist);
     }
   } else if(switched&&sceneAvailable&&sceneStarted){
     // 切回原国家（或当前就在目标国家）：从近景平滑回到当前国家的标准 3D 视角
-    if(reduce){var cp=point(currentSummaryCode);if(cp&&cp.v&&camera){camera.position.copy(cp.v.clone().normalize().multiplyScalar(countryDistance));camera.lookAt(0,0,0);if(controls)controls.update();}}
-    else flyTo(currentSummaryCode,false);
+    if(reduce){var cp=point(currentSummaryCode);if(cp&&cp.v&&camera){camera.position.copy(cp.v.clone().normalize().multiplyScalar(summaryCloseDist));camera.lookAt(0,0,0);if(controls)controls.update();}}
+    else flyTo(currentSummaryCode,false,summaryCloseDist);
   }
   summaryOriginCode=null;summarySwitched=false;
   summaryState.code=null;summaryState.place=null;summaryState.targetDir=null;
