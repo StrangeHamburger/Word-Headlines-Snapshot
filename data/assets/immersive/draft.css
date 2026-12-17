@@ -5040,6 +5040,9 @@ body.hide-original .translation-note{display:none!important}
 .ticket{
   --cut:5px;
   --perf:31px;
+  --tk-border:rgba(204,220,236,.2);
+  --tk-stub-bg:linear-gradient(180deg,rgba(22,31,45,.88) 0%,rgba(17,25,37,.9) 100%);
+  --tk-body-bg:linear-gradient(180deg,rgba(15,22,34,.91) 0%,rgba(11,17,28,.92) 100%);
   position:relative;
   flex:1 1 0;
   min-width:0;
@@ -5047,53 +5050,87 @@ body.hide-original .translation-note{display:none!important}
   flex-direction:column;
   align-items:stretch;
   padding:0;
-  border:1px solid rgba(204,220,236,.2);
-  border-radius:3px;
-  background:linear-gradient(180deg,rgba(22,31,45,.88) 0%,rgba(11,17,28,.92) 100%);
+  border:0;
+  background:none;
   color:var(--paper);
   text-align:left;
   font:inherit;
   cursor:pointer;
-  overflow:hidden;
   isolation:isolate;
-  -webkit-mask-image:
-    radial-gradient(circle at 0 var(--perf), transparent var(--cut), #000 calc(var(--cut) + .5px)),
-    radial-gradient(circle at 100% var(--perf), transparent var(--cut), #000 calc(var(--cut) + .5px));
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle at 0 var(--perf), transparent var(--cut), #000 calc(var(--cut) + .5px)),
-    radial-gradient(circle at 100% var(--perf), transparent var(--cut), #000 calc(var(--cut) + .5px));
-  mask-composite: intersect;
-  box-shadow:0 6px 18px rgba(0,0,0,.24);
-  transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .22s ease,background .22s ease,box-shadow .28s ease,opacity .22s ease;
+  filter:drop-shadow(0 6px 9px rgba(0,0,0,.24));
+  transition:transform .28s cubic-bezier(.16,1,.3,1),filter .28s ease,opacity .22s ease;
   -webkit-tap-highlight-color:transparent;
-}
-.ticket::after{
-  content:"";
-  position:absolute;
-  left:8px;
-  right:8px;
-  top:var(--perf);
-  border-top:1px dashed rgba(204,220,236,.24);
-  pointer-events:none;
 }
 .ticket:hover,
 .ticket.is-hover,
 .ticket:focus-visible{
+  --tk-border:rgba(240,203,132,.56);
+  --tk-stub-bg:linear-gradient(180deg,rgba(30,40,56,.92) 0%,rgba(25,34,49,.93) 100%);
+  --tk-body-bg:linear-gradient(180deg,rgba(24,33,48,.93) 0%,rgba(14,21,33,.94) 100%);
   transform:translateY(-2px);
-  border-color:rgba(240,203,132,.56);
-  background:linear-gradient(180deg,rgba(30,40,56,.92) 0%,rgba(14,21,33,.94) 100%);
-  box-shadow:0 12px 26px rgba(0,0,0,.36),0 0 0 1px rgba(240,203,132,.12);
+  filter:drop-shadow(0 11px 13px rgba(0,0,0,.36)) drop-shadow(0 0 1px rgba(240,203,132,.4));
 }
 .ticket:focus-visible{outline:2px solid rgba(171,203,234,.85);outline-offset:3px}
 .ticket:active{transform:translateY(0) scale(.99)}
+
+/* 票根拆成上下两片：上半截存根可独立歪开，下半截保持原位 */
+.ticket-stub,
+.ticket-body{
+  display:block;
+  position:relative;
+  border:1px solid var(--tk-border);
+  transition:border-color .22s ease,background .22s ease;
+}
+.ticket-stub{
+  flex:none;
+  height:var(--perf);
+  border-bottom:0;
+  border-radius:3px 3px 0 0;
+  background:var(--tk-stub-bg);
+  transform-origin:left bottom;
+  transition:transform .46s cubic-bezier(.34,1.45,.64,1),border-color .22s ease,background .22s ease;
+  -webkit-mask-image:
+    radial-gradient(circle at 0 100%, transparent var(--cut), #000 calc(var(--cut) + .5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--cut), #000 calc(var(--cut) + .5px));
+  -webkit-mask-composite:source-in;
+  mask-image:
+    radial-gradient(circle at 0 100%, transparent var(--cut), #000 calc(var(--cut) + .5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--cut), #000 calc(var(--cut) + .5px));
+  mask-composite:intersect;
+}
+.ticket-body{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  border-top:0;
+  border-radius:0 0 3px 3px;
+  background:var(--tk-body-bg);
+  -webkit-mask-image:
+    radial-gradient(circle at 0 0, transparent var(--cut), #000 calc(var(--cut) + .5px)),
+    radial-gradient(circle at 100% 0, transparent var(--cut), #000 calc(var(--cut) + .5px));
+  -webkit-mask-composite:source-in;
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--cut), #000 calc(var(--cut) + .5px)),
+    radial-gradient(circle at 100% 0, transparent var(--cut), #000 calc(var(--cut) + .5px));
+  mask-composite:intersect;
+}
+.ticket-stub::after{
+  content:"";
+  position:absolute;
+  left:8px;
+  right:8px;
+  bottom:0;
+  border-top:1px dashed rgba(204,220,236,.24);
+  pointer-events:none;
+}
 
 .ticket-top{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:5px;
-  height:var(--perf);
+  height:100%;
   padding:0 10px;
   font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
   font-size:9px;
@@ -5166,8 +5203,9 @@ body.hide-original .translation-note{display:none!important}
   left:0;
   right:0;
   bottom:0;
+  z-index:1;
   height:2px;
-  background:rgba(255,255,255,.05);
+  background:none;
   pointer-events:none;
 }
 .ticket-progress i{
@@ -5183,22 +5221,27 @@ body.hide-original .translation-note{display:none!important}
 .ticket.is-done .ticket-progress i{background:rgba(236,214,174,.42);box-shadow:none}
 
 .ticket.is-current{
+  --tk-border:rgba(240,203,132,.74);
+  --tk-stub-bg:linear-gradient(180deg,rgba(38,42,48,.95) 0%,rgba(32,35,42,.95) 100%);
+  --tk-body-bg:linear-gradient(180deg,rgba(26,30,38,.96) 0%,rgba(16,21,30,.96) 100%);
   transform:translateY(-2px);
-  border-color:rgba(240,203,132,.74);
-  background:linear-gradient(180deg,rgba(38,42,48,.95) 0%,rgba(16,21,30,.96) 100%);
-  box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 0 1px rgba(240,203,132,.16),0 0 22px rgba(240,203,132,.1);
+  filter:drop-shadow(0 9px 13px rgba(0,0,0,.4)) drop-shadow(0 0 1px rgba(240,203,132,.42));
 }
 .ticket.is-current .ticket-serial{color:#ffe3ad}
 .ticket.is-current .ticket-title{color:#fff7e8}
 .ticket.is-done{opacity:.88}
 .ticket.is-done:hover,.ticket.is-done.is-hover{opacity:1}
 .ticket.is-done .ticket-title{color:rgba(243,246,248,.76)}
+/* 每章播完：沿齿孔撕开，只让上半截存根轻轻歪一下 */
+.ticket.is-done .ticket-stub{
+  transform:rotate(-3.4deg) translate(-1px,-1px);
+}
 
 /* 邮戳 */
 .ticket-stamp{
   position:absolute;
   right:5px;
-  top:38px;
+  top:7px;
   width:58px;
   height:58px;
   color:rgba(240,203,132,.86);
@@ -5227,7 +5270,7 @@ body.hide-original .translation-note{display:none!important}
   .ticket-strip{
     gap:8px;
     margin:0 -21px;
-    padding:3px 21px 5px;
+    padding:12px 21px 5px;
     overflow-x:auto;
     scroll-padding-left:21px;
     scroll-snap-type:x proximity;
@@ -5239,6 +5282,6 @@ body.hide-original .translation-note{display:none!important}
   .ticket-title{-webkit-line-clamp:2;min-height:calc(2 * 1.44em);font-size:12.5px}
   .ticket-top{font-size:9.5px}
   .ticket-foot{font-size:10.5px}
-  .ticket-stamp{width:60px;height:60px;top:40px;right:4px}
+  .ticket-stamp{width:60px;height:60px;top:9px;right:4px}
   .ticket-reset{font-size:10.5px}
 }
