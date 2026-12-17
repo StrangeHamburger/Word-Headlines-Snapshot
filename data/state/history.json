@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T12:56:23.485Z",
+  "updatedAt": "2026-12-17T13:00:49.505Z",
   "slots": [
     {
       "slot": "2026-12-10T18:00:00.000Z",
@@ -4006,71 +4006,71 @@
       "slot": "2026-12-17T12:00:00.000Z",
       "countries": {
         "US": {
-          "jsd": 0.114,
-          "band": "slight"
+          "jsd": 0.122,
+          "band": "clear"
         },
         "BR": {
-          "jsd": 0.093,
+          "jsd": 0.106,
           "band": "slight"
         },
         "CA": {
-          "jsd": 0.109,
+          "jsd": 0.086,
           "band": "slight"
         },
         "MX": {
-          "jsd": 0.227,
+          "jsd": 0.221,
           "band": "clear"
         },
         "GB": {
-          "jsd": 0.081,
+          "jsd": 0.071,
           "band": "close"
         },
         "DE": {
-          "jsd": 0.084,
+          "jsd": 0.079,
           "band": "slight"
         },
         "FR": {
-          "jsd": 0.09,
+          "jsd": 0.108,
           "band": "slight"
         },
         "IT": {
-          "jsd": 0.082,
+          "jsd": 0.091,
           "band": "slight"
         },
         "ES": {
-          "jsd": 0.074,
-          "band": "close"
+          "jsd": 0.078,
+          "band": "slight"
         },
         "RU": {
-          "jsd": 0.126,
-          "band": "clear"
+          "jsd": 0.111,
+          "band": "slight"
         },
         "JP": {
-          "jsd": 0.098,
+          "jsd": 0.094,
           "band": "slight"
         },
         "KR": {
-          "jsd": 0.095,
+          "jsd": 0.087,
           "band": "slight"
         },
         "IN": {
-          "jsd": 0.113,
-          "band": "slight"
+          "jsd": 0.141,
+          "band": "clear"
         },
         "ID": {
-          "jsd": 0.067,
-          "band": "close"
+          "jsd": 0.072,
+          "band": "slight"
         },
         "CN": {
-          "jsd": 0.081,
+          "jsd": 0.08,
           "band": "slight"
         },
         "AU": {
-          "jsd": 0.068,
+          "jsd": 0.065,
           "band": "close"
         },
         "ZA": {
-          "jsd": 0.114,
+          "jsd": 0.115,
           "band": "slight"
         }
       },
@@ -4078,16 +4078,16 @@
         {
           "id": "evt_363a68d850",
           "titles": [
-            "Sara Duterte, Philippine Vice President, Is Conv",
-            "Philippine Senate votes to impeach VP Sarah Dute",
-            "Il Senato filippino vota l'impeachment per Sara "
+            "Philippines Vice President Sara Duterte convicte",
+            "Vice-presidente das Filipinas sofre impeachment ",
+            "Philippine Senate votes to impeach VP Sarah Dute"
           ],
           "countries": [
             "AU",
+            "BR",
             "CN",
             "ID",
             "IN",
-            "IT",
             "JP",
             "KR",
             "US"
@@ -4103,7 +4103,6 @@
             "Trump vetoes Epstein bill, blocking survivors’ n"
           ],
           "countries": [
-            "BR",
             "CA",
             "DE",
             "ES",
@@ -4118,14 +4117,14 @@
           "id": "evt_87847196b6",
           "titles": [
             "Le G20 à la gloire de Trump a déraillé sur l'Ukr",
-            "G20 leaders diverge from Trump as U.S. and China",
+            "Trump Blak-blakan Sebut Tak Suka Pemimpin di G20",
             "Trump's embrace of Russia at G20 was not welcome"
           ],
           "countries": [
             "AU",
-            "CA",
             "FR",
             "ID",
+            "JP",
             "KR",
             "MX"
           ],
@@ -4135,14 +4134,47 @@
         {
           "id": "evt_647a4eaa7f",
           "titles": [
-            "TikTok écope d'une amende record de 1,9 milliard",
+            "EU slaps TikTok with record €1.9 billion fine ov",
             "Kein ausreichender Kinderschutz: EU-Kommission v",
-            "Bruselas multa a TikTok con 1.900 millones por i"
+            "TikTok écope d'une amende record de 1,9 milliard"
           ],
           "countries": [
             "DE",
             "ES",
             "FR",
+            "GB",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_39df5f3be5",
+          "titles": [
+            "Burnham Vows to Scrap U.K. House of Lords and Re",
+            "Senate of the nations to replace House of Lords ",
+            "Andy Burnham insists 10-year-plan will show he c"
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
+          "id": "evt_1360c20090",
+          "titles": [
+            "Trump remark that Ukraine doesn't want peace dea",
+            "特朗普称“普京想结束战争,乌克兰总统不想”,泽连斯基回应:无稽之谈,这表明他站在俄罗斯一边",
+            "Ukrainekrieg: Wolodymyr Selenskyj wirft Donald T"
+          ],
+          "countries": [
+            "CN",
+            "DE",
+            "GB",
             "IT"
           ],
           "days": 1,
@@ -4152,60 +4184,29 @@
           "id": "evt_3ef88527f1",
           "titles": [
             "Security Council fails to break deadlock over ne",
-            "Security Council fails to break deadlock over ne",
-            "À l’ONU, l’élection du prochain Secrétaire génér"
+            "À l’ONU, l’élection du prochain Secrétaire génér",
+            "联合国秘书长选举第11轮投票仍未果 或推举临时领导人"
           ],
           "countries": [
             "CA",
+            "CN",
             "ES",
-            "FR",
-            "IN"
+            "FR"
           ],
           "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_d23155ee55",
-          "titles": [
-            "Ukraine and Russia swap 1,000 more prisoners und",
-            "Ukraine prisoner swap will ‘change perceptions’,",
-            "通讯丨“只想快点拥抱亲人”——俄乌战俘踏上回家路"
-          ],
-          "countries": [
-            "CN",
-            "GB",
-            "RU",
-            "US"
-          ],
-          "days": 2,
           "lastDate": "2026-12-17"
         },
         {
           "id": "evt_8802372ffb",
           "titles": [
-            "UN-Soldaten bei israelischem Beschuss getötet",
-            "Israeli military 'inadvertently' strikes UN faci",
+            "Outcry as four UN peacekeepers killed in direct ",
+            "Deadly Israeli strike on UN peacekeepers in Syri",
             "4 cascos azules de la ONU mueren en los Altos de"
           ],
           "countries": [
-            "DE",
             "GB",
+            "IN",
             "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_39df5f3be5",
-          "titles": [
-            "UK Leader Burnham Vows to Abolish House of Lords",
-            "Burnham promises to ‘build a more hopeful Britai",
-            "Every household to pay £150 levy to replace BBC "
-          ],
-          "countries": [
-            "AU",
-            "GB",
-            "US"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
@@ -4215,7 +4216,7 @@
           "titles": [
             "Death toll rises to 33 in India coal mine explos",
             "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘",
-            "Bengal mine explosion LIVE: Centre to undertake "
+            "Bengal mine explosion LIVE: Safety audit to be c"
           ],
           "countries": [
             "IN",
@@ -4226,25 +4227,10 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_9d5fe7446b",
-          "titles": [
-            "Noch in diesem Jahr: EU will Beitrittsverhandlun",
-            "Guerra Ucraina - Russia. Per Kiev adesione all’U",
-            "Венгрия и Словакия уступили. ЕС согласовал новый"
-          ],
-          "countries": [
-            "DE",
-            "IT",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
           "id": "evt_7ece6ae78b",
           "titles": [
+            "米中首脳会談、AI規制でトランプ氏「習氏がそうするなら私も」...台湾は「あまり話し合わなかった",
             "米中首脳会談、トランプ氏「AIの安全策を協議」...台湾問題は「あまり議論せず」",
-            "Trump is willing to export more chips to China, ",
             "北京对“习特会”高度评价,但现实情况更为复杂"
           ],
           "countries": [
@@ -4256,10 +4242,25 @@
           "lastDate": "2026-12-17"
         },
         {
+          "id": "evt_52cb1bc379",
+          "titles": [
+            "Il più grande scambio di prigionieri tra Kiev e ",
+            "Ukraine and Russia swap 1,000 more prisoners und",
+            "Семерых жителей Карелии возвратили из украинског"
+          ],
+          "countries": [
+            "IT",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-17"
+        },
+        {
           "id": "evt_48a58d24ab",
           "titles": [
-            "La Policía acude a la sede de Vox después de que",
-            "Spagna, perquisizione nella sede di Vox a Madrid"
+            "Spagna, perquisizione nella sede di Vox a Madrid",
+            "La Fiscalía Europea acude a la sede de Vox tras "
           ],
           "countries": [
             "ES",
@@ -4271,8 +4272,8 @@
         {
           "id": "evt_c92777eb0b",
           "titles": [
-            "Lutnick to face tough questions from senators as",
-            "Senators expected to press Lutnick on family fir"
+            "Scott to Lutnick: Oversight is not opposition",
+            "Senate Republicans sharpen their knives for Lutn"
           ],
           "countries": [
             "CA",
@@ -4282,10 +4283,10 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_cb20334f33",
+          "id": "evt_9d5fe7446b",
           "titles": [
-            "Сенат США запретил импорт авто из КНР: будет ли ",
-            "US-Senat stimmt für Importverbot chinesischer Au"
+            "Noch in diesem Jahr: EU will Beitrittsverhandlun",
+            "Венгрия и Словакия уступили. ЕС согласовал новый"
           ],
           "countries": [
             "DE",
@@ -4295,40 +4296,14 @@
           "lastDate": "2026-12-17"
         },
         {
-          "id": "evt_1360c20090",
+          "id": "evt_f4fea2110e",
           "titles": [
-            "特朗普称“普京想结束战争,乌克兰总统不想”,泽连斯基回应:无稽之谈,这表明他站在俄罗斯一边",
-            "Ukrainekrieg: Wolodymyr Selenskyj wirft Donald T"
+            "Allemagne : en Saxe-Anhalt, extrême droite et ga",
+            "Medienstaatsverträge erst kündigen, dann überleg"
           ],
           "countries": [
-            "CN",
-            "DE"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_809205c2b6",
-          "titles": [
-            "Iran Widens Strikes to Hit Vessels Carrying Ever",
-            "伊朗称霍尔木兹海峡以东两艘油轮发生爆炸"
-          ],
-          "countries": [
-            "CN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_805e546868",
-          "titles": [
-            "Canadá pide a sus ciudadanos guardar dinero en e",
-            "Australians should ‘only buy what they require’ "
-          ],
-          "countries": [
-            "AU",
-            "MX"
+            "DE",
+            "FR"
           ],
           "days": 1,
           "lastDate": "2026-12-17"
