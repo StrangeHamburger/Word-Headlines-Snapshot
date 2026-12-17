@@ -30,11 +30,12 @@ jobs:
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -42,7 +43,7 @@ jobs:
       # 模型 300 MB 量级，缓存住能省掉每次 1-2 分钟下载。
       # key 里带模型名：换模型必须换 key，否则会拿旧缓存去跑新 id 而下载失败。
       - name: 缓存 embedding 模型
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache
           key: e5-multilingual-base-q8-v1
@@ -139,9 +140,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore(snapshot): $(date -u +%Y-%m-%dT%H:%MZ)"
-          # 运行期间可能有新提交推到 main：先变基再推，避免快照提交被非快进拒绝
+          # 运行期间可能有新提交推到 main（例如另一次手动快照）：
+          # 变基到最新 main；若生成的数据文件冲突，以本次快照为准，避免整轮失败。
           for attempt in 1 2 3; do
-            git pull --rebase --autostash origin main && git push && exit 0
+            git pull --rebase --autostash -X theirs origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 3
           done
           echo "快照推送失败：重试后仍未成功" >&2
