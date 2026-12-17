@@ -1780,6 +1780,13 @@ a.e-title:hover{color:var(--sun-soft);text-decoration:none}
     background:
       linear-gradient(180deg,rgba(5,8,15,.76) 0%,rgba(5,8,15,.3) 10%,rgba(5,8,15,.12) 18%,rgba(5,8,15,.86) 27%,#05080f 34%);
   }
+  /* 手机端播放导览时阅读面板已隐藏：去掉原来给底部抽屉用的半屏黑幕，地球完整露出 */
+  body.is-playing #scrim{
+    background:
+      linear-gradient(180deg,rgba(5,8,15,.86) 0%,rgba(5,8,15,.34) 11%,rgba(5,8,15,0) 22%),
+      linear-gradient(0deg,rgba(5,8,15,.92) 0%,rgba(5,8,15,.4) 10%,rgba(5,8,15,0) 24%),
+      radial-gradient(circle at 50% 44%,transparent 50%,rgba(5,8,15,.26) 100%);
+  }
 
   .story-panel{
     left:0;
