@@ -1,278 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T13:00:49.505Z",
+  "updatedAt": "2026-12-17T20:08:13.346Z",
   "slots": [
-    {
-      "slot": "2026-12-10T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.102,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.051,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.075,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.07,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.091,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.124,
-          "band": "clear"
-        },
-        "FR": {
-          "jsd": 0.046,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.114,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.093,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.108,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.075,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.108,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.063,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_b3ebc5bb08",
-          "titles": [
-            "Eisenkot replaces Netanyahu as Israel's PM after",
-            "Israel's Eisenkot ousts Netanyahu, takes power w",
-            "Israel’s Eisenkot ousts Netanyahu, takes power w"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "ID",
-            "KR",
-            "MX",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_0ea3112bb1",
-          "titles": [
-            "Putin boasts of nuclear might and Ukraine advanc",
-            "Putin touts Russia’s nuclear arsenal and gains i",
-            "Putin says conquest of east Ukraine 'inevitable'"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "FR",
-            "GB",
-            "IN",
-            "JP",
-            "MX",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_4c54d1e325",
-          "titles": [
-            "Judge rejects Luigi Mangione's double jeopardy c",
-            "Judge rejects Mangione's double jeopardy claims,",
-            "Luigi Mangione must face state murder trial, New"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_cbb5ed3987",
-          "titles": [
-            "Lebanon PM says no ‘retreat under pressure’ as H",
-            "Lebanon PM says no ‘retreat under pressure’ as H"
-          ],
-          "countries": [
-            "CA",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_dcdc7ec977",
-          "titles": [
-            "Canada has been quietly building its first ever ",
-            "Carney says Canada to create foreign spy agency "
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_44f5593621",
-          "titles": [
-            "UK blocks visitor visas for Eritreans over refus",
-            "Eritrean nationals blocked from visiting UK afte"
-          ],
-          "countries": [
-            "GB",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_628d85e257",
-          "titles": [
-            "Jensen Huang Pledges to Remake Nvidia’s Chip Bus",
-            "Nvidia retrata su futuro: vincula su balance a l"
-          ],
-          "countries": [
-            "ES",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_49714da362",
-          "titles": [
-            "Putin says he will bolster military assets on Ru",
-            "Guerra Ucraina, Putin: \"Nostro arsenale nucleare"
-          ],
-          "countries": [
-            "AU",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_252e8a005c",
-          "titles": [
-            "Living through apartheid in South Africa taught ",
-            "South Africa’s fifth Nobel Peace Prize winner sa"
-          ],
-          "countries": [
-            "IN",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_9f5a00cea9",
-          "titles": [
-            "AfD’s Ulrich Siegmund joins Germany’s 16 state l",
-            "Ministerpräsidentenkonferenz: Kanzler Merz beton"
-          ],
-          "countries": [
-            "DE",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_42add7c011",
-          "titles": [
-            "Hargreaves Lansdown customers struggle to access",
-            "Law firm flags class action over Woolworths brea",
-            "Bunnings hit by cyber attack, with 70,000 custom"
-          ],
-          "countries": [
-            "AU",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_509a22db93",
-          "titles": [
-            "“I give her a lot of credit,” President Donald T",
-            "Trump says he spoke to Xi about killing of Chine"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_429a4a012d",
-          "titles": [
-            "The US sent a letter of demand to Ramaphosa, and",
-            "Nobel Peace Prize winner Pillay condemns US and "
-          ],
-          "countries": [
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_52bc46822e",
-          "titles": [
-            "Canon français: la maire de Grenoble demande l'a",
-            "Les cheveux blonds et habillée comme maman, Ingr",
-            "Vladimir Poutine annonce un renforcement de la d"
-          ],
-          "countries": [
-            "ES",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        }
-      ]
-    },
     {
       "slot": "2026-12-11T06:00:00.000Z",
       "countries": {
@@ -4307,6 +4036,296 @@
           ],
           "days": 1,
           "lastDate": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-17T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.072,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.07,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.08,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.059,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.061,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.126,
+          "band": "clear"
+        },
+        "ES": {
+          "jsd": 0.086,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.153,
+          "band": "clear"
+        },
+        "JP": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.076,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.067,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.092,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.113,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_fab175131d",
+          "titles": [
+            "Andy Burnham says UK will abolish Parliament's u",
+            "Andy Burnham says U.K. will abolish Parliament's",
+            "UK 10-year plan as it happened: Andy Burnham vow"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "IN",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_c76f111bc9",
+          "titles": [
+            "New Epstein files bill becomes law after US Cong",
+            "Congress overwhelmingly overrides Trump veto and",
+            "Epstein: Trump veta projeto de lei sobre arquivo"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "JP",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_363a68d850",
+          "titles": [
+            "Sara Duterte convicted in Philippines impeachmen",
+            "Philippine Senate votes to impeach Vice Presiden",
+            "Sara Duterte convicted in historic Philippines i"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "CN",
+            "ID",
+            "JP",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_f0315f333e",
+          "titles": [
+            "Howard Lutnick shifts blame over Nvidia AI chip ",
+            "What to Know as Howard Lutnick Testifies About N",
+            "Suspected Chinese spy expected to be indicted ov"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_7ece6ae78b",
+          "titles": [
+            "Trump says Taiwan wasn't discussed much in his m",
+            "Trump is willing to export more chips to China, ",
+            "今年4回目の米中首脳会談 中国側の評価は?王毅外相「日本について新たな共通認識」(TBS NEW"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "IN",
+            "JP"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_647a4eaa7f",
+          "titles": [
+            "Kein ausreichender Kinderschutz: EU-Kommission v",
+            "TikTok hit with record €1.9bn EU fine over impac",
+            "TikTok écope d'une amende record de 1,9 milliard"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_da24a3c8ff",
+          "titles": [
+            "EU adopts new Russia sanctions package targeting",
+            "欧盟通过对俄第22轮制裁方案:限制与64家俄金融机构交易、将74艘船列入影子船队制裁名单,限制俄",
+            "Евросоюз принял 22-й пакет санкций против России"
+          ],
+          "countries": [
+            "CN",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_6036dcae2c",
+          "titles": [
+            "Iran reportedly hits at least 8 oil tankers acro",
+            "Iran hits at least eight oil tankers in a day, s",
+            "이란 혁수대 \"호르무즈서 유조선 폭발...'지능형 감시' 새 단계\""
+          ],
+          "countries": [
+            "IN",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_9d5fe7446b",
+          "titles": [
+            "Noch in diesem Jahr: EU will Beitrittsverhandlun",
+            "Processus d'adhésion de l'Ukraine à l'UE : Kiev ",
+            "Венгрия и Словакия уступили. ЕС согласовал новый"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "RU"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_4614ccbcbf",
+          "titles": [
+            "Witkoff y Kushner presencian un importante inter",
+            "Trump thanks Putin, Zelensky, envoys for largest",
+            "[사진] 포로 교환으로 조국에 돌아온 우크라이나 병사들"
+          ],
+          "countries": [
+            "KR",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_7405580581",
+          "titles": [
+            "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘",
+            "Bengal mine explosion LIVE: Officials say three "
+          ],
+          "countries": [
+            "IN",
+            "JP"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_ab80f36fbb",
+          "titles": [
+            "Maduro buscará que se desestime el caso en su co",
+            "Nicolás Maduro y Cilia Flores defienden su “inmu"
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_793566f574",
+          "titles": [
+            "EZB hebt Leitzins zum dritten Mal an und erwarte",
+            "ЕЦБ повысил ключевые ставки на 0,25% после сохра"
+          ],
+          "countries": [
+            "DE",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_1aaaf91817",
+          "titles": [
+            "Medienstaatsverträge erst kündigen, dann überleg",
+            "Saxony-Anhalt initiates withdrawal from intersta"
+          ],
+          "countries": [
+            "CA",
+            "DE"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
         }
       ]
     }
