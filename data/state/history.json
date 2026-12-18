@@ -1,350 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-17T20:08:13.346Z",
+  "updatedAt": "2026-12-18T09:25:15.886Z",
   "slots": [
-    {
-      "slot": "2026-12-11T06:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.081,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.061,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.039,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.054,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.078,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.109,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.054,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.1,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.076,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.09,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.039,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.077,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.059,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.124,
-          "band": "clear"
-        },
-        "ZA": {
-          "jsd": 0.061,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_b3ebc5bb08",
-          "titles": [
-            "Gadi Eisenkot becomes Israel’s new prime ministe",
-            "Gadi Eisenkot becomes Israel’s new prime ministe",
-            "Eisenkot takes power in Israel, ending Netanyahu"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "ID",
-            "IN",
-            "JP",
-            "MX",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_0ea3112bb1",
-          "titles": [
-            "Putin boasts about Russia's position in Ukraine ",
-            "Putin touts Russia’s nuclear arsenal and gains i",
-            "Lors de sa conférence annuelle, Vladimir Poutine"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "DE",
-            "FR",
-            "GB",
-            "KR",
-            "MX",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_4e5f997d69",
-          "titles": [
-            "'A huge geopolitical mistake': U.S. senators def",
-            "US House backs resolution to end Iran war, four ",
-            "US sends SA an AGOA letter of demand"
-          ],
-          "countries": [
-            "CA",
-            "IN",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_509a22db93",
-          "titles": [
-            "Defense policy bill would block Trump’s ‘Departm",
-            "DPR AS Setujui Resolusi Akhiri Perang Iran, Peri",
-            "Trump says he spoke to Xi about killing of Chine"
-          ],
-          "countries": [
-            "CA",
-            "ID",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_818fdd2532",
-          "titles": [
-            "Thomas Markle pleads not guilty to possessing ch",
-            "Thomas Markle, Meghan’s father, pleads not guilt"
-          ],
-          "countries": [
-            "AU",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_a97bb5d37a",
-          "titles": [
-            "Accordo alla Ue, sta per partire l’“euro digital",
-            "La UE pacta la creación del euro digital como al"
-          ],
-          "countries": [
-            "ES",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_c1ac4dbf7e",
-          "titles": [
-            "NVIDIA-Aktie an der NASDAQ in Rot: Jensen Huang ",
-            "Nvidia Shares Fall as Jensen Huang Faces Fresh S"
-          ],
-          "countries": [
-            "DE",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_dcdc7ec977",
-          "titles": [
-            "Canada launches first foreign spy agency ‘to det",
-            "Canada has quietly launched a full-fledged forei"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_d5ba868ba6",
-          "titles": [
-            "Jogadora brasileira Lelê Villar relata sofrer re",
-            "Emotion chez Les Ecologistes après les révélatio",
-            "Navi Pillay diz que críticas de Trump são 'irres"
-          ],
-          "countries": [
-            "BR",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_dde03302c1",
-          "titles": [
-            "Trump says US will extend trade truce with China",
-            "Donald Trump: USA droht erneuter Shutdown"
-          ],
-          "countries": [
-            "DE",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_7add78af1e",
-          "titles": [
-            "Wahl Sachsen-Anhalt im Liveticker: AfD bringt Kü",
-            "Après deux jours au pouvoir, l’extrême droite al"
-          ],
-          "countries": [
-            "DE",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_6b5f2044bd",
-          "titles": [
-            "Abelardo de la Espriella denuncia supuesto atent",
-            "De la Espriella asegura que podría haber \"muchos"
-          ],
-          "countries": [
-            "ES",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_624d288ece",
-          "titles": [
-            "Ursula von der Leyen will 2029 als EU-Kommission",
-            "The EU’s year of chaos arrives a month early"
-          ],
-          "countries": [
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_db3eaa7cfe",
-          "titles": [
-            "Chinese EV maker Geely says E5 SUV will be its f",
-            "EN DIRECT, guerre en Ukraine : à Pékin, Jean-Noë"
-          ],
-          "countries": [
-            "CA",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_d23e1bf04e",
-          "titles": [
-            "Ajuste fiscal: Câmara dos Deputados aprova texto",
-            "Câmara aprova projeto do ajuste fiscal que taxa ",
-            "Administração, Psicologia, Direito e mais: consu"
-          ],
-          "countries": [
-            "BR",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_e3a655b576",
-          "titles": [
-            "Attacco russo su periferia di Kiev, due morti e ",
-            "Ukraina Serang Pabrik Drone di Taganrog Rusia, 1",
-            "Guerra Ucraina-Russia, le notizie in diretta | Z"
-          ],
-          "countries": [
-            "ID",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_ab6c29509f",
-          "titles": [
-            "Modi’s Canada visit signals sharp break from Tru",
-            "India trusted partner, says Canada’s vision docu",
-            "Modi heads to Europe, Canada for mega trade deal"
-          ],
-          "countries": [
-            "CA",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_429a4a012d",
-          "titles": [
-            "US backs $700 million refinery in African nation",
-            "South Africa looks beyond US as Russia and China",
-            "Nobel Peace Prize laureate Pillay urges Europe t"
-          ],
-          "countries": [
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        },
-        {
-          "id": "evt_54ce6e25a9",
-          "titles": [
-            "Camilo diz ter incluído mudança na escala 6 X 1 ",
-            "Fusion TF1-M6 : pourquoi les deux groupes audiov"
-          ],
-          "countries": [
-            "BR",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-11"
-        }
-      ]
-    },
     {
       "slot": "2026-12-11T18:00:00.000Z",
       "countries": {
@@ -4323,6 +3980,384 @@
           "countries": [
             "CA",
             "DE"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-18T06:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.111,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.072,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.109,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.143,
+          "band": "clear"
+        },
+        "DE": {
+          "jsd": 0.219,
+          "band": "clear"
+        },
+        "FR": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.116,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.064,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.084,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.093,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.075,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.102,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.11,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_c76f111bc9",
+          "titles": [
+            "El Senado vota 98 a 1 contra el veto de Trump y ",
+            "Affaire Epstein : le Congrès inflige une humilia",
+            "Epstein files bill becomes law after Congress ov"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_fab175131d",
+          "titles": [
+            "UK PM Burnham sets out plan to replace House of ",
+            "Ce qu'il faut savoir sur la Chambre des Lords, q",
+            "O que é a Câmara dos Lordes do Reino Unido? Prim"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "DE",
+            "FR",
+            "GB",
+            "IT",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_55c5eed529",
+          "titles": [
+            "Ukraine attacks Crimean Bridge, Moscow-installed",
+            "Ukraine strikes Russian bridge to Crimea, Moscow",
+            "Guerra Ucraina, attacco notturno in Crimea contr"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_f0315f333e",
+          "titles": [
+            "‘You realize how crazy this is?’: U.S. senators ",
+            "Lutnick faces calls to quit as he rejects blame ",
+            "What to Know as Howard Lutnick Testifies About N"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "DE",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_e37d43d4f4",
+          "titles": [
+            "Richard Glossip, Former Death Row Inmate, Gets T",
+            "Former death row prisoner Richard Glossip senten",
+            "Richard Glossip: Death row inmate served three l"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_43b2a401a4",
+          "titles": [
+            "Death toll from India coal mine explosion rises ",
+            "India coalmine explosion kills 42 as toxic gases",
+            "印度东部煤矿爆炸事故遇难人数升至42人"
+          ],
+          "countries": [
+            "CN",
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_363a68d850",
+          "titles": [
+            "Sara Duterte convicted in historic Philippines i",
+            "Alasan Senat Filipina Makzulkan Sara Duterte dar",
+            "フィリピン弾劾裁判、前大統領の長女サラ副大統領罷免...28年大統領選挙への出馬資格も失う"
+          ],
+          "countries": [
+            "AU",
+            "ID",
+            "JP"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_3782fb5742",
+          "titles": [
+            "일본, 안보 3문서에 ‘비핵 3원칙’ 예외 명문화 무산...군사력 강화는 가속",
+            "政府 新たな安保3文書を閣議決定",
+            "Japan Accelerates Defense Buildup, With Wary Eye"
+          ],
+          "countries": [
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_76366c1bf0",
+          "titles": [
+            "Australian inquiry on antisemitism finds no inte",
+            "Albanese defends intelligence funding as Coaliti",
+            "Attentat antisémite de Sydney : un raté dans le "
+          ],
+          "countries": [
+            "AU",
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_4cd49296cd",
+          "titles": [
+            "„Du bist hier nicht in Gaza“ Zusammenstöße zwisc",
+            "Сторонники Нетаньяху перекрыли дороги в Израиле:",
+            "Netanyahu Serukan Demo Besar-besaran Gulingkan P"
+          ],
+          "countries": [
+            "DE",
+            "ID",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_6ed5f4e2fe",
+          "titles": [
+            "Стала известна причина гнева Трампа на Украину",
+            "Selenskyj hat Trump laut Insidern abgeschrieben ",
+            "젤렌스키, 트럼프 '우크라 종전 안 원해' 주장에 \"터무니없다\""
+          ],
+          "countries": [
+            "DE",
+            "KR",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_2fc0bb8b48",
+          "titles": [
+            "Plane at center of international search for New ",
+            "Manhunt underway after American fugitive’s plane"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_a86ec4e6ac",
+          "titles": [
+            "EE.UU. ataca una narcolancha en el Caribe: 3 mue",
+            "3 killed in latest U.S. strike on alleged drug b"
+          ],
+          "countries": [
+            "ES",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_bf7b8e8d33",
+          "titles": [
+            "El BCE vuelve a subir las tasas al 2,75% por el ",
+            "La Bce alza i tassi di un quarto di punto al 2,7"
+          ],
+          "countries": [
+            "ES",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_fa5321a44a",
+          "titles": [
+            "Em impasse histórico, ONU não consegue eleger pr",
+            "Surge nombre de Alicia Bárcena para dirigir la O"
+          ],
+          "countries": [
+            "BR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_5b817bf259",
+          "titles": [
+            "US deputy ambassador to UN departs, leaving loom",
+            "美国常驻联合国副代表遭特朗普解雇"
+          ],
+          "countries": [
+            "CA",
+            "CN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_07bd051464",
+          "titles": [
+            "Initiative von zehn Bundesländern: Bundesrat ber",
+            "German states weigh ban on far-right AfD",
+            "Vor Ulrich Siegmunds erstem Auftritt Bundesrat w"
+          ],
+          "countries": [
+            "DE",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_85692fb0cc",
+          "titles": [
+            "Trump’s immigration crackdown is already reshapi",
+            "Por qué la población de EE.UU. creció al ritmo m"
+          ],
+          "countries": [
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_35ba2e0c06",
+          "titles": [
+            "Iran says two tankers hit mines during oil trans",
+            "伊朗革命卫队:4艘油轮荷莫兹海峡触雷爆炸"
+          ],
+          "countries": [
+            "CN",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_a91beb88a5",
+          "titles": [
+            "Конгресс США одобрил законопроект о запрете кита",
+            "EU veta autos de China hasta 2042... y Beijing r"
+          ],
+          "countries": [
+            "MX",
+            "RU"
           ],
           "days": 1,
           "lastDate": "2026-12-18"
