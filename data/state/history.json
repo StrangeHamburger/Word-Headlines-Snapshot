@@ -1,306 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-18T09:25:15.886Z",
+  "updatedAt": "2026-12-18T12:17:52.155Z",
   "slots": [
-    {
-      "slot": "2026-12-11T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.119,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.077,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.101,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.065,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.118,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.11,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.062,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.046,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.074,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.094,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.062,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.104,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.07,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.1,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.094,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_3b4116267a",
-          "titles": [
-            "Harry and Meghan among millions whose passport d",
-            "Passport details of celebrities, world leaders e",
-            "Prince Harry's and Meghan's passports leaked in "
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_6e89bde9ea",
-          "titles": [
-            "Trump parabeniza novo primeiro-ministro de Israe",
-            "イスラエル新首相にアイゼンコット氏 ネタニヤフ氏が退陣",
-            "Gadi Eisenkot, ya como primer ministro de Israel"
-          ],
-          "countries": [
-            "BR",
-            "DE",
-            "FR",
-            "ID",
-            "JP",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_d41ea4bff4",
-          "titles": [
-            "Punch, the beloved orphaned monkey with a stuffe",
-            "Baby monkey Punch, global internet sensation, di",
-            "Internet star Punch the monkey dies at Japanese "
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_ba7b2434c9",
-          "titles": [
-            "Unseated Israeli PM Netanyahu calls for protests",
-            "World reacts as Eisenkot ousts Netanyahu as Isra",
-            "Israel’s Benjamin Netanyahu ousted by ex-army ch"
-          ],
-          "countries": [
-            "AU",
-            "GB",
-            "IN",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_ee280ed7c3",
-          "titles": [
-            "LIVE | At least 1 dead in shooting at Milwaukee ",
-            "Milwaukee police respond to reported shooting at",
-            "Al menos dos muertos en un tiroteo cerca de un c"
-          ],
-          "countries": [
-            "CA",
-            "ES",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_a0594ba0b5",
-          "titles": [
-            "Guerre en Ukraine: Donald Trump dit avoir négoci",
-            "Trump Says Putin Agreed To 2 Separate Holiday Ce",
-            "Putin stimmt laut Trump zwei Feuerpausen zu"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "IN",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_c9de922e5b",
-          "titles": [
-            "Car bomb kills three senior military officers in",
-            "Un coche bomba en Kyiv mata a 3 altos mandos mil",
-            "Explosion à Kiev : que sait-on des trois militai"
-          ],
-          "countries": [
-            "FR",
-            "GB",
-            "IT",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_e498e8b057",
-          "titles": [
-            "Trump says Putin agreed to holiday ceasefire and",
-            "Ukraine and Russia signal support for Trump-back",
-            "Democrats Eye Ways to Repeal Trump’s Tariffs and"
-          ],
-          "countries": [
-            "AU",
-            "GB",
-            "ID",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_429a4a012d",
-          "titles": [
-            "Israel's new prime minister Eisenkot likely to v",
-            "South African ambassador to the United States in",
-            "Eisenkot pledges a ‘new chapter for Israel’ as w"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "US",
-            "ZA"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_91075a6d96",
-          "titles": [
-            "India deploys drones, elephants and special forc",
-            "India deploys drones, elephants and special forc",
-            "Escaped tiger in India evades capture despite be"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_bc75bdb2e1",
-          "titles": [
-            "Senate moves closer to averting US government sh",
-            "US Senate tees up vote to avert shutdown, but da",
-            "With a potential shutdown looming, Senate will v"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_2ac7df7a51",
-          "titles": [
-            "Appeals court rules Pentagon can’t punish Mark K",
-            "Court rules Pentagon can’t punish Mark Kelly for"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_337059a1be",
-          "titles": [
-            "Putin Ancam Respons Global Jika Ukraina Serang K",
-            "„Die häufigste Frage: Wann endet der Krieg in de"
-          ],
-          "countries": [
-            "DE",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_63eecba2fa",
-          "titles": [
-            "Dozens killed in Russian attacks on Ukraine as T",
-            "Trump anuncia una tregua entre Rusia y Ucrania p"
-          ],
-          "countries": [
-            "AU",
-            "ES"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        },
-        {
-          "id": "evt_e7142bf735",
-          "titles": [
-            "Escala 5x2: PGR defende mais tempo para a implem",
-            "5x2: governo publica novas regras para pagamento",
-            "Calor e 5 frentes frias até o Natal"
-          ],
-          "countries": [
-            "BR",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-12"
-        }
-      ]
-    },
     {
       "slot": "2026-12-12T06:00:00.000Z",
       "countries": {
@@ -4357,6 +4058,364 @@
           ],
           "countries": [
             "MX",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-18T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.085,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.054,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.092,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.061,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.076,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.06,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.073,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.137,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.081,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.052,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.078,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.045,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.11,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.106,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_c76f111bc9",
+          "titles": [
+            "Epstein files bill becomes law after Congress ov",
+            "Arquivos de Epstein: fúria com veto de Trump à d",
+            "Trump’s Grip on G.O.P. Seems to Break as Republi"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_fab175131d",
+          "titles": [
+            "Andy Burnham announces ‘wrecking ball’ plan to a",
+            "Ce qu'il faut savoir sur la Chambre des Lords, q",
+            "Andy Burnham defends plan to scrap House of Lord"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "DE",
+            "FR",
+            "GB",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_55c5eed529",
+          "titles": [
+            "Ukraine strikes the Kerch Bridge in Crimea again",
+            "Ukraine attacks Kerch rail bridge linking annexe",
+            "Kiev colpisce di nuovo il ponte di Crimea, traff"
+          ],
+          "countries": [
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_96135d58cc",
+          "titles": [
+            "Japan Accelerates Defense Buildup, With Wary Eye",
+            "Japão anuncia maior expansão militar desde a Seg",
+            "Japan's biggest postwar military buildup reaches"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "IN",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_f0315f333e",
+          "titles": [
+            "‘You realize how crazy this is?’: U.S. senators ",
+            "What smart people are saying about Howard Lutnic",
+            "‘President Biden ate your homework?’ Lutnick shr"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_363a68d850",
+          "titles": [
+            "フィリピン弾劾裁判、前大統領の長女サラ副大統領罷免...28年大統領選挙への出馬資格も失う",
+            "Alasan Senat Filipina Makzulkan Sara Duterte dar",
+            "Sara Duterte convicted in historic Philippines i"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "ID",
+            "JP"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_07bd051464",
+          "titles": [
+            "Mehrheit für Arbeitsgruppe: Bundesrat beschließt",
+            "Alemania: Bundesrat aprueba examinar un proceso ",
+            "German states weigh ban on far-right AfD"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_a948226946",
+          "titles": [
+            "Cuba strengthens defences as US military pressur",
+            "US military discusses possible Cuba operation as",
+            "Kuba vs. USA: Washington erhöht Druck mit Spiona"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_e37d43d4f4",
+          "titles": [
+            "Richard Glossip sentenced in Oklahoma to time se",
+            "Former death row prisoner Richard Glossip senten"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_a91beb88a5",
+          "titles": [
+            "Конгресс США одобрил законопроект о запрете кита",
+            "El Congreso de EE.UU. aprueba un proyecto de ley"
+          ],
+          "countries": [
+            "MX",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_43b2a401a4",
+          "titles": [
+            "印度东部煤矿爆炸事故遇难人数升至42人",
+            "India coal mine blast kills 42, few hopes left f"
+          ],
+          "countries": [
+            "CN",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_3cac7b3afc",
+          "titles": [
+            "行凶后竟面带笑容!纽约地铁两少年割伤乘客面部,检方反对仍获释",
+            "Judge releases the 15-year-old girl arrested aft"
+          ],
+          "countries": [
+            "CA",
+            "CN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_142b0426d3",
+          "titles": [
+            "Attesa la sentenza per Luigi Mangione, i fan già",
+            "Luigi Mangione set to be sentenced on federal ch"
+          ],
+          "countries": [
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_bf7b8e8d33",
+          "titles": [
+            "La Bce alza ancora i tassi e non si impegna sul ",
+            "Rehn, del BCE, dice que alza de tasas fue medida"
+          ],
+          "countries": [
+            "ES",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_85692fb0cc",
+          "titles": [
+            "Trump’s immigration crackdown is already reshapi",
+            "Por qué la población de EE.UU. creció al ritmo m"
+          ],
+          "countries": [
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_50d1732c7f",
+          "titles": [
+            "またしても2名が反対票 (12月日銀金融政策決定会合)",
+            "Банк Японии повысил ключевую ставку до 1,5% — ма"
+          ],
+          "countries": [
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_10ca1e920d",
+          "titles": [
+            "El tiempo, hoy, 18 de diciembre en España: Lluvi",
+            "Tempête Diane : 59 départements en vigilance ce "
+          ],
+          "countries": [
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_35ba2e0c06",
+          "titles": [
+            "Iran releases first footage of naval mines in St",
+            "伊朗革命卫队:4艘油轮荷莫兹海峡触雷爆炸"
+          ],
+          "countries": [
+            "CN",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-18"
+        },
+        {
+          "id": "evt_3d9a46802f",
+          "titles": [
+            "Netanyahu Serukan Demo Besar-besaran Gulingkan P",
+            "Сторонники Нетаньяху перекрыли дороги в Израиле:"
+          ],
+          "countries": [
+            "ID",
             "RU"
           ],
           "days": 1,
