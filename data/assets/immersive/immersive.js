@@ -2069,8 +2069,7 @@ function createSummaryDom(){
 function createCountryIntroDom(){
   if(countryIntroEl)return;
   countryIntroEl=document.createElement('aside');countryIntroEl.className='country-intro';countryIntroEl.id='country-intro';countryIntroEl.setAttribute('aria-hidden','true');
-  countryIntroEl.innerHTML='<button class="country-intro-close" id="country-intro-close" type="button" aria-label="关闭国家简介">×</button>'+
-    '<span class="country-intro-kicker">专注地球 · 国家简介</span>'+
+  countryIntroEl.innerHTML='<div class="country-intro-top"><span class="country-intro-kicker">专注地球 · 国家简介</span><button class="country-intro-close" id="country-intro-close" type="button" aria-label="关闭国家简介">×</button></div>'+
     '<div class="country-intro-head"><h2 id="country-intro-name"></h2><span id="country-intro-code"></span></div>'+
     '<p class="country-intro-meta" id="country-intro-meta"></p>'+
     '<p class="country-intro-text" id="country-intro-text"></p>'+

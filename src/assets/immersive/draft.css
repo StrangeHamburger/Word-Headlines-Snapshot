@@ -6597,3 +6597,38 @@ body.is-intro #scrim,body.is-intro #grain{background:none!important;opacity:0!im
   78%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
   100%{opacity:0;transform:translateX(-50%) translateY(-4px) scale(1.012)}
 }
+
+/* 国家简介：把关闭按钮放回标题行，避免悬浮在“专注地球 · 国家简介”上方 */
+.country-intro-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin:0 0 12px;
+}
+.country-intro-top .country-intro-kicker{
+  flex:1;
+  min-width:0;
+  margin:0;
+  padding:0;
+}
+.country-intro-top .country-intro-close{
+  position:static;
+  top:auto;
+  right:auto;
+  flex:none;
+  width:30px;
+  height:30px;
+  margin:-7px -7px -7px 0;
+  border-radius:50%;
+  font-size:18px;
+  transition:background .2s ease,color .2s ease;
+}
+.country-intro-top .country-intro-close:hover{
+  background:rgba(204,220,236,.07);
+  color:var(--paper-bright);
+}
+@media (max-width:760px){
+  .country-intro-top{margin-bottom:9px}
+  .country-intro-top .country-intro-close{width:32px;height:32px;margin:-8px -8px -8px 0}
+}
