@@ -6560,3 +6560,40 @@ body.is-intro #scrim,body.is-intro #grain{background:none!important;opacity:0!im
   line-height:1;
   white-space:nowrap;
 }
+
+/* ==========================================================================
+   播放导览：控制条恢复可读透明度；章节标题卡更透明并从顶栏下方展开
+   ========================================================================== */
+.playback{
+  background:linear-gradient(90deg,rgba(6,11,19,.62),rgba(6,11,19,.46));
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.guide-slate::before{
+  background:radial-gradient(ellipse at center,rgba(5,8,15,.52) 0%,rgba(5,8,15,.24) 48%,rgba(5,8,15,0) 74%);
+}
+@media (max-width:760px){
+  .playback{
+    background:rgba(6,11,19,.6);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .guide-slate{
+    top:calc(env(safe-area-inset-top) + 112px);
+    transform:translateX(-50%);
+    max-width:92vw;
+  }
+  .guide-slate.is-on{
+    animation:guideSlateMobile 1.7s cubic-bezier(.22,.8,.25,1) both;
+  }
+  .guide-slate-title{
+    font-size:22px;
+    line-height:1.4;
+  }
+}
+@keyframes guideSlateMobile{
+  0%{opacity:0;transform:translateX(-50%) translateY(8px) scale(.985)}
+  10%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  78%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+  100%{opacity:0;transform:translateX(-50%) translateY(-4px) scale(1.012)}
+}
