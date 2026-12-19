@@ -1,340 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-19T11:44:09.289Z",
+  "updatedAt": "2026-12-19T19:26:36.137Z",
   "slots": [
-    {
-      "slot": "2026-12-13T06:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.086,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.08,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.081,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.091,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.081,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.117,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.082,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.101,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.063,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.065,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.084,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.084,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.042,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.125,
-          "band": "clear"
-        },
-        "ZA": {
-          "jsd": 0.093,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_3e2827a979",
-          "titles": [
-            "Why Donald Trump Is excluding South Africa from ",
-            "Trump signs bill that keeps the government open ",
-            "Trump diz que 'por enquanto' não planeja ação mi"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "DE",
-            "FR",
-            "GB",
-            "MX",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_ff8d0ca33f",
-          "titles": [
-            "Israël: des milliers de partisans de Netanyahu m",
-            "Miles de israelíes se manifiestan en Tel Aviv a ",
-            "Proteste in Tel Aviv: Tausende protestieren für "
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "FR",
-            "ID",
-            "JP",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_b0d5f3a885",
-          "titles": [
-            "Blast at Serbia explosives factory kills 11 and ",
-            "11 killed, over 1,600 injured in huge blast at S",
-            "Huge blast levels Serbian explosives factory, ki"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "ID",
-            "IN",
-            "IT",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_dc05b8baf0",
-          "titles": [
-            "La première réaction du Premier ministre belge B",
-            "Primeiro-ministro da Bélgica renuncia e aprofund",
-            "Crisi di governo in Belgio: salta l'accordo sul "
-          ],
-          "countries": [
-            "BR",
-            "ES",
-            "FR",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_458e0add03",
-          "titles": [
-            "Canada, India announce trade deal to reduce or e",
-            "PM Carney announces conclusion of Canada-India t",
-            "Modi, Carney announce India-Canada trade deal an"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_c193b0bce7",
-          "titles": [
-            "トランプ氏 ウ大統領に訪露要求か",
-            "トランプ氏、習氏を特別扱い 15日に夕食会 今年4回目の会談で貿易休戦やAI協議へ(産経新聞)",
-            "Trump soal Penembakan di Masjid Milwaukee AS: Me"
-          ],
-          "countries": [
-            "ID",
-            "IN",
-            "JP",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_6d7d79040b",
-          "titles": [
-            "Nationwide rallies honor Chinese immigrant kille",
-            "Thousands rally across US in honor of slain Chin",
-            "Family of Chinese chef killed in subway attack a"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_03ddef7847",
-          "titles": [
-            "Media, 'Putin assente al G20 di Miami per i timo",
-            "Les dirigeants du G20 arrivent à Miami, Poutine ",
-            "트럼프 \"푸틴, 美 G20 정상회의에 화상으로 참석\""
-          ],
-          "countries": [
-            "FR",
-            "IT",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_aa2222610b",
-          "titles": [
-            "Mourners pay tribute to Punch the lonely monkey ",
-            "Monyet Punch Mati, Boneka Orangutan Kesayangan D",
-            "La Corée du Nord met un gros coup de pression mi"
-          ],
-          "countries": [
-            "FR",
-            "GB",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_b4893c02bc",
-          "titles": [
-            "Todo sigue igual: Israel mata a cinco personas e",
-            "Pregnant woman and husband among nine killed in "
-          ],
-          "countries": [
-            "ES",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_057ed46d3b",
-          "titles": [
-            "Trade tensions loom over Carney’s trip to Miami ",
-            "World leaders arrive in Miami for G20 summit hos"
-          ],
-          "countries": [
-            "CA",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_8a257151c1",
-          "titles": [
-            "Escaped Vandalur tiger recaptured after eight-da",
-            "Tiger that escaped Indian zoo caught after massi"
-          ],
-          "countries": [
-            "AU",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_8a89d9ec64",
-          "titles": [
-            "„Es ist nicht gut“: Selenskyj reagiert auf G20-N",
-            "Trump: «Al G20 bilaterale con Meloni». E «maltra"
-          ],
-          "countries": [
-            "DE",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_3999f9fa98",
-          "titles": [
-            "Serbie: que sait-on de Prva Iskra, l'usine d'exp",
-            "Serbian Authorities Are Not Ruling Out Sabotage "
-          ],
-          "countries": [
-            "FR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_80c8dd6267",
-          "titles": [
-            "Back-to-back Australia-wide heatwaves prompt war",
-            "Warning for motorists in South Africa, and South"
-          ],
-          "countries": [
-            "AU",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_ff17e038b4",
-          "titles": [
-            "Moroccan, Tunisian and Libyan Jewish heritage in",
-            "‘Next PM of Israel’: Netanyahu changes his X bio"
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_9809a68f8d",
-          "titles": [
-            "Trump sobre una posible acción militar contra Cu",
-            "Trump says Milwaukee mosque shooting ‘terrible t"
-          ],
-          "countries": [
-            "IN",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_7e0b5209f1",
-          "titles": [
-            "Britain Seeks to Broker New Year AI Accord Betwe",
-            "JD Vance warns CEOs that growing economic inequa"
-          ],
-          "countries": [
-            "CA",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        }
-      ]
-    },
     {
       "slot": "2026-12-13T18:00:00.000Z",
       "countries": {
@@ -4121,6 +3788,269 @@
           ],
           "days": 1,
           "lastDate": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-19T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.081,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.112,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.123,
+          "band": "clear"
+        },
+        "MX": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.109,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.084,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.084,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.224,
+          "band": "clear"
+        },
+        "RU": {
+          "jsd": 0.167,
+          "band": "clear"
+        },
+        "JP": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.1,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.069,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.104,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.139,
+          "band": "clear"
+        },
+        "ZA": {
+          "jsd": 0.112,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_567c32249d",
+          "titles": [
+            "Luigi Mangione sentenced to 35 years in prison o",
+            "Luigi Mangione sentenced to 35 years over killin",
+            "Luigi Mangione jailed for 35 years over healthca"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "FR",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_29fc6684fb",
+          "titles": [
+            "Rumanía acusa a Rusia por los ataques con drones",
+            "Romania accuses Russia of attacking three cargo ",
+            "La Romania accusa la Russia: 'Hanno colpito tre "
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_0b68db578b",
+          "titles": [
+            "France deploys 70,000 police nationwide ahead of",
+            "France deploys 70,000 police nationwide ahead of",
+            "Governo francês mobiliza 70 mil policiais para p"
+          ],
+          "countries": [
+            "BR",
+            "FR",
+            "GB",
+            "IN",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_2060e23c48",
+          "titles": [
+            "EUA intensificam pressão sobre Cuba; Havana se p",
+            "Trump anticipa que algo \"muy dramático y positiv",
+            "Cuba, Trump alza la pressione: «Sviluppi spettac"
+          ],
+          "countries": [
+            "BR",
+            "ES",
+            "ID",
+            "IT",
+            "MX",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_9983ea8f03",
+          "titles": [
+            "Explosions meurtrières en Serbie : le renseignem",
+            "U.S. Is Said to Blame Russian Spies for Deadly S",
+            "Nyt, 'per l'intelligence Usa c'è la Russia dietr"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_f4cb70d67a",
+          "titles": [
+            "Iran attacks most tankers in single day since st",
+            "伊朗革命卫队称霍尔木兹海峡又有两艘油轮爆炸起火",
+            "At least six tankers hit near Hormuz as IRGC ann"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "IN",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_cbe547122f",
+          "titles": [
+            "Jepang Cetak Rekor Belanja Militer, Warga Dimint",
+            "Japan announces record defence spending as it te",
+            "日本将建大型军事基地 扩军野心嵌入地方经济产业链条"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "ID"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_a0bf664348",
+          "titles": [
+            "Trump says he’ll meet with Kim Jong Un ‘sometime",
+            "Трамп пригрозил вывести американские войска из Ю",
+            "トランプ氏、安保・投資で韓国を標的に 防衛負担「不満」表明し圧迫"
+          ],
+          "countries": [
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_b7902e26b0",
+          "titles": [
+            "US soldier convicted over Nicolas Maduro Polymar",
+            "US soldier convicted over Nicolas Maduro Polymar"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_b2b6cf17e3",
+          "titles": [
+            "Aldi confirms supplier system incident following",
+            "Cyberangriff auf Aldi – Filialen in Australien b"
+          ],
+          "countries": [
+            "AU",
+            "DE"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_4c825d3da7",
+          "titles": [
+            "国連事務総長選、史上初の事態 譲らぬ米国とロシアの思惑",
+            "유엔 사무총장 선출 끝내 무산... 65년 만의 ‘임시 대행 체제’"
+          ],
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_54850ebcbb",
+          "titles": [
+            "BTS “무분별 폭력 희생 안 돼”...‘뉴욕 지하철 사망’ 재키 량 추모",
+            "Hundreds attend funeral of Jacky Jie Cai Liang a"
+          ],
+          "countries": [
+            "CA",
+            "KR"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-20"
         }
       ]
     }
