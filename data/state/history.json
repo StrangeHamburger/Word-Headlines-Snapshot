@@ -1,364 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-18T20:18:25.633Z",
+  "updatedAt": "2026-12-19T11:44:09.289Z",
   "slots": [
-    {
-      "slot": "2026-12-12T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.059,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.078,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.065,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.081,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.12,
-          "band": "clear"
-        },
-        "DE": {
-          "jsd": 0.048,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.063,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.075,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.072,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.082,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.082,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.12,
-          "band": "clear"
-        },
-        "ID": {
-          "jsd": 0.095,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.061,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.073,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_7acdb94ecc",
-          "titles": [
-            "Serbia factory blasts kill 11, injure more than ",
-            "Blast at Serbia explosives factory kills 11 and ",
-            "Blasts at Serbian explosives plant kill 11, inju"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "ES",
-            "GB",
-            "ID",
-            "IT",
-            "JP",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_dc05b8baf0",
-          "titles": [
-            "Belgium government collapses, PM Bart De Wever r",
-            "Crise budgétaire en Belgique: le roi Philippe a ",
-            "Crisi di governo in Belgio: salta l'accordo sul "
-          ],
-          "countries": [
-            "AU",
-            "ES",
-            "FR",
-            "IN",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_429a4a012d",
-          "titles": [
-            "\"Él piensa que su misión en la vida es ser prime",
-            "De la izquierda a los ultraortodoxos: ¿cómo gobe",
-            "‘Next PM of Israel’: Netanyahu changes his X bio"
-          ],
-          "countries": [
-            "ES",
-            "ID",
-            "IN",
-            "MX"
-          ],
-          "days": 3,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_5b2c520517",
-          "titles": [
-            "Why Donald Trump Is excluding South Africa from ",
-            "Putin Will Loom Over Trump’s Miami G20 Summit Fr",
-            "Trump invited world leaders to his Doral resort."
-          ],
-          "countries": [
-            "CA",
-            "IT",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_92a1fe938b",
-          "titles": [
-            "Details emerge of deadly Milwaukee mosque shooti",
-            "Details emerge of deadly Milwaukee mosque shooti",
-            "Details emerge of deadly Milwaukee mosque shooti"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_3261f3d778",
-          "titles": [
-            "Pregnant woman and husband among nine killed in ",
-            "Pregnant woman and husband among nine killed in ",
-            "Israele, Trump appoggia Eisenkot. Gaza, uccisa d"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_e16d402c63",
-          "titles": [
-            "Manusia Tertua di Dunia Asal Inggris Meninggal D",
-            "La persona más anciana del mundo fallece a los 1",
-            "Ethel Caterham, world’s oldest person, dies at 1"
-          ],
-          "countries": [
-            "AU",
-            "ID",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_337059a1be",
-          "titles": [
-            "«Il va arrêter»: Donald Trump se dit confiant da",
-            "„Die häufigste Frage: Wann endet der Krieg in de",
-            "米ロ首脳が一時停戦で合意 捕虜1702人ずつ交換へ ウクライナめぐり電話会談"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "JP"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_24c4dd9598",
-          "titles": [
-            "Moroccan, Tunisian and Libyan Jewish heritage in",
-            "Moroccan, Tunisian and Libyan Jewish heritage in"
-          ],
-          "countries": [
-            "CA",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_25e4b8ee7b",
-          "titles": [
-            "Federal prosecutors seek life sentence for Luigi",
-            "Luigi Mangione: Prosecutors liken killing of Uni"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_23f61ced7a",
-          "titles": [
-            "Adiós a Punch, el pequeño mono japonés que conmo",
-            "Punch, el mono solitario de un zoológico en Japó"
-          ],
-          "countries": [
-            "ES",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_ae75d99cca",
-          "titles": [
-            "Colloquio telefonico tra il Papa e la presidente",
-            "El Papa en conversación telefónica con la presid"
-          ],
-          "countries": [
-            "IT",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_872d620923",
-          "titles": [
-            "Catalan separatist Puigdemont returns to Spain a",
-            "Unabhängigkeitsverfechter: Nach neun Jahren im E"
-          ],
-          "countries": [
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_855d5582e5",
-          "titles": [
-            "\"Como se fosse bomba atômica\": O que se sabe sob",
-            "Serbie: que sait-on de Prva Iskra, l'usine d'exp",
-            "Aeronaves avistam possíveis destroços de barco q"
-          ],
-          "countries": [
-            "BR",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_0528bc4e82",
-          "titles": [
-            "Here’s why 14 senators voted ‘no’ on the House-b",
-            "US Senate passes bill to avert government shutdo"
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_5f03b14858",
-          "titles": [
-            "PM Modi four-nation tour LIVE: PM Modi describes",
-            "Road closures in place, demonstrations underway "
-          ],
-          "countries": [
-            "CA",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_56eb2dec2c",
-          "titles": [
-            "Massima allerta negli Usa dopo gli spari nella m",
-            "Warning for motorists in South Africa, and South"
-          ],
-          "countries": [
-            "IT",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_fff5cbfda8",
-          "titles": [
-            "Com goleiro herói, Mamelodi Sundowns bate Palmei",
-            "Centenas de visitantes vão a zoológico no Japão ",
-            "Cleitinho anuncia retirada de patrocínio de R$ 1"
-          ],
-          "countries": [
-            "BR",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_5fb562eb61",
-          "titles": [
-            "Acusa EU a México de promover sobreproducción",
-            "EU propone a dirigentes de Cuba exiliarse en Tur",
-            "Emissionshandel in der EU: Italien blockiert Ref"
-          ],
-          "countries": [
-            "DE",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        },
-        {
-          "id": "evt_cd4ff71577",
-          "titles": [
-            "Volodimir Zelensky respaldó la tregua navideña p",
-            "Zelensky slams ‘absolutely insane’ Russian bus a"
-          ],
-          "countries": [
-            "GB",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-13"
-        }
-      ]
-    },
     {
       "slot": "2026-12-13T06:00:00.000Z",
       "countries": {
@@ -4097,6 +3740,389 @@
       "slot": "2026-12-18T18:00:00.000Z",
       "countries": {},
       "events": []
+    },
+    {
+      "slot": "2026-12-19T06:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.095,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.088,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.072,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.055,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.109,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.064,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.08,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.079,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.107,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.037,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.067,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.112,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.076,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_567c32249d",
+          "titles": [
+            "Luigi Mangione latest: 28-year-old jailed for mo",
+            "Mangione sentenced to more than 35 years in Unit",
+            "Luigi Mangione jailed for 35 years for stalking "
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_7798f7fe11",
+          "titles": [
+            "Con 98 votos a 1 en el Senado, el Congreso anula",
+            "Con 98 votos a 1 en el Senado, el Congreso anula",
+            "Congress Defied Trump on Epstein Files Transpare"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "ES",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_ed91e857da",
+          "titles": [
+            "Prevén lluvias este fin de semana por frente frí",
+            "明日の夜は東京でも雪に 週明けの朝までに積雪の可能性",
+            "SP tem alerta de tempestades, rajadas de vento e"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "ES",
+            "FR",
+            "JP",
+            "KR",
+            "MX",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_1dc0b39602",
+          "titles": [
+            "Trump threatens to pull US troops from South Kor",
+            "Trump says he'll meet next year with Kim Jong Un",
+            "Usa, Trump avverte Seul: \"Ritireremo le truppe s"
+          ],
+          "countries": [
+            "BR",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_4bc2e984c0",
+          "titles": [
+            "US soldier found guilty of wire fraud in $400,00",
+            "US soldier who helped capture Nicolas Maduro gui",
+            "U.S. soldier convicted of wire fraud in case inv"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "GB",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_2060e23c48",
+          "titles": [
+            "EUA intensificam pressão sobre Cuba; Havana se p",
+            "EU amenaza a Cuba con una operación militar... y",
+            "Donald Trump dijo que sucederá algo “muy trascen"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "ES",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_f9b6aea295",
+          "titles": [
+            "What smart people are saying about Howard Lutnic",
+            "Lutnick deflects blame for Nvidia chip scandal i",
+            "And the award for passing the buck goes to ... H"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_ba7537e278",
+          "titles": [
+            "统计:中东战争爆发以来 荷莫兹海峡周边发生逾200起商船遇袭事件",
+            "Dans le détroit d’Ormuz, au moins 200 attaques c",
+            "L’Iran prova a forzare il blocco navale a Hormuz"
+          ],
+          "countries": [
+            "CN",
+            "FR",
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_54850ebcbb",
+          "titles": [
+            "Hundreds attend funeral for Chinese immigrant ki",
+            "Hundreds attend funeral of Jacky Jie Cai Liang a",
+            "BTS “무분별 폭력 희생 안 돼”...‘뉴욕 지하철 사망’ 재키 량 추모"
+          ],
+          "countries": [
+            "CA",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_4c825d3da7",
+          "titles": [
+            "国連安保理、次期事務総長の年内選出を断念...後任決まらぬまま総長の任期終了なら史上初",
+            "유엔 사무총장 선출 끝내 무산... 65년 만의 ‘임시 대행 체제’",
+            "UN-Generalsekretär: UN-Sicherheitsrat findet kei"
+          ],
+          "countries": [
+            "DE",
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_3c41cc9e3e",
+          "titles": [
+            "Aldi confirms supplier system incident following",
+            "Canada’s Largest University Tells Staff to Plan ",
+            "Una cascada de ciberataques expone los datos per"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_cbe547122f",
+          "titles": [
+            "Jepang Cetak Rekor Belanja Militer, Warga Dimint",
+            "Japan announces record defence spending as it te"
+          ],
+          "countries": [
+            "AU",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_04b132b932",
+          "titles": [
+            "Hopes for India coal-mine blast survivors fade a",
+            "Death toll at explosion-hit coal mine in eastern"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_6844b17b70",
+          "titles": [
+            "Boat sinks off Italy’s Lampedusa killing at leas",
+            "Gommone di migranti contro gli scogli a Lampedus"
+          ],
+          "countries": [
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_818ab4a842",
+          "titles": [
+            "Europa intensifica su rearme por temor a una gue",
+            "\"Gefährlich sprunghaft\": Europas wachsende Angst"
+          ],
+          "countries": [
+            "DE",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_53dd8ce14e",
+          "titles": [
+            "Kata-kata Sara Duterte usai Dimakzulkan dari Jab",
+            "Filipino political dynasty on its knees after im"
+          ],
+          "countries": [
+            "AU",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_43fcd73281",
+          "titles": [
+            "Terremoto de 7.2 sacude región entre Rusia y Jap",
+            "北海道東方沖震源のM7・4地震で後発地震注意情報、防災庁は「地震への備えに加え防寒用具も準備を」"
+          ],
+          "countries": [
+            "JP",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_f5ac683adc",
+          "titles": [
+            "Три многоквартирных дома пострадали в Ростове по",
+            "Сотни дронов в небе: как Россия пережила атаку б",
+            "На Кубани начался пожар на территории предприяти"
+          ],
+          "countries": [
+            "ES",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_3784d33190",
+          "titles": [
+            "Минобороны: в Запорожье поражен автожелезнодорож",
+            "Putin humiliated again after Ukraine strikes key"
+          ],
+          "countries": [
+            "GB",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        },
+        {
+          "id": "evt_4ab0e86def",
+          "titles": [
+            "利上げ決定 住宅購入者「想定外」",
+            "Банк Японии повысил ключевую ставку до 1,5% — ма"
+          ],
+          "countries": [
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-19"
+        }
+      ]
     }
   ]
 }
