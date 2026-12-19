@@ -6632,3 +6632,6 @@ body.is-intro #scrim,body.is-intro #grain{background:none!important;opacity:0!im
   .country-intro-top{margin-bottom:9px}
   .country-intro-top .country-intro-close{width:32px;height:32px;margin:-8px -8px -8px 0}
 }
+
+/* 专注地球：不再显示左下角“返回世界总览”读数窗，避免切换国家简介时闪出 */
+body.is-globe-mode .location-readout{display:none!important}

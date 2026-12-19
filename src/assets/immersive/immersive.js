@@ -310,7 +310,7 @@ function updateLabels(){
   var W=window.innerWidth,H=window.innerHeight;
   var relatedCodes=(activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes)?EVENTS[activeEvent].codes:[];
   // 只有全屏「专注地球」且没有事件时才显示全部标签；普通放大不再批量弹出国名
-  var showAll=!mobile&&globeMode&&!activeEvent;
+  var showAll=globeMode&&!activeEvent;
   var safe=[];
   if(ui.topbar)safe.push({left:0,right:W,top:0,bottom:ui.topbar.bottom+2});
   if(ui.nav)safe.push({left:0,right:W,top:ui.nav.top-2,bottom:H});
@@ -2076,7 +2076,7 @@ function createCountryIntroDom(){
     '<p class="country-intro-focus" id="country-intro-focus"></p>'+
     '<div class="country-intro-foot"><span class="country-intro-count" id="country-intro-count"></span><button class="country-intro-enter" id="country-intro-enter" type="button">阅读本国头条 <span aria-hidden="true">→</span></button></div>';
   document.body.appendChild(countryIntroEl);
-  countryIntroEl.querySelector('#country-intro-close').addEventListener('click',function(){hideCountryIntro();});
+  countryIntroEl.querySelector('#country-intro-close').addEventListener('click',function(){hideCountryIntro();if(body.classList.contains('is-globe-mode'))worldView();});
   countryIntroEl.querySelector('#country-intro-enter').addEventListener('click',function(){hideCountryIntro();if(body.classList.contains('is-globe-mode'))toggleGlobeMode();});
 }
 function showCountryIntro(code){
