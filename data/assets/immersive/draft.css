@@ -755,10 +755,10 @@ a.source:hover{color:var(--sun-soft)}
   border:1px solid rgba(204,220,236,.16);
   border-left:2px solid var(--sun);
   border-radius:3px;
-  background:rgba(6,11,19,.74);
-  box-shadow:0 22px 60px rgba(0,0,0,.4);
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
+  background:linear-gradient(90deg,rgba(6,11,19,.68),rgba(6,11,19,.5));
+  box-shadow:0 22px 60px rgba(0,0,0,.34);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
 }
 .playback-main{gap:14px}
 .playback-toggle{
@@ -877,7 +877,7 @@ a.source:hover{color:var(--sun-soft)}
     border-radius:4px;
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
-    background:rgba(6,11,19,.8);
+    background:rgba(6,11,19,.66);
   }
   .playback-status strong{font-size:12px}
   .playback-toggle{min-width:46px;min-height:34px;padding:4px 10px}
