@@ -6538,3 +6538,19 @@ body.is-intro #scrim,body.is-intro #grain{background:none!important;opacity:0!im
 @media (max-width:760px){
   .rail-items{margin-top:-3px;padding-bottom:8px}
 }
+
+/* 条件降级：没有生成中文译文时明确标注，而不是看起来像翻译坏了 */
+.translation-fallback{
+  display:inline-flex;
+  align-items:center;
+  height:15px;
+  padding:0 5px;
+  border:1px solid rgba(204,220,236,.18);
+  border-radius:2px;
+  color:rgba(196,210,224,.62);
+  font-family:var(--sans);
+  font-size:9px;
+  letter-spacing:.08em;
+  line-height:1;
+  white-space:nowrap;
+}

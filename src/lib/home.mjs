@@ -99,6 +99,9 @@ function renderHeadline(country, item, index, eventLinks) {
   const domainHtml = domain ? `<span class="domain">${escapeHtml(domain)}</span>` : '';
   const published = item.publishedAt ? formatSlot(item.publishedAt) : '';
   const publishedHtml = published ? `<span class="published">${escapeHtml(published)}</span>` : '';
+  const translationFallback = !directOnly && translation === '' && original
+    ? '<span class="translation-fallback" title="本期未生成中文译文，显示原文">原文</span>'
+    : '';
   const relatedHtml =
     !directOnly && (item.consensusCount || 0) >= 2 && eventId && eventLinks[eventId]
       ? `<button class="related" type="button" data-event="${escapeHtml(eventId)}" aria-pressed="false">${item.consensusCount} 国样本同报</button>`
@@ -110,12 +113,12 @@ function renderHeadline(country, item, index, eventLinks) {
   const rank = item.rank || index + 1;
 
   return `
-<li class="headline" data-event="${escapeHtml(eventId)}" data-rank="${escapeHtml(rank)}" data-place="${escapeHtml(place.label)}" data-lon="${escapeHtml(place.lon)}" data-lat="${escapeHtml(place.lat)}">
+<li class="headline" data-event="${escapeHtml(eventId)}" data-summary-status="${escapeHtml(item.summaryStatus || (item.summary ? 'ok' : 'none'))}" data-rank="${escapeHtml(rank)}" data-place="${escapeHtml(place.label)}" data-lon="${escapeHtml(place.lon)}" data-lat="${escapeHtml(place.lat)}">
   <span class="rank" aria-label="本国第 ${escapeHtml(rank)} 条">${escapeHtml(rank)}</span>
   <div class="story">
     ${titleStart}<span class="headline-title" lang="${escapeHtml(primaryLang)}">${escapeHtml(primary)}</span>${originalHtml}${summaryHtml}${titleEnd}
     ${directTag}
-    <div class="source-line">${source}${domainHtml}${publishedHtml}${streakHtml}</div>
+    <div class="source-line">${source}${domainHtml}${publishedHtml}${streakHtml}${translationFallback}</div>
     ${relatedHtml}
   </div>
 </li>`;
@@ -201,7 +204,7 @@ export function renderHtml(snapshot, options = {}) {
 
   const overviewEvents = Object.entries(eventLinks)
     .sort((a, b) => b[1].count - a[1].count || String(a[1].label).localeCompare(String(b[1].label)))
-    .slice(0, 5);
+    .slice(0, 8);
 
   const overviewEventRows = overviewEvents.map(([eventId, event], index) => {
     const codes = (event.codes || []).filter((code) => countryNames[code]);

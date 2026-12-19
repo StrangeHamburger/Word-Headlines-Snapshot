@@ -72,6 +72,7 @@ var worldDistance=MOBILE_VIEW?6.9:3.68,countryDistance=MOBILE_VIEW?6.6:2.55;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
 var summaryOriginCode=null;
+var summaryOriginDistance=null;
 var summarySwitched=false;
 var summaryReturning=false;
 var summaryState={open:false,progress:0,target:0,dawn:0,code:null,place:null,centerLon:0,centerLat:0,targetDir:null,pushedDist:2.05,focalX:0,focalY:0,pxPerDeg:16,mapKey:'',mapCode:'',landData:null,landTint:null,landDay:null,landNight:null,landLoading:false,landCbs:[],bakeMs:0,startDir:null,startDist:2.42,slerpQuat:null,covered:false};
@@ -2541,7 +2542,8 @@ function updateSummary(now,dt){
     // 退出时平面图还在完全不透明时就切到该近景，随后淡出露出 3D 国家而不是远景地球。
     var closing=!summaryState.open&&summaryState.target<=0;
     if(MOBILE_VIEW&&!reduce){
-      if(closing)dist=2.4;
+      var mobileCloseDist=summaryOriginDistance||summaryState.startDist||2.4;
+      if(closing)dist=mobileCloseDist;
       else dist=startDist+(2.4-startDist)*pushT;
     }
     camera.position.copy(dir).multiplyScalar(dist);camera.lookAt(0,0,0);
@@ -2582,7 +2584,7 @@ function finalizeSummary(){
   var currentSummaryCode=summaryState.code,originSummaryCode=summaryOriginCode;
   var needReturn=!!(originSummaryCode&&currentSummaryCode&&originSummaryCode!==currentSummaryCode&&BY_CODE[originSummaryCode]&&BY_CODE[currentSummaryCode]);
   var switched=summarySwitched;
-  var summaryCloseDist=MOBILE_VIEW?2.4:countryDistance;
+  var summaryCloseDist=summaryOriginDistance||summaryState.startDist||(MOBILE_VIEW?2.4:countryDistance);
   var willAnimateReturn=!!((needReturn||switched)&&sceneAvailable&&sceneStarted&&camera&&!reduce);
   // 清事件会立刻刷新一次标记：先进入返程状态，避免当前国家的圆点/圆环闪一帧。
   if(willAnimateReturn)summaryReturning=true;
@@ -2632,7 +2634,7 @@ function finalizeSummary(){
       flyTo(targetCurrent,false,summaryCloseDist,function(){summaryReturning=false;measureUi();});
     }
   } else summaryReturning=false;
-  summaryOriginCode=null;summarySwitched=false;
+  summaryOriginCode=null;summaryOriginDistance=null;summarySwitched=false;
   summaryState.code=null;summaryState.place=null;summaryState.targetDir=null;
   if(summaryTrigger&&summaryTrigger.focus){try{summaryTrigger.focus({preventScroll:true});}catch(_){}}
   summaryTrigger=null;
@@ -2669,6 +2671,7 @@ function openSummaryDrawer(code,place){
   summaryState.progress=reduce?1:0;
   summaryState.startDir=camera?camera.position.clone().normalize():null;
   summaryState.startDist=camera?camera.position.length():countryDistance;
+  summaryOriginDistance=summaryState.startDist;
   summaryState.targetDir=latLon(place.lon,place.lat,1.009).normalize();
   summaryState.slerpQuat=null;
   if(camera&&summaryState.startDir){
@@ -2732,7 +2735,14 @@ function openStoryDialog(link){
   summaryBox.hidden=!summaryText;emptyNode.hidden=Boolean(summaryText);
   $('#story-dialog-summary-text').textContent=summaryText;
   var hasSource=Boolean(sourceLink&&/^https?:\/\//i.test(sourceLink.getAttribute('href')||''));
-  emptyNode.textContent=hasSource?'这条标题暂无摘要，可查看事件档案或读原文。':'这条标题暂无摘要，可查看事件档案。';
+  var summaryStatus=item.getAttribute('data-summary-status')||'none';
+  var summaryReason;
+  if(summaryStatus==='fetch_failed')summaryReason='原文正文抓取失败，本期未生成摘要。';
+  else if(summaryStatus==='no_body')summaryReason='原文没有可用正文，本期未生成摘要。';
+  else if(summaryStatus==='skipped_direct')summaryReason='该来源按口径不生成摘要，可直接阅读原文。';
+  else if(summaryStatus==='ok')summaryReason='摘要内容暂不可用。';
+  else summaryReason='本期未生成机器摘要（摘要服务未配置或正文不可用）。';
+  emptyNode.textContent=summaryReason+(hasSource?'可查看事件档案或读原文。':'可查看事件档案。');
   $('#story-dialog-meta').textContent=metaBits.join(' · ');
   var archive=$('#story-dialog-archive');
   if(summaryDrawer){summaryDrawer.dataset.eventId=eventId||'';summaryDrawer.dataset.currentCode=code||'';}
