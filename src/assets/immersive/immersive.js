@@ -293,6 +293,31 @@ function buildLabelCandidates(x,y,w,h,extras){
   });
   return list;
 }
+function smoothLabelPositions(){
+  if(!camera||!labelLayer)return;
+  var W=window.innerWidth,H=window.innerHeight;
+  var relatedCodes=(activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes)?EVENTS[activeEvent].codes:[];
+  POINTS_DATA.forEach(function(p){
+    var el=p.label,line=p.leader;
+    if(!el||!p.marker||!el._want)return;
+    _v1.copy(p.marker.position).normalize();_v2.copy(camera.position).normalize();
+    var facing=_v1.dot(_v2);
+    var related=relatedCodes.indexOf(p.code)!==-1;
+    if(facing<(related?.07:.2)){hideLabel(el);return}
+    var v=_v3.copy(p.marker.position).project(camera);
+    if(v.z<-1||v.z>1){hideLabel(el);return}
+    var x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;
+    var cx=x+(p._lockDx||0),cy=y+(p._lockDy||0);
+    if(cx<-40||cx>W+40||cy<-40||cy>H+40){hideLabel(el);return}
+    var tf='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) translate(-50%,-50%)';
+    if(el._tf!==tf){el._tf=tf;el.style.transform=tf}
+    if(line){
+      line.setAttribute('x1',x.toFixed(1));line.setAttribute('y1',y.toFixed(1));
+      line.setAttribute('x2',cx.toFixed(1));line.setAttribute('y2',cy.toFixed(1));
+      line.style.opacity='1';
+    }
+  });
+}
 function updateLabels(){
   if(!sceneAvailable||!labelLayer)return;
   if(summaryActive()){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
@@ -300,9 +325,10 @@ function updateLabels(){
   if(mobile&&!globeMode&&!activeEvent){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
   // 缩放/拖动/镜头飞行过程中先收起标签，停止后再统一排布，避免逐帧抖动与过长的引线
   var nowMs=performance.now();
-  if(cameraTween||labelDragging||nowMs<labelQuietUntil){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
+  var viewSettling=Math.abs(viewOffsetX-viewOffsetTargetX)>.35||Math.abs(viewOffsetY-viewOffsetTargetY)>.35;
+  if(cameraTween||labelDragging||viewSettling||nowMs<labelQuietUntil){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
   var lockedPlayback=playback.active&&playback.arrived;
-  if(!lockedPlayback&&nowMs-lastLabelLayout<34)return;
+  if(!lockedPlayback&&nowMs-lastLabelLayout<34){smoothLabelPositions();return}
   if(!lockedPlayback)lastLabelLayout=nowMs;
   clearClusters();
   // 导览行进阶段（未到达观察点）完全收起浮动国家名，只保留端点、连线、章节卡与轨道
@@ -1128,7 +1154,7 @@ function toggleGlobeMode(){
   summaryReturning=false;
   hideCountryIntro();
   var on=!body.classList.contains('is-globe-mode');
-  body.classList.toggle('is-globe-mode',on);
+  body.classList.toggle('is-globe-mode',on);labelQuietUntil=performance.now()+650;
   setControlLabel(globeToggle,on?'退出专注':'专注地球');
   globeToggle.setAttribute('aria-pressed',String(on));
   if(on)clearHover()
@@ -1923,7 +1949,7 @@ function animate(now){
   var rawDt=lastNow?(now-lastNow)/1000:0;
   var dt=Math.min(.05,rawDt);lastNow=now;
   var near=camera.position.length()<2.65;
-  controls.autoRotate=!reduce&&!introState.active&&!body.classList.contains('is-globe-mode')&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
+  controls.autoRotate=!reduce&&!introState.active&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   if(motionRampStart){
     var rampT=Math.min(1,(now-motionRampStart)/4500);
     motionRampValue=smooth01(rampT);
