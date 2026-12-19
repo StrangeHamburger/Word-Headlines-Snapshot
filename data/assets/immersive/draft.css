@@ -755,10 +755,10 @@ a.source:hover{color:var(--sun-soft)}
   border:1px solid rgba(204,220,236,.16);
   border-left:2px solid var(--sun);
   border-radius:3px;
-  background:rgba(6,11,19,.9);
-  box-shadow:0 22px 60px rgba(0,0,0,.46);
-  -webkit-backdrop-filter:blur(14px);
-  backdrop-filter:blur(14px);
+  background:rgba(6,11,19,.74);
+  box-shadow:0 22px 60px rgba(0,0,0,.4);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
 }
 .playback-main{gap:14px}
 .playback-toggle{
@@ -877,7 +877,7 @@ a.source:hover{color:var(--sun-soft)}
     border-radius:4px;
     -webkit-backdrop-filter:none;
     backdrop-filter:none;
-    background:rgba(6,11,19,.97);
+    background:rgba(6,11,19,.8);
   }
   .playback-status strong{font-size:12px}
   .playback-toggle{min-width:46px;min-height:34px;padding:4px 10px}
@@ -5036,6 +5036,7 @@ body.hide-original .translation-note{display:none!important}
 }
 .guide-tickets.is-scroll .ticket-strip{
   overflow-x:auto;
+  overflow-y:hidden;
   padding:12px 2px 8px;
   scroll-padding-left:2px;
   scroll-snap-type:x proximity;
@@ -5279,8 +5280,11 @@ body.hide-original .translation-note{display:none!important}
   .ticket-strip{
     gap:8px;
     margin:0 -21px;
-    padding:12px 21px 5px;
+    padding:14px 21px 8px;
     overflow-x:auto;
+    overflow-y:hidden;
+    touch-action:pan-x;
+    overscroll-behavior-x:contain;
     scroll-padding-left:21px;
     scroll-snap-type:x proximity;
     scrollbar-width:none;
