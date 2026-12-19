@@ -1108,7 +1108,8 @@ function selectCountry(code,zoom,keepEvent){
   body.classList.remove('is-world-view');
   swapCountry(code,keepEvent,false);
   if(sceneAvailable)body.classList.toggle('is-zoomed',zoom!==false);
-  if(sceneAvailable&&sceneStarted)flyTo(code,zoom===false);
+  var focusDist=(MOBILE_VIEW&&body.classList.contains('is-globe-mode'))?4.85:undefined;
+  if(sceneAvailable&&sceneStarted)flyTo(code,zoom===false,focusDist);
   spawnRipple(point(code));
   if(body.classList.contains('is-globe-mode'))showCountryIntro(code);else hideCountryIntro();
 }
@@ -1922,7 +1923,7 @@ function animate(now){
   var rawDt=lastNow?(now-lastNow)/1000:0;
   var dt=Math.min(.05,rawDt);lastNow=now;
   var near=camera.position.length()<2.65;
-  controls.autoRotate=!reduce&&!introState.active&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
+  controls.autoRotate=!reduce&&!introState.active&&!body.classList.contains('is-globe-mode')&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   if(motionRampStart){
     var rampT=Math.min(1,(now-motionRampStart)/4500);
     motionRampValue=smooth01(rampT);

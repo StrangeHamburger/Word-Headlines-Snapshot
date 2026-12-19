@@ -6635,3 +6635,13 @@ body.is-intro #scrim,body.is-intro #grain{background:none!important;opacity:0!im
 
 /* 专注地球：不再显示左下角“返回世界总览”读数窗，避免切换国家简介时闪出 */
 body.is-globe-mode .location-readout{display:none!important}
+
+/* 专注地球：国家简介更透明；关掉自动旋转让国家名保持稳定 */
+.country-intro{
+  background:rgba(4,13,26,.62);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+@media (max-width:760px){
+  .country-intro{background:rgba(4,13,26,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
