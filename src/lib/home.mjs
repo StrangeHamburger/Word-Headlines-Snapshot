@@ -271,21 +271,26 @@ export function renderHtml(snapshot, options = {}) {
     ? `<p class="consensus"><strong>本期共识</strong><span>${escapeHtml(consensus.labelZh || consensus.label || '')}</span><span>${escapeHtml(consensus.reportingCountries)} 国样本在报</span></p>`
     : '';
 
-  let previousRegion = null;
-  const choices = countries
-    .map((country) => {
-      const code = escapeHtml(country.code);
-      const region = regionOf(country);
-      const divider = previousRegion !== null && region !== previousRegion
-        ? '<i class="choice-divider" aria-hidden="true"></i>'
-        : '';
-      const regionTag = region !== previousRegion
-        ? `<span class="index-region" aria-hidden="true">${escapeHtml(REGION_LABEL[region] || '其他')}</span>`
-        : '';
-      previousRegion = region;
-      return `${divider}${regionTag}<a class="country-choice" href="#${code}" data-code="${code}" aria-current="false"><span>${escapeHtml(country.name)}</span></a>`;
-    })
-    .join('');
+  const REGION_ORDER = ['asia', 'americas', 'europe', 'oceania', 'africa', 'others'];
+  const regionBuckets = new Map(REGION_ORDER.map((region) => [region, []]));
+  for (const country of countries) {
+    const region = regionOf(country);
+    if (!regionBuckets.has(region)) regionBuckets.set(region, []);
+    regionBuckets.get(region).push(country);
+  }
+  const railGroups = REGION_ORDER.map((region) => {
+    const items = regionBuckets.get(region) || [];
+    if (items.length === 0) return '';
+    const links = items
+      .map((country) => {
+        const code = escapeHtml(country.code);
+        const geo = GEO[country.code] || [0, 0];
+        const lon = `${Math.abs(geo[0]).toFixed(0)}°${geo[0] >= 0 ? 'E' : 'W'}`;
+        return `<a class="country-choice" href="#${code}" data-code="${code}" data-region="${region}" aria-current="false" aria-label="${escapeHtml(country.name)}"><i class="choice-dot" aria-hidden="true"></i><span class="choice-name">${escapeHtml(country.name)}</span><span class="choice-lon">${lon}</span></a>`;
+      })
+      .join('');
+    return `<section class="rail-group" data-region="${region}"><span class="rail-region">${escapeHtml(REGION_LABEL[region] || '其他')}</span><div class="rail-items">${links}</div></section>`;
+  }).join('');
 
   const articles = countries.map((country) => renderCountry(country, snapshot, eventLinks)).join('');
 
@@ -296,6 +301,9 @@ export function renderHtml(snapshot, options = {}) {
   const valid = snapshot.stats?.countriesValid ?? countries.length;
   const total = countries.length;
   const slotLabel = formatSlot(snapshot.slot, true);
+  const slotMatch = /^(\d{1,2}\/\d{1,2})\s+(.+)$/.exec(slotLabel);
+  const slotDate = slotMatch ? slotMatch[1] : slotLabel;
+  const slotTime = slotMatch ? slotMatch[2] : '';
   const pageTitle = slotLabel ? `${SITE_NAME} · ${valid} 国头条样本 ${slotLabel}` : `${SITE_NAME} · ${valid} 国头条样本`;
   const description = `${valid} 个国家的头条并排看：哪些事件大家都在报，哪些只有个别地方在报。${slotLabel ? `更新于 ${slotLabel}（北京时间）。` : ''}`;
   const meta = headMeta({ title: pageTitle, description, themeColor: '#020811' });
@@ -315,11 +323,62 @@ ${DRAFT_CSS_TAG}
 <div id="globe-labels" aria-hidden="true"></div>
 <div id="scrim" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
-<div id="intro" aria-hidden="true"><span>世界头条切片</span><small>${escapeHtml(slotLabel)}</small><i></i></div>
+<div id="intro" aria-hidden="true">
+  <div class="intro-veil"></div>
+  <div class="intro-light"></div>
+  <svg class="intro-arc" id="intro-arc" focusable="false">
+    <defs>
+      <clipPath id="intro-arc-clip" clipPathUnits="userSpaceOnUse">
+        <path id="intro-arc-clip-shape"></path>
+      </clipPath>
+    </defs>
+    <g id="intro-arc-rotate">
+      <path class="intro-arc-glow" id="intro-arc-glow"></path>
+      <path class="intro-arc-track" id="intro-arc-track"></path>
+      <path class="intro-arc-fill" id="intro-arc-fill" clip-path="url(#intro-arc-clip)"></path>
+    </g>
+  </svg>
+  <p class="intro-status" id="intro-status"></p>
+</div>
 <header class="topbar">
-  <a class="brand" id="brand" href="index.html" title="返回世界视图"><span class="brand-zh">世界头条切片</span><span class="brand-en">World Headlines</span></a>
-  <div class="snapshot"><span>本次快照</span><time>${escapeHtml(slotLabel)}</time><small>${valid} / ${total} 国样本</small></div>
-  <nav class="header-links" aria-label="站点"><button class="text-button" id="original-toggle" type="button" aria-pressed="false" title="隐藏原文，只看中文">只看中文</button><button class="text-button" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>专注地球</button><a href="about.html">方法</a><a href="status.html">状态</a><a href="about.html#credits" title="三维地球与地图素材来源及许可">素材</a></nav>
+  <div class="topbar-inner">
+    <a class="brand" id="brand" href="index.html" title="返回世界视图" aria-label="世界头条切片，返回世界视图">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="8.1" fill="none" stroke="currentColor" stroke-width="1.05" opacity=".5"/>
+        <path d="M12 3.9a8.1 8.1 0 0 0 0 16.2 10.2 10.2 0 0 1 0-16.2Z" fill="currentColor" opacity=".95"/>
+        <circle cx="18.3" cy="6.1" r="1.25" fill="currentColor"/>
+      </svg>
+      <span class="brand-word"><span class="brand-zh">世界头条切片</span><span class="brand-en">World Headlines</span></span>
+    </a>
+    <div class="snapshot" aria-label="本次快照 · ${escapeHtml(slotLabel)} · ${valid} / ${total} 国">
+      <span class="snapshot-kicker">Snapshot</span>
+      <time>${escapeHtml(slotTime)}</time>
+      <span class="snapshot-date">${escapeHtml(slotDate)}</span>
+      <span class="snapshot-sep" aria-hidden="true"></span>
+      <small>${valid} / ${total}</small>
+      <i class="snapshot-progress" aria-hidden="true"></i>
+    </div>
+    <nav class="header-links" aria-label="站点">
+      <span class="header-primary">
+        <button class="text-button control" id="original-toggle" type="button" aria-pressed="false" title="隐藏原文，只看中文">
+          <span class="control-glyph" aria-hidden="true">文</span><span class="control-label">只看中文</span>
+        </button>
+        <button class="text-button control" id="globe-toggle" type="button" aria-pressed="false" title="隐藏新闻，只看地球" hidden>
+          <span class="control-glyph" aria-hidden="true">◎</span><span class="control-label">专注地球</span>
+        </button>
+      </span>
+      <details class="header-more" id="header-more">
+        <summary class="header-more-toggle">
+          <span class="control-glyph" aria-hidden="true">⋯</span><span class="control-label">关于</span>
+        </summary>
+        <div class="header-more-menu">
+          <a href="about.html">方法与数据</a>
+          <a href="status.html">数据状态</a>
+          <a href="about.html#credits">素材与许可</a>
+        </div>
+      </details>
+    </nav>
+  </div>
 </header>
 ${consensusHtml}
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
@@ -371,7 +430,7 @@ ${consensusHtml}
   </div>
   <p class="sr-only" id="scene-description" aria-live="polite"></p>
 </main>
-<nav class="country-index" aria-label="选择国家">${choices}<i class="nav-cursor" aria-hidden="true"></i></nav>
+<nav class="country-index" aria-label="选择国家"><div class="country-rail" role="group" aria-label="世界国家索引"><div class="rail-groups">${railGroups}</div></div><i class="nav-cursor" aria-hidden="true"></i></nav>
 <script src="${ASSET_BASE}three.min.js"></script>
 <script src="${ASSET_BASE}OrbitControls.js"></script>
 <script src="${ASSET_BASE}country-arcs.js"></script>

@@ -44,6 +44,58 @@
     return map;
   }
 
+  var REGION_RGB = {
+    asia: [255, 195, 90],
+    americas: [85, 167, 255],
+    europe: [182, 156, 255],
+    oceania: [66, 214, 197],
+    africa: [232, 167, 84],
+    other: [216, 181, 116]
+  };
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > .5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+  function hslToRgb(h, s, l) {
+    if (s === 0) { var v = Math.round(l * 255); return [v, v, v]; }
+    function hue(p, q, t) {
+      if (t < 0) t += 1; if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    }
+    var q = l < .5 ? l * (1 + s) : l + s - l * s;
+    var p = 2 * l - q;
+    return [Math.round(hue(p, q, h + 1 / 3) * 255), Math.round(hue(p, q, h) * 255), Math.round(hue(p, q, h - 1 / 3) * 255)];
+  }
+  function mixEventColor(codes) {
+    var list = (codes || []).map(function (code) { return REGION_RGB[regionOf(code)] || REGION_RGB.other; });
+    if (!list.length) list = [REGION_RGB.other];
+    var r = 0, g = 0, b = 0;
+    list.forEach(function (c) { r += c[0]; g += c[1]; b += c[2]; });
+    r /= list.length; g /= list.length; b /= list.length;
+    var hsl = rgbToHsl(r, g, b);
+    // 混合后略提饱和，避免多国事件混成脏灰色
+    hsl[1] = Math.max(.34, Math.min(.64, hsl[1]));
+    hsl[2] = Math.max(.46, Math.min(.62, hsl[2]));
+    return hslToRgb(hsl[0], hsl[1], hsl[2]);
+  }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function lighten(c, amount) {
+    return [Math.round(c[0] + (255 - c[0]) * amount), Math.round(c[1] + (255 - c[1]) * amount), Math.round(c[2] + (255 - c[2]) * amount)];
+  }
+
   var root = null, stripEl = null, metaEl = null, resetBtn = null, slateEl = null;
   var playToggle = null, playPanel = null, extraEventId = '';
   var model = null, signature = '';
@@ -118,6 +170,15 @@
       btn.dataset.event = stop.id;
       btn.title = title;
       btn.setAttribute('aria-label', '第 ' + (i + 1) + ' 张，共 ' + total + ' 张：' + title + '，' + count + ' 国样本同报，约 ' + secs + ' 秒');
+      var mix = mixEventColor(codes);
+      var mixInk = lighten(mix, .55);
+      btn.style.setProperty('--ticket-mix-soft', rgba(mix, .22));
+      btn.style.setProperty('--ticket-mix-soft-active', rgba(mix, .34));
+      btn.style.setProperty('--ticket-mix-soft-done', rgba(mix, .1));
+      btn.style.setProperty('--ticket-mix-edge', rgba(mix, .8));
+      btn.style.setProperty('--ticket-mix-edge-done', rgba(mix, .38));
+      btn.style.setProperty('--ticket-mix-ink', 'rgb(' + mixInk[0] + ',' + mixInk[1] + ',' + mixInk[2] + ')');
+      btn.style.setProperty('--ticket-mix-ink-done', rgba(mixInk, .6));
 
       var top = document.createElement('span');
       top.className = 'ticket-top';
@@ -218,6 +279,13 @@
     if (index < 0 || index >= model.stops.length) index = 0;
     hoverIndex = -1;
     tickets.forEach(function (t) { t.el.classList.remove('is-hover'); });
+    var pb = B.getState().playback || {};
+    // 当前章节再点一次：播放 / 暂停切换
+    if (pb.active && pb.index === index) {
+      if (pb.paused) B.resumePlayback(); else B.pausePlayback(true);
+      poll();
+      return;
+    }
     B.startPlayback(index);
     poll();
   }

@@ -4,6 +4,18 @@
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var body=document.body;
+/* 入场：黑场灰弧（真实纹理加载进度）→ 亮白 → 地球从亮边显现 → 居中 → 左移 → UI 进入 */
+var introEl=$('#intro');
+var introArcSvg=introEl?introEl.querySelector('.intro-arc'):null;
+var introArcRotate=$('#intro-arc-rotate');
+var introArcTrack=$('#intro-arc-track'),introArcFill=$('#intro-arc-fill'),introArcGlow=$('#intro-arc-glow'),introArcClip=$('#intro-arc-clip-shape');
+var introVeil=introEl?introEl.querySelector('.intro-veil'):null;
+var introLight=introEl?introEl.querySelector('.intro-light'):null;
+var introStatus=$('#intro-status');
+var INTRO_MIN_MS=650,INTRO_CHARGE_MS=220,INTRO_ROTATE_MS=560,INTRO_REVEAL_MS=1200,INTRO_HOLD_MS=240,INTRO_SLIDE_MS=1400;
+var introState={enabled:!reduce&&!!introEl,active:false,failed:false,phase:'idle',target:0,shown:0,loaded:false,sceneReady:false,startAt:performance.now(),chargeAt:0,revealAt:0,rotateAt:0,holdAt:0,slideAt:0,midX:0,midY:0,cx:0,cy:0,R:0,a0:0,a1:0,span:0,center:-Math.PI/2,arcBaseCenter:-Math.PI/2,rotateFrom:-Math.PI/2,rotateTo:-Math.PI/2,maxR:1,targetX:0,targetY:0,raf:0,slideTimer:0};
+if(introState.enabled){introState.active=true;body.classList.add('is-intro');}
+var introEnvAlpha=introState.active?0:1;
 var articles=$$('.country'),choices=$$('.country-choice');
 var storyPanel=$('.story-panel'),countryIndex=$('.country-index'),labelLayer=$('#globe-labels');
 var hoverLabel=$('#hover-label'),eventSummary=$('#event-summary'),locationReadout=$('#location-readout');
@@ -53,6 +65,7 @@ var sceneAvailable=false,sceneStarted=false,sceneFailed=false,hasGeo=true;
 var ui={panel:null,nav:null,topbar:null,location:null,summary:null};
 var labelLayerReady=false;
 var lastInteraction=performance.now();
+var motionRampStart=0,motionRampValue=1;
 var lastNow=0,viewOffsetX=0,viewOffsetY=0,viewOffsetTargetX=0,viewOffsetTargetY=0,viewApplied=false;
 var MOBILE_VIEW=window.innerWidth<=760;
 var worldDistance=MOBILE_VIEW?6.9:3.68,countryDistance=MOBILE_VIEW?6.6:2.55;
@@ -94,6 +107,26 @@ function point(code){return BY_CODE[code]}
 function smoothstep(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
 function markInteraction(){lastInteraction=performance.now()}
 function hideHint(){if(hint){hint.classList.add('is-hidden')}}
+function setControlLabel(button,text){
+  if(!button)return;
+  var label=button.querySelector('.control-label');
+  if(label)label.textContent=text;else button.textContent=text;
+}
+function updateSnapshotClock(){
+  var snapshot=document.querySelector('.snapshot');
+  if(!snapshot)return;
+  var date=new Date(SNAPSHOT);
+  if(isNaN(date.getTime()))return;
+  var hour=0,minute=0;
+  try{
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(date);
+    parts.forEach(function(part){if(part.type==='hour')hour=Number(part.value)||0;if(part.type==='minute')minute=Number(part.value)||0;});
+  }catch(_){
+    hour=date.getUTCHours();minute=date.getUTCMinutes();
+  }
+  var frac=((hour%24)*60+minute)/1440;
+  snapshot.style.setProperty('--snapshot-progress',frac.toFixed(4));
+}
 function clearHover(){
   hovered=null;if(hoverLabel)hoverLabel.classList.remove('is-visible');
   if(renderer&&renderer.domElement)renderer.domElement.style.cursor='grab';
@@ -174,7 +207,9 @@ function createLabels(){
   leaderSvg.setAttribute('aria-hidden','true');
   labelLayer.appendChild(leaderSvg);
   POINTS_DATA.forEach(function(p){
-    var el=document.createElement('span');el.className='globe-label';el.dataset.code=p.code;el.textContent=p.name;el.setAttribute('aria-hidden','true');labelLayer.appendChild(el);p.label=el;
+    var el=document.createElement('button');el.type='button';el.className='globe-label';el.dataset.code=p.code;el.textContent=p.name;el.setAttribute('aria-label','切换到 '+p.name);el.setAttribute('aria-hidden','true');el.tabIndex=-1;labelLayer.appendChild(el);p.label=el;
+    el.addEventListener('pointerdown',function(event){event.stopPropagation()});
+    el.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();markInteraction();hideHint();selectCountry(p.code,true)});
     var line=document.createElementNS(SVG_NS,'line');
     line.setAttribute('class','label-leader');
     line.style.opacity='0';
@@ -185,7 +220,8 @@ function createLabels(){
   clusterLayer.className='globe-clusters';
   labelLayer.appendChild(clusterLayer);
 }
-function updateViewTarget(){
+function updateViewTarget(force){
+  if(!force&&introState.active){viewOffsetTargetX=0;viewOffsetTargetY=0;return;}
   if(summaryActive()){var sf=summaryFocal();viewOffsetTargetX=Math.max(0,Math.round(window.innerWidth/2-sf.x));viewOffsetTargetY=Math.max(0,Math.round(window.innerHeight/2-sf.y));return;}
   if(!camera||body.classList.contains('is-globe-mode')||(playback.active&&window.innerWidth<=760)){viewOffsetTargetX=0;viewOffsetTargetY=0;return}
   var w=window.innerWidth,h=window.innerHeight;
@@ -213,9 +249,10 @@ function hideLabel(el){
   if(!el)return;
   if(el._shown){el._shown=false;el.classList.remove('is-visible','is-active','is-related','is-hover')}
   if(el._leader)el._leader.style.opacity='0';
+  el.tabIndex=-1;el.setAttribute('aria-hidden','true');
   el._want=false;
 }
-function showLabel(el){if(el&&!el._shown){el._shown=true;el.classList.add('is-visible')}}
+function showLabel(el){if(el&&!el._shown){el._shown=true;el.classList.add('is-visible');el.tabIndex=0;el.removeAttribute('aria-hidden')}}
 function hitsSafeArea(r){
   if(ui.nav&&r.bottom>ui.nav.top-8)return true;
   if(ui.topbar&&r.top<ui.topbar.bottom+6)return true;
@@ -509,7 +546,7 @@ function updateTerritory(){
 
 function updateMarkers(now){
   if(!sceneAvailable||!camera)return;
-  if(summaryActive()||summaryReturning){POINTS_DATA.forEach(function(p){if(p.marker){p.marker.visible=false;p.ring.visible=false;p.halo.visible=false}});return}
+  if(introState.active||summaryActive()||summaryReturning){POINTS_DATA.forEach(function(p){if(p.marker){p.marker.visible=false;p.ring.visible=false;p.halo.visible=false}});return}
   var pixelScale=2*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);
   var world=!activeCode;
   var nowMs=now||0;
@@ -1090,7 +1127,7 @@ function toggleGlobeMode(){
   hideCountryIntro();
   var on=!body.classList.contains('is-globe-mode');
   body.classList.toggle('is-globe-mode',on);
-  globeToggle.textContent=on?'返回阅读':'专注地球';
+  setControlLabel(globeToggle,on?'退出专注':'专注地球');
   globeToggle.setAttribute('aria-pressed',String(on));
   if(on)clearHover()
   requestAnimationFrame(measureUi);
@@ -1113,7 +1150,11 @@ function flyVector(endDir,endDist,world,onDone){
   if(dot>.99995&&Math.abs(startDist-endDist)<.012){cameraTween=null;if(done)done();return}
   var rotation=new THREE.Quaternion().setFromUnitVectors(startDir,endDir);
   var startZoomed=startDist<2.2;
-  cameraTween={start:performance.now(),duration:world?Math.min(1500,950+angle*280):(startZoomed?1300:1450),startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist,onDone:done};
+  // 远距离不再用固定时长：限制最大角速度，避免从一角甩到另一角
+  var maxAngularSpeed=1.15;
+  var minDuration=world?1000:(startZoomed?1150:1200);
+  var duration=Math.min(2800,Math.max(minDuration,(angle/maxAngularSpeed)*1000));
+  cameraTween={start:performance.now(),duration:duration,startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist,onDone:done};
   markInteraction();
 }
 function flyTo(code,world,endDistOverride,onDone){
@@ -1247,6 +1288,238 @@ function frameEvent(id,index){
   var shot=shots[index];if(shot.dir)flyVector(shot.dir,shot.distance,true);
 }
 
+function introSetShader(active,progress){
+  var res=renderer&&renderer.domElement?renderer.domElement:{width:innerWidth,height:innerHeight};
+  var cx=introState.midX/Math.max(1,innerWidth);
+  var cy=1-introState.midY/Math.max(1,innerHeight);
+  [earth,atmosphereGlow].forEach(function(mesh){
+    if(!mesh||!mesh.material||!mesh.material.uniforms)return;
+    var u=mesh.material.uniforms;
+    if(u.uResolution)u.uResolution.value.set(res.width,res.height);
+    if(u.uIntroActive)u.uIntroActive.value=active?1:0;
+    if(u.uIntroProgress)u.uIntroProgress.value=progress;
+    if(u.uIntroCenter)u.uIntroCenter.value.set(cx,cy);
+  });
+  }
+function introSunTarget(){
+  if(!camera||!sunDirection)return -Math.PI/2;
+  var v=sunDirection.clone().applyQuaternion(camera.quaternion.clone().invert());
+  if(Math.hypot(v.x,v.y)<.22)return -Math.PI*.75;
+  return Math.atan2(-v.y,v.x);
+}
+function introDrawCrescent(center){
+  var s=introState;
+  if(!s.enabled||!introArcSvg)return;
+  var w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);
+  var cx=s.cx||w/2,cy=s.cy||h/2,R=s.R||0,span=s.span||0;
+  var a0=center-span/2,a1=center+span/2;
+  var maxThick=Math.max(10,Math.min(20,R*.05));
+  var N=64,outer=[],inner=[];
+  for(var i=0;i<=N;i++){
+    var u=i/N,theta=a0+span*u;
+    var thick=maxThick*Math.pow(Math.sin(Math.PI*u),.9);
+    outer.push([cx+R*Math.cos(theta),cy+R*Math.sin(theta)]);
+    inner.push([cx+(R-thick)*Math.cos(theta),cy+(R-thick)*Math.sin(theta)]);
+  }
+  var dPath='M '+outer[0][0].toFixed(2)+' '+outer[0][1].toFixed(2);
+  for(var j=1;j<=N;j++)dPath+=' L '+outer[j][0].toFixed(2)+' '+outer[j][1].toFixed(2);
+  for(var k=N;k>=0;k--)dPath+=' L '+inner[k][0].toFixed(2)+' '+inner[k][1].toFixed(2);
+  dPath+=' Z';
+  [introArcTrack,introArcFill,introArcGlow].forEach(function(el){if(el)el.setAttribute('d',dPath)});
+  s.center=center;s.arcBaseCenter=center;s.a0=a0;s.a1=a1;
+  if(introArcRotate)introArcRotate.setAttribute('transform','');
+  s.midX=cx+R*Math.cos(center);
+  s.midY=cy+R*Math.sin(center);
+  s.maxR=Math.hypot(Math.max(s.midX,w-s.midX),Math.max(s.midY,h-s.midY))+90;
+  if(introEl){
+    introEl.style.setProperty('--intro-x',s.midX.toFixed(1)+'px');
+    introEl.style.setProperty('--intro-y',s.midY.toFixed(1)+'px');
+  }
+  introPaint(s.shown);
+}
+function introSetRotation(angle){
+  var s=introState;
+  if(!s.enabled)return;
+  s.center=angle;
+  var deg=(angle-(s.arcBaseCenter||0))*180/Math.PI;
+  if(introArcRotate)introArcRotate.setAttribute('transform','rotate('+deg.toFixed(3)+' '+s.cx.toFixed(2)+' '+s.cy.toFixed(2)+')');
+  s.midX=s.cx+s.R*Math.cos(angle);
+  s.midY=s.cy+s.R*Math.sin(angle);
+  s.maxR=Math.hypot(Math.max(s.midX,innerWidth-s.midX),Math.max(s.midY,innerHeight-s.midY))+90;
+  if(introEl){
+    introEl.style.setProperty('--intro-x',s.midX.toFixed(1)+'px');
+    introEl.style.setProperty('--intro-y',s.midY.toFixed(1)+'px');
+  }
+}
+function introLayout(){
+  var s=introState;
+  if(!s.enabled||!introArcSvg||!camera)return;
+  var w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);
+  var f=(h/2)/Math.tan((camera.fov||38)*Math.PI/360);
+  var d=worldDistance;
+  var R=f/Math.sqrt(Math.max(.05,d*d-1));
+  // 顶部上拱的月牙（∩）：外缘贴地球亮边，内缘向球心凹，中部厚、两端收尖
+  var spanDeg=w<=760?104:112;
+  s.cx=w/2;s.cy=h/2;s.R=R;s.span=spanDeg*Math.PI/180;
+  introArcSvg.setAttribute('viewBox','0 0 '+w+' '+h);
+  introDrawCrescent(s.center);
+}
+function introPaint(p){
+  if(!introArcFill)return;
+  var s=introState;
+  var clamped=Math.max(0,Math.min(1,p));
+  if(introArcClip){
+    if(clamped<=.001){
+      introArcClip.setAttribute('d','');
+    }else{
+      var Rout=s.R+60;
+      var a=s.a0+s.span*clamped;
+      var x0=s.cx+Rout*Math.cos(s.a0),y0=s.cy+Rout*Math.sin(s.a0);
+      var xa=s.cx+Rout*Math.cos(a),ya=s.cy+Rout*Math.sin(a);
+      introArcClip.setAttribute('d','M '+s.cx.toFixed(2)+' '+s.cy.toFixed(2)+' L '+x0.toFixed(2)+' '+y0.toFixed(2)+' A '+Rout.toFixed(2)+' '+Rout.toFixed(2)+' 0 0 1 '+xa.toFixed(2)+' '+ya.toFixed(2)+' Z');
+    }
+  }
+  introArcFill.style.opacity=clamped>.002?'1':'0';
+}
+function introNoteProgress(loaded,total){
+  var s=introState;
+  if(!s.active||s.failed)return;
+  s.target=total>0?Math.max(0,Math.min(1,loaded/total)):0;
+}
+function introNoteLoaded(){
+  var s=introState;
+  if(!s.active||s.failed)return;
+  s.loaded=true;s.target=1;
+}
+function introAbort(message){
+  var s=introState;
+  if(!s.enabled)return;
+  if(s.active){
+    s.active=false;s.failed=true;s.phase='failed';
+    if(s.raf){cancelAnimationFrame(s.raf);s.raf=0;}
+    introSetShader(0,1);
+    body.classList.remove('is-intro');
+    introEnvAlpha=1;
+  }
+  if(introEl){
+    if(message&&introStatus)introStatus.textContent=message;
+    introEl.classList.add('is-failed');
+    setTimeout(function(){if(introEl&&introEl.parentNode)introEl.remove()},message?750:180);
+  }
+}
+function introFrame(now){
+  var s=introState;
+  if(!s.active){s.raf=0;return}
+  s.raf=requestAnimationFrame(introFrame);
+  if(s.shown<s.target){
+    s.shown+=(s.target-s.shown)*(reduce?1:.16);
+    if(s.target-s.shown<.002)s.shown=s.target;
+  }else if(s.shown>s.target)s.shown=s.target;
+  introPaint(s.shown);
+  if(s.phase==='idle'){
+    if(s.sceneReady)s.phase='loading';
+  }
+  if(s.phase==='loading'){
+    if(s.loaded&&s.sceneReady&&s.shown>=.995&&now-s.startAt>=INTRO_MIN_MS){
+      s.phase='charged';s.chargeAt=now;
+      if(introEl)introEl.classList.add('is-charged');
+    }
+  }else if(s.phase==='charged'){
+    if(now-s.chargeAt>=INTRO_CHARGE_MS){
+      s.phase='rotate';s.rotateAt=now;s.rotateFrom=s.center;
+      var target=introSunTarget();
+      var delta=target-s.center;
+      delta=Math.atan2(Math.sin(delta),Math.cos(delta));
+      s.rotateTo=s.center+delta;
+      // 旋转阶段只改一个 group transform，不再逐帧重建路径
+      if(introArcFill){introArcFill.removeAttribute('clip-path');introArcFill.style.opacity='1';}
+    }
+  }else if(s.phase==='rotate'){
+    var rt=Math.min(1,(now-s.rotateAt)/INTRO_ROTATE_MS);
+    var re=easeInOutQuart(rt);
+    introSetRotation(s.rotateFrom+(s.rotateTo-s.rotateFrom)*re);
+    if(rt>=1){
+      introSetRotation(s.rotateTo);
+      s.phase='reveal';s.revealAt=now;
+      introSetShader(1,0);
+      if(introEl)introEl.classList.add('is-revealing');
+    }
+  }else if(s.phase==='reveal'){
+    var t=Math.min(1,(now-s.revealAt)/INTRO_REVEAL_MS);
+    var e=easeInOut(t);
+    introSetShader(1,e);
+    if(introArcSvg)introArcSvg.style.opacity=(1-smoothstep(.08,.55,t)).toFixed(3);
+    if(t>=1){
+      s.phase='hold';s.holdAt=now;
+      introSetShader(0,1);
+      if(introEl&&introEl.parentNode)introEl.remove();
+    }
+  }else if(s.phase==='hold'){
+    if(now-s.holdAt>=INTRO_HOLD_MS)introStartSlide(now);
+  }
+}
+function introStartSlide(now){
+  var s=introState;
+  s.phase='slide';s.slideAt=now;
+  if(s.raf){cancelAnimationFrame(s.raf);s.raf=0;}
+  measureUi();
+  updateViewTarget(true);
+  s.targetX=viewOffsetTargetX;s.targetY=viewOffsetTargetY;
+  if(Math.abs(s.targetX)<1&&Math.abs(s.targetY)<1){introFinishSlide();return;}
+  viewOffsetX=0;viewOffsetY=0;viewOffsetTargetX=0;viewOffsetTargetY=0;
+  if(camera&&viewApplied){camera.clearViewOffset();viewApplied=false;}
+  var canvas=renderer&&renderer.domElement;
+  if(canvas){
+    s.slideCanvas=canvas;
+    body.classList.add('is-intro-sliding');
+    void canvas.offsetWidth;
+    canvas.style.transform='translate3d('+(-s.targetX).toFixed(2)+'px,'+(-s.targetY).toFixed(2)+'px,0)';
+    s.slideEndHandler=function(event){
+      if(event&&event.propertyName&&event.propertyName!=='transform')return;
+      introFinishSlide();
+    };
+    canvas.addEventListener('transitionend',s.slideEndHandler,{once:true});
+    clearTimeout(s.slideTimer);
+    s.slideTimer=setTimeout(introFinishSlide,INTRO_SLIDE_MS+320);
+  }else{
+    introFinishSlide();
+  }
+}
+function introFinishSlide(){
+  var s=introState;
+  if(!s.active||s.phase!=='slide')return;
+  s.phase='done';s.active=false;
+  if(s.raf){cancelAnimationFrame(s.raf);s.raf=0;}
+  clearTimeout(s.slideTimer);
+  if(s.slideCanvas&&s.slideEndHandler)s.slideCanvas.removeEventListener('transitionend',s.slideEndHandler);
+  // 先把相机投影切到最终偏移，再在同一帧清掉 CSS 位移，避免跳变
+  viewOffsetX=s.targetX;viewOffsetY=s.targetY;viewOffsetTargetX=s.targetX;viewOffsetTargetY=s.targetY;
+  if(camera){
+    if(Math.abs(viewOffsetX)>.01||Math.abs(viewOffsetY)>.01){
+      camera.setViewOffset(innerWidth,innerHeight,viewOffsetX,viewOffsetY,innerWidth,innerHeight);viewApplied=true;
+    }else if(viewApplied){camera.clearViewOffset();viewApplied=false;}
+  }
+  if(s.slideCanvas){
+    s.slideCanvas.style.transition='none';
+    s.slideCanvas.style.transform='none';
+  }
+  body.classList.remove('is-intro-sliding');
+  body.classList.add('is-ready','is-ui-enter');
+  body.classList.remove('is-intro');
+  introEnvAlpha=0;
+  measureUi();
+  updateViewTarget();
+  if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
+  else if(playback.active&&pinnedEvent)frameEvent(pinnedEvent,0);
+  else if(activeCode)flyTo(activeCode,true);
+  else flyTo(null,true);
+  // 自转从 0 平滑加速，避免动画一结束就突然转起来
+  motionRampStart=performance.now();motionRampValue=0;
+  lastInteraction=performance.now()-3200;
+  setTimeout(function(){body.classList.remove('is-ui-enter')},1400);
+  if(introEl&&introEl.parentNode)introEl.remove();
+}
+
 function initScene(){
   var lowPower=window.innerWidth<=760;
   var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection||null;
@@ -1261,7 +1534,7 @@ function initScene(){
   renderer.setSize(innerWidth,innerHeight);
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.08;
+  renderer.toneMappingExposure=.94;
   renderer.setClearColor(0x020811,1);
   var canvas=renderer.domElement;
   canvas.tabIndex=0;canvas.setAttribute('role','img');
@@ -1280,8 +1553,9 @@ function initScene(){
   function texture(name,srgb,aniso){return configureTexture(loader.load(texBase+name),srgb,aniso)}
   manager=new THREE.LoadingManager();loader=new THREE.TextureLoader(manager);
   var assetFailed=false;
-  manager.onLoad=function(){if(!sceneStarted)startScene()};
-  manager.onError=function(url){assetFailed=true;sceneFailed=true;var status=$('#gesture-hint');if(status){status.textContent='部分地表素材未能加载，仍可拖动并阅读';status.classList.remove('is-hidden')}if(!sceneStarted)setTimeout(startScene,160)};
+  manager.onProgress=function(url,loaded,total){introNoteProgress(loaded,total)};
+  manager.onLoad=function(){introNoteLoaded();if(!sceneStarted)startScene()};
+  manager.onError=function(url){assetFailed=true;sceneFailed=true;var status=$('#gesture-hint');if(status){status.textContent='部分地表素材未能加载，仍可拖动并阅读';status.classList.remove('is-hidden')}introAbort('部分地表素材未能加载，正在降级显示');if(!sceneStarted)setTimeout(startScene,160)};
 
   // 高光遮罩固定用 1K：海岸边缘更柔，湖泊河流不会在大陆内部闪出小亮点，桌面端还省下 2K 高光图的下载
   var day=texture('earth-day-'+tier+'.jpg',true),night=texture('earth-night-'+tier+'.jpg',true),normal=texture('earth-normal-'+tier+'.jpg'),specular=texture('earth-specular-1k.jpg'),clouds=texture('earth-clouds-'+tier+'.jpg'),galaxyTex=texture('galaxy-'+tier+'.jpg',true,2);
@@ -1310,6 +1584,7 @@ function initScene(){
   var earthFrag=`
     uniform sampler2D dayMap;uniform sampler2D nightMap;uniform sampler2D nightGlowMap;uniform sampler2D normalMap;uniform sampler2D specMap;uniform sampler2D cloudMap;uniform vec3 sunDir;
     uniform float nightBoost;uniform float normalStrength;uniform float glintGain;uniform float cloudShift;
+    uniform vec2 uResolution;uniform float uIntroActive;uniform float uIntroProgress;uniform vec2 uIntroCenter;
     varying vec2 vUv;varying vec3 vNormalW;varying vec3 vPosW;
     vec3 toLinear(vec3 c){return pow(c,vec3(2.2));}
     vec3 toSrgb(vec3 c){return pow(c,vec3(1.0/2.2));}
@@ -1338,7 +1613,7 @@ function initScene(){
       // 朝太阳方向再采一次：那边更厚说明这里在云团的背光侧，更薄说明是迎光边缘
       float c2=texture2D(cloudMap,cloudUv+sunVec*0.0016).r;
       float relief=clamp((cloudC-c2)*2.4,-0.3,0.3);
-      float cloudA=smoothstep(0.06,0.62,cloudC)*0.9;
+      float cloudA=smoothstep(0.06,0.62,cloudC)*0.8;
       // 云影：朝太阳方向偏移采样，强度跟着白昼走
       float cloudShadow=1.0-smoothstep(0.12,0.72,texture2D(cloudMap,cloudUv+sunVec*0.0022).r)*0.30*day;
       vec3 lights=(pow(night,vec3(1.08))*vec3(1.0,0.84,0.62)*nightBoost+pow(nightSoft,vec3(1.2))*vec3(0.72,0.78,0.9)*nightBoost*0.34)*(1.0-day);
@@ -1361,23 +1636,40 @@ function initScene(){
       color+=sunTint*min(glint,12.0)*specMask*glintGain*day*(1.0-cloudA*0.95);
       // 海面掠射角的天光反射：Schlick 菲涅尔在视角变平时迅速增大，让靠边的白天海面泛出天光蓝（只作用海面、云层遮挡）
       float skyFres=pow(1.0-ndv,5.0);
-      color+=vec3(0.30,0.48,0.80)*skyFres*specMask*day*(0.45+0.55*smoothstep(-0.45,0.45,ndl))*(1.0-cloudA)*0.38;
+      color+=vec3(0.30,0.48,0.80)*skyFres*specMask*day*(0.45+0.55*smoothstep(-0.45,0.45,ndl))*(1.0-cloudA)*0.28;
       // 内层大气：贴着地表边缘的一圈薄雾，向阳侧更亮
       float rim=pow(1.0-ndv,4.0);
       float rimLight=smoothstep(-0.45,0.45,ndl);
-      color+=vec3(0.14,0.32,0.70)*rim*rimLight*0.5;
+      color+=vec3(0.14,0.32,0.70)*rim*rimLight*0.36;
       float twilight=smoothstep(-0.22,0.08,ndl)*(1.0-smoothstep(0.05,0.5,ndl));
       color+=vec3(0.72,0.28,0.08)*twilight*0.08;
-      color=aces(color*1.12);
+      color=aces(color*1.02);
+      float lum=dot(color,vec3(0.2126,0.7152,0.0722));
+      color=mix(color,vec3(lum),0.055);
       vec3 earthSrgb=toSrgb(color);
       // 云在色调映射之后的显示空间里叠加（与原透明云层在帧缓冲里的混合一致）
       float cLight=smoothstep(-0.22,0.30,ndl);
       vec3 cDayCol=mix(vec3(1.0,0.68,0.50),vec3(0.86,0.91,1.0),smoothstep(-0.04,0.3,ndl));
       vec3 cloudCol=mix(vec3(0.022,0.038,0.065),cDayCol*(1.0+relief),cLight);
-      gl_FragColor=vec4(mix(earthSrgb,cloudCol,cloudA),1.0);
+      vec3 outCol=mix(earthSrgb,cloudCol,cloudA);
+      float introMask=1.0;
+      float introEdge=0.0;
+      float outAlpha=1.0;
+      if(uIntroActive>0.5){
+        vec2 scr=gl_FragCoord.xy/uResolution;
+        vec2 d=(scr-uIntroCenter)*vec2(uResolution.x/uResolution.y,1.0);
+        float dist=length(d);
+        float radius=mix(0.0,1.35,uIntroProgress);
+        introMask=1.0-smoothstep(radius-0.07,radius+0.015,dist);
+        introEdge=exp(-pow((dist-radius)/0.024,2.0))*introMask*(1.0-uIntroProgress*0.55);
+        outAlpha=introMask;
+      }
+      outCol*=introMask;
+      outCol+=vec3(0.62,0.78,1.0)*introEdge*0.9;
+      gl_FragColor=vec4(outCol,outAlpha);
     }
   `;
-  earth=new THREE.Mesh(new THREE.SphereGeometry(1,lowPower?128:192,lowPower?96:128),new THREE.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},nightGlowMap:{value:nightGlow},normalMap:{value:normal},specMap:{value:specular},cloudMap:{value:clouds},sunDir:{value:sunDirection},nightBoost:{value:2.35},normalStrength:{value:5.0},glintGain:{value:9.4},cloudShift:{value:0}},vertexShader:earthVert,fragmentShader:earthFrag}));
+  earth=new THREE.Mesh(new THREE.SphereGeometry(1,lowPower?128:192,lowPower?96:128),new THREE.ShaderMaterial({uniforms:{dayMap:{value:day},nightMap:{value:night},nightGlowMap:{value:nightGlow},normalMap:{value:normal},specMap:{value:specular},cloudMap:{value:clouds},sunDir:{value:sunDirection},nightBoost:{value:1.7},normalStrength:{value:3.2},glintGain:{value:5.3},cloudShift:{value:0},uResolution:{value:new THREE.Vector2(innerWidth,innerHeight)},uIntroActive:{value:0},uIntroProgress:{value:0},uIntroCenter:{value:new THREE.Vector2(.5,.5)}},vertexShader:earthVert,fragmentShader:earthFrag,transparent:true}));
   scene.add(earth);
 
   var atmoVert=`
@@ -1388,6 +1680,7 @@ function initScene(){
   // 不再出现"两层细环 + 外沿硬切"。shellEdge 是视线刚好擦过地表时 -dot(N,V) 的值。
   var atmoFrag=`
     uniform vec3 sunDir;uniform float strength;uniform float shellEdge;
+    uniform vec2 uResolution;uniform float uIntroActive;uniform float uIntroProgress;uniform vec2 uIntroCenter;
     varying vec3 vN;varying vec3 vP;
     void main(){
       vec3 N=normalize(vN);vec3 V=normalize(cameraPosition-vP);
@@ -1395,13 +1688,24 @@ function initScene(){
       float glow=pow(t,2.6);
       float sun=smoothstep(-0.45,0.55,dot(N,sunDir));
       vec3 col=mix(vec3(0.07,0.16,0.42),vec3(0.34,0.61,1.0),sun);
-      gl_FragColor=vec4(col*glow*(0.13+sun*1.15)*strength,1.0);
+      vec3 outCol=col*glow*(0.13+sun*1.15)*strength;
+      if(uIntroActive>0.5){
+        vec2 scr=gl_FragCoord.xy/uResolution;
+        vec2 d=(scr-uIntroCenter)*vec2(uResolution.x/uResolution.y,1.0);
+        float dist=length(d);
+        float radius=mix(0.0,1.35,uIntroProgress);
+        float introMask=1.0-smoothstep(radius-0.07,radius+0.015,dist);
+        float introEdge=exp(-pow((dist-radius)/0.028,2.0))*introMask*(1.0-uIntroProgress*0.55);
+        outCol*=introMask;
+        outCol+=vec3(0.5,0.68,1.0)*introEdge*0.7;
+      }
+      gl_FragColor=vec4(outCol,1.0);
     }
   `;
-  function makeAtmosphere(radius,strength){return new THREE.Mesh(new THREE.SphereGeometry(radius,lowPower?64:96,lowPower?48:64),new THREE.ShaderMaterial({uniforms:{sunDir:{value:sunDirection},strength:{value:strength},shellEdge:{value:Math.sqrt(1-1/(radius*radius))}},vertexShader:atmoVert,fragmentShader:atmoFrag,side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}))}
-  atmosphereGlow=makeAtmosphere(1.11,.5);atmosphereGlow.renderOrder=3;scene.add(atmosphereGlow);
+  function makeAtmosphere(radius,strength){return new THREE.Mesh(new THREE.SphereGeometry(radius,lowPower?64:96,lowPower?48:64),new THREE.ShaderMaterial({uniforms:{sunDir:{value:sunDirection},strength:{value:strength},shellEdge:{value:Math.sqrt(1-1/(radius*radius))},uResolution:{value:new THREE.Vector2(innerWidth,innerHeight)},uIntroActive:{value:0},uIntroProgress:{value:0},uIntroCenter:{value:new THREE.Vector2(.5,.5)}},vertexShader:atmoVert,fragmentShader:atmoFrag,side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}))}
+  atmosphereGlow=makeAtmosphere(1.11,.42);atmosphereGlow.renderOrder=3;scene.add(atmosphereGlow);
 
-  galaxy=new THREE.Mesh(new THREE.SphereGeometry(80,64,32),new THREE.MeshBasicMaterial({map:galaxyTex,color:0x1f2733,side:THREE.BackSide,depthWrite:false,toneMapped:false}));
+  galaxy=new THREE.Mesh(new THREE.SphereGeometry(80,64,32),new THREE.MeshBasicMaterial({map:galaxyTex,color:0x1f2733,side:THREE.BackSide,depthWrite:false,toneMapped:false,transparent:true,opacity:introState.active?0:1}));
   // 星系球在地球之后画：深度测试挡掉被地球覆盖的像素，不再先铺满全屏再被地球盖住
   galaxy.renderOrder=1;scene.add(galaxy);
 
@@ -1409,7 +1713,7 @@ function initScene(){
   for(var i=0;i<(lowPower?120:220);i++){var z=Math.random()*2-1,angle=Math.random()*Math.PI*2,radial=Math.sqrt(1-z*z),v=new THREE.Vector3(radial*Math.cos(angle),z,radial*Math.sin(angle)).multiplyScalar(25+Math.random()*36);starPositions.push(v.x,v.y,v.z)}
   starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
   starMat=new THREE.PointsMaterial({map:starTexture(),color:0x9fc2ff,size:.12,transparent:true,opacity:.28,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,sizeAttenuation:true});
-  stars=new THREE.Points(starGeo,starMat);stars.renderOrder=-1;scene.add(stars);
+  stars=new THREE.Points(starGeo,starMat);stars.renderOrder=-1;stars.visible=!introState.active;scene.add(stars);
 
   var borderPositions=[];
   (ARCS.arcs||[]).forEach(function(arc){
@@ -1464,7 +1768,7 @@ function initScene(){
   });
   canvas.addEventListener('pointerup',function(event){
     labelDragging=false;labelQuietUntil=performance.now()+220;
-    if(lastPointer.moved<=7){var hit=hitTest(event);if(hit)selectCountry(hit.code,true)}
+    if(lastPointer.moved<=7){var hit=hitTest(event);if(hit)selectCountry(hit.code,true);else if(body.classList.contains('has-intro'))hideCountryIntro()}
     canvas.style.cursor=hitTest(event)?'pointer':'grab';
   });
   canvas.addEventListener('pointercancel',function(){labelDragging=false;labelQuietUntil=performance.now()+220});
@@ -1484,7 +1788,7 @@ function initScene(){
   });
 
   sceneAvailable=true;hasGeo=true;if(globeToggle)globeToggle.hidden=false;
-  setTimeout(function(){if(sceneAvailable&&!sceneStarted)startScene()},8000);
+  setTimeout(function(){if(sceneAvailable&&!sceneStarted){introAbort('加载超时，正在降级显示');startScene();}},8000);
 }
 
 function hitTest(event){
@@ -1515,25 +1819,35 @@ function startScene(){
     // 设计稿：亚洲优先——初始镜头落在东亚/东南亚上空，中国、日本、韩国、印度、印尼同屏
     dir=latLon(106,22,1).normalize();
   }
-  camera.position.copy(dir.multiplyScalar(5.2));camera.lookAt(0,0,0);controls.update();
-  body.classList.add('is-ready');
-  var intro=$('#intro');if(reduce){if(intro)intro.remove()}else setTimeout(function(){if(intro)intro.remove()},1000);
+  var introOn=introState.active&&!introState.failed;
+  camera.position.copy(dir.multiplyScalar(introOn?worldDistance:5.2));camera.lookAt(0,0,0);controls.update();
+  if(introOn){
+    introState.sceneReady=true;
+    introLayout();
+  }else{
+    body.classList.add('is-ready');
+    if(!introState.enabled){
+      var oldIntro=$('#intro');if(oldIntro&&oldIntro.parentNode)oldIntro.remove();
+    }
+  }
   setTimeout(hideHint,12000);
   if(scheduleUpgrade)setTimeout(scheduleUpgrade,2500);
   setTimeout(loadLandMask,350);
   animate(performance.now());
-  if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
-  else if(playback.active&&pinnedEvent)frameEvent(pinnedEvent,0);
-  else if(activeCode)flyTo(activeCode,true);
-  else flyTo(null,true);
+  if(!introOn){
+    if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
+    else if(playback.active&&pinnedEvent)frameEvent(pinnedEvent,0);
+    else if(activeCode)flyTo(activeCode,true);
+    else flyTo(null,true);
+  }
 }
 
 function failScene(message){
   sceneAvailable=false;sceneFailed=true;
+  introAbort();
   body.classList.add('is-no-webgl','is-ready');
   if(hint){hint.textContent=message;hint.classList.remove('is-hidden')}
   if(globeToggle)globeToggle.hidden=true;
-  var intro=$('#intro');if(intro)setTimeout(function(){intro.remove()},1000);
 }
 
 function onResize(){
@@ -1550,6 +1864,7 @@ function onResize(){
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,perf.cap||(window.innerWidth<=760?1.5:2)));renderer.setSize(innerWidth,innerHeight);
     camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   }
+  if(introState.active)introLayout();
   if(summaryActive()){summaryState.mapKey='';summaryLayout();bakeFlatMap();}
   moveNavCursor();measureUi();eventShotCache={};
   if(pinnedEvent&&eventView)frameEvent(eventView.id,eventView.index);
@@ -1606,16 +1921,20 @@ function animate(now){
   var rawDt=lastNow?(now-lastNow)/1000:0;
   var dt=Math.min(.05,rawDt);lastNow=now;
   var near=camera.position.length()<2.65;
-  controls.autoRotate=!reduce&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
-  controls.autoRotateSpeed=.28;
+  controls.autoRotate=!reduce&&!introState.active&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
+  if(motionRampStart){
+    var rampT=Math.min(1,(now-motionRampStart)/4500);
+    motionRampValue=smooth01(rampT);
+  }else motionRampValue=1;
+  controls.autoRotateSpeed=.28*motionRampValue;
   controls.update();
   updateTerritory();
-  if(territoryGroup)territoryGroup.visible=!summaryActive()&&!summaryReturning&&!!activeCode;
+  if(territoryGroup)territoryGroup.visible=!introState.active&&!summaryActive()&&!summaryReturning&&!!activeCode;
   if(cameraTween){
     var ct=cameraTween,t=Math.min(1,(now-ct.start)/ct.duration),e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
     var q=new THREE.Quaternion().slerp(ct.rotation,e);
     var dir=ct.startDir.clone().applyQuaternion(q);
-    var lift=ct.world?Math.min(.55,.2+ct.angle*.14):(ct.startZoomed?.3:.1);
+    var lift=ct.world?Math.min(.55,.2+ct.angle*.14):(ct.startZoomed?.3:Math.min(.42,.1+ct.angle*.09));
     var endDist=ct.endDist||(ct.world?worldDistance:countryDistance);
     var dist=ct.startDist+(endDist-ct.startDist)*e+Math.sin(Math.PI*e)*lift;
     camera.position.copy(dir.multiplyScalar(dist));camera.lookAt(0,0,0);
@@ -1623,8 +1942,13 @@ function animate(now){
   }
   if(playback.active&&playback.cam&&!playback.manualCamera)applyPlaybackCamera(now);
   if(camera){
-    if(Math.abs(viewOffsetX-viewOffsetTargetX)>.15){viewOffsetX+=(viewOffsetTargetX-viewOffsetX)*(reduce?1:.14);if(Math.abs(viewOffsetX-viewOffsetTargetX)<.15)viewOffsetX=viewOffsetTargetX}else viewOffsetX=viewOffsetTargetX;
-    if(Math.abs(viewOffsetY-viewOffsetTargetY)>.15){viewOffsetY+=(viewOffsetTargetY-viewOffsetY)*(reduce?1:.14);if(Math.abs(viewOffsetY-viewOffsetTargetY)<.15)viewOffsetY=viewOffsetTargetY}else viewOffsetY=viewOffsetTargetY;
+    if(introState.active&&introState.phase==='slide'){
+      // 入场左移交给 #universe canvas 的 GPU transform，避免逐帧重算投影
+      viewOffsetX=0;viewOffsetY=0;viewOffsetTargetX=0;viewOffsetTargetY=0;
+    }else{
+      if(Math.abs(viewOffsetX-viewOffsetTargetX)>.15){viewOffsetX+=(viewOffsetTargetX-viewOffsetX)*(reduce?1:.14);if(Math.abs(viewOffsetX-viewOffsetTargetX)<.15)viewOffsetX=viewOffsetTargetX}else viewOffsetX=viewOffsetTargetX;
+      if(Math.abs(viewOffsetY-viewOffsetTargetY)>.15){viewOffsetY+=(viewOffsetTargetY-viewOffsetY)*(reduce?1:.14);if(Math.abs(viewOffsetY-viewOffsetTargetY)<.15)viewOffsetY=viewOffsetTargetY}else viewOffsetY=viewOffsetTargetY;
+    }
     if(Math.abs(viewOffsetX)>.01||Math.abs(viewOffsetY)>.01){
       camera.setViewOffset(innerWidth,innerHeight,viewOffsetX,viewOffsetY,innerWidth,innerHeight);viewApplied=true;
     }else if(viewApplied){
@@ -1632,15 +1956,17 @@ function animate(now){
     }
   }
   var distNow=camera.position.length();
+  if(introState.active)introEnvAlpha=0;
+  else if(introEnvAlpha<1)introEnvAlpha=Math.min(1,introEnvAlpha+dt*1.7);
   if(!reduce){
     // 云层已经并入地球着色器：直接推进自转偏移 uniform
     if(earth&&earth.material&&earth.material.uniforms.cloudShift){
       var csu=earth.material.uniforms.cloudShift;
       csu.value=(csu.value+dt*.005/(Math.PI*2))%1;
     }
-    if(galaxy)galaxy.rotation.y+=dt*.0015;
-    if(stars)stars.rotation.y+=dt*.001;
-    if(starMat)starMat.opacity=.27+.02*Math.sin(now/2600);
+    if(galaxy){galaxy.rotation.y+=dt*.0015;galaxy.visible=introEnvAlpha>.002;if(galaxy.material)galaxy.material.opacity=introEnvAlpha;}
+    if(stars){stars.rotation.y+=dt*.001;stars.visible=introEnvAlpha>.002;}
+    if(starMat)starMat.opacity=(.27+.02*Math.sin(now/2600))*introEnvAlpha;
   }
   if(playback.active){
     if(!playback.paused&&!reduce&&now>=playback.nextAt){
@@ -1652,7 +1978,7 @@ function animate(now){
       if(bar){var progress=playback.paused?Math.max(0,Math.min(1,1-playback.remaining/playback.duration)):Math.max(0,Math.min(1,1-(playback.nextAt-now)/playback.duration));bar.style.transform='scaleX('+progress+')'}
     }
   }
-  if(borderMat){var bf=1-smoothstep(2.05,2.9,distNow);borderMat.opacity=bf*.55;borderLines.visible=bf>.002}
+  if(borderMat){var bf=1-smoothstep(2.05,2.9,distNow);var bIntro=introState.active?0:1;borderMat.opacity=bf*.55*bIntro;borderLines.visible=bIntro>0&&bf>.002}
   updateMarkers(now);updateArcs(now);updateRipples(now);updateLabels();
   if(summaryActive()||summaryState.progress>0)updateSummary(now,dt);
   // 摘要平面图完全盖住地球时不再绘制 WebGL 画布；关闭摘要时进度一降到未完全遮盖就自动恢复渲染
@@ -2351,7 +2677,7 @@ function openSummaryDrawer(code,place){
   }
   if(cameraTween)cameraTween=null;
   if(controls){controls.enabled=false;controls.autoRotate=false;}
-  if(body.classList.contains('is-globe-mode')){body.classList.remove('is-globe-mode');if(globeToggle){globeToggle.textContent='专注地球';globeToggle.setAttribute('aria-pressed','false');}}
+  if(body.classList.contains('is-globe-mode')){body.classList.remove('is-globe-mode');if(globeToggle){setControlLabel(globeToggle,'专注地球');globeToggle.setAttribute('aria-pressed','false');}}
   body.classList.add('has-summary','is-summary-open');
   if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','false');
   summaryLayout(code,place);
@@ -2488,7 +2814,7 @@ function bindSurface(){
   choices.forEach(function(a){a.addEventListener('click',function(event){event.preventDefault();selectCountry(a.dataset.code,true)})});
   if($('#brand'))$('#brand').addEventListener('click',function(event){event.preventDefault();worldView()});
   var originalToggle=$('#original-toggle');
-  if(originalToggle)originalToggle.addEventListener('click',function(){body.classList.toggle('hide-original');var on=body.classList.contains('hide-original');originalToggle.textContent=on?'显示原文':'只看中文';originalToggle.setAttribute('aria-pressed',on?'true':'false');});
+  if(originalToggle)originalToggle.addEventListener('click',function(){body.classList.toggle('hide-original');var on=body.classList.contains('hide-original');setControlLabel(originalToggle,on?'显示原文':'只看中文');originalToggle.setAttribute('aria-pressed',on?'true':'false');});
   if(worldViewButton)worldViewButton.addEventListener('click',worldView);
   if(globeToggle)globeToggle.addEventListener('click',toggleGlobeMode);
   if(playButton)playButton.addEventListener('click',startPlayback);
@@ -2511,7 +2837,7 @@ function bindSurface(){
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
     if(summaryState.open||summaryState.progress>0){if(event.key==='Escape'){event.preventDefault();closeStoryDialog()}return}
     var target=event.target;if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
-    if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(pinnedEvent)clearEvent();else worldView();return}
+    if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('has-intro'))hideCountryIntro();else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(pinnedEvent)clearEvent();else worldView();return}
     if(event.key==='['||event.key===']'){
       var order=choices.map(function(a){return a.dataset.code});
       var at=order.indexOf(activeCode);
@@ -2552,6 +2878,11 @@ function bindSurface(){
   });
   if(storyPanel)storyPanel.addEventListener('scroll',function(){if(!pinnedEvent)clearHoverEvent();hideHint();},{passive:true});
   window.addEventListener('resize',onResize);
+  var headerMore=$('#header-more');
+  if(headerMore){
+    document.addEventListener('pointerdown',function(event){if(headerMore.open&&!headerMore.contains(event.target))headerMore.open=false},{passive:true});
+    document.addEventListener('keydown',function(event){if(event.key==='Escape'&&headerMore.open)headerMore.open=false;});
+  }
   window.addEventListener('blur',function(){if(!pinnedEvent)clearHoverEvent();});
   document.addEventListener('pointerleave',function(){if(!pinnedEvent)clearHoverEvent();clearHover();},{passive:true});
   document.addEventListener('pointerdown',function(){if(sceneAvailable)hideHint()},{passive:true});
@@ -2582,6 +2913,8 @@ function initialize(){
   if(typeof THREE==='undefined'){failScene('三维地球脚本未能加载，仍可通过国家列表阅读。')}
   else{try{initScene()}catch(error){console.error(error);failScene('当前浏览器无法显示三维地球，请通过国家列表阅读。')}}
   if(!sceneAvailable&&!body.classList.contains('is-ready'))body.classList.add('is-ready');
+  if(introState.active){if(camera)introLayout();requestAnimationFrame(introFrame);}
+  updateSnapshotClock();
   measureUi();
   resumeSummaryFromUrl();
 }
