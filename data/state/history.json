@@ -1,12 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-20T11:51:48.339Z",
+  "updatedAt": "2026-12-20T19:42:56.740Z",
   "slots": [
-    {
-      "slot": "2026-12-14T06:00:00.000Z",
-      "countries": {},
-      "events": []
-    },
     {
       "slot": "2026-12-15T00:00:00.000Z",
       "countries": {
@@ -3953,6 +3948,332 @@
           ],
           "days": 1,
           "lastDate": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-20T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.087,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.041,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.079,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.083,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.05,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.084,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.096,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.044,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.044,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.053,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.078,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_9827eac813",
+          "titles": [
+            "Netanyahu calls for toppling of Eisenkot's gover",
+            "Thousands Protest Against Israel's New Governmen",
+            "Netanyahu urges toppling of new Israeli governme"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_e20ec3a52b",
+          "titles": [
+            "New Ukrainian Strikes Halt Transport Across Crim",
+            "Ukraine war: latest strikes on Kerch Bridge 'com",
+            "クリミア橋をミサイル攻撃 ウクライナ軍発表、数発が命中「交通を完全に遮断した」"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CN",
+            "DE",
+            "FR",
+            "GB",
+            "IT",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_9983ea8f03",
+          "titles": [
+            "US-Geheimdienste: Russland soll hinter tödlicher",
+            "1700人死傷のセルビア軍需工場爆発、「ロシアの破壊工作」と米情報機関が判断か...ロシア側は関",
+            "Destroyed Serbian TNT Maker Was Among Russia’s P"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "IT",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_653f488b77",
+          "titles": [
+            "JD Vance Is Jeered During Speech at Conservative",
+            "Vance calls out hecklers as he's booed at conser",
+            "JD Vance heckled and booed as young Republicans "
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "FR",
+            "GB",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_240ee2c271",
+          "titles": [
+            "Cuban President vows ‘hell on Earth’ if attacked",
+            "Díaz-Canel: enfrenta Cuba las más serias amenaza",
+            "Presiden Kuba Ancam Ciptakan 'Neraka di Bumi' Ji"
+          ],
+          "countries": [
+            "ES",
+            "ID",
+            "IN",
+            "MX",
+            "RU"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_d8dee9df9e",
+          "titles": [
+            "Yemen's Houthis hit Saudi gas company with drone",
+            "Houthi Ancam Serang Pelabuhan Saudi, Minta Warga",
+            "Houthis threaten Red Sea ports after Saudi strik"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "ID",
+            "IN",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_f1c74e3532",
+          "titles": [
+            "Hezbollah supporters stream into Beirut for anti",
+            "Media, 'almeno un morto e 4 feriti durante prote",
+            "Libanon: Mindestens ein Toter durch Schüsse nach"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_f5faab5ad5",
+          "titles": [
+            "Senate confirms more than 100 Trump nominees in ",
+            "Senate confirms more than 100 Trump nominees in "
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_dc7c2389b6",
+          "titles": [
+            "Media, l'Iran chiuderà martedì gli uffici pubbli",
+            "Iran orders government shutdown on Tuesday to sa"
+          ],
+          "countries": [
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_c247743463",
+          "titles": [
+            "Missbrauchsskandal: Melania Trump wehrt sich geg",
+            "First Lady Melania Trump calls Republican's Epst"
+          ],
+          "countries": [
+            "DE",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_1e6a60f472",
+          "titles": [
+            "イラン首都近郊で爆発、科学者を殺害か - dメニューニュース",
+            "德黑兰西部惊传汽车爆炸 伊朗媒体形容为暗杀行动"
+          ],
+          "countries": [
+            "CN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_4ae7dd933e",
+          "titles": [
+            "El canciller francés visita Israel para intentar",
+            "Le chef de la diplomatie israélienne qualifie d'"
+          ],
+          "countries": [
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_15ed10e9e1",
+          "titles": [
+            "US defense spending bill stalls in Senate, leavi",
+            "FT: Конгресс США впервые за 65 лет может не прин"
+          ],
+          "countries": [
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_074e720bee",
+          "titles": [
+            "La borrasca Diane paraliza la extracción de gasó",
+            "Vagues hautes de 20 m, rafales de vent dépassant",
+            "La boya de Vilán-Sisargas registra una ola con a"
+          ],
+          "countries": [
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_db670fb559",
+          "titles": [
+            "“他向泽连斯基摊牌:自己要竞选总统”",
+            "The Telegraph: Залужный отказался от политическо"
+          ],
+          "countries": [
+            "CN",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_cef6bd83db",
+          "titles": [
+            "Mobilisation du 19 décembre : malgré l'interdict",
+            "연말 대목 시위에 “매출 40% 추락“...프랑스 상인 ’울상’"
+          ],
+          "countries": [
+            "FR",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
         }
       ]
     }
