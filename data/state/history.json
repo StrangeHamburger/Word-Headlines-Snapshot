@@ -1,380 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-19T19:26:36.137Z",
+  "updatedAt": "2026-12-20T11:51:48.339Z",
   "slots": [
-    {
-      "slot": "2026-12-13T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.065,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.073,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.057,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.093,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.078,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.088,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.069,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.073,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.051,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.059,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.079,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.091,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.079,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.119,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.126,
-          "band": "clear"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_9684baa704",
-          "titles": [
-            "Ukraine war briefing: Putin to join G20 via vide",
-            "Trump Says Putin Will ‘Zoom’ Into G20, Sidelinin",
-            "Donald Trump raises voice at Zelenskyy in tense "
-          ],
-          "countries": [
-            "CA",
-            "FR",
-            "GB",
-            "IN",
-            "IT",
-            "JP",
-            "KR",
-            "MX",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_675d6b5dd1",
-          "titles": [
-            "Qué se sabe de las explosiones en una fábrica de",
-            "Qué se sabe de las explosiones en una fábrica de",
-            "Serbia mourns as factory explosions death toll r"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "ES",
-            "IN",
-            "IT",
-            "KR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_553a47ad9f",
-          "titles": [
-            "Israel seeks diplomatic reset with the West unde",
-            "Netanyahu Deklarasi Lawan Pemerintahan Eisenkot:",
-            "'Human suffering is not a weapon': Israel's new "
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "ID",
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_60ee6cc523",
-          "titles": [
-            "O que está em jogo na viagem de Lula aos EUA par",
-            "Por que Trump excluiu a África do Sul da cúpula ",
-            "Trump se prepara para ser el anfitrión del G20 e"
-          ],
-          "countries": [
-            "BR",
-            "IN",
-            "IT",
-            "JP",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_9dd5d1c097",
-          "titles": [
-            "Le pape Léon XIV annonce la création de 7 cardin",
-            "Pope Leo XIV announces first new cardinals, addi",
-            "El Papa León XIV creará sus primeros siete carde"
-          ],
-          "countries": [
-            "CA",
-            "FR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_8a65ddf7de",
-          "titles": [
-            "Benjamin Netanyahu says bid to return to power h",
-            "Netanyahu vows ‘we’ve only just begun’ as protes",
-            "Israel’s Benjamin Netanyahu ousted by ex-army ch"
-          ],
-          "countries": [
-            "CA",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_baca9c683b",
-          "titles": [
-            "Protest against Israel's new government leads to",
-            "Israel’s new leadership leaves Palestinians caug",
-            "Israel: Proteste gegen Minderheitsregierung von "
-          ],
-          "countries": [
-            "DE",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_03ddef7847",
-          "titles": [
-            "Putin: Russland stellt Sarmat-Raketensystem in D",
-            "Ucraina, Putin: \"Sistema missilistico Sarmat già",
-            "푸틴 \"신형 ICBM 사르마트 전투 임무 투입\""
-          ],
-          "countries": [
-            "DE",
-            "IT",
-            "KR"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_cf92380184",
-          "titles": [
-            "\"Man-eater\" tiger captured in India after 8-day ",
-            "Escaped tiger captured in India after eight-day "
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_23ca01560a",
-          "titles": [
-            "Howard Lutnick is pointing fingers over Nvidia s",
-            "Sen. John Kennedy says more Trump administration"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_da8dd4d69a",
-          "titles": [
-            "Serbia begins three days of mourning after deadl",
-            "The deadly blast in Serbia follows fires and oth"
-          ],
-          "countries": [
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_146d489dcb",
-          "titles": [
-            "6 Killed, 1 Injured After Military Helicopter Cr",
-            "Update Korban Heli TNI AD Jatuh di Ciwidey Bandu"
-          ],
-          "countries": [
-            "ID",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_458e0add03",
-          "titles": [
-            "Canada and India reach trade deal to eliminate a",
-            "Canada clinches India trade deal with farm tarif",
-            "UK says around 1 million litres of Scotch whisky"
-          ],
-          "countries": [
-            "CA",
-            "IN"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_fdf370866b",
-          "titles": [
-            "Arab Israelis trapped in car during Tel Aviv rig",
-            "Israelis hold rival rallies over Eisenkot's gove"
-          ],
-          "countries": [
-            "AU",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_9bd2716725",
-          "titles": [
-            "„Die Fabrik hat die Ukraine beliefert“ Könnte Sa",
-            "Dans une Serbie en pleine transition politique, "
-          ],
-          "countries": [
-            "DE",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_fdb7304e87",
-          "titles": [
-            "NY地下鉄暴行死、中国人移民遺族への寄付19億円超に",
-            "L’administration Trump a bien donné des visas à "
-          ],
-          "countries": [
-            "FR",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_e94b86dec0",
-          "titles": [
-            "US mosque gunman ‘inspired by Rupert Lowe report",
-            "How X amplified Milwaukee mosque shooter’s video"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_066749fe8d",
-          "titles": [
-            "Gaza : changement de ton de la diplomatie israél",
-            "イスラエル新外相「史上最大の外交危機に直面」 国際社会での孤立解消目指す考え示す(TBS NEW"
-          ],
-          "countries": [
-            "FR",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_fba33bdfa2",
-          "titles": [
-            "Thunderstorm warning for most parts of South Afr",
-            "Cold health alerts for parts of the UK ahead of "
-          ],
-          "countries": [
-            "GB",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_fed92e9454",
-          "titles": [
-            "‘I still can’t accept his death’: Tearful fans p",
-            "Monyet Punch Mati, Boneka Orangutan Kesayangan D"
-          ],
-          "countries": [
-            "AU",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        },
-        {
-          "id": "evt_e422e77688",
-          "titles": [
-            "Anthony Albanese tells AI business leaders they ",
-            "President Cyril Ramaphosa meets with OpenAI CEO ",
-            "Albanese contemplates a political reset as new p"
-          ],
-          "countries": [
-            "AU",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-14"
-        }
-      ]
-    },
     {
       "slot": "2026-12-14T06:00:00.000Z",
       "countries": {},
@@ -4050,6 +3677,281 @@
             "KR"
           ],
           "days": 2,
+          "lastDate": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-20T06:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.12,
+          "band": "clear"
+        },
+        "BR": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.063,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.079,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.064,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.084,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.096,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.073,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_9827eac813",
+          "titles": [
+            "Netanyahu calls for toppling of Eisenkot's gover",
+            "Twenty-nine police injured as protests against n",
+            "Dozens of protesters arrested and police officer"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_653f488b77",
+          "titles": [
+            "Vance calls out hecklers as he's booed at conser",
+            "Vance fights through jeers and boos to give popu",
+            "JD Vance booed, heckled while trying to rally cr"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "GB",
+            "IN",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_234ccb7540",
+          "titles": [
+            "Ukraine Forces Attack Crimea Bridge for the Seco",
+            "Ukrainekrieg: Russland berichtet von neuem Angri",
+            "Mosca, 'nuovo attacco ucraino al ponte di Kerch "
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "IT",
+            "KR",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_5ca785bf2b",
+          "titles": [
+            "Polícia prende 662 pessoas em protestos contra c",
+            "Francia, 70.000 agenti schierati e oltre 600 fer",
+            "Frankreich: Zehntausende protestieren in Frankre"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "DE",
+            "FR",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_c7af3236f0",
+          "titles": [
+            "US strike on alleged drug boat kills four people",
+            "US strike on alleged drug boat kills four people",
+            "Estados Unidos mata a 4 personas en un nuevo ata"
+          ],
+          "countries": [
+            "CA",
+            "JP",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_3323f3e609",
+          "titles": [
+            "Ukraine war briefing: Romania has ‘no doubt’ Rus",
+            "EU chief condemns 'Russian drone attacks' on com",
+            "Guerra Ucraina, droni russi su navi Romania. Col"
+          ],
+          "countries": [
+            "BR",
+            "GB",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_9983ea8f03",
+          "titles": [
+            "US believes Russia was behind Serbia explosives ",
+            "Bericht der „New York Times“ US-Geheimdienste ma",
+            "Explosion en Serbie : les services américains me"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_871bbfa902",
+          "titles": [
+            "Donald Trump’s Epstein problem isn’t going away",
+            "First Lady Melania Trump calls Republican's Epst",
+            "What the new Epstein files law does"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_240ee2c271",
+          "titles": [
+            "Presidente de Cuba promete 'el infierno en la ti",
+            "Presiden Kuba Bersumpah Bikin 'Neraka di Bumi' B",
+            "Президент Кубы пообещал устроить «ад на земле» о"
+          ],
+          "countries": [
+            "ID",
+            "MX",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_09f6994041",
+          "titles": [
+            "Families prepare for worst as India coal mine re",
+            "Bengal mine blast: What's causing delays in Asan"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_7d6b9e9a5d",
+          "titles": [
+            "週刊地震情報 2026.12.20 北海道東方沖でM7.4 3回目の北海道・三陸沖後発地震注意情",
+            "'Megaquake' advisory in Japan after magnitude-7."
+          ],
+          "countries": [
+            "AU",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-20"
+        },
+        {
+          "id": "evt_08140930cc",
+          "titles": [
+            "Trump y Xi debaten la tregua arancelaria, que ve",
+            "Di Depan Trump, Xi Jinping Tolak Tarif dan Seruk"
+          ],
+          "countries": [
+            "ES",
+            "ID"
+          ],
+          "days": 1,
           "lastDate": "2026-12-20"
         }
       ]
