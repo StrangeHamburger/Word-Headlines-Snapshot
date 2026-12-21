@@ -6650,3 +6650,6 @@ body.is-globe-mode .location-readout{display:none!important}
 .overview-event.is-lead:not(.is-major) .overview-rank::before{color:rgba(143,199,255,.5);text-shadow:none}
 .overview-event.is-major .overview-rank::before{color:var(--sun);text-shadow:0 0 10px rgba(226,178,92,.28)}
 .overview-event.is-major.is-lead .overview-rank::before{color:var(--sun-soft)}
+
+/* 播放期间不做全屏 blur 重算，避免叠在 WebGL 画布上掉帧 */
+.playback{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

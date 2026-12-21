@@ -54,7 +54,7 @@ var scene=null,camera=null,renderer=null,controls=null,loader=null,manager=null;
 var scheduleUpgrade=null;
 var earth=null,atmosphereGlow=null,galaxy=null,stars=null,starMat=null,borderLines=null,borderMat=null,arcGroup=null,rippleMap=null;
 var arcMesh=null,arcMat=null,arcUniforms=null,arcState=null,arcGeoCache={};
-var _v1=null,_v2=null,_v3=null,_v4=null;
+var _v1=null,_v2=null,_v3=null,_v4=null,_v5=null,_q1=null,_q2=null;
 var COL_WORLD=null,COL_HOVER=null,COL_RELATED=null;
 /* P1 性能：自适应画质与帧步进（60fps 上限 / 帧耗时看门狗 / 摘要全遮时跳过绘制） */
 var perf={cap:0,initCap:2,down:false,lock:false,strikes:0,frames:0,accum:0,coolUntil:0,pending:null};
@@ -993,15 +993,15 @@ function applyPlaybackCamera(now){
   if(prog<ARR){
     // 行进阶段：连续转到观察视角；标题卡和国家名保持隐藏
     var t=easeInOut(prog/ARR);
-    var q=new THREE.Quaternion().slerp(cam.startQuat,t);
-    var dir=cam.startDir.clone().applyQuaternion(q);
+    _q1.identity().slerp(cam.startQuat,t);
+    var dir=_v5.copy(cam.startDir).applyQuaternion(_q1);
     var dist=cam.startDist+(cam.targetDist-cam.startDist)*t;
     camera.position.copy(dir.multiplyScalar(dist));camera.lookAt(0,0,0);
   }else{
     // 到达阶段：先触发标题卡+国家名，再做非常慢的小幅漂移
     var t2=easeInOut((prog-ARR)/(1-ARR));
-    var q2=new THREE.Quaternion().setFromAxisAngle(cam.axis,cam.tail*t2);
-    var dir2=cam.targetDir.clone().applyQuaternion(q2);
+    _q2.setFromAxisAngle(cam.axis,cam.tail*t2);
+    var dir2=_v5.copy(cam.targetDir).applyQuaternion(_q2);
     camera.position.copy(dir2.multiplyScalar(cam.targetDist));camera.lookAt(0,0,0);
     if(!playback.arrived){playback.arrived=true;fireArrivalHook()}
   }
@@ -1023,7 +1023,7 @@ function enterPlaybackChapter(index){
 }
 function startPlayback(startIndex){
   summaryReturning=false;
-  playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){return !!EVENTS[id]});
+  playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){var ev=EVENTS[id];var n=ev&&(ev.count||(ev.codes&&ev.codes.length)||0);return n>=3});
   if(!playback.events.length||!playbackBar)return;
   playback.active=true;playback.paused=reduce;playback.manual=false;playback.finished=false;
   body.classList.add('is-playing');playbackBar.hidden=false;measureUi();eventShotCache={};
@@ -1579,7 +1579,7 @@ function initScene(){
   controls=new THREE.OrbitControls(camera,canvas);
   controls.enableDamping=!reduce;controls.dampingFactor=.065;controls.enablePan=false;controls.rotateSpeed=.5;controls.zoomSpeed=.82;
   controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:5.6;controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;controls.autoRotate=false;
-  _v1=new THREE.Vector3();_v2=new THREE.Vector3();_v3=new THREE.Vector3();_v4=new THREE.Vector3();
+  _v1=new THREE.Vector3();_v2=new THREE.Vector3();_v3=new THREE.Vector3();_v4=new THREE.Vector3();_v5=new THREE.Vector3();_q1=new THREE.Quaternion();_q2=new THREE.Quaternion();
   COL_WORLD=new THREE.Color(0xEEF6FF);COL_HOVER=new THREE.Color(0xF3F6F8);COL_RELATED=new THREE.Color(0xE8B34B);
   var maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());
   function configureTexture(t,srgb,aniso){if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=typeof aniso==='number'?Math.min(aniso,maxAniso):maxAniso;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.ClampToEdgeWrapping;return t}
