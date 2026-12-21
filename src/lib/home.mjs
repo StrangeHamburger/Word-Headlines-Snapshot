@@ -49,7 +49,17 @@ function displayItemsOf(country) {
   const items = Array.isArray(country.items) ? country.items : [];
   const byEvent = new Map(items.map((item) => [item.eventId, item]));
   const picked = (country.displayItems || []).map((id) => byEvent.get(id)).filter(Boolean);
-  const list = picked.length > 0 ? picked : items;
+  const list = picked.length > 0 ? picked.slice() : items.slice();
+  // 兼容旧快照：若旧数据只生成了 5 个展示位，用样本里尚未出现的事件补足到 8 条
+  if (list.length < DISPLAY_ITEMS) {
+    const used = new Set(list.map((item) => item.eventId));
+    for (const item of items) {
+      if (list.length >= DISPLAY_ITEMS) break;
+      if (!item.eventId || used.has(item.eventId)) continue;
+      used.add(item.eventId);
+      list.push(item);
+    }
+  }
   return list.slice(0, DISPLAY_ITEMS);
 }
 
