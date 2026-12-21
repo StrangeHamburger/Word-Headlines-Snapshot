@@ -224,7 +224,7 @@ export function renderHtml(snapshot, options = {}) {
     const originalHtml = event.translation && event.original && event.original !== event.translation
       ? `<span class="overview-event-original" lang="und">${escapeHtml(event.original)}</span>`
       : '';
-    return `<li class="overview-event${lead}${event.count >= 2 ? ' is-multi' : ''}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
+    return `<li class="overview-event${lead}${event.count >= 8 ? ' is-major' : ''}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
   });
 
   const overviewCountryGroups = [];

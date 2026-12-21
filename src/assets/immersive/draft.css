@@ -6646,6 +6646,7 @@ body.is-globe-mode .location-readout{display:none!important}
   .country-intro{background:rgba(4,13,26,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* 多国同报：序号统一金色（单国事件保持原色） */
-.overview-event.is-multi .overview-rank{color:var(--sun);text-shadow:0 0 10px rgba(226,178,92,.28)}
-.overview-event.is-multi.is-lead .overview-rank{color:var(--sun-soft)}
+/* 8 国以上同报：序号金色；普通多国与首条不再自动变金 */
+.overview-event.is-lead:not(.is-major) .overview-rank::before{color:rgba(143,199,255,.5);text-shadow:none}
+.overview-event.is-major .overview-rank::before{color:var(--sun);text-shadow:0 0 10px rgba(226,178,92,.28)}
+.overview-event.is-major.is-lead .overview-rank::before{color:var(--sun-soft)}
