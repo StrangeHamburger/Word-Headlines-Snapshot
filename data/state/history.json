@@ -1,262 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-20T19:42:56.740Z",
+  "updatedAt": "2026-12-21T14:41:23.770Z",
   "slots": [
-    {
-      "slot": "2026-12-15T00:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.101,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.061,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.075,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.068,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.067,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.094,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.065,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.085,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.05,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.126,
-          "band": "clear"
-        },
-        "ID": {
-          "jsd": 0.093,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.085,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.075,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_23dd6c5fd0",
-          "titles": [
-            "European leaders at G20 summit confront Vladimir",
-            "Putin tells G20 his war against Ukraine is not a",
-            "G20 Summit Live Updates: Putin and Trump Spark D"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "DE",
-            "FR",
-            "GB",
-            "ID",
-            "IN",
-            "IT",
-            "JP",
-            "KR",
-            "MX",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_f6d018cc10",
-          "titles": [
-            "Muere el cacique Raoni Metuktire, voz de la Amaz",
-            "Raoni Metuktire, Amazonian Chief Who Defended In",
-            "Muere a los 94 años el cacique Raoni Metuktire, "
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "FR",
-            "IT",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_7081b8edb2",
-          "titles": [
-            "Teenager pleads not guilty to murder of Liang Ji",
-            "Teenager pleads not guilty to murder of Liang Ji",
-            "NY中国人料理人殺害、17歳少年が無罪主張(AFP=時事)"
-          ],
-          "countries": [
-            "BR",
-            "DE",
-            "GB",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_e9e7440222",
-          "titles": [
-            "Israel's new government approves powerful state ",
-            "Israeli cabinet approves state inquiry into Octo",
-            "En Israël, le gouvernement Eisenkot approuve la "
-          ],
-          "countries": [
-            "FR",
-            "IN",
-            "IT",
-            "KR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_c0cbd5bbdb",
-          "titles": [
-            "Les futurs billets en euros dévoilés : des oisea",
-            "Pájaros y ríos para los nuevos billetes de euro",
-            "Euro, nuove banconote dal 2030: uccelli, fiumi e"
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "FR",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_150e297cde",
-          "titles": [
-            "中国北西部でM5.8の地震、少なくとも61人死亡=国営メディア",
-            "Earthquake in northwest China kills at least 62,",
-            "Al menos 61 muertos y 88 heridos por fuerte terr"
-          ],
-          "countries": [
-            "JP",
-            "KR",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_4e4fd99658",
-          "titles": [
-            "Federal charges accusing James Comey of leaking ",
-            "Judge dismisses classified leak case against ex-"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_c57c52700d",
-          "titles": [
-            "EU calls for ‘terrorism’ probe into Serbia arms ",
-            "Before and after: Satellite images show craters,"
-          ],
-          "countries": [
-            "GB",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_e129c2b7a0",
-          "titles": [
-            "West Bengal: More than 50 workers trapped after ",
-            "India’s latest coal tragedy: Why do its miners k"
-          ],
-          "countries": [
-            "GB",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_9c669c4229",
-          "titles": [
-            "U.K. Accuses Russia of Cyberattack Against Energ",
-            "'Trump pushes UK up to number one target for Rus"
-          ],
-          "countries": [
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_5aa6e594cb",
-          "titles": [
-            "Level 5 severe storm warning for two provinces i",
-            "Australian temperature records being smashed and"
-          ],
-          "countries": [
-            "AU",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        },
-        {
-          "id": "evt_ee18c91448",
-          "titles": [
-            "Melania Trump y el OIEA lanzan en el G20 una ini",
-            "Cumbre del G20: Cómo Trump convirtió a Miami en "
-          ],
-          "countries": [
-            "ES",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-15"
-        }
-      ]
-    },
     {
       "slot": "2026-12-16T00:00:00.000Z",
       "countries": {
@@ -4271,6 +4016,339 @@
           "countries": [
             "FR",
             "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-21T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.082,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.041,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.07,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.044,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.085,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.062,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.045,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.043,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.112,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.051,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.109,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.045,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.087,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.108,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_c6f3a6e3d2",
+          "titles": [
+            "Russia suspends rail traffic on Kerch bridge aft",
+            "Train travel partly restored on Crimea bridge af",
+            "ウクライナがクリミア橋をさらに攻撃、鉄道輸送が停止と"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "GB",
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_3340a1351a",
+          "titles": [
+            "One dead and several injured as gunfire breaks o",
+            "One killed after Hezbollah stages largest anti-g",
+            "Em desafio ao governo, Hezbollah leva quase 200 "
+          ],
+          "countries": [
+            "BR",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_57f1439059",
+          "titles": [
+            "Netanyahu’s strategy: Turn violent protests into",
+            "Netanyahu’s strategy: Turn violent protests into",
+            "Israël : la fuite en avant de Benyamin Nétanyaho"
+          ],
+          "countries": [
+            "FR",
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_8c87e823d5",
+          "titles": [
+            "Violencia y decenas de heridos en protestas cont",
+            "Confrontos durante protesto contra novo governo ",
+            "New Israeli prime minister condemns violent pro-"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_386d98dc3e",
+          "titles": [
+            "European investigators to help Serbia establish ",
+            "Serbia pide ayuda a la UE para investigar la aut",
+            "Explosion en Serbie: l'UE se dit \"profondément p"
+          ],
+          "countries": [
+            "ES",
+            "FR",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_95404de9ab",
+          "titles": [
+            "Serbia, arrestato l'ex premier Milos Vucevic: in",
+            "Polizei setzt Serbiens früheren Ministerpräsiden",
+            "Экс-премьера Сербии Вучевича задержали по подозр"
+          ],
+          "countries": [
+            "DE",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_1e6a60f472",
+          "titles": [
+            "沙特主导联军称沙特一港口遭胡塞武装袭击",
+            "サウジの港に攻撃、犠牲者も フーシ派に報復宣言(時事通信)",
+            "Drone Houthi Serang Perusahaan Gas Arab Saudi di"
+          ],
+          "countries": [
+            "CN",
+            "ID",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_b4562609db",
+          "titles": [
+            "Snap election could be called in Malaysia after ",
+            "Malaysia headed for snap polls? Key ally 'loses ",
+            "マレーシア国民戦線、首相支持撤回し所属閣僚辞任へ 協定違反と指摘(ロイター)"
+          ],
+          "countries": [
+            "AU",
+            "IN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_46b0dea0ec",
+          "titles": [
+            "Jean-Noël Barrot entre brièvement dans Gaza, une",
+            "Barrot entra brevemente a Gaza, 'sollevato il bl",
+            "“三年多来首位,待了几分钟”,法国外长进入加沙"
+          ],
+          "countries": [
+            "CN",
+            "FR",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_b5965a51ef",
+          "titles": [
+            "Royaume-Uni : Philip Young, ex-mari de Joanne Yo",
+            "‘He betrayed and violated me,’ says Joanne Young",
+            "La víctima del caso Pelicot británico revela que"
+          ],
+          "countries": [
+            "ES",
+            "FR",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_7cc0c9a816",
+          "titles": [
+            "Calgary expecting another 10 to 20 cm of snow as",
+            "Rapidly intensifying storm set to bring 50-70+ c",
+            "US braces for storm that could bring Christmas t"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_cd2a6bdfea",
+          "titles": [
+            "\"Des prédateurs féroces et imprévisibles, que no",
+            "Police kill polar bears, likely a mother and her"
+          ],
+          "countries": [
+            "CA",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_af22ff5155",
+          "titles": [
+            "Boletim UOL em 8: fraudes em compras de livros e",
+            "De Caracas a Havana: como Trump aumentou a press",
+            "Crecen amenazas militares contra Cuba en medio d"
+          ],
+          "countries": [
+            "BR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_f4ffc6b2c3",
+          "titles": [
+            "ИИ-агенты OpenAI создали «дочь» и сыграли «свадь",
+            "KI-Agenten feiern virtuelle Hochzeit – OpenAI ha"
+          ],
+          "countries": [
+            "DE",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_d44abcade0",
+          "titles": [
+            "Usa, Vance contestato da giovani alla convention",
+            "Vance hecklers at Turning Point were coordinated"
+          ],
+          "countries": [
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_c1da5e049a",
+          "titles": [
+            "马来西亚总理宣布改组内阁",
+            "Anwar Ibrahim Rombak Kabinet Usai Ditinggal BN, "
+          ],
+          "countries": [
+            "CN",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_98a697c2b3",
+          "titles": [
+            "Сенат США единогласно ударил по Nvidia",
+            "WSJ:Nvidia出口申請竟抄維基 高層稱賣晶片如賣槍無需負責"
+          ],
+          "countries": [
+            "CN",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-21"
+        },
+        {
+          "id": "evt_befea820ef",
+          "titles": [
+            "Глава МИД Украины подтвердил отставку Залужного",
+            "Selenskyjs größter Rivale auf dem Weg nach Kyjiw"
+          ],
+          "countries": [
+            "DE",
+            "RU"
           ],
           "days": 1,
           "lastDate": "2026-12-21"
