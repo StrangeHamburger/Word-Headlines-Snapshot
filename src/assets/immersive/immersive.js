@@ -328,7 +328,7 @@ function updateLabels(){
   var viewSettling=Math.abs(viewOffsetX-viewOffsetTargetX)>.35||Math.abs(viewOffsetY-viewOffsetTargetY)>.35;
   if(cameraTween||labelDragging||viewSettling||nowMs<labelQuietUntil){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
   var lockedPlayback=playback.active&&playback.arrived;
-  if(!lockedPlayback&&nowMs-lastLabelLayout<34){smoothLabelPositions();return}
+  if(!lockedPlayback&&nowMs-lastLabelLayout<50){smoothLabelPositions();return}
   if(!lockedPlayback)lastLabelLayout=nowMs;
   clearClusters();
   // 导览行进阶段（未到达观察点）完全收起浮动国家名，只保留端点、连线、章节卡与轨道
@@ -364,6 +364,11 @@ function updateLabels(){
     items.push({p:p,x:x,y:y,w:w,h:h,isActive:isActive,isRelated:isRelated,isHover:isHover,priority:isActive?0:(isHover?1:(isRelated?2:3))});
   });
   items.sort(function(a,b){return a.priority-b.priority});
+  if(mobile&&globeMode&&!activeEvent){
+    items.forEach(function(item){item._center=Math.hypot(item.x-W/2,item.y-H/2)});
+    items.sort(function(a,b){return (a.priority-b.priority)||(a._center-b._center)});
+    items=items.slice(0,6);
+  }
   // 导览到达后：标签槽位只解算一次，之后每帧只按投影更新位置，名字随地球连续平滑移动，不再一卡一卡换位
   var lockKey=activeEvent?activeEvent+'|'+W+'|'+H:'';
   var useLock=lockedPlayback&&activeEvent&&labelLockKey===lockKey;
@@ -1796,7 +1801,7 @@ function initScene(){
   });
   canvas.addEventListener('pointerup',function(event){
     labelDragging=false;labelQuietUntil=performance.now()+220;
-    if(lastPointer.moved<=7){var hit=hitTest(event);if(hit)selectCountry(hit.code,true);else if(body.classList.contains('has-intro'))hideCountryIntro()}
+    if(lastPointer.moved<=7){var hit=hitTest(event);if(hit)selectCountry(hit.code,true);else if(body.classList.contains('has-intro')){hideCountryIntro();if(body.classList.contains('is-globe-mode'))worldView();}}
     canvas.style.cursor=hitTest(event)?'pointer':'grab';
   });
   canvas.addEventListener('pointercancel',function(){labelDragging=false;labelQuietUntil=performance.now()+220});

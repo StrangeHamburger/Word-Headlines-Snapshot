@@ -177,7 +177,7 @@ test('首页摘要纸面结构与同源设计稿资源齐全', () => {
   assert.ok(html.includes('var TOPIC_LABELS='), '主题标签需要随 topics.json 注入，新增主题可自动适配');
 });
 
-test('共识条不带宽链接（D18）', () => {
+test('首页不再单独显示本期共识条', () => {
   const snapshot = makeSnapshot();
   snapshot.topConsensus = {
     eventId: 'evt_9',
@@ -188,9 +188,8 @@ test('共识条不带宽链接（D18）', () => {
   };
   const html = renderHtml(snapshot);
 
-  assert.ok(html.includes('全球峰会'));
-  assert.ok(html.includes('13 国样本在报'));
-  assert.ok(!html.includes('should-not-link'), '共识条不能带链接');
+  assert.ok(!html.includes('本期共识'), '顶部不再显示本期共识条');
+  assert.ok(!html.includes('should-not-link'), '页面不得泄漏共识事件链接');
 });
 
 test('topConsensus 为 null 时不留空壳', () => {

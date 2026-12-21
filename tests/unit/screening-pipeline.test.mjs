@@ -21,7 +21,7 @@ function makeRaw(sharedTitle) {
       let title;
       if (code === 'JP' && i === 1) title = '台湾問題について中国政府が声明を発表';
       else if (code === 'US' && i === 2) title = 'Taiwan Strait tensions rise after naval drill';
-      else if (i === 8) title = sharedTitle;
+      else if (i === 10) title = sharedTitle;
       else title = `${code} unique local story number ${i} about topic ${i * 7} and city ${i * 13}`;
       items.push({
         title,
@@ -35,7 +35,7 @@ function makeRaw(sharedTitle) {
   return { countries };
 }
 
-test('筛查硬剔除会真正移除条目并从 rank 16 回补；每国展示 5 条；无展示项的多国事件也补翻', async () => {
+test('筛查硬剔除会真正移除条目并从 rank 16 回补；每国展示 8 条；无展示项的多国事件也补翻', async () => {
   const tmp = await mkdtemp(path.join(os.tmpdir(), 'whs-screen-'));
   const sharedTitle = 'Global summit reaches trade agreement on tariffs';
   try {
@@ -91,12 +91,12 @@ test('筛查硬剔除会真正移除条目并从 rank 16 回补；每国展示 5
     assert.equal(snapshot.stats.screening.excludedClusters, 2);
 
     for (const country of snapshot.countries) {
-      assert.equal(country.displayItems.length, 5, '每国应展示 5 条');
+      assert.equal(country.displayItems.length, 8, '每国应展示 8 条');
       assert.equal(country.status.itemsFetched, 15, '剔除后应从候选池回补到 15 条');
       assert.ok(country.items.some((item) => item.rank === 16), '回补条目应来自 rank 16');
     }
 
-    // 第 8 条是两国同报但不在前 5 条展示位里：总览要有中文译文
+    // 第 10 条是两国同报但不在前 8 条展示位里：总览要有中文译文
     const shared = snapshot.countries.flatMap((country) =>
       country.items
         .filter((item) => item.titleOriginal === sharedTitle)

@@ -108,6 +108,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.overview-event-link'), function (b) {
       var id = b.getAttribute('data-event');
       if (!id || !L[id] || seen[id]) return;
+      var count = L[id].count || (L[id].codes && L[id].codes.length) || 0;
+      if (count < 3) return;
       seen[id] = true;
       events.push(id);
     });

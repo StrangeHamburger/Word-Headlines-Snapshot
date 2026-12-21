@@ -204,7 +204,7 @@ export function renderHtml(snapshot, options = {}) {
 
   const overviewEvents = Object.entries(eventLinks)
     .sort((a, b) => b[1].count - a[1].count || String(a[1].label).localeCompare(String(b[1].label)))
-    .slice(0, 8);
+    .slice(0, 15);
 
   const overviewEventRows = overviewEvents.map(([eventId, event], index) => {
     const codes = (event.codes || []).filter((code) => countryNames[code]);
@@ -214,7 +214,7 @@ export function renderHtml(snapshot, options = {}) {
     const originalHtml = event.translation && event.original && event.original !== event.translation
       ? `<span class="overview-event-original" lang="und">${escapeHtml(event.original)}</span>`
       : '';
-    return `<li class="overview-event${lead}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
+    return `<li class="overview-event${lead}${event.count >= 2 ? ' is-multi' : ''}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
   });
 
   const overviewCountryGroups = [];
@@ -269,10 +269,6 @@ export function renderHtml(snapshot, options = {}) {
   </section>
 </section>`;
 
-  const consensus = snapshot.topConsensus;
-  const consensusHtml = consensus
-    ? `<p class="consensus"><strong>本期共识</strong><span>${escapeHtml(consensus.labelZh || consensus.label || '')}</span><span>${escapeHtml(consensus.reportingCountries)} 国样本在报</span></p>`
-    : '';
 
   const REGION_ORDER = ['asia', 'americas', 'europe', 'oceania', 'africa', 'others'];
   const regionBuckets = new Map(REGION_ORDER.map((region) => [region, []]));
@@ -383,7 +379,6 @@ ${DRAFT_CSS_TAG}
     </nav>
   </div>
 </header>
-${consensusHtml}
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
 <main id="main">
   <section class="story-panel" aria-label="国家头条">${overviewHtml}${articles}</section>

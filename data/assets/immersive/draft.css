@@ -5285,7 +5285,7 @@ body.hide-original .translation-note{display:none!important}
     padding:14px 21px 8px;
     overflow-x:auto;
     overflow-y:hidden;
-    touch-action:pan-x;
+    touch-action:pan-x pan-y;
     overscroll-behavior-x:contain;
     scroll-padding-left:21px;
     scroll-snap-type:x proximity;
@@ -6645,3 +6645,7 @@ body.is-globe-mode .location-readout{display:none!important}
 @media (max-width:760px){
   .country-intro{background:rgba(4,13,26,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* 多国同报：序号统一金色（单国事件保持原色） */
+.overview-event.is-multi .overview-rank{color:var(--sun);text-shadow:0 0 10px rgba(226,178,92,.28)}
+.overview-event.is-multi.is-lead .overview-rank{color:var(--sun-soft)}

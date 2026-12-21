@@ -192,6 +192,11 @@ const EVENT_CSS = `
   .e-toggle{border:0;background:none;padding:0;cursor:pointer;font:inherit}
   .e-original-title{margin-top:-12px;font-family:var(--serif);color:var(--muted)}
   .e-original{margin:4px 0 0;color:rgba(170,185,200,.64);font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  .e-zh{margin:6px 0 0;color:rgba(210,222,236,.82);font-family:var(--serif);font-size:13.5px;line-height:1.65;overflow-wrap:anywhere}
+  body.hide-original .e-title{display:none!important}
+  body.hide-original .entry.no-zh .e-title,
+  body.hide-original .entry.is-zh .e-title{display:block!important}
+  body.hide-original .e-zh{color:var(--paper)}
   .e-title{font-family:var(--serif)}
   body.hide-original .e-original,body.hide-original .e-original-title{display:none!important}
   a.e-title:hover{color:var(--signal);text-decoration:underline}
@@ -284,14 +289,17 @@ const EVENT_JS = `
   html += '<ul class="list">';
   ev.entries.forEach(function (entry) {
     var searchText = [entry.code, entry.name, entry.publisher, entry.title, entry.titleDisplay, entry.zh].join(' ').toLocaleLowerCase();
-    var entryPrimary = entry.zh || entry.title;
-    var entryOriginal = entry.zh && entry.title !== entry.zh ? entry.title : '';
-    html += '<li class="entry" data-search="' + esc(searchText) + '">';
+    // 各国原文优先；共同中文译文作为副标题，便于比较“同一件事各国怎么报”
+    var entryPrimary = entry.title;
+    var entryZh = entry.zh && entry.zh !== entry.title ? entry.zh : '';
+    var isZhSource = /^zh/i.test(entry.lang || '');
+    var hideOriginalSafe = isZhSource || !entryZh;
+    html += '<li class="entry' + (hideOriginalSafe ? ' no-zh' : '') + (isZhSource ? ' is-zh' : '') + '" data-search="' + esc(searchText) + '">';
     html += '<div class="e-head"><span class="entry-code">' + esc(entry.code) + '</span><b>' + esc(entry.name) + '</b><span>本国第 ' + entry.rank + ' 条</span></div>';
     html += entry.url
-      ? '<a class="e-title" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">' + esc(entryPrimary) + '</a>'
-      : '<span class="e-title">' + esc(entryPrimary) + '</span>';
-    if (entryOriginal) html += '<p class="e-original" lang="' + esc(entry.lang || 'und') + '">' + esc(entryOriginal) + '</p>';
+      ? '<a class="e-title" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer" lang="' + esc(entry.lang || 'und') + '">' + esc(entryPrimary) + '</a>'
+      : '<span class="e-title" lang="' + esc(entry.lang || 'und') + '">' + esc(entryPrimary) + '</span>';
+    if (entryZh) html += '<p class="e-zh" lang="zh-CN">' + esc(entryZh) + '</p>';
     if (entry.summary) html += '<p class="e-sum">' + esc(entry.summary) + '</p>';
     html += '<div class="e-src">' + esc(entry.publisher || '') +
       (entry.url ? ' · <a href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">读原文</a>' : ' · 未取到原文链接') +
