@@ -1,445 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-21T22:49:17.710Z",
+  "updatedAt": "2026-12-22T13:45:52.474Z",
   "slots": [
-    {
-      "slot": "2026-12-16T06:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.078,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.042,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.082,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.064,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.059,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.072,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.079,
-          "band": "slight"
-        },
-        "RU": {
-          "jsd": 0.116,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.122,
-          "band": "clear"
-        },
-        "KR": {
-          "jsd": 0.043,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.121,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.081,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.078,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.091,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.1,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_023afd7127",
-          "titles": [
-            "Trump rejects AI global rules, says U.S., China ",
-            "Trump says US attitude to AI guardrails depends ",
-            "Trump says US attitude to AI guardrails depends "
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IN",
-            "JP",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_6292f61238",
-          "titles": [
-            "‘The pure Trump show’: US rebuffs Ukraine in fra",
-            "Divisions over Ukraine overshadow Trump's G20 su",
-            "G20, Trump: «Putin vuole l'accordo, Zelensky no "
-          ],
-          "countries": [
-            "CN",
-            "FR",
-            "GB",
-            "ID",
-            "IT",
-            "JP",
-            "KR",
-            "US",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_d23155ee55",
-          "titles": [
-            "Russia and Ukraine say they've exchanged 500 pri",
-            "Russia and Ukraine conduct largest prisoner swap",
-            "Russia, Ukraine Agree On Biggest Prisoner Swap I"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "JP",
-            "KR",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_9aaa30a7a3",
-          "titles": [
-            "Ukraine, AI, energy security dominate final day ",
-            "Ukraine, AI, energy security dominate final day ",
-            "Energia e IA dominam segundo dia de debates no G"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "CN",
-            "DE",
-            "IN",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_60d70bfb38",
-          "titles": [
-            "Lula anuncia parceria com México e Canadá após e",
-            "On Trump’s Own Turf, Canada, Mexico and Brazil S",
-            "Brasil, Canadá y México anuncian alianza sobre c"
-          ],
-          "countries": [
-            "BR",
-            "IN",
-            "JP",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_e00138759e",
-          "titles": [
-            "Cuba anuncia el indulto de 709 presos por Navida",
-            "Cuba anuncia el indulto de 709 presos por Navida",
-            "Venezuela concede anistia a cerca de 1.200 pesso"
-          ],
-          "countries": [
-            "BR",
-            "DE",
-            "ES",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_5bacae1559",
-          "titles": [
-            "EXCLUSIVE: Zelenskiy says he would be willing to",
-            "Зеленский заявил о готовности уйти в отставку дл",
-            "英媒:泽连斯基称如能停战愿下台且不再参选"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_d77fd4ac84",
-          "titles": [
-            "An immigration officer is charged with murder fo",
-            "Immigration officer charged with murder in killi",
-            "U.S. federal officer charged in fatal shooting o"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_55dbec2a6f",
-          "titles": [
-            "Nvidia CEO Huang acknowledged more affairs with ",
-            "Affaire Nvidia : Jensen Huang a admis avoir eu d",
-            "In his third appearance before US lawmakers, Nvi"
-          ],
-          "countries": [
-            "FR",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_028b209081",
-          "titles": [
-            "高市首相と習近平氏が立ち話 G20首脳会議開始前の数分間、複数の輪に入りサシの会話に",
-            "高市首相、習近平主席に甘粛省の地震巡り「日本から支援の必要は」...習氏からは謝意と状況の説明",
-            "甘肃地震 日相高市在G20向习近平表达慰问"
-          ],
-          "countries": [
-            "CN",
-            "JP",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_5ee1b7f1cd",
-          "titles": [
-            "Trump sides with Putin after G20, ‘doesn’t know’",
-            "Trump calls Crimea the ‘heart of Ukraine,’ while",
-            "Trump diz que amizade com Putin é 'positiva' e s"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_a9bd0011dc",
-          "titles": [
-            "Bengal mine explosion LIVE updates: Death toll r",
-            "Suben a 18 los muertos en una mina india donde d",
-            "印度东部煤矿爆炸已致7人死亡"
-          ],
-          "countries": [
-            "CN",
-            "ES",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_4ee834a924",
-          "titles": [
-            "Análise: Mesmo com atritos comerciais, Xi recebe",
-            "Си Цзиньпин назвал четыре приоритета для стран G",
-            "习近平会见巴西总统卢拉"
-          ],
-          "countries": [
-            "BR",
-            "CN",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_2c2460b8e9",
-          "titles": [
-            "Russland überzieht Ukraine nach Ende des G20-Gip",
-            "EN DIRECT Guerre en Ukraine : Sept personnes tué",
-            "Российские войска оставили Киев без электричеств"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_8be4e19b37",
-          "titles": [
-            "2 air traffic controllers fired after deadly Air",
-            "Two LaGuardia airport controllers fired for leav"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_4e4fd99658",
-          "titles": [
-            "Grand jury refused to indict James Comey — anoth",
-            "Grand jury rejected Justice Dept. attempt to pro"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_c9c780b3ed",
-          "titles": [
-            "Haiti, tre soldati salvadoregni uccisi negli sco",
-            "Quartiers repris, espoir pour la population civi"
-          ],
-          "countries": [
-            "FR",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_282f89c3a4",
-          "titles": [
-            "Trump Sambut Xi Jinping untuk Makan Malam: My Fr",
-            "习近平出席美国总统特朗普举行的晚宴"
-          ],
-          "countries": [
-            "CN",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_33f5df5cb2",
-          "titles": [
-            "SC flags lacuna in rape law under BNS, asks Cent",
-            "Rape law in South Africa declared unconstitution"
-          ],
-          "countries": [
-            "IN",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_efb161ce23",
-          "titles": [
-            "Nvidia dimezza la capitalizzazione dai massimi s",
-            "Nvidia Stock: Hold Your Breath and Sell. The Sto"
-          ],
-          "countries": [
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_916cdaeacd",
-          "titles": [
-            "Ve Trump viable pacto con México; busca revertir",
-            "Estados Unidos endurece sus reproches comerciale",
-            "Trump says Canada ‘ripping us off,’ but predicts"
-          ],
-          "countries": [
-            "CA",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_9568de0563",
-          "titles": [
-            "インド、米国から80兆円相当の製品購入 貿易交渉で「大筋合意」",
-            "India-US trade deal: What do both sides gain fro"
-          ],
-          "countries": [
-            "IN",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_f42128e34d",
-          "titles": [
-            "米無認可保育施設でアライグマに襲われ乳児死亡(AFP=時事)",
-            "Nursery’s pet raccoon kills four-month-old baby"
-          ],
-          "countries": [
-            "GB",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        },
-        {
-          "id": "evt_f7cf9d1042",
-          "titles": [
-            "释疑丨内塔尼亚胡卸任仅4天,以色列新政府就“翻旧账”:倒查11年,谁将被问责?",
-            "Eisenkot Bentuk Komisi Selidiki Serangan 7 Oktob"
-          ],
-          "countries": [
-            "CN",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-16"
-        }
-      ]
-    },
     {
       "slot": "2026-12-16T12:00:00.000Z",
       "countries": {
@@ -4482,6 +4044,366 @@
           "countries": [
             "IN",
             "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-22T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.079,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.052,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.053,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.038,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.092,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.111,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.065,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.115,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.056,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.12,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.096,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_414f4d7c53",
+          "titles": [
+            "Trump and Israel’s Eisenkot to discuss Iran, Gaz",
+            "Trump, Israel's Eisenkot to meet for first time,",
+            "Eisenkot to tell Trump Iranian regime can’t be t"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_7e0832b499",
+          "titles": [
+            "Catherine Pollard appelée à la rescousse pour di",
+            "PBB Tunjuk Catherine Pollard Jadi Sekjen Sementa",
+            "Who is Catherine Pollard, the new interim Secret"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "DE",
+            "FR",
+            "ID",
+            "IN",
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_7cc0c9a816",
+          "titles": [
+            "Tens of thousands without power as winter storms",
+            "Winter storm: Snow still on track, impacts pick ",
+            "Dozens of flights cancelled as Calgary belted by"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "FR",
+            "JP",
+            "MX",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_cf9545d5b8",
+          "titles": [
+            "House votes 331-0 to restrict US chip exports af",
+            "Le Congrès américain adopte des restrictions à l",
+            "China warns of countermeasures if US proceeds wi"
+          ],
+          "countries": [
+            "AU",
+            "ES",
+            "FR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_c781f06756",
+          "titles": [
+            "Merz rechaza la creación de una comisión para ev",
+            "Germania, Merz si oppone alla commissione per la",
+            "Bundesratsbeschluss - SPD kritisiert Merz' Nein "
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "IT",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_22fc633e28",
+          "titles": [
+            "Ukraine strikes halt all transport across Crimea",
+            "Ukraine Hits Bridge Between Annexed Crimea and O",
+            "Rusia busca alternativas tras limitación de trán"
+          ],
+          "countries": [
+            "AU",
+            "ES",
+            "GB",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_8486af3212",
+          "titles": [
+            "Trump Administration To Sell Red Cross Headquart",
+            "Trump Admin Wants to Sell Red Cross Building: Wh",
+            "トランプ政権、米赤十字本部ビルを売却 自身の財団に評価額以下で:時事ドットコム"
+          ],
+          "countries": [
+            "CA",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_531dc5f8be",
+          "titles": [
+            "Corea del Norte: Kim Jong-un promete reforzar su",
+            "Arsenal soll aufgestockt werden: Kim Jong Un wil",
+            "North Korean leader Kim calls for further expans"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_df8e557b48",
+          "titles": [
+            "British court sentences man to life for raping e",
+            "Condenan a cadena perpetua al hombre que drogó a",
+            "Sixth man jailed for abusing Joanne Young after "
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_87a77bca5d",
+          "titles": [
+            "Zelenskyy: Ukrainian FP-7 ballistic missile succ",
+            "\"La première frappe 100% efficace avec notre pro"
+          ],
+          "countries": [
+            "FR",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_e372249491",
+          "titles": [
+            "Iran's Revolutionary Guards says they struck US ",
+            "Irã afirma ter atacado sistema antimísseis Patri"
+          ],
+          "countries": [
+            "BR",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_7e4c35fe73",
+          "titles": [
+            "Revoca EU visas a nueve personas de cuatro paíse",
+            "China adverte os EUA para que parem de prejudica"
+          ],
+          "countries": [
+            "BR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_27c54fb525",
+          "titles": [
+            "Iranian security chief warns of \"painful revenge",
+            "Iran blames US for Iraq strike that killed three"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_ea5ecced0d",
+          "titles": [
+            "Banco Central Europeo aconseja guardar efectivo ",
+            "Combien faut-il avoir d’argent liquide chez soi "
+          ],
+          "countries": [
+            "FR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_db0b13ca7d",
+          "titles": [
+            "Больше 9 миллионов детей в США получили акции Sp",
+            "Trump-Konten für US-Kinder: Elon Musk überträgt "
+          ],
+          "countries": [
+            "DE",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_d0587e4898",
+          "titles": [
+            "Yaïr Golan, nouveau ministre de la Sécurité et b",
+            "Perspectivas 2027: Novo governo de Israel aposta"
+          ],
+          "countries": [
+            "BR",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_69a5c243e4",
+          "titles": [
+            "Cuba sob pressão: Relembre as intervenções dos E",
+            "China Ancam AS, Akan Pasang Badan Lindungi Kuba "
+          ],
+          "countries": [
+            "BR",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_c4364bd165",
+          "titles": [
+            "Мерц увидел связь между взрывом в Сербии и конфл",
+            "Cremlino, 'nessun coinvolgimento in esplosione i"
+          ],
+          "countries": [
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-22"
+        },
+        {
+          "id": "evt_7cf609c192",
+          "titles": [
+            "Campo largo, l’ultimo braccio di ferro su Kiev, ",
+            "Il campo largo trova l'intesa sul programma. Cos",
+            "Italy’s left agrees platform to challenge Giorgi"
+          ],
+          "countries": [
+            "IT",
+            "US"
           ],
           "days": 1,
           "lastDate": "2026-12-22"
