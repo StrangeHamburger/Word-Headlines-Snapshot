@@ -1,436 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-22T13:45:52.474Z",
+  "updatedAt": "2026-12-22T21:11:47.385Z",
   "slots": [
-    {
-      "slot": "2026-12-16T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.078,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.055,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.104,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.087,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.067,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.1,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.05,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.123,
-          "band": "clear"
-        },
-        "RU": {
-          "jsd": 0.157,
-          "band": "clear"
-        },
-        "JP": {
-          "jsd": 0.077,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.047,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.13,
-          "band": "clear"
-        },
-        "ID": {
-          "jsd": 0.054,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.05,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.077,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.095,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_d23155ee55",
-          "titles": [
-            "Ukraine and Russia swap 1,000 more prisoners und",
-            "ロシア・ウクライナ、開戦後最大規模の捕虜交換へ(朝鮮日報日本語版)",
-            "Kiev et Moscou échangent 502 prisonniers de guer"
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "ES",
-            "FR",
-            "JP",
-            "KR",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_6c437043a6",
-          "titles": [
-            "Ukraine, AI, energy security dominate final day ",
-            "G20 Summit enters final day in Florida",
-            "Erstmals in der Geschichte des Treffens G20-Absc"
-          ],
-          "countries": [
-            "CA",
-            "CN",
-            "DE",
-            "IN",
-            "IT",
-            "KR",
-            "MX",
-            "RU",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_5bacae1559",
-          "titles": [
-            "Trump says he thinks Putin wants to make a deal ",
-            "Trump: Saya Yakin Putin Ingin Akhir Perang, Zele",
-            "Macron rebukes Trump over his Ukraine remarks as"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "ID",
-            "IT",
-            "RU",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_34ed48a96e",
-          "titles": [
-            "Putin gets a platform, Trump comes under scrutin",
-            "Kontroversi Trump Gelar KTT G20 di Resor Mewah M",
-            "Au G20 de Miami, Donald Trump fait étalage de sa"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "GB",
-            "ID",
-            "JP",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_a4783a6ec1",
-          "titles": [
-            "Prepare for major cyberattacks with strong passw",
-            "Australia cyber-attacks: what we know so far abo",
-            "Burnham warns AI-led cyber attacks could target "
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "ES",
-            "FR",
-            "GB",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_000da35939",
-          "titles": [
-            "Xi e Trump, la cena e le due «svolte» (nel resoc",
-            "Chip war thaw? Xi-Trump strike surprise cooperat",
-            "Bife, linguado e torta de limão: Veja o menu do "
-          ],
-          "countries": [
-            "BR",
-            "IN",
-            "IT",
-            "KR"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_b425e7831f",
-          "titles": [
-            "Supreme Court to review Trump’s appeal of $83M v",
-            "Supreme Court agrees to hear Trump’s bid to toss",
-            "El Supremo EE.UU. estudiará una apelación de Tru"
-          ],
-          "countries": [
-            "CA",
-            "ES",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_7094f5eebe",
-          "titles": [
-            "India coal mine blast death toll rises to 18",
-            "India coal mine blast death toll rises to 18",
-            "Australian joins Indian coalmine disaster rescue"
-          ],
-          "countries": [
-            "AU",
-            "IN",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_a641e4e095",
-          "titles": [
-            "外交部:特朗普不支持台湾地区领导人的想法和举动",
-            "US does not support ‘actions of Taiwan’s leaders",
-            "台湾、中国のトランプ発言発表に「中国共産党の意図的な操作は徒労に終わる」"
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "JP"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_916cdaeacd",
-          "titles": [
-            "Presidente do México rebate Trump no G20 por com",
-            "Sheinbaum responde con elegancia a comentarios d",
-            "'Women won't be happy about that': Trump's lunch"
-          ],
-          "countries": [
-            "BR",
-            "IN",
-            "MX"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_1d195b640b",
-          "titles": [
-            "Stolen Nvidia chips worth $200 million recovered",
-            "2 Indians Arrested Over $200 Million Stolen Nvid"
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_c51e1a8245",
-          "titles": [
-            "Police release video of educator shot by off-dut",
-            "Off-duty officer said he feared for his life bef"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_7a474c2a6c",
-          "titles": [
-            "Israel: Gadi Eisenkot kündigt hartes Vorgehen ge",
-            "Israeli PM Eisenkot vows crackdown as 'racist' a"
-          ],
-          "countries": [
-            "DE",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_35e6bef62a",
-          "titles": [
-            "Une alternative aux Patriot américains: Macron a",
-            "Macron anuncia que el primer ensayo del sistema "
-          ],
-          "countries": [
-            "ES",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_0ca8bea2c9",
-          "titles": [
-            "ゼレンスキー大統領「戦争終結につながるなら辞任」 再選目指さない考え(FNNプライムオンライン(",
-            "Ukraine war briefing: Zelenskyy says he would st"
-          ],
-          "countries": [
-            "GB",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_9a92d3ac34",
-          "titles": [
-            "ÖRR: Landtag in Sachsen-Anhalt stimmt für Kündig",
-            "Allemagne : l’extrême droite au pouvoir en Saxe-"
-          ],
-          "countries": [
-            "DE",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_bc860d567d",
-          "titles": [
-            "Every household to pay £150 levy to replace BBC ",
-            "英BBC受信料が全世帯負担へ テレビ離れ、抜本改革踏み切る(共同通信)"
-          ],
-          "countries": [
-            "GB",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_1a9938badf",
-          "titles": [
-            "Xi Jinping, Japan PM's 90-Second Chat Is Longest",
-            "다카이치·시진핑, 13개월 만에 90초 대화... 日언론들 대대적 보도"
-          ],
-          "countries": [
-            "IN",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_700408eb85",
-          "titles": [
-            "US-Beamter nach tödlichen Schüssen auf Alex Pret",
-            "Witness who filmed killing of Alex Pretti calls "
-          ],
-          "countries": [
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_d3266938e0",
-          "titles": [
-            "Modi unterzeichnet EU-Freihandelsabkommen: Zölle",
-            "EU and India sign free trade agreement"
-          ],
-          "countries": [
-            "DE",
-            "IN"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_0dba692503",
-          "titles": [
-            "Israeli military 'inadvertently' strikes UN faci",
-            "Spari dell’Idf su missione Onu in Siria: due mor"
-          ],
-          "countries": [
-            "GB",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_b091ec134d",
-          "titles": [
-            "Howard Lutnick: Donald Trump’s hard-charging dea",
-            "“러트닉 미 상무, 지난해 삼성 지분 15% 요구...이 대통령 격노”"
-          ],
-          "countries": [
-            "KR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_8a34b2315e",
-          "titles": [
-            "North Korea again launches ballistic missile tow",
-            "북한, 엿새만에 탄도미사일 발사...미한 정상회담 일정 직후"
-          ],
-          "countries": [
-            "CA",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_7cc43e7637",
-          "titles": [
-            "Esquema de Vorcaro ligado a Ibaneis usava mensag",
-            "UIF y FGR van contra Samuel, su familia y 40 emp"
-          ],
-          "countries": [
-            "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        }
-      ]
-    },
     {
       "slot": "2026-12-16T18:00:00.000Z",
       "countries": {
@@ -4407,6 +3978,395 @@
           ],
           "days": 1,
           "lastDate": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-22T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.126,
+          "band": "clear"
+        },
+        "BR": {
+          "jsd": 0.041,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.084,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.078,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.07,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.038,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.042,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.051,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.121,
+          "band": "clear"
+        },
+        "RU": {
+          "jsd": 0.06,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.056,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.074,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.053,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.109,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.078,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_034f64965c",
+          "titles": [
+            "EUA anunciam mais exercícios militares perto de ",
+            "Washington dit mener des exercices militaires pr",
+            "US holds military drills near Cuba as tensions g"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_6b1010d50a",
+          "titles": [
+            "China and EU criticise US move to restrict AI ch",
+            "China warns of countermeasures if U.S. enacts Co",
+            "Stalled rule at secretive export control office "
+          ],
+          "countries": [
+            "CN",
+            "GB",
+            "IN",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_df78e5325f",
+          "titles": [
+            "Mystery drone attack kills one Iraqi and three I",
+            "Iran says attack that killed Iranians in Iraq wi",
+            "Irã culpa EUA por ataque com drone que mata quat"
+          ],
+          "countries": [
+            "BR",
+            "IN",
+            "JP",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_8486af3212",
+          "titles": [
+            "Democrats outraged by Trump plan to buy Red Cros",
+            "Trump says government signed deal to sell Red Cr",
+            "‘Shameless self-dealing’: Democratic senators sl"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "GB",
+            "JP",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_6a0e224536",
+          "titles": [
+            "Serbia blast death toll climbs to 20, as Russia ",
+            "塞尔维亚前总理武切维奇将被羁押30天",
+            "Explosion en Serbie : une enquête internationale"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "FR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_e541dbc8ae",
+          "titles": [
+            "PBB Tunjuk Catherine Pollard Jadi Sekjen Sementa",
+            "ONU : Catherine Pollard proposée pour assurer l’",
+            "Consejo de Seguridad de la ONU perfila a Catheri"
+          ],
+          "countries": [
+            "CN",
+            "FR",
+            "ID",
+            "KR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_a331547357",
+          "titles": [
+            "SpaceX recovers Starship’s booster and spacecraf",
+            "Live updates: SpaceX catches Starship spacecraft",
+            "Kursdruck bei SpaceX: Historischer Starship-Test"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "DE",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_70267aac79",
+          "titles": [
+            "Europe must agree to Russian demands before US c",
+            "库什纳:俄欧达成新安全框架后美才考虑对乌安全保障",
+            "Jetzt setzt Trumps Schwiegersohn Europa die Pist"
+          ],
+          "countries": [
+            "CN",
+            "DE",
+            "GB",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_74acece2d4",
+          "titles": [
+            "Ukraine strikes Russia with domestically produce",
+            "Ukraine hit first Russian target with homegrown ",
+            "Zelenskyy shares video of '100% effective' FP-7 "
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_18172c5b62",
+          "titles": [
+            "Source of Mers virus cases in China remains unex",
+            "Atemwegs-Virus: Was zu den MERS-Fällen in China ",
+            "China tem primeiros casos de coronavírus Mers em"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_10b3bf389b",
+          "titles": [
+            "New Israeli PM Eisenkot to meet Trump for first ",
+            "Trump to size up Eisenkot and his staying power ",
+            "El nuevo primer ministro israelí visita EEUU par"
+          ],
+          "countries": [
+            "ES",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_5e5163219e",
+          "titles": [
+            "Six members of Diego Maradona’s medical team con",
+            "Суд признал членов медицинской команды Диего Мар",
+            "Juicio por la muerte de Maradona: los acusados e"
+          ],
+          "countries": [
+            "ES",
+            "GB",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_a0f4b0c0a3",
+          "titles": [
+            "Ukraine-Krieg: Selenskyj irritiert über Rücktrit",
+            "ウクライナ次期大統領選に出馬か 辞表提出のザルジニー駐英大使にゼレンスキー氏が苦言「本人から電話",
+            "Volodymyr Zelenskyy names Ukraine’s new ambassad"
+          ],
+          "countries": [
+            "DE",
+            "GB",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_df8e557b48",
+          "titles": [
+            "Seventh suspect sought in Joanne Young abuse cas",
+            "Sixth man jailed over sexual abuse of British wo"
+          ],
+          "countries": [
+            "AU",
+            "GB"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_c8c5b7d25b",
+          "titles": [
+            "Severe storms threaten to snarl holiday travel a",
+            "Thousands remain without power after snowstorm w"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_104a7d4568",
+          "titles": [
+            "Почти € 10 млрд на дроны и ракеты: Брюссель пере",
+            "Ucraina, ultime notizie. Difesa: «L’Italia non h"
+          ],
+          "countries": [
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_cb161820a3",
+          "titles": [
+            "Catastrophe du port de Beyrouth: ce que révèlent",
+            "Judge Issues Arrest Warrants Over 2020 Beirut Po"
+          ],
+          "countries": [
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_92c4c424d0",
+          "titles": [
+            "충남 서천서 규모 3.6 지진..중대본 '비상 1단계' 발령",
+            "韩国忠清南道发生3.6级地震"
+          ],
+          "countries": [
+            "CN",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_c78b20013e",
+          "titles": [
+            "Guerra Ucraina - Russia, news. Attacco russo a Z",
+            "Guerre en Ukraine : la ville de Zaporijjia est c"
+          ],
+          "countries": [
+            "FR",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_69a5c243e4",
+          "titles": [
+            "China Ancam AS, Akan Pasang Badan Lindungi Kuba ",
+            "Após revogação de vistos, China alerta EUA para "
+          ],
+          "countries": [
+            "BR",
+            "ID"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-23"
+        },
+        {
+          "id": "evt_c1857cdcd2",
+          "titles": [
+            "Trump ad Axios, 'Netanyahu cerca di sabotare il ",
+            "네타냐후 “美 없이 이란 공습 준비, 아이젠코트가 취소” 진실 공방"
+          ],
+          "countries": [
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-23"
         }
       ]
     }
