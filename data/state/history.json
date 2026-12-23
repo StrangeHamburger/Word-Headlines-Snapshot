@@ -1,315 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-23T13:27:18.682Z",
+  "updatedAt": "2026-12-23T20:59:54.186Z",
   "slots": [
-    {
-      "slot": "2026-12-17T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.122,
-          "band": "clear"
-        },
-        "BR": {
-          "jsd": 0.106,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.086,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.221,
-          "band": "clear"
-        },
-        "GB": {
-          "jsd": 0.071,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.079,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.108,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.091,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.078,
-          "band": "slight"
-        },
-        "RU": {
-          "jsd": 0.111,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.094,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.087,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.141,
-          "band": "clear"
-        },
-        "ID": {
-          "jsd": 0.072,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.08,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.065,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.115,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_363a68d850",
-          "titles": [
-            "Philippines Vice President Sara Duterte convicte",
-            "Vice-presidente das Filipinas sofre impeachment ",
-            "Philippine Senate votes to impeach VP Sarah Dute"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CN",
-            "ID",
-            "IN",
-            "JP",
-            "KR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_c76f111bc9",
-          "titles": [
-            "What's in the new Epstein bill and why is Trump ",
-            "What's in the new Epstein bill and why is Trump ",
-            "Trump vetoes Epstein bill, blocking survivors’ n"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_87847196b6",
-          "titles": [
-            "Le G20 à la gloire de Trump a déraillé sur l'Ukr",
-            "Trump Blak-blakan Sebut Tak Suka Pemimpin di G20",
-            "Trump's embrace of Russia at G20 was not welcome"
-          ],
-          "countries": [
-            "AU",
-            "FR",
-            "ID",
-            "JP",
-            "KR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_647a4eaa7f",
-          "titles": [
-            "EU slaps TikTok with record €1.9 billion fine ov",
-            "Kein ausreichender Kinderschutz: EU-Kommission v",
-            "TikTok écope d'une amende record de 1,9 milliard"
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_39df5f3be5",
-          "titles": [
-            "Burnham Vows to Scrap U.K. House of Lords and Re",
-            "Senate of the nations to replace House of Lords ",
-            "Andy Burnham insists 10-year-plan will show he c"
-          ],
-          "countries": [
-            "AU",
-            "DE",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_1360c20090",
-          "titles": [
-            "Trump remark that Ukraine doesn't want peace dea",
-            "特朗普称“普京想结束战争,乌克兰总统不想”,泽连斯基回应:无稽之谈,这表明他站在俄罗斯一边",
-            "Ukrainekrieg: Wolodymyr Selenskyj wirft Donald T"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "GB",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_3ef88527f1",
-          "titles": [
-            "Security Council fails to break deadlock over ne",
-            "À l’ONU, l’élection du prochain Secrétaire génér",
-            "联合国秘书长选举第11轮投票仍未果 或推举临时领导人"
-          ],
-          "countries": [
-            "CA",
-            "CN",
-            "ES",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_8802372ffb",
-          "titles": [
-            "Outcry as four UN peacekeepers killed in direct ",
-            "Deadly Israeli strike on UN peacekeepers in Syri",
-            "4 cascos azules de la ONU mueren en los Altos de"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_7405580581",
-          "titles": [
-            "Death toll rises to 33 in India coal mine explos",
-            "作業員ら33人死亡 炭鉱で爆発事故 現在も20人以上閉じ込めか 有毒ガス充満で捜索活動難航 採掘",
-            "Bengal mine explosion LIVE: Safety audit to be c"
-          ],
-          "countries": [
-            "IN",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_7ece6ae78b",
-          "titles": [
-            "米中首脳会談、AI規制でトランプ氏「習氏がそうするなら私も」...台湾は「あまり話し合わなかった",
-            "米中首脳会談、トランプ氏「AIの安全策を協議」...台湾問題は「あまり議論せず」",
-            "北京对“习特会”高度评价,但现实情况更为复杂"
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_52cb1bc379",
-          "titles": [
-            "Il più grande scambio di prigionieri tra Kiev e ",
-            "Ukraine and Russia swap 1,000 more prisoners und",
-            "Семерых жителей Карелии возвратили из украинског"
-          ],
-          "countries": [
-            "IT",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_48a58d24ab",
-          "titles": [
-            "Spagna, perquisizione nella sede di Vox a Madrid",
-            "La Fiscalía Europea acude a la sede de Vox tras "
-          ],
-          "countries": [
-            "ES",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_c92777eb0b",
-          "titles": [
-            "Scott to Lutnick: Oversight is not opposition",
-            "Senate Republicans sharpen their knives for Lutn"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_9d5fe7446b",
-          "titles": [
-            "Noch in diesem Jahr: EU will Beitrittsverhandlun",
-            "Венгрия и Словакия уступили. ЕС согласовал новый"
-          ],
-          "countries": [
-            "DE",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        },
-        {
-          "id": "evt_f4fea2110e",
-          "titles": [
-            "Allemagne : en Saxe-Anhalt, extrême droite et ga",
-            "Medienstaatsverträge erst kündigen, dann überleg"
-          ],
-          "countries": [
-            "DE",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-17"
-        }
-      ]
-    },
     {
       "slot": "2026-12-17T18:00:00.000Z",
       "countries": {
@@ -4405,6 +4097,337 @@
           ],
           "days": 1,
           "lastDate": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-23T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.085,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.096,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.127,
+          "band": "clear"
+        },
+        "DE": {
+          "jsd": 0.079,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.06,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.062,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.06,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.077,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.067,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.106,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.07,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.074,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.117,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.08,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_79a39aeb36",
+          "titles": [
+            "Trump and new Israeli PM align on Iran, Gaza and",
+            "Iran, Trump vede Eisenkot: 'Nessun piano immedia",
+            "Are the US and Israel shifting strategy in the w"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "GB",
+            "IN",
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_672206debd",
+          "titles": [
+            "Finnish fighter jets shoot down suspected drone ",
+            "Finland says unmanned object shot down after cro",
+            "La Finlandia abbatte un drone proveniente dalla "
+          ],
+          "countries": [
+            "DE",
+            "GB",
+            "IT",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_dfdf2cdcd0",
+          "titles": [
+            "Les ambiguïtés de Donald Trump sur Cuba attisent",
+            "US military holds drills near Guantanamo Bay in ",
+            "Трамп сделал заявление о срочных военных действи"
+          ],
+          "countries": [
+            "FR",
+            "ID",
+            "IN",
+            "MX",
+            "RU"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_242c24c33b",
+          "titles": [
+            "Russian strikes kill at least 14 in Ukraine as C",
+            "Rusia bombardea Ucrania y mata al menos a 15 per",
+            "Rússia faz mega-ataque a Kiev e sul da Ucrânia h"
+          ],
+          "countries": [
+            "BR",
+            "ES",
+            "GB",
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_d866a2690b",
+          "titles": [
+            "Trump administration blocked from deporting Soma",
+            "Federal judge pauses Trump administration’s plan",
+            "AS Ultimatum Seluruh Pengungsi Somalia: Angkat K"
+          ],
+          "countries": [
+            "CA",
+            "ID",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_f66570f053",
+          "titles": [
+            "Blizzards and tornado warnings as storm sweeps a",
+            "Winter storm brings tornadoes, blizzard warnings",
+            "Un tornado en Texas deja al menos un muerto, mie"
+          ],
+          "countries": [
+            "FR",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_0ce18ac317",
+          "titles": [
+            "联合国大会任命联合国副秘书长波拉德为代理秘书长",
+            "La Asamblea General de la ONU aprueba el nombram",
+            "On vous présente Catherine Pollard, appelée à la"
+          ],
+          "countries": [
+            "CN",
+            "ES",
+            "FR",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_76f8e74735",
+          "titles": [
+            "Exclusive: Zelensky says he warned Trump hours b",
+            "Exclusive: Zelensky says he warned Trump hours b",
+            "Guerre en Ukraine : Zelensky discute de la trêve"
+          ],
+          "countries": [
+            "CA",
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_6b2b70552c",
+          "titles": [
+            "Mute beside Trump, voluble in Hebrew soon after:",
+            "Mute beside Trump, voluble in Hebrew soon after:",
+            "Eisenkot-Besuch bei Trump: Der \"verrückte Ex\" wo"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_79e8f887fd",
+          "titles": [
+            "Democrats outraged by Trump administration's pla",
+            "House Democrat: Trump ‘got caught’ on Red Cross ",
+            "„Sie stehlen das Gebäude“: Trumps 25-Millionen-D"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_e6b766f49e",
+          "titles": [
+            "El adelanto de los comicios de 2027 irrita a bue",
+            "Präsidentschaftswahl in Frankreich: Frankreich v",
+            "Toutes les conséquences logistiques (et politiqu"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_2cca6c94be",
+          "titles": [
+            "Beirut, entre barricadas y protestas: Hezbolá de",
+            "Hizbollah blocks roads in Beirut as protests int"
+          ],
+          "countries": [
+            "GB",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_a6003a5a30",
+          "titles": [
+            "At least 23 killed after a landslide in Peru swe",
+            "Deslizamento de terra no Peru: número de mortos "
+          ],
+          "countries": [
+            "AU",
+            "BR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_34a644c623",
+          "titles": [
+            "Israël : les entrepreneurs misent sur leur nouve",
+            "Trump Sambut PM Baru Israel: Tampak Seperti Oran"
+          ],
+          "countries": [
+            "FR",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_9736332a62",
+          "titles": [
+            "Prosecutors Drop Charges Against Author Whose Va",
+            "La Fiscalía de Jalisco recula y pide el sobresei"
+          ],
+          "countries": [
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_5fe96d7e36",
+          "titles": [
+            "España arranca legislatura con nueva presidenta ",
+            "Álvarez de Toledo reivindica el \"español\" como \"",
+            "Elisa Gómez-Caminero, de Vox, la diputada más jo"
+          ],
+          "countries": [
+            "DE",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
+        },
+        {
+          "id": "evt_7d2c12e7b5",
+          "titles": [
+            "34 Bergleute eingeschlossen – Armee startet Rett",
+            "Enchentes associadas ao El Niño deixam 35 trabal"
+          ],
+          "countries": [
+            "BR",
+            "DE"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-24"
         }
       ]
     }
