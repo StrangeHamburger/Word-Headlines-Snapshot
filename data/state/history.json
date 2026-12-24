@@ -1,385 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-24T13:33:19.140Z",
+  "updatedAt": "2026-12-24T20:58:01.050Z",
   "slots": [
-    {
-      "slot": "2026-12-18T06:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.111,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.072,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.109,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.143,
-          "band": "clear"
-        },
-        "DE": {
-          "jsd": 0.219,
-          "band": "clear"
-        },
-        "FR": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.066,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.066,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.116,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.064,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.084,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.093,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.077,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.075,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.102,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.11,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_c76f111bc9",
-          "titles": [
-            "El Senado vota 98 a 1 contra el veto de Trump y ",
-            "Affaire Epstein : le Congrès inflige une humilia",
-            "Epstein files bill becomes law after Congress ov"
-          ],
-          "countries": [
-            "BR",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IT",
-            "JP",
-            "KR",
-            "MX",
-            "RU"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_fab175131d",
-          "titles": [
-            "UK PM Burnham sets out plan to replace House of ",
-            "Ce qu'il faut savoir sur la Chambre des Lords, q",
-            "O que é a Câmara dos Lordes do Reino Unido? Prim"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "DE",
-            "FR",
-            "GB",
-            "IT",
-            "JP",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_55c5eed529",
-          "titles": [
-            "Ukraine attacks Crimean Bridge, Moscow-installed",
-            "Ukraine strikes Russian bridge to Crimea, Moscow",
-            "Guerra Ucraina, attacco notturno in Crimea contr"
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IT",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_f0315f333e",
-          "titles": [
-            "‘You realize how crazy this is?’: U.S. senators ",
-            "Lutnick faces calls to quit as he rejects blame ",
-            "What to Know as Howard Lutnick Testifies About N"
-          ],
-          "countries": [
-            "CA",
-            "CN",
-            "DE",
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_e37d43d4f4",
-          "titles": [
-            "Richard Glossip, Former Death Row Inmate, Gets T",
-            "Former death row prisoner Richard Glossip senten",
-            "Richard Glossip: Death row inmate served three l"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_43b2a401a4",
-          "titles": [
-            "Death toll from India coal mine explosion rises ",
-            "India coalmine explosion kills 42 as toxic gases",
-            "印度东部煤矿爆炸事故遇难人数升至42人"
-          ],
-          "countries": [
-            "CN",
-            "GB",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_363a68d850",
-          "titles": [
-            "Sara Duterte convicted in historic Philippines i",
-            "Alasan Senat Filipina Makzulkan Sara Duterte dar",
-            "フィリピン弾劾裁判、前大統領の長女サラ副大統領罷免...28年大統領選挙への出馬資格も失う"
-          ],
-          "countries": [
-            "AU",
-            "ID",
-            "JP"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_3782fb5742",
-          "titles": [
-            "일본, 안보 3문서에 ‘비핵 3원칙’ 예외 명문화 무산...군사력 강화는 가속",
-            "政府 新たな安保3文書を閣議決定",
-            "Japan Accelerates Defense Buildup, With Wary Eye"
-          ],
-          "countries": [
-            "JP",
-            "KR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_76366c1bf0",
-          "titles": [
-            "Australian inquiry on antisemitism finds no inte",
-            "Albanese defends intelligence funding as Coaliti",
-            "Attentat antisémite de Sydney : un raté dans le "
-          ],
-          "countries": [
-            "AU",
-            "FR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_4cd49296cd",
-          "titles": [
-            "„Du bist hier nicht in Gaza“ Zusammenstöße zwisc",
-            "Сторонники Нетаньяху перекрыли дороги в Израиле:",
-            "Netanyahu Serukan Demo Besar-besaran Gulingkan P"
-          ],
-          "countries": [
-            "DE",
-            "ID",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_6ed5f4e2fe",
-          "titles": [
-            "Стала известна причина гнева Трампа на Украину",
-            "Selenskyj hat Trump laut Insidern abgeschrieben ",
-            "젤렌스키, 트럼프 '우크라 종전 안 원해' 주장에 \"터무니없다\""
-          ],
-          "countries": [
-            "DE",
-            "KR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_2fc0bb8b48",
-          "titles": [
-            "Plane at center of international search for New ",
-            "Manhunt underway after American fugitive’s plane"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_a86ec4e6ac",
-          "titles": [
-            "EE.UU. ataca una narcolancha en el Caribe: 3 mue",
-            "3 killed in latest U.S. strike on alleged drug b"
-          ],
-          "countries": [
-            "ES",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_bf7b8e8d33",
-          "titles": [
-            "El BCE vuelve a subir las tasas al 2,75% por el ",
-            "La Bce alza i tassi di un quarto di punto al 2,7"
-          ],
-          "countries": [
-            "ES",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_fa5321a44a",
-          "titles": [
-            "Em impasse histórico, ONU não consegue eleger pr",
-            "Surge nombre de Alicia Bárcena para dirigir la O"
-          ],
-          "countries": [
-            "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_5b817bf259",
-          "titles": [
-            "US deputy ambassador to UN departs, leaving loom",
-            "美国常驻联合国副代表遭特朗普解雇"
-          ],
-          "countries": [
-            "CA",
-            "CN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_07bd051464",
-          "titles": [
-            "Initiative von zehn Bundesländern: Bundesrat ber",
-            "German states weigh ban on far-right AfD",
-            "Vor Ulrich Siegmunds erstem Auftritt Bundesrat w"
-          ],
-          "countries": [
-            "DE",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_85692fb0cc",
-          "titles": [
-            "Trump’s immigration crackdown is already reshapi",
-            "Por qué la población de EE.UU. creció al ritmo m"
-          ],
-          "countries": [
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_35ba2e0c06",
-          "titles": [
-            "Iran says two tankers hit mines during oil trans",
-            "伊朗革命卫队:4艘油轮荷莫兹海峡触雷爆炸"
-          ],
-          "countries": [
-            "CN",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_a91beb88a5",
-          "titles": [
-            "Конгресс США одобрил законопроект о запрете кита",
-            "EU veta autos de China hasta 2042... y Beijing r"
-          ],
-          "countries": [
-            "MX",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        }
-      ]
-    },
     {
       "slot": "2026-12-18T12:00:00.000Z",
       "countries": {
@@ -4472,6 +4094,405 @@
           ],
           "days": 1,
           "lastDate": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-24T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.133,
+          "band": "clear"
+        },
+        "BR": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.054,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.079,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.026,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.068,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.076,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.071,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.099,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.083,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.081,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.086,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.098,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_674f82768a",
+          "titles": [
+            "Ukraine and Russia accuse each other of violatin",
+            "Ukraine and Russia accuse each other of violatin",
+            "Ukraine and Russia accuse each other of breachin"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_1265464726",
+          "titles": [
+            "“Cuba não tem petróleo”, diz Trump, que vê menos",
+            "Marco Rubio vuelve a alejar la posibilidad de un",
+            "« Un magnifique littoral » mais « pas de pétrole"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CN",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_5428f38559",
+          "titles": [
+            "Christmas Eve travellers face disruptions as sev",
+            "The weather outside is frightful: Christmas Eve ",
+            "Una potente tormenta provoca inundaciones y comp"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "ES",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_5af4704402",
+          "titles": [
+            "Hundreds of Palestinians gather in Bethlehem for",
+            "Il Natale a Betlemme, aperti i chekpoint a Gerus",
+            "À Bethléem, la Vierge Marie recoiffée d'un keffi"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "FR",
+            "IN",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_09772ad0a1",
+          "titles": [
+            "Bomb kills at least 27 people at funeral ceremon",
+            "Bomb kills at least 27 people at funeral ceremon",
+            "Pakistan, attacco suicida a un funerale: almeno "
+          ],
+          "countries": [
+            "FR",
+            "GB",
+            "IT",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_1557389d40",
+          "titles": [
+            "US, China Agree To Extend Their Trade Truce For ",
+            "US says trade truce with China extended, but Bei",
+            "EUA e China estendem trégua comercial por seis m"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CN",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_3a8ecc45d8",
+          "titles": [
+            "UN fails to pick next secretary-general for the ",
+            "Catherine Pollard sworn in as interim UN chief a",
+            "联合国任命波拉德为代理秘书长,她将成为首位领导这一国际机构的女性"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "IN",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_ff68bd295c",
+          "titles": [
+            "Parigi, uomo getta dalla finestra le gemelle di ",
+            "Man throws twin babies from third-floor apartmen",
+            "Pantin : un bébé de 3 mois est mort après avoir "
+          ],
+          "countries": [
+            "FR",
+            "GB",
+            "IT"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_c1d0273a2c",
+          "titles": [
+            "Trump gives Eisenkot the reins on Hamas, checks ",
+            "Memanas, Israel Ribut Sendiri Soal Serangan ke I",
+            "特朗普:艾森科特和内塔尼亚胡在伊朗问题上“像双胞胎”,对此感到惊讶"
+          ],
+          "countries": [
+            "CN",
+            "ID",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_e3a0a82989",
+          "titles": [
+            "特朗普警告对华芯片管制或引发贸易战 损害美国经济与贸易关系",
+            "Trump says he'll sign sweeping AI chips export b",
+            "Chips de IA : La votación de EE. UU. irrita a Ch"
+          ],
+          "countries": [
+            "CN",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_662a1f00f4",
+          "titles": [
+            "El Ibex 35 lo borda en Navidad: supera los 19.50",
+            "ASX delivers Santa rally after Wall Street gains",
+            "Le Borse di oggi, 24 dicembre. In Europa scambi "
+          ],
+          "countries": [
+            "AU",
+            "ES",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_7f622a86b8",
+          "titles": [
+            "Misa del Gallo 2026, en directo desde El Vatican",
+            "Misa de Navidad en el Vaticano 2026: HORA EXACTA"
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_b1fca2285f",
+          "titles": [
+            "A lightning strike kills 6 and injures 11 at a s",
+            "Lightning strike kills six, injures 11 in Limpop"
+          ],
+          "countries": [
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_05d9471810",
+          "titles": [
+            "Gericht verbietet Verkauf von Meta-Brillen in de",
+            "Dutch court orders Meta to halt sales of smart g"
+          ],
+          "countries": [
+            "CA",
+            "DE"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_5663029be5",
+          "titles": [
+            "Indian driver shot dead after 2-hour bus rampage",
+            "Polisi Singapura Tembak Mati Sopir Bus Penyebab "
+          ],
+          "countries": [
+            "ID",
+            "IN"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_7a1b32276f",
+          "titles": [
+            "巴基斯坦:阿富汗称空袭巴境内设施“纯属捏造”",
+            "Afghanistan says it struck a Pakistani intellige"
+          ],
+          "countries": [
+            "CN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_de3eb7dde1",
+          "titles": [
+            "At least 23 people die after a landslide in Peru",
+            "Количество жертв оползня в Перу превысило 60: по"
+          ],
+          "countries": [
+            "AU",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_2b9aaed226",
+          "titles": [
+            "明日12月25日(金)の天気予報 クリスマスは全国的に雨や雪で強まる所も 防寒を",
+            "北陸地方で大雪予想、どれくらい降る? 12月26~27日、4県の予想降雪量一覧",
+            "성탄절 한파에 주말 체감 -20도...서해안 30cm 폭설"
+          ],
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_3fa0efb70b",
+          "titles": [
+            "Le père Noël a décollé ! Comment suivre son traî",
+            "Cómo seguir el recorrido de Santa Claus EN VIVO "
+          ],
+          "countries": [
+            "FR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_041fcdac78",
+          "titles": [
+            "Alles andere als Winter: So wird das Weihnachtsw",
+            "Meteo Giuliacci: «Natale con caldo anomalo e tem"
+          ],
+          "countries": [
+            "DE",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_2e82760a59",
+          "titles": [
+            "물폭탄 몰고 온 ‘아기 예수’... 남미를 울리다",
+            "Record El Nino unleashes deadly South American f"
+          ],
+          "countries": [
+            "CA",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
         }
       ]
     }
