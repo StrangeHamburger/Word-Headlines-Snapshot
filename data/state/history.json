@@ -1,365 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-24T20:58:01.050Z",
+  "updatedAt": "2026-12-25T13:23:57.645Z",
   "slots": [
-    {
-      "slot": "2026-12-18T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.085,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.054,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.092,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.08,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.061,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.076,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.057,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.073,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.137,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.081,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.052,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.078,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.066,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.045,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.11,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.106,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_c76f111bc9",
-          "titles": [
-            "Epstein files bill becomes law after Congress ov",
-            "Arquivos de Epstein: fúria com veto de Trump à d",
-            "Trump’s Grip on G.O.P. Seems to Break as Republi"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IT",
-            "JP",
-            "KR",
-            "RU",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_fab175131d",
-          "titles": [
-            "Andy Burnham announces ‘wrecking ball’ plan to a",
-            "Ce qu'il faut savoir sur la Chambre des Lords, q",
-            "Andy Burnham defends plan to scrap House of Lord"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "DE",
-            "FR",
-            "GB",
-            "JP",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_55c5eed529",
-          "titles": [
-            "Ukraine strikes the Kerch Bridge in Crimea again",
-            "Ukraine attacks Kerch rail bridge linking annexe",
-            "Kiev colpisce di nuovo il ponte di Crimea, traff"
-          ],
-          "countries": [
-            "ES",
-            "FR",
-            "GB",
-            "IT",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_96135d58cc",
-          "titles": [
-            "Japan Accelerates Defense Buildup, With Wary Eye",
-            "Japão anuncia maior expansão militar desde a Seg",
-            "Japan's biggest postwar military buildup reaches"
-          ],
-          "countries": [
-            "BR",
-            "CN",
-            "IN",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_f0315f333e",
-          "titles": [
-            "‘You realize how crazy this is?’: U.S. senators ",
-            "What smart people are saying about Howard Lutnic",
-            "‘President Biden ate your homework?’ Lutnick shr"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_363a68d850",
-          "titles": [
-            "フィリピン弾劾裁判、前大統領の長女サラ副大統領罷免...28年大統領選挙への出馬資格も失う",
-            "Alasan Senat Filipina Makzulkan Sara Duterte dar",
-            "Sara Duterte convicted in historic Philippines i"
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "ID",
-            "JP"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_07bd051464",
-          "titles": [
-            "Mehrheit für Arbeitsgruppe: Bundesrat beschließt",
-            "Alemania: Bundesrat aprueba examinar un proceso ",
-            "German states weigh ban on far-right AfD"
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_a948226946",
-          "titles": [
-            "Cuba strengthens defences as US military pressur",
-            "US military discusses possible Cuba operation as",
-            "Kuba vs. USA: Washington erhöht Druck mit Spiona"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_e37d43d4f4",
-          "titles": [
-            "Richard Glossip sentenced in Oklahoma to time se",
-            "Former death row prisoner Richard Glossip senten"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_a91beb88a5",
-          "titles": [
-            "Конгресс США одобрил законопроект о запрете кита",
-            "El Congreso de EE.UU. aprueba un proyecto de ley"
-          ],
-          "countries": [
-            "MX",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_43b2a401a4",
-          "titles": [
-            "印度东部煤矿爆炸事故遇难人数升至42人",
-            "India coal mine blast kills 42, few hopes left f"
-          ],
-          "countries": [
-            "CN",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_3cac7b3afc",
-          "titles": [
-            "行凶后竟面带笑容!纽约地铁两少年割伤乘客面部,检方反对仍获释",
-            "Judge releases the 15-year-old girl arrested aft"
-          ],
-          "countries": [
-            "CA",
-            "CN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_142b0426d3",
-          "titles": [
-            "Attesa la sentenza per Luigi Mangione, i fan già",
-            "Luigi Mangione set to be sentenced on federal ch"
-          ],
-          "countries": [
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_bf7b8e8d33",
-          "titles": [
-            "La Bce alza ancora i tassi e non si impegna sul ",
-            "Rehn, del BCE, dice que alza de tasas fue medida"
-          ],
-          "countries": [
-            "ES",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_85692fb0cc",
-          "titles": [
-            "Trump’s immigration crackdown is already reshapi",
-            "Por qué la población de EE.UU. creció al ritmo m"
-          ],
-          "countries": [
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_50d1732c7f",
-          "titles": [
-            "またしても2名が反対票 (12月日銀金融政策決定会合)",
-            "Банк Японии повысил ключевую ставку до 1,5% — ма"
-          ],
-          "countries": [
-            "JP",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_10ca1e920d",
-          "titles": [
-            "El tiempo, hoy, 18 de diciembre en España: Lluvi",
-            "Tempête Diane : 59 départements en vigilance ce "
-          ],
-          "countries": [
-            "ES",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_35ba2e0c06",
-          "titles": [
-            "Iran releases first footage of naval mines in St",
-            "伊朗革命卫队:4艘油轮荷莫兹海峡触雷爆炸"
-          ],
-          "countries": [
-            "CN",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        },
-        {
-          "id": "evt_3d9a46802f",
-          "titles": [
-            "Netanyahu Serukan Demo Besar-besaran Gulingkan P",
-            "Сторонники Нетаньяху перекрыли дороги в Израиле:"
-          ],
-          "countries": [
-            "ID",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-18"
-        }
-      ]
-    },
     {
       "slot": "2026-12-18T18:00:00.000Z",
       "countries": {},
@@ -4490,6 +4132,339 @@
           "countries": [
             "CA",
             "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-25T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.078,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.099,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.06,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.071,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.071,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.04,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.067,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.026,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.104,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.079,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.052,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.092,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.054,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.128,
+          "band": "clear"
+        },
+        "ZA": {
+          "jsd": 0.066,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_674f82768a",
+          "titles": [
+            "Ukraine and Russia accuse each other of violatin",
+            "Russia and Ukraine Christmas truce holds but Kre",
+            "Russia launches blitz on Ukraine before ceasefir"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_abb4cae12f",
+          "titles": [
+            "Alta tensione su Cuba, Cina e Russia ammoniscono",
+            "Cuba's U.N. ambassador says they're ready to fac",
+            "Democrats say they will oppose any US military a"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "DE",
+            "FR",
+            "GB",
+            "ID",
+            "IT",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_381360fae3",
+          "titles": [
+            "Papa Leão XIV faz apelo de Natal sobre riscos da",
+            "Pope hopes 'peace of Christmas' will spread arou",
+            "Pope Leo issues Christmas 'wake-up' call over AI"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_1caa0da8e8",
+          "titles": [
+            "Finland's president says object shot down in Fin",
+            "Russian cruise missile shot down over Finland, s",
+            "Finlande : Helsinki convoque l’ambassadeur russe"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_f84e62ceca",
+          "titles": [
+            "Trump to sign bill restricting China's access to",
+            "Trump to sign bill limiting AI chips for China d",
+            "Trump says he will sign a bill curbing China’s a"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_5428f38559",
+          "titles": [
+            "Etats-Unis : Neige, vent et pluies torrentielles",
+            "Major winter storm disrupts US Christmas travel ",
+            "Una potente tormenta amenaza con inundaciones el"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_9d86ce77fa",
+          "titles": [
+            "South Korea says suspected AI hack exposes data ",
+            "South Korea says suspected AI hack exposes data ",
+            "Coreia do Sul diz que suposto ataque hacker com "
+          ],
+          "countries": [
+            "BR",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_986252844b",
+          "titles": [
+            "Queen Camilla forced to miss royal family’s Chri",
+            "Camilla misses traditional service at Sandringha",
+            "UK royals arrive for Christmas service before Ki"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_e01c1f8bba",
+          "titles": [
+            "Iran, his watches and 'Home Alone 2.' What Trump",
+            "Trump brags about America on Santa Claus call to"
+          ],
+          "countries": [
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_9a2a5dcc66",
+          "titles": [
+            "Floods kill 115 in Congo's capital this week, he",
+            "Almeno 115 morti e 12 dispersi dopo le inondazio"
+          ],
+          "countries": [
+            "CA",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_ea494465e6",
+          "titles": [
+            "Hohe Wellen in der Bretagne reißen Frau in den T",
+            "Morbihan : une femme emportée par une vague et u"
+          ],
+          "countries": [
+            "DE",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_0f4bd7c1c8",
+          "titles": [
+            "Trump questions suspected Russian sabotage behin",
+            "« Nous allons trouver »... Trump veut élucider l"
+          ],
+          "countries": [
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_a0880f22a9",
+          "titles": [
+            "OpenAI智能体自办集体婚礼还训练“女儿”,实验因安全漏洞被叫停",
+            "OpenAI Shares Images From Its AI Agents’ Big Pol"
+          ],
+          "countries": [
+            "CN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_9fdd3829cf",
+          "titles": [
+            "Maldive, Natale vietato anche nei resort. Stop a",
+            "СМИ: Мальдивы запретили праздновать Рождество на"
+          ],
+          "countries": [
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_85ceb2bdb4",
+          "titles": [
+            "韩国海警称珍岛海域船舶碰撞事故暂不会造成大规模海洋污染",
+            "Un choque de cargueros provoca un derrame de pet"
+          ],
+          "countries": [
+            "CN",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-25"
+        },
+        {
+          "id": "evt_8f189f74e9",
+          "titles": [
+            "ФСБ предотвратила в Москве теракт против высокоп",
+            "Rusia dice haber frustrado atentado contra alto "
+          ],
+          "countries": [
+            "ES",
+            "RU"
           ],
           "days": 1,
           "lastDate": "2026-12-25"
