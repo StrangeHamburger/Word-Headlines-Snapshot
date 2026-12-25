@@ -1,12 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T13:23:57.645Z",
+  "updatedAt": "2026-12-25T21:01:01.175Z",
   "slots": [
-    {
-      "slot": "2026-12-18T18:00:00.000Z",
-      "countries": {},
-      "events": []
-    },
     {
       "slot": "2026-12-19T06:00:00.000Z",
       "countries": {
@@ -4468,6 +4463,373 @@
           ],
           "days": 1,
           "lastDate": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-25T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.062,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.095,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.071,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.079,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.073,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.073,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.079,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.074,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.098,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.102,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.123,
+          "band": "clear"
+        },
+        "ID": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.091,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.089,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_1caa0da8e8",
+          "titles": [
+            "Finland says object it shot down was likely to h",
+            "Finland Says Object Shot Down By Fighter Jets Wa",
+            "Finland says it likely shot down an armed Russia"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "JP",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_141fc0bbb1",
+          "titles": [
+            "340 flights canceled and thousands without power",
+            "Potent US Christmas storm knocks out power and d",
+            "Potent US Christmas storm knocks out power and d"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "CN",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "KR",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_c927e7f378",
+          "titles": [
+            "Russian attacks kill two in Ukraine amid claims ",
+            "Russia’s war casualty toll in Ukraine up by 1,44",
+            "Russian attack kills two, threatening fragile tr"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "GB",
+            "IN",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_d98dc0cccf",
+          "titles": [
+            "China warns of global supply chain chaos if Trum",
+            "China warns of global economic chaos over US chi",
+            "China advierte a Trump que habrá represalias si "
+          ],
+          "countries": [
+            "DE",
+            "GB",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_f6ff1a645e",
+          "titles": [
+            "Em mensagem de Natal, papa Leão XIV pede que mun",
+            "El papa León XIV dice en su mensaje de Navidad q",
+            "Paus Leo Serukan Peringatan Soal AI Lewat Pesan "
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "DE",
+            "ES",
+            "ID",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_fd1c56c8a3",
+          "titles": [
+            "Trump refuses to rule out US military action aga",
+            "How Trump could topple Cuban regime",
+            "Iran's top security official vows immediate reta"
+          ],
+          "countries": [
+            "BR",
+            "GB",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_cb4ed37d64",
+          "titles": [
+            "'Sickos': Trump's Christmas message targets crim",
+            "Trump shares Christmas message on crime, midterm",
+            "Trump's Christmas Eve calls with kids take unexp"
+          ],
+          "countries": [
+            "IN",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_e7b1bff5e1",
+          "titles": [
+            "俄罗斯与乌克兰称圣诞停火遭破坏",
+            "러시아·우크라이나, 각각 성탄절 휴전 위반 보고",
+            "Ucrania y Rusia afirman que la tregua navideña s"
+          ],
+          "countries": [
+            "CN",
+            "ES",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_043a022da3",
+          "titles": [
+            "Al menos 19 muertos y 12 heridos en una estampid",
+            "Stampede at Nigeria Christmas charity event kill"
+          ],
+          "countries": [
+            "CA",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_b126ef9428",
+          "titles": [
+            "In Australia c’è la neve a Natale, e lì è estate",
+            "Mainland Australia experiences rare Christmas sn"
+          ],
+          "countries": [
+            "AU",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_d3e8f7e317",
+          "titles": [
+            "King Charles’s Christmas speech calls for compas",
+            "King’s Christmas address warns against letting ‘"
+          ],
+          "countries": [
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_57404458fc",
+          "titles": [
+            "Cuba: les panneaux solaires chinois au cœur des ",
+            "Cina avverte gli Usa: conseguenze gravi in caso "
+          ],
+          "countries": [
+            "FR",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_42f04e8907",
+          "titles": [
+            "Messaggio del Santo Padre e Benedizione “Urbi et",
+            "Il messaggio di Natale di Re Carlo: \"Non lasciam",
+            "[TRANSKRIP] Ucapan Selamat Natal Tahun 2026"
+          ],
+          "countries": [
+            "ID",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_1dd9836619",
+          "titles": [
+            "NYC Con Ed power plant erupts in flames after ex",
+            "Toronto Community Housing building evacuated Chr"
+          ],
+          "countries": [
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_0ced14dd27",
+          "titles": [
+            "Medio Oriente, Eisenkot vede Netanyahu: colloqui",
+            "Israel: Gadi Eisenkot trifft Benjamin Netanyahu "
+          ],
+          "countries": [
+            "DE",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_da7961bc87",
+          "titles": [
+            "小泉防衛相に「訓練の異常性や犯罪性」伝達せず...私的訓練巡る特別防衛監察の「初期報告」発表",
+            "防卫相小泉就自卫队员死亡事件称自己未能主动获取信息",
+            "【速報】ゆうちょ銀、不正アクセスで顧客情報漏えい"
+          ],
+          "countries": [
+            "CN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_0293a31d1f",
+          "titles": [
+            "Volume Kendaraan Meningkat, Polisi Terapkan One ",
+            "同一人物名義の運転免許証など提示 関連を捜査 名古屋"
+          ],
+          "countries": [
+            "ID",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_1c01bd39e3",
+          "titles": [
+            "Nùmero de mortos em deslizamento no Peru chega a",
+            "페루 산사태 사망자 최소 73명으로 늘어...성탄절에도 실종자 수색"
+          ],
+          "countries": [
+            "BR",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_43dd9adacb",
+          "titles": [
+            "Incendio colapsa bodega, daña viviendas y obliga",
+            "서울 송파구 빌라 화재, 부상자 5명 병원 이송...50대 남성 1명 중상"
+          ],
+          "countries": [
+            "KR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
         }
       ]
     }
