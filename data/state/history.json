@@ -1,390 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-25T21:01:01.175Z",
+  "updatedAt": "2026-12-26T12:43:59.820Z",
   "slots": [
-    {
-      "slot": "2026-12-19T06:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.095,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.088,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.072,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.075,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.055,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.089,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.109,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.064,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.08,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.079,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.089,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.107,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.037,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.067,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.112,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.076,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_567c32249d",
-          "titles": [
-            "Luigi Mangione latest: 28-year-old jailed for mo",
-            "Mangione sentenced to more than 35 years in Unit",
-            "Luigi Mangione jailed for 35 years for stalking "
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "DE",
-            "FR",
-            "GB",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_7798f7fe11",
-          "titles": [
-            "Con 98 votos a 1 en el Senado, el Congreso anula",
-            "Con 98 votos a 1 en el Senado, el Congreso anula",
-            "Congress Defied Trump on Epstein Files Transpare"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "DE",
-            "ES",
-            "GB",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_ed91e857da",
-          "titles": [
-            "Prevén lluvias este fin de semana por frente frí",
-            "明日の夜は東京でも雪に 週明けの朝までに積雪の可能性",
-            "SP tem alerta de tempestades, rajadas de vento e"
-          ],
-          "countries": [
-            "BR",
-            "CN",
-            "ES",
-            "FR",
-            "JP",
-            "KR",
-            "MX",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_1dc0b39602",
-          "titles": [
-            "Trump threatens to pull US troops from South Kor",
-            "Trump says he'll meet next year with Kim Jong Un",
-            "Usa, Trump avverte Seul: \"Ritireremo le truppe s"
-          ],
-          "countries": [
-            "BR",
-            "ID",
-            "IN",
-            "IT",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_4bc2e984c0",
-          "titles": [
-            "US soldier found guilty of wire fraud in $400,00",
-            "US soldier who helped capture Nicolas Maduro gui",
-            "U.S. soldier convicted of wire fraud in case inv"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "GB",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_2060e23c48",
-          "titles": [
-            "EUA intensificam pressão sobre Cuba; Havana se p",
-            "EU amenaza a Cuba con una operación militar... y",
-            "Donald Trump dijo que sucederá algo “muy trascen"
-          ],
-          "countries": [
-            "BR",
-            "CN",
-            "ES",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_f9b6aea295",
-          "titles": [
-            "What smart people are saying about Howard Lutnic",
-            "Lutnick deflects blame for Nvidia chip scandal i",
-            "And the award for passing the buck goes to ... H"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_ba7537e278",
-          "titles": [
-            "统计:中东战争爆发以来 荷莫兹海峡周边发生逾200起商船遇袭事件",
-            "Dans le détroit d’Ormuz, au moins 200 attaques c",
-            "L’Iran prova a forzare il blocco navale a Hormuz"
-          ],
-          "countries": [
-            "CN",
-            "FR",
-            "IT",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_54850ebcbb",
-          "titles": [
-            "Hundreds attend funeral for Chinese immigrant ki",
-            "Hundreds attend funeral of Jacky Jie Cai Liang a",
-            "BTS “무분별 폭력 희생 안 돼”...‘뉴욕 지하철 사망’ 재키 량 추모"
-          ],
-          "countries": [
-            "CA",
-            "KR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_4c825d3da7",
-          "titles": [
-            "国連安保理、次期事務総長の年内選出を断念...後任決まらぬまま総長の任期終了なら史上初",
-            "유엔 사무총장 선출 끝내 무산... 65년 만의 ‘임시 대행 체제’",
-            "UN-Generalsekretär: UN-Sicherheitsrat findet kei"
-          ],
-          "countries": [
-            "DE",
-            "JP",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_3c41cc9e3e",
-          "titles": [
-            "Aldi confirms supplier system incident following",
-            "Canada’s Largest University Tells Staff to Plan ",
-            "Una cascada de ciberataques expone los datos per"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "ES"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_cbe547122f",
-          "titles": [
-            "Jepang Cetak Rekor Belanja Militer, Warga Dimint",
-            "Japan announces record defence spending as it te"
-          ],
-          "countries": [
-            "AU",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_04b132b932",
-          "titles": [
-            "Hopes for India coal-mine blast survivors fade a",
-            "Death toll at explosion-hit coal mine in eastern"
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_6844b17b70",
-          "titles": [
-            "Boat sinks off Italy’s Lampedusa killing at leas",
-            "Gommone di migranti contro gli scogli a Lampedus"
-          ],
-          "countries": [
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_818ab4a842",
-          "titles": [
-            "Europa intensifica su rearme por temor a una gue",
-            "\"Gefährlich sprunghaft\": Europas wachsende Angst"
-          ],
-          "countries": [
-            "DE",
-            "ES"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_53dd8ce14e",
-          "titles": [
-            "Kata-kata Sara Duterte usai Dimakzulkan dari Jab",
-            "Filipino political dynasty on its knees after im"
-          ],
-          "countries": [
-            "AU",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_43fcd73281",
-          "titles": [
-            "Terremoto de 7.2 sacude región entre Rusia y Jap",
-            "北海道東方沖震源のM7・4地震で後発地震注意情報、防災庁は「地震への備えに加え防寒用具も準備を」"
-          ],
-          "countries": [
-            "JP",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_f5ac683adc",
-          "titles": [
-            "Три многоквартирных дома пострадали в Ростове по",
-            "Сотни дронов в небе: как Россия пережила атаку б",
-            "На Кубани начался пожар на территории предприяти"
-          ],
-          "countries": [
-            "ES",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_3784d33190",
-          "titles": [
-            "Минобороны: в Запорожье поражен автожелезнодорож",
-            "Putin humiliated again after Ukraine strikes key"
-          ],
-          "countries": [
-            "GB",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        },
-        {
-          "id": "evt_4ab0e86def",
-          "titles": [
-            "利上げ決定 住宅購入者「想定外」",
-            "Банк Японии повысил ключевую ставку до 1,5% — ма"
-          ],
-          "countries": [
-            "JP",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-19"
-        }
-      ]
-    },
     {
       "slot": "2026-12-19T18:00:00.000Z",
       "countries": {
@@ -4827,6 +4444,371 @@
           "countries": [
             "KR",
             "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-26T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.072,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.04,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.112,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.085,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.084,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.045,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.044,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.106,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.094,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.114,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.083,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.099,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_9fd4276866",
+          "titles": [
+            "Russian missiles target Kyiv after Christmas tru",
+            "Russian missile attack kills one in Ukraine afte",
+            "Russia attacks Kyiv after Christmas ceasefire, o"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_b9c98af671",
+          "titles": [
+            "US warship spotted off coast of Cuba",
+            "U.S. warship spotted off Cuba amid fears of mili",
+            "US warship seen near Cuba after Trump’s latest t"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "CN",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_1caa0da8e8",
+          "titles": [
+            "Russian ​military aircraft suspected ‌of violati",
+            "Finland says Russia has violated its airspace a ",
+            "Finland Says Missile It Shot Down Dec. 23 Was Li"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "JP",
+            "MX",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_1b455ae2ab",
+          "titles": [
+            "SP com Natal mais quente da história, litoral co",
+            "BH tem Natal mais quente dos últimos 11 anos em ",
+            "Christmas Day temperatures drop into the 40s and"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "IT",
+            "KR",
+            "MX",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_5e62fb1e4b",
+          "titles": [
+            "Chad says 56 soldiers killed in Boko Haram attac",
+            "Chad says 56 soldiers killed in Boko Haram attac",
+            "Boko Haram kills 56 Chad soldiers near Niger bor"
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "FR",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_561d26c77c",
+          "titles": [
+            "Pope Leo laments ‘darkness of wars’ and warns of",
+            "Pope Leo laments ‘darkness of wars’ and warns of",
+            "Pope Leo urges world to 'wake up' in Christmas m"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "ID",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_b477e208de",
+          "titles": [
+            "Snow storms, severe winds and heavy rain across ",
+            "Storms continue to disrupt travel as the holiday",
+            "Christmas morning sees storms for parts of Canad"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_5365ae2828",
+          "titles": [
+            "Ketegangan Kuba Vs AS Meningkat, Trump Siapkan S",
+            "Sorgen vor Militäreinsatz: US-Drohungen inmitten",
+            "Куба готовится к возможному нападению США"
+          ],
+          "countries": [
+            "DE",
+            "ID",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_45c7457555",
+          "titles": [
+            "Trump Says He’ll Sign Chip Export Bill. China Wa",
+            "Chip, la vendetta della Cina spaventa l’Occident",
+            "威刚董事长:美国芯片管制或反噬自身 中国受影响有限"
+          ],
+          "countries": [
+            "CN",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_b38e186a29",
+          "titles": [
+            "Fear among doctors after AI found to abandon med",
+            "Fear among doctors after AI found to abandon med"
+          ],
+          "countries": [
+            "AU",
+            "CA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_665fe5266e",
+          "titles": [
+            "Pakistan Shuts Down Al Jazeera’s Islamabad Burea",
+            "Pakistan Shuts Down Al Jazeera’s Islamabad Burea"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_16b56d4d14",
+          "titles": [
+            "Israel investiga policiais por selfie com idosa ",
+            "Indignación por un selfi de policías israelíes j"
+          ],
+          "countries": [
+            "BR",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_c66ae85051",
+          "titles": [
+            "Indonesia denies planning to buy S-400 air defen",
+            "Не брали и не планируем: Индонезия опровергла по"
+          ],
+          "countries": [
+            "IN",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_f88ef61253",
+          "titles": [
+            "Ebola-Epidemie: Zahl der Ebola-Toten in der DR K",
+            "OMS pide treguas en el Congo: el ébola ya deja m"
+          ],
+          "countries": [
+            "DE",
+            "ES"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_f3809b3437",
+          "titles": [
+            "金正恩総書記の娘がコート姿で“スキー滑走” 中国国境近くに新リゾート完成で現地視察 金氏がテープ",
+            "北 김정은, 삼지연 스키장 준공식 참석...딸 주애는 가죽코트 입고 활강"
+          ],
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_d594e6f8ab",
+          "titles": [
+            "Путин подписал указ о призыве граждан РФ на воен",
+            "Guerre en Ukraine: Vladimir Poutine annonce la c"
+          ],
+          "countries": [
+            "FR",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_1e86c0058c",
+          "titles": [
+            "Иран предупредил США о последствиях удара по гор",
+            "13:57:35【伊朗议长:美国已无力实现军事目标】"
+          ],
+          "countries": [
+            "CN",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-26"
+        },
+        {
+          "id": "evt_f16a9e5d17",
+          "titles": [
+            "King Charles gives his annual Christmas speech. ",
+            "英 찰스왕, AI 위험 경고...\"인간애, 컴퓨터 코드로 작성 못해\""
+          ],
+          "countries": [
+            "CA",
+            "KR"
           ],
           "days": 1,
           "lastDate": "2026-12-26"
