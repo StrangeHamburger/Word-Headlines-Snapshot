@@ -1,282 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T19:49:29.501Z",
+  "updatedAt": "2026-12-27T12:55:28.181Z",
   "slots": [
-    {
-      "slot": "2026-12-20T06:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.12,
-          "band": "clear"
-        },
-        "BR": {
-          "jsd": 0.08,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.101,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.057,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.068,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.094,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.063,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.08,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.066,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.079,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.064,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.058,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.084,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.087,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.094,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.096,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.073,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_9827eac813",
-          "titles": [
-            "Netanyahu calls for toppling of Eisenkot's gover",
-            "Twenty-nine police injured as protests against n",
-            "Dozens of protesters arrested and police officer"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "CN",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "ID",
-            "IN",
-            "IT",
-            "JP",
-            "KR",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_653f488b77",
-          "titles": [
-            "Vance calls out hecklers as he's booed at conser",
-            "Vance fights through jeers and boos to give popu",
-            "JD Vance booed, heckled while trying to rally cr"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "GB",
-            "IN",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_234ccb7540",
-          "titles": [
-            "Ukraine Forces Attack Crimea Bridge for the Seco",
-            "Ukrainekrieg: Russland berichtet von neuem Angri",
-            "Mosca, 'nuovo attacco ucraino al ponte di Kerch "
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "GB",
-            "IT",
-            "KR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_5ca785bf2b",
-          "titles": [
-            "Polícia prende 662 pessoas em protestos contra c",
-            "Francia, 70.000 agenti schierati e oltre 600 fer",
-            "Frankreich: Zehntausende protestieren in Frankre"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "DE",
-            "FR",
-            "IT",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_c7af3236f0",
-          "titles": [
-            "US strike on alleged drug boat kills four people",
-            "US strike on alleged drug boat kills four people",
-            "Estados Unidos mata a 4 personas en un nuevo ata"
-          ],
-          "countries": [
-            "CA",
-            "JP",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_3323f3e609",
-          "titles": [
-            "Ukraine war briefing: Romania has ‘no doubt’ Rus",
-            "EU chief condemns 'Russian drone attacks' on com",
-            "Guerra Ucraina, droni russi su navi Romania. Col"
-          ],
-          "countries": [
-            "BR",
-            "GB",
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_9983ea8f03",
-          "titles": [
-            "US believes Russia was behind Serbia explosives ",
-            "Bericht der „New York Times“ US-Geheimdienste ma",
-            "Explosion en Serbie : les services américains me"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_871bbfa902",
-          "titles": [
-            "Donald Trump’s Epstein problem isn’t going away",
-            "First Lady Melania Trump calls Republican's Epst",
-            "What the new Epstein files law does"
-          ],
-          "countries": [
-            "CA",
-            "GB",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_240ee2c271",
-          "titles": [
-            "Presidente de Cuba promete 'el infierno en la ti",
-            "Presiden Kuba Bersumpah Bikin 'Neraka di Bumi' B",
-            "Президент Кубы пообещал устроить «ад на земле» о"
-          ],
-          "countries": [
-            "ID",
-            "MX",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_09f6994041",
-          "titles": [
-            "Families prepare for worst as India coal mine re",
-            "Bengal mine blast: What's causing delays in Asan"
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_7d6b9e9a5d",
-          "titles": [
-            "週刊地震情報 2026.12.20 北海道東方沖でM7.4 3回目の北海道・三陸沖後発地震注意情",
-            "'Megaquake' advisory in Japan after magnitude-7."
-          ],
-          "countries": [
-            "AU",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        },
-        {
-          "id": "evt_08140930cc",
-          "titles": [
-            "Trump y Xi debaten la tregua arancelaria, que ve",
-            "Di Depan Trump, Xi Jinping Tolak Tarif dan Seruk"
-          ],
-          "countries": [
-            "ES",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-20"
-        }
-      ]
-    },
     {
       "slot": "2026-12-20T18:00:00.000Z",
       "countries": {
@@ -4913,6 +4638,411 @@
           "countries": [
             "IN",
             "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-27T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.098,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "CA": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "MX": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.102,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.041,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.063,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.067,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.065,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.067,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.082,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.092,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_12b6ec4097",
+          "titles": [
+            "Israeli military kills Hezbollah commander, grou",
+            "Hezbollah says top commander killed in Israeli s",
+            "Israeli military says it will strike Hezbollah i"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_9f08a7c7b9",
+          "titles": [
+            "Netanyahu rallies thousands against Israel’s new",
+            "Netanyahu rallies thousands against Israel’s new",
+            "Israel’s latest anti-government protest turns vi"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_ed4f01b8d4",
+          "titles": [
+            "Poland says Russian drone crashed on its territo",
+            "EN DIRECT - Guerre en Ukraine : un drone \"très p",
+            "Polonia: el proyectil ruso era un dron, no un mi"
+          ],
+          "countries": [
+            "CA",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_5e44793ef5",
+          "titles": [
+            "US lawmakers sound alarm as Trump hints attack o",
+            "SA warns Trump against military action as Cuba b",
+            "Lawmakers warn Trump against military action in "
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "IT",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_62baa1a1f6",
+          "titles": [
+            "Ukraine-Russia war latest: Zelensky warns of pos",
+            "Zelensky advierte de más ataques rusos después d",
+            "Guerre en Ukraine: Volodymyr Zelensky redoute de"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "IT",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_3b71b08e55",
+          "titles": [
+            "US turns up heat on Cuba: Warship spotted off co",
+            "US military repositions key aircraft near Cuba -",
+            "Spekulationen über Militäreinsatz: US-Luftwaffe "
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "ID",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_83558b98ed",
+          "titles": [
+            "Northern California forecast: Storms bring heavy",
+            "Sunday’s weather: Partly cloudy and warm to hot,",
+            "Heavy rain, strong winds and flooding concerns r"
+          ],
+          "countries": [
+            "CA",
+            "JP",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_3930c4a97c",
+          "titles": [
+            "Serbia votes in presidential election in the wak",
+            "Serbia votes for new president after factory bla",
+            "Sérvia realiza eleição presidencial após explosõ"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_3ec4716e26",
+          "titles": [
+            "How Ukraine Is Fighting Russia Around the World",
+            "Ukraine accuses Russia of firing North Korean mi",
+            "Zelenskyy warns of potential 'massive' Russian a"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_c3b7100d5c",
+          "titles": [
+            "Stormy weather across parts of B.C. disrupts Box",
+            "Nor’easter could disrupt travel as millions head",
+            "Weather blamed as central London Boxing Day shop"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_8cbaa76c6b",
+          "titles": [
+            "Sask. family away for holidays finds out house b",
+            "Parents of teen killed by police car in London: ",
+            "Woman in her 80s dies after suffering burns to 9"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_fca8b09514",
+          "titles": [
+            "Four killed in Nepal helicopter crash",
+            "Four killed in Nepal helicopter crash"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_666ff02984",
+          "titles": [
+            "Tres niños pequeños y una mujer mueren tras ser ",
+            "Three children, one woman stabbed to death in Fl"
+          ],
+          "countries": [
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_afc2af54a7",
+          "titles": [
+            "イスラエルでデモ 暴徒100人逮捕",
+            "Polizia di Israele, 100 arrestati e 31 poliziott"
+          ],
+          "countries": [
+            "IT",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_9a165093d1",
+          "titles": [
+            "Serbien: Serbien wählt neuen Staatspräsidenten",
+            "Сербия 27 декабря выберет нового президента"
+          ],
+          "countries": [
+            "DE",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_72f95d2dc0",
+          "titles": [
+            "Ten killed as SUV with three families returning ",
+            "Delhi man killed after group of 10-12 men chase ",
+            "One dead, five injured: highway closed after col"
+          ],
+          "countries": [
+            "AU",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_5a52b35152",
+          "titles": [
+            "Como Cuba se preparou por décadas para uma invas",
+            "Ejército de Estados Unidos reposiciona aviones m"
+          ],
+          "countries": [
+            "BR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_0f05f4dcf7",
+          "titles": [
+            "China Payment Accounts Hit in Christmas Eve Cybe",
+            "Russian airstrikes in Ukraine mark deadly end to"
+          ],
+          "countries": [
+            "AU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_1ec1989d5f",
+          "titles": [
+            "Un buque de guerra de EE.UU. es visto frente a l",
+            "Díaz-Canel agradece a Morena el respaldo frente "
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_6e03eca28c",
+          "titles": [
+            "Here’s your weather for the next week – includin",
+            "“1시간 만에 도로 뒤덮을 눈”...오늘 밤부터 내일 아침까지 대설"
+          ],
+          "countries": [
+            "KR",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_63a3e0ddbe",
+          "titles": [
+            "側溝で発見された3歳男児が死亡 雪遊びから宿舎に戻る途中で落下したか 横浜から課外活動で新潟・湯",
+            "Muere un montañero y su hijo resulta herido al c"
+          ],
+          "countries": [
+            "ES",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-27"
+        },
+        {
+          "id": "evt_89f019a3fa",
+          "titles": [
+            "大雪で...新千歳空港で3900人が一夜明かす JR北海道は2日間で18万人の移動に影響",
+            "Über ein Meter Neuschnee in den Alpen - Orte abg"
+          ],
+          "countries": [
+            "DE",
+            "JP"
           ],
           "days": 1,
           "lastDate": "2026-12-27"
