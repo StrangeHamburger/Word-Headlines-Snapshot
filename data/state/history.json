@@ -1,340 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T20:17:29.113Z",
+  "updatedAt": "2026-12-28T15:59:05.081Z",
   "slots": [
-    {
-      "slot": "2026-12-21T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.082,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.041,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.07,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.044,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.085,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.057,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.062,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.045,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.043,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.112,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.057,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.051,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.109,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.045,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.087,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.108,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_c6f3a6e3d2",
-          "titles": [
-            "Russia suspends rail traffic on Kerch bridge aft",
-            "Train travel partly restored on Crimea bridge af",
-            "ウクライナがクリミア橋をさらに攻撃、鉄道輸送が停止と"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "GB",
-            "JP",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_3340a1351a",
-          "titles": [
-            "One dead and several injured as gunfire breaks o",
-            "One killed after Hezbollah stages largest anti-g",
-            "Em desafio ao governo, Hezbollah leva quase 200 "
-          ],
-          "countries": [
-            "BR",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_57f1439059",
-          "titles": [
-            "Netanyahu’s strategy: Turn violent protests into",
-            "Netanyahu’s strategy: Turn violent protests into",
-            "Israël : la fuite en avant de Benyamin Nétanyaho"
-          ],
-          "countries": [
-            "FR",
-            "GB",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_8c87e823d5",
-          "titles": [
-            "Violencia y decenas de heridos en protestas cont",
-            "Confrontos durante protesto contra novo governo ",
-            "New Israeli prime minister condemns violent pro-"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_386d98dc3e",
-          "titles": [
-            "European investigators to help Serbia establish ",
-            "Serbia pide ayuda a la UE para investigar la aut",
-            "Explosion en Serbie: l'UE se dit \"profondément p"
-          ],
-          "countries": [
-            "ES",
-            "FR",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_95404de9ab",
-          "titles": [
-            "Serbia, arrestato l'ex premier Milos Vucevic: in",
-            "Polizei setzt Serbiens früheren Ministerpräsiden",
-            "Экс-премьера Сербии Вучевича задержали по подозр"
-          ],
-          "countries": [
-            "DE",
-            "IT",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_1e6a60f472",
-          "titles": [
-            "沙特主导联军称沙特一港口遭胡塞武装袭击",
-            "サウジの港に攻撃、犠牲者も フーシ派に報復宣言(時事通信)",
-            "Drone Houthi Serang Perusahaan Gas Arab Saudi di"
-          ],
-          "countries": [
-            "CN",
-            "ID",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_b4562609db",
-          "titles": [
-            "Snap election could be called in Malaysia after ",
-            "Malaysia headed for snap polls? Key ally 'loses ",
-            "マレーシア国民戦線、首相支持撤回し所属閣僚辞任へ 協定違反と指摘(ロイター)"
-          ],
-          "countries": [
-            "AU",
-            "IN",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_46b0dea0ec",
-          "titles": [
-            "Jean-Noël Barrot entre brièvement dans Gaza, une",
-            "Barrot entra brevemente a Gaza, 'sollevato il bl",
-            "“三年多来首位,待了几分钟”,法国外长进入加沙"
-          ],
-          "countries": [
-            "CN",
-            "FR",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_b5965a51ef",
-          "titles": [
-            "Royaume-Uni : Philip Young, ex-mari de Joanne Yo",
-            "‘He betrayed and violated me,’ says Joanne Young",
-            "La víctima del caso Pelicot británico revela que"
-          ],
-          "countries": [
-            "ES",
-            "FR",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_7cc0c9a816",
-          "titles": [
-            "Calgary expecting another 10 to 20 cm of snow as",
-            "Rapidly intensifying storm set to bring 50-70+ c",
-            "US braces for storm that could bring Christmas t"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_cd2a6bdfea",
-          "titles": [
-            "\"Des prédateurs féroces et imprévisibles, que no",
-            "Police kill polar bears, likely a mother and her"
-          ],
-          "countries": [
-            "CA",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_af22ff5155",
-          "titles": [
-            "Boletim UOL em 8: fraudes em compras de livros e",
-            "De Caracas a Havana: como Trump aumentou a press",
-            "Crecen amenazas militares contra Cuba en medio d"
-          ],
-          "countries": [
-            "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_f4ffc6b2c3",
-          "titles": [
-            "ИИ-агенты OpenAI создали «дочь» и сыграли «свадь",
-            "KI-Agenten feiern virtuelle Hochzeit – OpenAI ha"
-          ],
-          "countries": [
-            "DE",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_d44abcade0",
-          "titles": [
-            "Usa, Vance contestato da giovani alla convention",
-            "Vance hecklers at Turning Point were coordinated"
-          ],
-          "countries": [
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_c1da5e049a",
-          "titles": [
-            "马来西亚总理宣布改组内阁",
-            "Anwar Ibrahim Rombak Kabinet Usai Ditinggal BN, "
-          ],
-          "countries": [
-            "CN",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_98a697c2b3",
-          "titles": [
-            "Сенат США единогласно ударил по Nvidia",
-            "WSJ:Nvidia出口申請竟抄維基 高層稱賣晶片如賣槍無需負責"
-          ],
-          "countries": [
-            "CN",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        },
-        {
-          "id": "evt_befea820ef",
-          "titles": [
-            "Глава МИД Украины подтвердил отставку Залужного",
-            "Selenskyjs größter Rivale auf dem Weg nach Kyjiw"
-          ],
-          "countries": [
-            "DE",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-21"
-        }
-      ]
-    },
     {
       "slot": "2026-12-21T18:00:00.000Z",
       "countries": {
@@ -5012,6 +4679,336 @@
           "countries": [
             "MX",
             "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-28T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.074,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.091,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.098,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.081,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.059,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.042,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.066,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.095,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.076,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.069,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.077,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.083,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.088,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.106,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_54b3ce8a6e",
+          "titles": [
+            "U.S. strikes Cuba LIVE updates: Trump warns Cuba",
+            "Cuba’s president accuses US of ‘unjustified’ att",
+            "Trump says the U.S. has carried out a 'precision"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_785adc98c9",
+          "titles": [
+            "Bangladesh’s Former Leader Sheikh Hasina Attempt",
+            "Sheikh Hasina denied Bangladesh entry in first a",
+            "Sheikh Hasina denied Bangladesh entry in first a"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_f4a90260d4",
+          "titles": [
+            "Trump refuses to sign US bill restricting AI chi",
+            "Trump refuses to sign US Congress’s effort to re",
+            "Donald Trump won’t sign China AI chip Bill but w"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "CN",
+            "GB",
+            "IN",
+            "KR",
+            "MX",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_f09dd5ef80",
+          "titles": [
+            "Trionfa il candidato degli Studenti: Saicic nuov",
+            "Serbia’s student movement says its candidate Rad",
+            "Kandidat der Studentenbewegung: Radomir Saicic g"
+          ],
+          "countries": [
+            "BR",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "IT",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_4e59ba4554",
+          "titles": [
+            "Guerre en Ukraine : « Une opération cruciale », ",
+            "Rusia mata a tres personas en un ataque a Zapori",
+            "EN DIRECT Guerre en Ukraine : Trois morts dans u"
+          ],
+          "countries": [
+            "AU",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_174bdab67e",
+          "titles": [
+            "Eisenkot promises firm action: Israel on alert a",
+            "Israel: protestas violentas, azuzadas por Netany",
+            "Attacks on Arab Citizens by Israeli Protesters C"
+          ],
+          "countries": [
+            "DE",
+            "ID",
+            "IN",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_9881fae5ae",
+          "titles": [
+            "Japan executes two death-row inmates",
+            "Japan executes two death-row inmates",
+            "Japan executes 2 death row inmates including 201"
+          ],
+          "countries": [
+            "CA",
+            "GB",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_9f46530496",
+          "titles": [
+            "Trump calls Taiwan part of China in social media",
+            "Trump calls Taiwan part of China in social media",
+            "Trump declares Taiwan part of China in Truth Soc"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_fac8ba28ac",
+          "titles": [
+            "California Sikh temple shooting leaves 6 hospita",
+            "Shooting at northern California Sikh temple leav",
+            "Shooting in gurdwara: At least 6 injured in Cali"
+          ],
+          "countries": [
+            "CA",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_629d107b2f",
+          "titles": [
+            "Iran dismisses US proposal of direct talks as pr",
+            "Iran dismisses US proposal of direct talks as pr",
+            "トランプ政権がイランに直接対話を要求 書簡に通信アプリの番号 イランも受け取り認める"
+          ],
+          "countries": [
+            "GB",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_bcec73f10d",
+          "titles": [
+            "Singapore charges Megaspeed over alleged illegal",
+            "Singapore prosecutors charge Megaspeed in case l"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_a8146ab071",
+          "titles": [
+            "Bomb cyclone nor’easter slams East Coast with st",
+            "Bomb cyclone nor’easter slams East Coast with st",
+            "Montreal braces for significant snowfall, ice pe"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_3f0e548b47",
+          "titles": [
+            "Israel Bunuh Komandan Senior Hizbullah dalam Ser",
+            "Blasts rock Hezbollah’s Beirut stronghold; cause"
+          ],
+          "countries": [
+            "GB",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_5c7e022185",
+          "titles": [
+            "러시아 \"우크라이나와 영구 휴전 없다\"...새해에도 전쟁 지속 시사",
+            "Ukrainekrieg: Moskau bekennt sich zu Neujahrswaf"
+          ],
+          "countries": [
+            "DE",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-28"
+        },
+        {
+          "id": "evt_de30a83ad7",
+          "titles": [
+            "Ушаков назвал главную тему в переговорах Путина ",
+            "Unangekündigtes Treffen - Russlands Staatschef P"
+          ],
+          "countries": [
+            "DE",
+            "RU"
           ],
           "days": 1,
           "lastDate": "2026-12-28"
