@@ -1,367 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T00:23:05.687Z",
+  "updatedAt": "2026-12-29T14:48:38.795Z",
   "slots": [
-    {
-      "slot": "2026-12-22T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.091,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.058,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.079,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.052,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.076,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.053,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.087,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.038,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.092,
-          "band": "slight"
-        },
-        "RU": {
-          "jsd": 0.111,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.065,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.072,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.115,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.056,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.08,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.12,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.096,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_414f4d7c53",
-          "titles": [
-            "Trump and Israel’s Eisenkot to discuss Iran, Gaz",
-            "Trump, Israel's Eisenkot to meet for first time,",
-            "Eisenkot to tell Trump Iranian regime can’t be t"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "FR",
-            "GB",
-            "IN",
-            "IT",
-            "JP",
-            "KR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_7e0832b499",
-          "titles": [
-            "Catherine Pollard appelée à la rescousse pour di",
-            "PBB Tunjuk Catherine Pollard Jadi Sekjen Sementa",
-            "Who is Catherine Pollard, the new interim Secret"
-          ],
-          "countries": [
-            "BR",
-            "CN",
-            "DE",
-            "FR",
-            "ID",
-            "IN",
-            "JP",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_7cc0c9a816",
-          "titles": [
-            "Tens of thousands without power as winter storms",
-            "Winter storm: Snow still on track, impacts pick ",
-            "Dozens of flights cancelled as Calgary belted by"
-          ],
-          "countries": [
-            "CA",
-            "CN",
-            "FR",
-            "JP",
-            "MX",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_cf9545d5b8",
-          "titles": [
-            "House votes 331-0 to restrict US chip exports af",
-            "Le Congrès américain adopte des restrictions à l",
-            "China warns of countermeasures if US proceeds wi"
-          ],
-          "countries": [
-            "AU",
-            "ES",
-            "FR",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_c781f06756",
-          "titles": [
-            "Merz rechaza la creación de una comisión para ev",
-            "Germania, Merz si oppone alla commissione per la",
-            "Bundesratsbeschluss - SPD kritisiert Merz' Nein "
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "IT",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_22fc633e28",
-          "titles": [
-            "Ukraine strikes halt all transport across Crimea",
-            "Ukraine Hits Bridge Between Annexed Crimea and O",
-            "Rusia busca alternativas tras limitación de trán"
-          ],
-          "countries": [
-            "AU",
-            "ES",
-            "GB",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_8486af3212",
-          "titles": [
-            "Trump Administration To Sell Red Cross Headquart",
-            "Trump Admin Wants to Sell Red Cross Building: Wh",
-            "トランプ政権、米赤十字本部ビルを売却 自身の財団に評価額以下で:時事ドットコム"
-          ],
-          "countries": [
-            "CA",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_531dc5f8be",
-          "titles": [
-            "Corea del Norte: Kim Jong-un promete reforzar su",
-            "Arsenal soll aufgestockt werden: Kim Jong Un wil",
-            "North Korean leader Kim calls for further expans"
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_df8e557b48",
-          "titles": [
-            "British court sentences man to life for raping e",
-            "Condenan a cadena perpetua al hombre que drogó a",
-            "Sixth man jailed for abusing Joanne Young after "
-          ],
-          "countries": [
-            "AU",
-            "GB",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_87a77bca5d",
-          "titles": [
-            "Zelenskyy: Ukrainian FP-7 ballistic missile succ",
-            "\"La première frappe 100% efficace avec notre pro"
-          ],
-          "countries": [
-            "FR",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_e372249491",
-          "titles": [
-            "Iran's Revolutionary Guards says they struck US ",
-            "Irã afirma ter atacado sistema antimísseis Patri"
-          ],
-          "countries": [
-            "BR",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_7e4c35fe73",
-          "titles": [
-            "Revoca EU visas a nueve personas de cuatro paíse",
-            "China adverte os EUA para que parem de prejudica"
-          ],
-          "countries": [
-            "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_27c54fb525",
-          "titles": [
-            "Iranian security chief warns of \"painful revenge",
-            "Iran blames US for Iraq strike that killed three"
-          ],
-          "countries": [
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_ea5ecced0d",
-          "titles": [
-            "Banco Central Europeo aconseja guardar efectivo ",
-            "Combien faut-il avoir d’argent liquide chez soi "
-          ],
-          "countries": [
-            "FR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_db0b13ca7d",
-          "titles": [
-            "Больше 9 миллионов детей в США получили акции Sp",
-            "Trump-Konten für US-Kinder: Elon Musk überträgt "
-          ],
-          "countries": [
-            "DE",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_d0587e4898",
-          "titles": [
-            "Yaïr Golan, nouveau ministre de la Sécurité et b",
-            "Perspectivas 2027: Novo governo de Israel aposta"
-          ],
-          "countries": [
-            "BR",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_69a5c243e4",
-          "titles": [
-            "Cuba sob pressão: Relembre as intervenções dos E",
-            "China Ancam AS, Akan Pasang Badan Lindungi Kuba "
-          ],
-          "countries": [
-            "BR",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_c4364bd165",
-          "titles": [
-            "Мерц увидел связь между взрывом в Сербии и конфл",
-            "Cremlino, 'nessun coinvolgimento in esplosione i"
-          ],
-          "countries": [
-            "IT",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_7cf609c192",
-          "titles": [
-            "Campo largo, l’ultimo braccio di ferro su Kiev, ",
-            "Il campo largo trova l'intesa sul programma. Cos",
-            "Italy’s left agrees platform to challenge Giorgi"
-          ],
-          "countries": [
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        }
-      ]
-    },
     {
       "slot": "2026-12-22T18:00:00.000Z",
       "countries": {
@@ -4950,6 +4590,352 @@
           "countries": [
             "IT",
             "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-29T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.081,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.055,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.123,
+          "band": "clear"
+        },
+        "MX": {
+          "jsd": 0.056,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.13,
+          "band": "clear"
+        },
+        "DE": {
+          "jsd": 0.064,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.037,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.092,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.072,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "JP": {
+          "jsd": 0.049,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.065,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.103,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.065,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.085,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.086,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_54b3ce8a6e",
+          "titles": [
+            "US attack on Cuba draws global condemnation as T",
+            "‘They’ll do as we say’: Trump threatens Cuba wit",
+            "UK ‘can’t support’ US attack on Cuba as Trump th"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_ebf2de7992",
+          "titles": [
+            "Putin admits missile in Finnish airspace was Rus",
+            "Putin issues 'rare' apology after Russian missil",
+            "Russia's Putin admits Finland missile incursion,"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_4fb547027f",
+          "titles": [
+            "Pope welcomes Chow Chow puppy Max to Vatican",
+            "Meet Max, the new Chow Chow puppy gifted to Pope",
+            "Habemus canem: Vatican confirms chow chow puppy "
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "DE",
+            "FR",
+            "GB",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_0d093c2eed",
+          "titles": [
+            "Trump snubs AI chip curbs, calls Taiwan part of ",
+            "Trump snubs AI chip curbs, calls Taiwan part of ",
+            "Trump's remarks raise concerns in Taiwan over US"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "IN",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_ce287dd550",
+          "titles": [
+            "Temperatures to drop as New Year approaches - wi",
+            "20-40 cm: Quebec braces for major winter storm w",
+            "Nor'easter dumps over a foot of snow, and that's"
+          ],
+          "countries": [
+            "CA",
+            "FR",
+            "GB",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_3b6de5309b",
+          "titles": [
+            "Un bambino di 11 anni è il nuovo capo spirituale",
+            "Mongolia appoints 11yo boy as new spiritual lead",
+            "Menino de 11 anos se torna novo líder espiritual"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_dde10f61a8",
+          "titles": [
+            "Bangladesh slams Sheikh Hasina’s attempt to retu",
+            "Sheikh Hasina’s foiled homecoming tests India's ",
+            "Kenapa Sheikh Hasina Ngotot Pulang Meski Divonis"
+          ],
+          "countries": [
+            "GB",
+            "ID",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_1233fccbdc",
+          "titles": [
+            "Stock Market Today Highlights, December 29: Sens",
+            "Wall Street cierra ‘hibernado’ por decisiones de",
+            "European stocks steady, US futures weaken as AI "
+          ],
+          "countries": [
+            "IN",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_a0136ee99e",
+          "titles": [
+            "EN DIRECT Guerre en Ukraine : Trois morts et plu",
+            "ロシアがインフラ大規模攻撃を準備、ゼレンスキー氏指摘 | ロイター",
+            "Названы цели новых ударов российских военных по "
+          ],
+          "countries": [
+            "FR",
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_9507bc0385",
+          "titles": [
+            "Drone attack kills Indian seafarer in Strait of ",
+            "Muere un marinero indio en un ataque con un dron"
+          ],
+          "countries": [
+            "ES",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_a373273669",
+          "titles": [
+            "胡塞武装媒体:红海港口城市穆哈遭袭致30人死亡",
+            "Yemen's Houthis say Saudi airstrike kills 28 in "
+          ],
+          "countries": [
+            "CN",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_8343b1c01f",
+          "titles": [
+            "California gurdwara shooting: Police say alterca",
+            "1 dead after Stockton-area Sikh temple shooting "
+          ],
+          "countries": [
+            "AU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_acd17fd1b9",
+          "titles": [
+            "韓国機事故2年 政府と遺族に溝",
+            "제주항공 참사 2주기...무안공항서 다시 부른 희생자 179명 이름"
+          ],
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_3f347c8708",
+          "titles": [
+            "Ukraine und Russland vereinbaren weiteren Gefang",
+            "Мединский анонсировал новый обмен пленными между"
+          ],
+          "countries": [
+            "DE",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_f43f1a88a1",
+          "titles": [
+            "Feijóo llega a Zarzuela para cerrar la ronda de ",
+            "Santiago Abascal confirma al Rey su apoyo a Feij",
+            "El Rey recibe a Francina Armengol en Zarzuela \"e"
+          ],
+          "countries": [
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_5ba1a38db9",
+          "titles": [
+            "ガザの死者7万5000人に=イスラエル新政権下でも増加 - dメニューニュース",
+            "Medioriente, Hamas: \"A Gaza raggiunti 75mila mor"
+          ],
+          "countries": [
+            "IT",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_acf1d44868",
+          "titles": [
+            "At least two dead, several missing in western Ge",
+            "Leverkusen: Noch sechs Vermisste nach Hauseinstu"
+          ],
+          "countries": [
+            "AU",
+            "DE"
           ],
           "days": 1,
           "lastDate": "2026-12-29"
