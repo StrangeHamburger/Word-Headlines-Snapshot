@@ -1,396 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T14:48:38.795Z",
+  "updatedAt": "2026-12-29T22:00:29.210Z",
   "slots": [
-    {
-      "slot": "2026-12-22T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.126,
-          "band": "clear"
-        },
-        "BR": {
-          "jsd": 0.041,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.084,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.078,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.07,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.038,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.042,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.051,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.121,
-          "band": "clear"
-        },
-        "RU": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.056,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.087,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.074,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.053,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.058,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.109,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.078,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_034f64965c",
-          "titles": [
-            "EUA anunciam mais exercícios militares perto de ",
-            "Washington dit mener des exercices militaires pr",
-            "US holds military drills near Cuba as tensions g"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "DE",
-            "ES",
-            "FR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_6b1010d50a",
-          "titles": [
-            "China and EU criticise US move to restrict AI ch",
-            "China warns of countermeasures if U.S. enacts Co",
-            "Stalled rule at secretive export control office "
-          ],
-          "countries": [
-            "CN",
-            "GB",
-            "IN",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_df78e5325f",
-          "titles": [
-            "Mystery drone attack kills one Iraqi and three I",
-            "Iran says attack that killed Iranians in Iraq wi",
-            "Irã culpa EUA por ataque com drone que mata quat"
-          ],
-          "countries": [
-            "BR",
-            "IN",
-            "JP",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_8486af3212",
-          "titles": [
-            "Democrats outraged by Trump plan to buy Red Cros",
-            "Trump says government signed deal to sell Red Cr",
-            "‘Shameless self-dealing’: Democratic senators sl"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "GB",
-            "JP",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_6a0e224536",
-          "titles": [
-            "Serbia blast death toll climbs to 20, as Russia ",
-            "塞尔维亚前总理武切维奇将被羁押30天",
-            "Explosion en Serbie : une enquête internationale"
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "FR",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_e541dbc8ae",
-          "titles": [
-            "PBB Tunjuk Catherine Pollard Jadi Sekjen Sementa",
-            "ONU : Catherine Pollard proposée pour assurer l’",
-            "Consejo de Seguridad de la ONU perfila a Catheri"
-          ],
-          "countries": [
-            "CN",
-            "FR",
-            "ID",
-            "KR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_a331547357",
-          "titles": [
-            "SpaceX recovers Starship’s booster and spacecraf",
-            "Live updates: SpaceX catches Starship spacecraft",
-            "Kursdruck bei SpaceX: Historischer Starship-Test"
-          ],
-          "countries": [
-            "CA",
-            "CN",
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_70267aac79",
-          "titles": [
-            "Europe must agree to Russian demands before US c",
-            "库什纳:俄欧达成新安全框架后美才考虑对乌安全保障",
-            "Jetzt setzt Trumps Schwiegersohn Europa die Pist"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "GB",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_74acece2d4",
-          "titles": [
-            "Ukraine strikes Russia with domestically produce",
-            "Ukraine hit first Russian target with homegrown ",
-            "Zelenskyy shares video of '100% effective' FP-7 "
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_18172c5b62",
-          "titles": [
-            "Source of Mers virus cases in China remains unex",
-            "Atemwegs-Virus: Was zu den MERS-Fällen in China ",
-            "China tem primeiros casos de coronavírus Mers em"
-          ],
-          "countries": [
-            "BR",
-            "DE",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_10b3bf389b",
-          "titles": [
-            "New Israeli PM Eisenkot to meet Trump for first ",
-            "Trump to size up Eisenkot and his staying power ",
-            "El nuevo primer ministro israelí visita EEUU par"
-          ],
-          "countries": [
-            "ES",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_5e5163219e",
-          "titles": [
-            "Six members of Diego Maradona’s medical team con",
-            "Суд признал членов медицинской команды Диего Мар",
-            "Juicio por la muerte de Maradona: los acusados e"
-          ],
-          "countries": [
-            "ES",
-            "GB",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_a0f4b0c0a3",
-          "titles": [
-            "Ukraine-Krieg: Selenskyj irritiert über Rücktrit",
-            "ウクライナ次期大統領選に出馬か 辞表提出のザルジニー駐英大使にゼレンスキー氏が苦言「本人から電話",
-            "Volodymyr Zelenskyy names Ukraine’s new ambassad"
-          ],
-          "countries": [
-            "DE",
-            "GB",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_df8e557b48",
-          "titles": [
-            "Seventh suspect sought in Joanne Young abuse cas",
-            "Sixth man jailed over sexual abuse of British wo"
-          ],
-          "countries": [
-            "AU",
-            "GB"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_c8c5b7d25b",
-          "titles": [
-            "Severe storms threaten to snarl holiday travel a",
-            "Thousands remain without power after snowstorm w"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_104a7d4568",
-          "titles": [
-            "Почти € 10 млрд на дроны и ракеты: Брюссель пере",
-            "Ucraina, ultime notizie. Difesa: «L’Italia non h"
-          ],
-          "countries": [
-            "IT",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_cb161820a3",
-          "titles": [
-            "Catastrophe du port de Beyrouth: ce que révèlent",
-            "Judge Issues Arrest Warrants Over 2020 Beirut Po"
-          ],
-          "countries": [
-            "FR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_92c4c424d0",
-          "titles": [
-            "충남 서천서 규모 3.6 지진..중대본 '비상 1단계' 발령",
-            "韩国忠清南道发生3.6级地震"
-          ],
-          "countries": [
-            "CN",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_c78b20013e",
-          "titles": [
-            "Guerra Ucraina - Russia, news. Attacco russo a Z",
-            "Guerre en Ukraine : la ville de Zaporijjia est c"
-          ],
-          "countries": [
-            "FR",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_69a5c243e4",
-          "titles": [
-            "China Ancam AS, Akan Pasang Badan Lindungi Kuba ",
-            "Após revogação de vistos, China alerta EUA para "
-          ],
-          "countries": [
-            "BR",
-            "ID"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_c1857cdcd2",
-          "titles": [
-            "Trump ad Axios, 'Netanyahu cerca di sabotare il ",
-            "네타냐후 “美 없이 이란 공습 준비, 아이젠코트가 취소” 진실 공방"
-          ],
-          "countries": [
-            "IT",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        }
-      ]
-    },
     {
       "slot": "2026-12-23T12:00:00.000Z",
       "countries": {
@@ -4939,6 +4550,258 @@
           ],
           "days": 1,
           "lastDate": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-29T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.134,
+          "band": "clear"
+        },
+        "MX": {
+          "jsd": 0.103,
+          "band": "slight"
+        },
+        "GB": {
+          "jsd": 0.09,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.111,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.071,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.071,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.075,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.12,
+          "band": "clear"
+        },
+        "JP": {
+          "jsd": 0.076,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.103,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.114,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.108,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.08,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.121,
+          "band": "clear"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_54b3ce8a6e",
+          "titles": [
+            "U.S., Cuba trade barbs at UN meeting after Trump",
+            "Live updates: US faces criticism at UN over Cuba",
+            "U.S. attack on Cuba LIVE updates: Top U.S., Cuba"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 3,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_ebf2de7992",
+          "titles": [
+            "フィンランドで撃墜された飛翔体はロシアのミサイル、プーチン氏が過失認める...「技術的な不具合」",
+            "Putin admits Russian missile crossed into Finlan",
+            "俄导弹越境、军机侵犯领空 普京罕见承认 主动致电芬兰总统避免冲突升级"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "DE",
+            "FR",
+            "ID",
+            "JP",
+            "KR"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_0d093c2eed",
+          "titles": [
+            "Trump snubs AI chip curbs, calls Taiwan part of ",
+            "Тайвань ответил на заявления Трампа о принадлежн",
+            "頼総統、「台湾は台湾」 トランプ氏発言に反論(時事通信)"
+          ],
+          "countries": [
+            "IN",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_4fb547027f",
+          "titles": [
+            "Habemus canem: Vatican confirms chow chow puppy ",
+            "Pope Leo’s household has a new member: A chow ch",
+            "Pope welcomes Chow Chow puppy Max to Vatican"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "GB",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_910240cf71",
+          "titles": [
+            "Three dead after storms in US northeast as West ",
+            "Storm kills at least three on US East Coast, str",
+            "Bomba ciclónica deja al menos cuatro muertos en "
+          ],
+          "countries": [
+            "AU",
+            "FR",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_874c210163",
+          "titles": [
+            "Cayetana Álvarez de Toledo convoca la investidur",
+            "Feijóo propone que la investidura sea la semana ",
+            "Spagna: 'Re Felipe VI incarica Feijoo di formare"
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_df7dc2ee9f",
+          "titles": [
+            "An overloaded truck crashes in Nigeria, killing ",
+            "A road crash in northern Nigeria leaves at least"
+          ],
+          "countries": [
+            "CA",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_fdcc142f5c",
+          "titles": [
+            "Mongolia enthrones an 11-year-old boy as the cou",
+            "La Chine contrariée par l’intronisation d’un gar"
+          ],
+          "countries": [
+            "FR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_ac0c95fc30",
+          "titles": [
+            "Vier Tote nach Hauseinsturz in Leverkusen Ermitt",
+            "Un suspect identifié après l’effondrement d’un i"
+          ],
+          "countries": [
+            "DE",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_aa5a01b343",
+          "titles": [
+            "우크라 \"러, 새해 휴전 앞두고 공습 준비...미사일 70발 동원 가능성\"",
+            "Guerre en Ukraine : Moscou prépare une «attaque "
+          ],
+          "countries": [
+            "FR",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_6070e417f8",
+          "titles": [
+            "Bangladesh ‘summons’ Indian High Commissioner ov",
+            "'하시나 귀국 불발' 방글라데시 유혈 충돌 사망자 17명으로 늘어"
+          ],
+          "countries": [
+            "IN",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
         }
       ]
     }
