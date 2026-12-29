@@ -1,415 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-28T15:59:05.081Z",
+  "updatedAt": "2026-12-29T00:23:05.687Z",
   "slots": [
-    {
-      "slot": "2026-12-21T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.064,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.051,
-          "band": "close"
-        },
-        "CA": {
-          "jsd": 0.115,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.103,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.084,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.075,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.07,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.059,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.106,
-          "band": "slight"
-        },
-        "RU": {
-          "jsd": 0.084,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.071,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.083,
-          "band": "slight"
-        },
-        "IN": {
-          "jsd": 0.11,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.069,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.094,
-          "band": "slight"
-        },
-        "AU": {
-          "jsd": 0.085,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.093,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_020979b39d",
-          "titles": [
-            "New Israeli prime minister condemns violent pro-",
-            "Netanyahu’s strategy: Turn violent protests into",
-            "Violent Israel protests continue as demonstrator"
-          ],
-          "countries": [
-            "AU",
-            "DE",
-            "GB",
-            "ID",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_c6f3a6e3d2",
-          "titles": [
-            "Krieg gegen die Ukraine: Zugverkehr über Krimbrü",
-            "Videos zeigen heftige Angriffswelle: Russland bo",
-            "乌克兰发动袭击后,俄罗斯暂停了刻赤大桥上的全面铁路运输"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "FR",
-            "GB",
-            "JP",
-            "RU"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_4c339cf4b4",
-          "titles": [
-            "U.K. man gets life sentence for drugging, raping",
-            "UK man gets life sentence for drugging, raping h",
-            "Philip Young, empresário e ex-vereador britânico"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "ES",
-            "IN",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_fdd50e3e55",
-          "titles": [
-            "El Consejo de Seguridad de la ONU propone a la g",
-            "Conselho de Segurança da ONU escolhe guianesa Ca",
-            "Breaking: UN recommends Catherine Pollard as int"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "DE",
-            "ES",
-            "FR",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_7fe01f852a",
-          "titles": [
-            "El primer ministro de Groenlandia revela que ela",
-            "El primer ministro de Groenlandia revela que ela",
-            "Greenland's PM says plan made in case he was sei"
-          ],
-          "countries": [
-            "BR",
-            "ES",
-            "GB",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_cf9545d5b8",
-          "titles": [
-            "Senado de EEUU aprueba más restricciones a expor",
-            "House passes AI chip export restrictions, sendin",
-            "Сенат США единогласно ударил по Nvidia"
-          ],
-          "countries": [
-            "FR",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_3340a1351a",
-          "titles": [
-            "Crecen amenazas militares contra Cuba en medio d",
-            "Escalating US threats against Cuba raise fears o",
-            "Entenda a tensão entre Estados Unidos e Cuba e o"
-          ],
-          "countries": [
-            "BR",
-            "MX",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_b4562609db",
-          "titles": [
-            "'Political crisis' hits Malaysia as governing co",
-            "Malaysia headed for snap polls? Key ally 'loses ",
-            "Ramai-ramai Menteri & Wamen Malaysia Mundur dari"
-          ],
-          "countries": [
-            "AU",
-            "ID",
-            "IN"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_7cc0c9a816",
-          "titles": [
-            "Southwestern Alberta saw nearly 40 cm of snow ov",
-            "Coastal storm to bring snow to parts of Nova Sco",
-            "20-vehicle pileup shuts down major Calgary road "
-          ],
-          "countries": [
-            "CA",
-            "MX",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_77e1e68af8",
-          "titles": [
-            "Serbie : après les explosions, Moscou et les Occ",
-            "Nach der Explosion in einer Sprengstofffabrik is",
-            "Министр Решетников: Россия готова помочь в рассл"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_a5a8bc0012",
-          "titles": [
-            "Joanne Young tells court being raped by husband ",
-            "Joanne Young tells court being raped by husband "
-          ],
-          "countries": [
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_c567190cfd",
-          "titles": [
-            "Man who killed 10 Black people at Buffalo market",
-            "Man who killed 10 people in Buffalo supermarket "
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_33e70c8433",
-          "titles": [
-            "Barrick invokes force majeure at Reko Diq in Pak",
-            "Barrick invokes force majeure at Pakistan mine a"
-          ],
-          "countries": [
-            "CA",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_ab21a8a098",
-          "titles": [
-            "Lebanon arrests top former officials over Beirut",
-            "Explosion au port de Beyrouth en 2020 : l'ancien"
-          ],
-          "countries": [
-            "FR",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_6ddf3cb5b8",
-          "titles": [
-            "Burnham ‘very upset’ over unauthorised briefings",
-            "UK's Burnham says he reassured palace over brief"
-          ],
-          "countries": [
-            "CA",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_1e6a60f472",
-          "titles": [
-            "トランプ氏、アブラハム合意でレガシー狙う イスラエル新首相と再始動",
-            "以色列新总理:访美时将与特朗普重点讨论伊朗问题"
-          ],
-          "countries": [
-            "CN",
-            "JP"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_23cc54134a",
-          "titles": [
-            "JD Vance Gets Brutally Mogged",
-            "J. D. Vance: vom Thronfolger zum Buhmann der Nat"
-          ],
-          "countries": [
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_af976c616c",
-          "titles": [
-            "Los bancos \"corren contra reloj\" para proteger t",
-            "How to lock down your money in preparation for a"
-          ],
-          "countries": [
-            "AU",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_c77736955e",
-          "titles": [
-            "El PP presidirá el Congreso y el Senado tras lle",
-            "En Espagne, accord entre la droite, arrivée en t"
-          ],
-          "countries": [
-            "ES",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_b985469afd",
-          "titles": [
-            "León XIV pide enfrentar los abusos en la Iglesia",
-            "El Papa: Las instituciones de la Iglesia deben c"
-          ],
-          "countries": [
-            "ES",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_b0a61dbdc6",
-          "titles": [
-            "Stock Market Today: Major Indexes Rise to Extend",
-            "[뉴욕증시-1보] 반도체 쉬어가고 빅테크 질주...3대 지수, 4일째 동반↑"
-          ],
-          "countries": [
-            "IN",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_72c9d3fdc5",
-          "titles": [
-            "Imperial Brands can afford to tell bidders to co",
-            "英インペリアル、JTと米大手の4度目の買収提案も拒否"
-          ],
-          "countries": [
-            "GB",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        },
-        {
-          "id": "evt_1c6ade3128",
-          "titles": [
-            "“트럼프 ‘주한미군 철수’ 카드, 대중 견제 전략과 모순”",
-            "South Korea says it held no talks with US on tro"
-          ],
-          "countries": [
-            "IN",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-22"
-        }
-      ]
-    },
     {
       "slot": "2026-12-22T12:00:00.000Z",
       "countries": {
@@ -5012,6 +4604,355 @@
           ],
           "days": 1,
           "lastDate": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-29T00:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.092,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.077,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.103,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.084,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.042,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.067,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.047,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.059,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.089,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.139,
+          "band": "clear"
+        },
+        "JP": {
+          "jsd": 0.048,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.112,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.076,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.072,
+          "band": "slight"
+        },
+        "CN": {
+          "jsd": 0.081,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.095,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.077,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_54b3ce8a6e",
+          "titles": [
+            "U.S. strikes Cuba LIVE updates: Cuban President ",
+            "US hit military targets in Cuba, says Trump",
+            "Crowds gather in London to protest against US at"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_ebf2de7992",
+          "titles": [
+            "Russia's Putin admits Finland missile incursion,",
+            "Russia's Putin admits Finland missile incursion,",
+            "Putin admits Russian missile entered Finland's a"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "IN",
+            "JP",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_785adc98c9",
+          "titles": [
+            "Ousted Bangladesh PM Hasina says she was blocked",
+            "Ousted PM Sheikh Hasina vows to try again after ",
+            "Sheikh Hasina denied Bangladesh entry in first a"
+          ],
+          "countries": [
+            "AU",
+            "DE",
+            "GB",
+            "ID",
+            "IN",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_df7de9f3f5",
+          "titles": [
+            "Political earthquake: Serbia elects student-back",
+            "El candidato de los universitarios gana las pres",
+            "Serbia’s student movement faces ideological reck"
+          ],
+          "countries": [
+            "CN",
+            "DE",
+            "ES",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_b70019dabf",
+          "titles": [
+            "Russia preparing massive strike on Ukraine withi",
+            "EN DIRECT, guerre en Ukraine : Kherson privée d’",
+            "Киев второй день подряд бьет по югу России: карт"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_32688cbd8e",
+          "titles": [
+            "Trump calls Taiwan part of China in social media",
+            "Trump calls Taiwan part of China in social media",
+            "Trump Shocks By Calling Taiwan Part Of China: ‘D"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_8d42fa6504",
+          "titles": [
+            "Pertama Kali, Ukraina Serang Rusia Pakai Rudal B",
+            "国産弾道弾でロシア初攻撃 ウクライナ大統領、戦果誇示:時事ドットコム",
+            "Ucrânia bombardeia Rússia com míssil balístico d"
+          ],
+          "countries": [
+            "BR",
+            "ID",
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_c2ba47a779",
+          "titles": [
+            "Singapore prosecutors charge Megaspeed in case l",
+            "Singapore charges Megaspeed over alleged illegal",
+            "Five people, seven companies charged over Nvidia"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_852c1b4042",
+          "titles": [
+            "Papa Leão XIV quebra protocolo no Vaticano ao ad",
+            "Une première dans l'histoire du Vatican : le pap",
+            "El Papa León XIV tiene un perro en el Palacio Ap"
+          ],
+          "countries": [
+            "BR",
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_d56af3d46a",
+          "titles": [
+            "„Dritter Weltkrieg“ mit China droht: Trump warnt",
+            "特朗普总统表示,不会签署芯片出口管制法案,但将让其生效成法",
+            "Трамп предупредил конгресс о риске третьей миров"
+          ],
+          "countries": [
+            "CN",
+            "DE",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_11c0ff9f4c",
+          "titles": [
+            "Bedingham stars with 182 as South Africa seize c",
+            "David Bedingham spurred South Africa to a comman"
+          ],
+          "countries": [
+            "GB",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_4b990f489e",
+          "titles": [
+            "Especialistas cuestionan que supuestos drones mo",
+            "\"이런 수준의 드론으로 미국을 위협한다고?\" 미·유럽 전문가들 의문"
+          ],
+          "countries": [
+            "KR",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_9d66a3b60f",
+          "titles": [
+            "Après l’offensive lancée au Soudan par des param",
+            "Sudan seeks emergency African Union and UN inter"
+          ],
+          "countries": [
+            "FR",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_9881fae5ae",
+          "titles": [
+            "Japan executes 2 death row inmates including 201",
+            "植松聖死刑囚の刑執行、障害者施設「やまゆり園」で19人を殺害"
+          ],
+          "countries": [
+            "JP",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_1613c5ae90",
+          "titles": [
+            "Otra tormenta amenaza al noreste de Estados Unid",
+            "Multiple dead as bomb cyclone nor’easter hammers"
+          ],
+          "countries": [
+            "ES",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_26ba07f6f5",
+          "titles": [
+            "조희대 대법원장 탄핵심판 오늘 첫 준비기일...법관 증인 채택 등 쟁점",
+            "韓国の次期大統領候補の韓東勲氏、チョ喜大大法院長への弾劾訴追「李在明大統領に下した司法判断に対す"
+          ],
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
+        },
+        {
+          "id": "evt_78b10533f6",
+          "titles": [
+            "트럼프 \"이란 상황 보며 기다리는 중\"...이란, 美 직접 협상 제안 거부",
+            "Guerra Iran Usa, Axios: Da Vance e Bessent propo"
+          ],
+          "countries": [
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-29"
         }
       ]
     }
