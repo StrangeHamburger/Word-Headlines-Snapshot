@@ -1,338 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T13:56:06.085Z",
+  "updatedAt": "2026-12-30T21:44:28.767Z",
   "slots": [
-    {
-      "slot": "2026-12-23T18:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.068,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.082,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.085,
-          "band": "slight"
-        },
-        "MX": {
-          "jsd": 0.096,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.127,
-          "band": "clear"
-        },
-        "DE": {
-          "jsd": 0.079,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.062,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.077,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.067,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.066,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.106,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.07,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.074,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.117,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.08,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_79a39aeb36",
-          "titles": [
-            "Trump and new Israeli PM align on Iran, Gaza and",
-            "Iran, Trump vede Eisenkot: 'Nessun piano immedia",
-            "Are the US and Israel shifting strategy in the w"
-          ],
-          "countries": [
-            "AU",
-            "CN",
-            "GB",
-            "IN",
-            "IT",
-            "KR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_672206debd",
-          "titles": [
-            "Finnish fighter jets shoot down suspected drone ",
-            "Finland says unmanned object shot down after cro",
-            "La Finlandia abbatte un drone proveniente dalla "
-          ],
-          "countries": [
-            "DE",
-            "GB",
-            "IT",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_dfdf2cdcd0",
-          "titles": [
-            "Les ambiguïtés de Donald Trump sur Cuba attisent",
-            "US military holds drills near Guantanamo Bay in ",
-            "Трамп сделал заявление о срочных военных действи"
-          ],
-          "countries": [
-            "FR",
-            "ID",
-            "IN",
-            "MX",
-            "RU"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_242c24c33b",
-          "titles": [
-            "Russian strikes kill at least 14 in Ukraine as C",
-            "Rusia bombardea Ucrania y mata al menos a 15 per",
-            "Rússia faz mega-ataque a Kiev e sul da Ucrânia h"
-          ],
-          "countries": [
-            "BR",
-            "ES",
-            "GB",
-            "JP",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_d866a2690b",
-          "titles": [
-            "Trump administration blocked from deporting Soma",
-            "Federal judge pauses Trump administration’s plan",
-            "AS Ultimatum Seluruh Pengungsi Somalia: Angkat K"
-          ],
-          "countries": [
-            "CA",
-            "ID",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_f66570f053",
-          "titles": [
-            "Blizzards and tornado warnings as storm sweeps a",
-            "Winter storm brings tornadoes, blizzard warnings",
-            "Un tornado en Texas deja al menos un muerto, mie"
-          ],
-          "countries": [
-            "FR",
-            "GB",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_0ce18ac317",
-          "titles": [
-            "联合国大会任命联合国副秘书长波拉德为代理秘书长",
-            "La Asamblea General de la ONU aprueba el nombram",
-            "On vous présente Catherine Pollard, appelée à la"
-          ],
-          "countries": [
-            "CN",
-            "ES",
-            "FR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_76f8e74735",
-          "titles": [
-            "Exclusive: Zelensky says he warned Trump hours b",
-            "Exclusive: Zelensky says he warned Trump hours b",
-            "Guerre en Ukraine : Zelensky discute de la trêve"
-          ],
-          "countries": [
-            "CA",
-            "FR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_6b2b70552c",
-          "titles": [
-            "Mute beside Trump, voluble in Hebrew soon after:",
-            "Mute beside Trump, voluble in Hebrew soon after:",
-            "Eisenkot-Besuch bei Trump: Der \"verrückte Ex\" wo"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_79e8f887fd",
-          "titles": [
-            "Democrats outraged by Trump administration's pla",
-            "House Democrat: Trump ‘got caught’ on Red Cross ",
-            "„Sie stehlen das Gebäude“: Trumps 25-Millionen-D"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_e6b766f49e",
-          "titles": [
-            "El adelanto de los comicios de 2027 irrita a bue",
-            "Präsidentschaftswahl in Frankreich: Frankreich v",
-            "Toutes les conséquences logistiques (et politiqu"
-          ],
-          "countries": [
-            "DE",
-            "ES",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_2cca6c94be",
-          "titles": [
-            "Beirut, entre barricadas y protestas: Hezbolá de",
-            "Hizbollah blocks roads in Beirut as protests int"
-          ],
-          "countries": [
-            "GB",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_a6003a5a30",
-          "titles": [
-            "At least 23 killed after a landslide in Peru swe",
-            "Deslizamento de terra no Peru: número de mortos "
-          ],
-          "countries": [
-            "AU",
-            "BR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_34a644c623",
-          "titles": [
-            "Israël : les entrepreneurs misent sur leur nouve",
-            "Trump Sambut PM Baru Israel: Tampak Seperti Oran"
-          ],
-          "countries": [
-            "FR",
-            "ID"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_9736332a62",
-          "titles": [
-            "Prosecutors Drop Charges Against Author Whose Va",
-            "La Fiscalía de Jalisco recula y pide el sobresei"
-          ],
-          "countries": [
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_5fe96d7e36",
-          "titles": [
-            "España arranca legislatura con nueva presidenta ",
-            "Álvarez de Toledo reivindica el \"español\" como \"",
-            "Elisa Gómez-Caminero, de Vox, la diputada más jo"
-          ],
-          "countries": [
-            "DE",
-            "ES"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_7d2c12e7b5",
-          "titles": [
-            "34 Bergleute eingeschlossen – Armee startet Rett",
-            "Enchentes associadas ao El Niño deixam 35 trabal"
-          ],
-          "countries": [
-            "BR",
-            "DE"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        }
-      ]
-    },
     {
       "slot": "2026-12-24T12:00:00.000Z",
       "countries": {
@@ -4791,6 +4460,329 @@
           ],
           "days": 1,
           "lastDate": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-30T18:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.077,
+          "band": "close"
+        },
+        "BR": {
+          "jsd": 0.053,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.107,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.087,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.08,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.051,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.08,
+          "band": "slight"
+        },
+        "IT": {
+          "jsd": 0.037,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.108,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.094,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.078,
+          "band": "slight"
+        },
+        "KR": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.064,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.054,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.116,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.085,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.105,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_54b3ce8a6e",
+          "titles": [
+            "Why Trump's attack on Cuba won't yield the same ",
+            "Cuban president vows never to surrender as world",
+            "Trump sends Rubio to seek Cuba surrender"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 4,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_49e70f64c0",
+          "titles": [
+            "Russia and Ukraine begin prisoner swap, escalate",
+            "Russia and Ukraine begin prisoner swap, escalate",
+            "Russia and Ukraine to hold prisoner swap as New "
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "CN",
+            "DE",
+            "FR",
+            "IN",
+            "KR",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_658ebcf7b3",
+          "titles": [
+            "Ukraine hit by huge missile and drone attack as ",
+            "Ukraine hit by huge missile and drone attack as ",
+            "Russia hits Ukraine’s power and water supply hou"
+          ],
+          "countries": [
+            "GB",
+            "ID",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_2b8ae8ba59",
+          "titles": [
+            "\"Beispiellose Angriffswelle\": Cyberattacke legt ",
+            "\"Aucune donnée personnelle des usagers n'a été c",
+            "Hacienda sufre su segundo ciberataque en apenas "
+          ],
+          "countries": [
+            "DE",
+            "ES",
+            "FR",
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_341baf6cff",
+          "titles": [
+            "La Turchia si 'libera' dei missili S-400 di fabb",
+            "Минобороны Турции объявило о вывозе ЗРК С-400 с ",
+            "Türkei gibt Raketenabwehrsystem S-400 ab – Weg f"
+          ],
+          "countries": [
+            "DE",
+            "IT",
+            "JP",
+            "RU"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_03250759cc",
+          "titles": [
+            "元旦气温大跳水 寒潮来袭需防风保暖",
+            "注意保暖!北京明日阵风七八级,最高气温-3°C",
+            "¡No guardes la chamarra! Prevén frío de -15 grad"
+          ],
+          "countries": [
+            "CN",
+            "IN",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_57c326f600",
+          "titles": [
+            "Kering CEO apologises after describing top Gucci",
+            "Luca de Meo, DG de Kering, filmé en traitant ses",
+            "Kering-Aktie erleidet Kurseinbruch: Äußerungen v"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_212d35343c",
+          "titles": [
+            "SA condemns killing of 34 Christians in Mozambiq",
+            "Mozambique confirms attacks on \"religious commun"
+          ],
+          "countries": [
+            "US",
+            "ZA"
+          ],
+          "days": 2,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_a3b3171631",
+          "titles": [
+            "Snap agrees to pay up to $500 million in settlem",
+            "Snap to pay up to $500M US, overhaul platform in"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_6adba7f627",
+          "titles": [
+            "Lindsay Clancy heads to court as attorneys prepa",
+            "Lindsay Clancy will not have to undergo another "
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_11ffa99047",
+          "titles": [
+            "Royaume-Uni : un couple condamné pour avoir déte",
+            "Yorkshire family sentenced for keeping 84 dogs i"
+          ],
+          "countries": [
+            "FR",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_fcde8e138d",
+          "titles": [
+            "Liban: l'armée israélienne frappe un car, l'accu",
+            "Komandan Hizbullah Abu Issa Tewas, Israel Bakal "
+          ],
+          "countries": [
+            "FR",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_bf6107aecc",
+          "titles": [
+            "Severe storm warning issued for 6 provinces in S",
+            "Severe storms expected as one state enjoys a sun"
+          ],
+          "countries": [
+            "AU",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_5b86906606",
+          "titles": [
+            "Na véspera do réveillon, Ipanema e Copacabana se",
+            "Crews work to restore power as outages drag on i"
+          ],
+          "countries": [
+            "BR",
+            "CA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_e7b74bc880",
+          "titles": [
+            "네타냐후, 총리 관저 퇴거 거부...신임 총리는 호텔 생활",
+            "Novo premiê de Israel vive em hotel enquanto Net"
+          ],
+          "countries": [
+            "BR",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_d31a08aada",
+          "titles": [
+            "Dow drops nearly 500 points as tech weakness dra",
+            "뉴욕증시, FOMC 의사록 대기하며 상승 출발"
+          ],
+          "countries": [
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
         }
       ]
     }
