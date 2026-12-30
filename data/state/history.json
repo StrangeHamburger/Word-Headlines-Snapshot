@@ -1,337 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T22:00:29.210Z",
+  "updatedAt": "2026-12-30T13:56:06.085Z",
   "slots": [
-    {
-      "slot": "2026-12-23T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.076,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.076,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.061,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.086,
-          "band": "slight"
-        },
-        "GB": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "DE": {
-          "jsd": 0.061,
-          "band": "close"
-        },
-        "FR": {
-          "jsd": 0.073,
-          "band": "slight"
-        },
-        "IT": {
-          "jsd": 0.048,
-          "band": "close"
-        },
-        "ES": {
-          "jsd": 0.072,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.114,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.053,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.063,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.095,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.068,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.073,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.101,
-          "band": "slight"
-        },
-        "ZA": {
-          "jsd": 0.073,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_1bc3c5ead9",
-          "titles": [
-            "No immediate plan for further military action in",
-            "Trump has 'no immediate plan' for new strikes on",
-            "Donald Trump y Gadi Eisenkot sin plan inmediato "
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "CA",
-            "CN",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "ID",
-            "IN",
-            "IT",
-            "JP",
-            "KR",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_4704db1f19",
-          "titles": [
-            "Russia launches heavy missile attack on Ukraine ",
-            "ロシア、クリスマス停戦入り目前にウクライナ大規模攻撃(ロイター)",
-            "Russian strikes kill at least 10 in Ukraine on e"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IT",
-            "JP",
-            "KR",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_dfdf2cdcd0",
-          "titles": [
-            "U.S. military conducts exercises in Caribbean Se",
-            "Estados Unidos realiza ejercicios militares cerc",
-            "US military holds drills near Guantanamo Bay in "
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "DE",
-            "FR",
-            "IN",
-            "MX",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_8486af3212",
-          "titles": [
-            "What we know about the planned sale of Red Cross",
-            "Trump announces sale of Red Cross headquarters t",
-            "Legal Groups Demand Eric Trump’s Messages Over C"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "GB",
-            "JP",
-            "KR",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_d8f228294e",
-          "titles": [
-            "Storm lashes Sydney ahead of coldest Christmas D",
-            "Pre-Christmas storm to hit Central Ontario with ",
-            "Collisions, delayed flights reported after inten"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_7d5797c9a1",
-          "titles": [
-            "“走着瞧”:特朗普暗示否决限制芯片出口的法案,主要针对对华出口",
-            "Exclusive | Trump Says Bill Restricting Chip Exp",
-            "China droht mit Vergeltung – Seltene Erden sprin"
-          ],
-          "countries": [
-            "CN",
-            "DE",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_0963db1780",
-          "titles": [
-            "Report: Russian drones apparently caused Serbia ",
-            "Le GRU soupçonné d'avoir utilisé des drones pour",
-            "Новая версия взрыва военного завода в Сербии: в "
-          ],
-          "countries": [
-            "FR",
-            "GB",
-            "KR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_076550826c",
-          "titles": [
-            "SMN prevé baja de temperatura de hasta -10 grado",
-            "冬至开启“数九寒天” 年末寒潮接连登场",
-            "Wednesday weather: Heavy rain, hail and strong w"
-          ],
-          "countries": [
-            "CN",
-            "MX",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_a37c62df2a",
-          "titles": [
-            "Condenan a hasta 10 años de prisión a 6 miembros",
-            "Condenan a hasta 10 años de prisión a 6 miembros"
-          ],
-          "countries": [
-            "ES",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_5625946597",
-          "titles": [
-            "Serbien: Ex-Banker Dejan Šoškić soll Regierungsc",
-            "Serbia, l’ex governatore della Banca nazionale D"
-          ],
-          "countries": [
-            "DE",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_5122b309f8",
-          "titles": [
-            "Ukraine Hits Bridge Between Annexed Crimea and O",
-            "Zelenskyy confirma primer ataque exitoso a objet"
-          ],
-          "countries": [
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_81e009ed78",
-          "titles": [
-            "Pakistani airstrike in Afghanistan kills 12, Tal",
-            "巴基斯坦空袭阿富汗境内“恐怖分子” 阿方称有平民伤亡"
-          ],
-          "countries": [
-            "CN",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_ccecda5225",
-          "titles": [
-            "Guerra Ucraina-Russia, news. “La Finlandia ha ab",
-            "Nato fighter jet shoots down ‘rogue drone’ after"
-          ],
-          "countries": [
-            "GB",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_f39acd6559",
-          "titles": [
-            "Fears for jailed Hong Kong tycoon Jimmy Lai afte",
-            "香港の民主活動家・黎智英氏、収監先から病院に搬送か 現地報道 健康悪化の情報も"
-          ],
-          "countries": [
-            "AU",
-            "JP"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_4b6b1fcbbb",
-          "titles": [
-            "Роспотребнадзор назвал основные симптомы коронав",
-            "Trois cas mystérieux d'infection au coronavirus "
-          ],
-          "countries": [
-            "FR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        },
-        {
-          "id": "evt_d442346322",
-          "titles": [
-            "ONU forçada a nomear secretária-geral interina a",
-            "РИА Новости: Поллард может занять пост генсека О"
-          ],
-          "countries": [
-            "BR",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-23"
-        }
-      ]
-    },
     {
       "slot": "2026-12-23T18:00:00.000Z",
       "countries": {
@@ -4799,6 +4469,325 @@
           "countries": [
             "IN",
             "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-30T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.102,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.074,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.11,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.063,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.09,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.09,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.044,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.086,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.136,
+          "band": "clear"
+        },
+        "RU": {
+          "jsd": 0.14,
+          "band": "clear"
+        },
+        "JP": {
+          "jsd": 0.061,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.083,
+          "band": "slight"
+        },
+        "IN": {
+          "jsd": 0.111,
+          "band": "slight"
+        },
+        "ID": {
+          "jsd": 0.071,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.057,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.086,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.091,
+          "band": "slight"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_54b3ce8a6e",
+          "titles": [
+            "Trump claims Rubio held ‘good talks’ with Cuba a",
+            "Bravado, selfishness and a sidekick’s dream: Why",
+            "First Thing: UN security council members denounc"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 3,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_fe0749287b",
+          "titles": [
+            "跨年冷空气来了!@梅州人,元旦假期天气预报请查收",
+            "Une tempête \"Eric\" en préparation pour le Nouvel",
+            "【速報】京都府、1月1日午後~大雪・暴風雪・波浪の警報恐れ JPCZ通過へ、京都市も積雪の可能性"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CN",
+            "DE",
+            "FR",
+            "IT",
+            "JP",
+            "KR",
+            "MX",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_658ebcf7b3",
+          "titles": [
+            "Russen fliegen massive Angriffe: Mehr als 200 uk",
+            "Russian Missiles Pound Kyiv and Ukrainian Cities",
+            "Ukraine-Krieg: Russland greift Kiew an – 223 Ber"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "FR",
+            "IT",
+            "JP",
+            "KR",
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_6b0e01ac82",
+          "titles": [
+            "Where to catch the fireworks in your city this N",
+            "New Year's Eve events cancelled around the world",
+            "Capodanno e fuochi d'artificio, notte nera per c"
+          ],
+          "countries": [
+            "AU",
+            "GB",
+            "ID",
+            "IT",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_ac0c95fc30",
+          "titles": [
+            "Effondrement d'un immeuble en Allemagne : le bil",
+            "Resident investigated after eight killed in Germ",
+            "Acht Tote bei Hauseinsturz in Leverkusen Wohnung"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "FR",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_343d31fd7f",
+          "titles": [
+            "Putin admite que míssil russo invadiu espaço aér",
+            "ロシア製ミサイルの脅威! 緊急発進した戦闘機が撃墜した飛翔体 無人機ではなかった!?「極めて深刻",
+            "Putin Issues Veiled Nuclear Threat to Finland Af"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CN",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_57c326f600",
+          "titles": [
+            "Boss of Gucci owner says top customers are ‘milk",
+            "Gucci faces backlash after executives say custom",
+            "„Bis zur Erschöpfung wie Kühe gemolken“ – Gucci-"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_341baf6cff",
+          "titles": [
+            "Анкара оповестила Вашингтон, что вывезла с турец",
+            "В Кремле прокомментировали вывоз Турцией C-400 и",
+            "C'était une condition pour acheter des avions F-"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_08f099a7de",
+          "titles": [
+            "UAE orders trial of flydubai co-pilot for attemp",
+            "UAE orders trial of flydubai co-pilot for attemp"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_4f02735bef",
+          "titles": [
+            "Massive storm lands in California as state brace",
+            "Atmospheric river threatens California’s New Yea"
+          ],
+          "countries": [
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_212d35343c",
+          "titles": [
+            "34 Christians found beheaded after being abducte",
+            "Gunmen kill at least 34 people in Mozambique chu"
+          ],
+          "countries": [
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_df921a27ee",
+          "titles": [
+            "Two F-16 fighter jets collide in crash on Arizon",
+            "2 Jet Tempur F-16 Tabrakan di Landasan Bandara A"
+          ],
+          "countries": [
+            "GB",
+            "ID"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_43dd8c0703",
+          "titles": [
+            "A winter cocktail will make for messy travel in ",
+            "Winter storm slams into Quebec, knocking out pow",
+            "Travel warning as snow and ice expected across m"
+          ],
+          "countries": [
+            "CA",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_bec9aa91b6",
+          "titles": [
+            "У монгольских буддистов новый лидер. Ему 11 и у ",
+            "La nuova guida dei buddhisti in Mongolia ha 11 a"
+          ],
+          "countries": [
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-30"
+        },
+        {
+          "id": "evt_7197e64e1f",
+          "titles": [
+            "밴스, 이스라엘 안보보좌관과 이란전 향방 논의···“트럼프, 전투 재개 여전히 고려”",
+            "INSIDE TRUMP’S DECEPTIVE WAR ON IRAN"
+          ],
+          "countries": [
+            "KR",
+            "US"
           ],
           "days": 1,
           "lastDate": "2026-12-30"
