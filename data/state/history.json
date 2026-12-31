@@ -1,341 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T21:44:28.767Z",
+  "updatedAt": "2026-12-31T14:09:01.663Z",
   "slots": [
-    {
-      "slot": "2026-12-24T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.089,
-          "band": "slight"
-        },
-        "BR": {
-          "jsd": 0.07,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.059,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.049,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.053,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.071,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.087,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.106,
-          "band": "slight"
-        },
-        "RU": {
-          "jsd": 0.081,
-          "band": "close"
-        },
-        "JP": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "KR": {
-          "jsd": 0.07,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.104,
-          "band": "slight"
-        },
-        "ID": {
-          "jsd": 0.077,
-          "band": "slight"
-        },
-        "CN": {
-          "jsd": 0.07,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.087,
-          "band": "close"
-        },
-        "ZA": {
-          "jsd": 0.11,
-          "band": "slight"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_674f82768a",
-          "titles": [
-            "Russian strikes pummel Ukraine ahead of Trump’s ",
-            "Christmas truce takes hold in war-weary Ukraine,",
-            "Rusia bombardea Ucrania sin cesar y deja un regu"
-          ],
-          "countries": [
-            "BR",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IN",
-            "IT",
-            "JP",
-            "KR",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_583f40236a",
-          "titles": [
-            "La Asamblea General ratifica a Catherine Pollard",
-            "Vereinte Nationen: Catherine Pollard als Interim",
-            "ONU nomeia Catherine Pollard como secretária-ger"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "DE",
-            "JP",
-            "MX",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_217107c55f",
-          "titles": [
-            "US and China agree to extend trade truce for ano",
-            "US, China agree to extend trade truce for six mo",
-            "US, China agree to extend trade truce 6 more mon"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "GB",
-            "JP",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_34fe7c3700",
-          "titles": [
-            "Rusia lanza advertencia a EU por Cuba: Pide evit",
-            "Brasil diz que exercícios militares dos EUA pert",
-            "«Tout Cubain doit savoir tirer et tirer bien» : "
-          ],
-          "countries": [
-            "BR",
-            "FR",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_facb48ba62",
-          "titles": [
-            "明日12月25日(金)の天気予報 クリスマスは全国的に雨や雪で強まる所も 防寒を",
-            "El tiempo para estas Navidades: temperaturas est",
-            "【東京首都圏の雪】26日(土)は東京や埼玉、神奈川で雪か【関東甲信と全国の雪シミュレーション・1"
-          ],
-          "countries": [
-            "ES",
-            "JP",
-            "KR",
-            "MX",
-            "ZA"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_09772ad0a1",
-          "titles": [
-            "Suicide bomber kills 27 people, wounds about 20 ",
-            "Suicide bomber kills 27 people, wounds about 20 ",
-            "Bomb kills at least 18 people at funeral ceremon"
-          ],
-          "countries": [
-            "GB",
-            "IN",
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_dd5e0d514e",
-          "titles": [
-            "SpaceX says unauthorized drone use led to Starli",
-            "SpaceX admits it slowed down Starlink for Ukrain",
-            "SpaceX ammette: Starlink ha frenato i droni di K"
-          ],
-          "countries": [
-            "AU",
-            "GB",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_79e8f887fd",
-          "titles": [
-            "Democrats outraged by Trump administration's pla",
-            "Trump library foundation to buy Red Cross HQ for",
-            "Federal Judge Dismisses Lawsuit Over Florida’s D"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_23a8967812",
-          "titles": [
-            "After \"great meeting\" with Eisenkot, Trump tells",
-            "Donald Trump y Gadi Eisenkot sin plan inmediato ",
-            "트럼프 \"이란 타격 안 급해\"...아이젠코트 만난 후 신중 기류"
-          ],
-          "countries": [
-            "KR",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_d866a2690b",
-          "titles": [
-            "Trump administration’s Somali refugee deportatio",
-            "US judge temporarily blocks Trump effort to depo"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_2ed3bc7331",
-          "titles": [
-            "Dutch court orders Meta to halt sales of smart g",
-            "Smart Glasses: Niederlande verbieten Verkauf von"
-          ],
-          "countries": [
-            "DE",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_7a9c38e6be",
-          "titles": [
-            "Winter storms across Canada threaten holiday tra",
-            "Christmas Eve travelers can expect heavy rain an",
-            "Northeast braces for flooding and strong winds f"
-          ],
-          "countries": [
-            "CA",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_5663029be5",
-          "titles": [
-            "Indian driver shot dead after 2-hour bus rampage",
-            "Polisi Singapura Tembak Mati Sopir Bus Penyebab "
-          ],
-          "countries": [
-            "ID",
-            "IN"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_ff68bd295c",
-          "titles": [
-            "Parigi, uomo getta dalla finestra le gemelle di ",
-            "Pantin : un bébé de 3 mois est mort après avoir "
-          ],
-          "countries": [
-            "FR",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_ec1faba6af",
-          "titles": [
-            "Inflación se dispara a 4.68% en la primera quinc",
-            "Prévia indica maior inflação desde 2022 e sugere"
-          ],
-          "countries": [
-            "BR",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_a33de09998",
-          "titles": [
-            "Paraguay declara la catástrofe climática por los",
-            "At least 23 people die after a landslide in Peru"
-          ],
-          "countries": [
-            "AU",
-            "MX"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        },
-        {
-          "id": "evt_d0540f3ec9",
-          "titles": [
-            "Kampfjet schießt Objekt aus Russland ab: \"In uns",
-            "Сбитый над Финляндией дрон: что думают об инциде"
-          ],
-          "countries": [
-            "DE",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-24"
-        }
-      ]
-    },
     {
       "slot": "2026-12-24T18:00:00.000Z",
       "countries": {
@@ -4780,6 +4446,374 @@
           "countries": [
             "KR",
             "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "slot": "2026-12-31T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.101,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.065,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.068,
+          "band": "close"
+        },
+        "DE": {
+          "jsd": 0.07,
+          "band": "close"
+        },
+        "FR": {
+          "jsd": 0.036,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.077,
+          "band": "slight"
+        },
+        "ES": {
+          "jsd": 0.084,
+          "band": "close"
+        },
+        "RU": {
+          "jsd": 0.093,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.07,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.077,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.049,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.118,
+          "band": "slight"
+        },
+        "AU": {
+          "jsd": 0.071,
+          "band": "close"
+        },
+        "ZA": {
+          "jsd": 0.066,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_2b9dca02ad",
+          "titles": [
+            "Trump reportedly considering new attacks on Iran",
+            "Trump mulling new attacks on Iran: reports",
+            "Trump meets with national security team to weigh"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "CA",
+            "DE",
+            "GB",
+            "IN",
+            "IT",
+            "JP",
+            "KR",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_6c9fd1b8b0",
+          "titles": [
+            "US intelligence has not found that Cuba is devel",
+            "US intelligence has not found that Cuba is devel",
+            "Contredisant Trump, la CIA avait estimé avant le"
+          ],
+          "countries": [
+            "BR",
+            "CA",
+            "FR",
+            "GB",
+            "IN",
+            "MX",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_b328f62933",
+          "titles": [
+            "Deadly Avalanche Smothers Village in Kashmir, Wi",
+            "Dozens feared dead after avalanche ‘buries’ Kash",
+            "At least 65 people feared buried under avalanche"
+          ],
+          "countries": [
+            "AU",
+            "BR",
+            "GB",
+            "IN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_afee6c5b09",
+          "titles": [
+            "Russia and Ukraine enter 2-day New Year ceasefir",
+            "Ukraine war: New Year ceasefire begins after POW",
+            "Russia-Ukraine war: New year ceasefire appears t"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_14d9bcae7e",
+          "titles": [
+            "Rains hit California as a major atmospheric rive",
+            "‘It’s not looking too good’: Thunderstorms for B",
+            "One million brave the rain for Sydney’s New Year"
+          ],
+          "countries": [
+            "AU",
+            "CA",
+            "ID",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_a671af59e5",
+          "titles": [
+            "New Year celebrations LIVE: World rings in 2027",
+            "Watch New Year's Eve celebrations live as world ",
+            "What we’re watching for in 2027: From the Politi"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_47124abf13",
+          "titles": [
+            "Indian shares rise in year's last session; regis",
+            "Australian shares set for smallest annual gain s"
+          ],
+          "countries": [
+            "AU",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_8b1e1ff28e",
+          "titles": [
+            "中国製自動車、2042年まで米国で販売・生産・輸入禁止...トランプ氏が法案に署名し成立",
+            "Трамп запретил импорт китайских и российских авт"
+          ],
+          "countries": [
+            "JP",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_9a60eb0353",
+          "titles": [
+            "'Haremos lo que sea necesario en Cuba', dice Tru",
+            "\"Estamos haciendo nuestro trabajo en México\", re",
+            "Trump reúne en Mar-a-Lago a seis presidentes lat"
+          ],
+          "countries": [
+            "ES",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_0fee54d4a7",
+          "titles": [
+            "Donald Trump unterzeichnet Gesetz zum Verbot chi",
+            "Trump signs bill banning Chinese car sales in US",
+            "Zölle: US-Präsident Donald Trump treibt die Kupf"
+          ],
+          "countries": [
+            "AU",
+            "DE"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_3d7067ae8b",
+          "titles": [
+            "\"Nous avons eu une intrusion dans le système de ",
+            "Ni cobro de multas, ni bajas de vehículos y perm"
+          ],
+          "countries": [
+            "ES",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_f8c503d9e4",
+          "titles": [
+            "Icy New Year Ahead: Cold Wave Conditions To Pers",
+            "Cold-health alert across England as Storm Eric i"
+          ],
+          "countries": [
+            "GB",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_ead5bb686d",
+          "titles": [
+            "Teenager killed in jet ski incident was visiting",
+            "Teen dies and passengers hurt in car and bus cra"
+          ],
+          "countries": [
+            "AU",
+            "GB"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_6adba7f627",
+          "titles": [
+            "Gen X will outnumber boomers in Congress for fir",
+            "Lindsay Clancy will not have to undergo another "
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_d8bca70bce",
+          "titles": [
+            "Gambling ad opt-out starts, overseas travel cost",
+            "Fresh tariff cuts under India-UK trade deal from"
+          ],
+          "countries": [
+            "AU",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_a8f6f9a3e5",
+          "titles": [
+            "インドのカシミールで雪崩、約60人死亡か 数十年ぶりの大雪 - dメニューニュース",
+            "Indien: Lawine verschüttet Dorf in Kaschmir - mi"
+          ],
+          "countries": [
+            "DE",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_58cda52155",
+          "titles": [
+            "Ausblick auf Silvester: So wird das Wetter in de",
+            "Silvester 2026/2027 im Liveticker: Willkommen 20",
+            "週間天気予報 年明けは大雪に警戒 4日以降も冬型が続く"
+          ],
+          "countries": [
+            "DE",
+            "JP"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_461f3d921b",
+          "titles": [
+            "Guerre en Iran, PSG, incendies, 17 octobre... Ce",
+            "[사사건건] 2026년 마지막까지 정쟁"
+          ],
+          "countries": [
+            "FR",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_af226d916e",
+          "titles": [
+            "トランプ大統領、キューバ攻撃を連邦議会へ正式通知...無人機拠点の海軍造船所を標的と説明",
+            "En la ONU, rotundo repudio al ataque de EU contr"
+          ],
+          "countries": [
+            "JP",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2026-12-31"
+        },
+        {
+          "id": "evt_1f952e9c4f",
+          "titles": [
+            "Pour ses derniers voeux, Macron se présente lest",
+            "Laurent Nuñez reconnaît \"un gros loupé\" après la",
+            "海外首脳に高市氏騙る偽連絡 確認"
+          ],
+          "countries": [
+            "FR",
+            "JP"
           ],
           "days": 1,
           "lastDate": "2026-12-31"
