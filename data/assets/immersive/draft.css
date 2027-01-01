@@ -342,44 +342,6 @@ body.is-globe-mode #scrim{
 .overview-event-meta-text{display:block;min-width:0}
 .overview-event-countries{display:block;color:rgba(184,197,211,.68)}
 
-/* 共识星座：每一个点是一个报道国，按大洲着色 */
-.consensus-dots{
-  position:relative;
-  flex:0 0 42px;
-  width:42px;
-  height:23px;
-  margin-top:1px;
-}
-.consensus-dot{
-  position:absolute;
-  left:calc(var(--x) * 1px);
-  top:calc(var(--y) * 1px);
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:var(--dot-color);
-  opacity:.5;
-  transform:scale(.72);
-  transition:opacity .3s ease,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;
-  transition-delay:0ms;
-}
-.consensus-dot.r-asia{--dot-color:var(--dot-asia)}
-.consensus-dot.r-americas{--dot-color:var(--dot-americas)}
-.consensus-dot.r-europe{--dot-color:var(--dot-europe)}
-.consensus-dot.r-oceania{--dot-color:var(--dot-oceania)}
-.consensus-dot.r-africa{--dot-color:var(--dot-africa)}
-.consensus-dot.r-other{--dot-color:rgba(198,212,226,.66)}
-.overview-event.is-lead .consensus-dot{opacity:.82;transform:scale(.9)}
-.overview-event-link:hover .consensus-dot,
-.overview-event-link:focus-visible .consensus-dot,
-.overview-event.is-hot .consensus-dot,
-.overview-event.is-playing .consensus-dot{
-  opacity:1;
-  transform:scale(1);
-  box-shadow:0 0 7px color-mix(in srgb,var(--dot-color) 55%,transparent);
-  transition-delay:calc(var(--i) * 34ms);
-}
-
 .overview-regions{gap:19px}
 .overview-region-title{
   gap:8px;
@@ -4874,29 +4836,6 @@ body.is-summary-open .summary-drawer{transform:none}
 .guide-rail.is-scrubbing .guide-tick{cursor:grabbing}
 
 /* ==========================================================================
-   D2) 设计稿 · 多国同报：左列改真实序号 01–05（数量留给 meta）
-   ========================================================================== */
-.overview-events{counter-reset:ov-rank}
-.overview-event{counter-increment:ov-rank}
-.overview-event .overview-rank{
-  font-size:0!important;
-  letter-spacing:0!important;
-  color:transparent!important;
-  text-shadow:none!important;
-}
-.overview-event .overview-rank::before{
-  content:counter(ov-rank,decimal-leading-zero);
-  font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  font-size:11px;
-  letter-spacing:.08em;
-  color:rgba(143,199,255,.5);
-}
-.overview-event.is-lead .overview-rank::before{
-  font-size:13px;
-  color:var(--sun);
-}
-
-/* ==========================================================================
    D3) 设计稿 · 摘要原文行：加「原文 · 日本語」标签；只看中文时同步隐藏
    ========================================================================== */
 .story-dialog-original:not([hidden])::before{
@@ -5640,13 +5579,9 @@ body.hide-original .translation-note{display:none!important}
 /* ==========================================================================
    全局：禁选与字体角色统一
    ========================================================================== */
-html,body{
-  -webkit-user-select:none;
-  user-select:none;
-  -webkit-touch-callout:none;
+#universe,.country-index,.topbar,.guide-tickets,.playback,.globe-label{
+  -webkit-user-select:none;user-select:none;
 }
-::selection{background:transparent;color:inherit}
-a,button,span,p,h1,h2,h3,h4,time,small,strong{ -webkit-user-select:none; user-select:none; }
 canvas,img,svg{-webkit-user-drag:none}
 
 /* 展示字体：只用于品牌、标题与事件题 */
@@ -6195,79 +6130,6 @@ canvas,img,svg{-webkit-user-drag:none}
 .globe-label{pointer-events:auto;cursor:pointer;font-family:var(--sans);text-align:left}
 .globe-label:focus-visible{outline:1px solid rgba(240,203,132,.8);outline-offset:3px}
 
-/* 票根暖色配重：用低饱和琥珀 / 牛皮纸压住左侧冷蓝地球 */
-.ticket{
-  --tk-border:rgba(216,184,132,.2);
-  --tk-stub-bg:linear-gradient(180deg,#241c10 0%,#171108 100%);
-  --tk-body-bg:linear-gradient(180deg,#18130c 0%,#0e0b07 100%);
-}
-.ticket:hover,.ticket.is-hover,.ticket:focus-visible{
-  --tk-border:rgba(232,179,75,.54);
-  --tk-stub-bg:linear-gradient(180deg,#2c2213 0%,#1b140a 100%);
-  --tk-body-bg:linear-gradient(180deg,#1d170e 0%,#100c08 100%);
-}
-.ticket.is-current{
-  --tk-border:rgba(232,179,75,.68);
-  --tk-stub-bg:linear-gradient(180deg,#3a2a14 0%,#241b0d 100%);
-  --tk-body-bg:linear-gradient(180deg,#22190e 0%,#120d08 100%);
-}
-.ticket.is-done{
-  --tk-border:rgba(188,146,104,.24);
-  --tk-stub-bg:linear-gradient(180deg,#211a12 0%,#151009 100%);
-  --tk-body-bg:linear-gradient(180deg,#16110b 0%,#0c0906 100%);
-}
-.ticket-serial{color:rgba(232,179,75,.9)}
-.ticket.is-current .ticket-serial{color:#ffe3ad}
-.ticket.is-done .ticket-serial{color:rgba(201,138,94,.72)}
-.ticket-stamp{color:rgba(201,138,94,.62)}
-.ticket-foot{color:rgba(208,190,166,.7)}
-.ticket-title{color:rgba(246,241,232,.9)}
-.ticket.is-done .ticket-title{color:rgba(230,221,208,.58)}
-.ticket-top{border-bottom:1px solid rgba(216,184,132,.08)}
-.rail-region{font-size:8px;color:rgba(196,210,224,.44)}
-.country-choice{font-size:10px;color:rgba(226,232,238,.68)}
-.choice-name{font-size:10px}
-@media (max-width:760px){
-  .country-choice,.choice-name{font-size:10.5px}
-}
-
-/* ==========================================================================
-   票根暖色加强：让右侧真正有颜色配重
-   ========================================================================== */
-.ticket{
-  --tk-border:rgba(212,160,92,.3);
-  --tk-stub-bg:linear-gradient(180deg,#5c3d1d 0%,#34220f 100%);
-  --tk-body-bg:linear-gradient(180deg,#2a1c10 0%,#160f08 100%);
-  box-shadow:0 4px 16px rgba(0,0,0,.22);
-}
-.ticket:hover,.ticket.is-hover,.ticket:focus-visible{
-  --tk-border:rgba(240,188,104,.68);
-  --tk-stub-bg:linear-gradient(180deg,#745026 0%,#442d14 100%);
-  --tk-body-bg:linear-gradient(180deg,#362414 0%,#1c130a 100%);
-}
-.ticket.is-current{
-  --tk-border:rgba(240,188,104,.86);
-  --tk-stub-bg:linear-gradient(180deg,#8a5d2c 0%,#523414 100%);
-  --tk-body-bg:linear-gradient(180deg,#3a2715 0%,#1e140a 100%);
-  box-shadow:0 0 0 1px rgba(240,188,104,.18),0 10px 22px rgba(0,0,0,.32);
-}
-.ticket.is-done{
-  --tk-border:rgba(190,132,86,.34);
-  --tk-stub-bg:linear-gradient(180deg,#4a3420 0%,#2a1c10 100%);
-  --tk-body-bg:linear-gradient(180deg,#231810 0%,#120c07 100%);
-}
-.ticket-stub{border-top:1px solid rgba(255,226,174,.12)}
-.ticket-top{color:rgba(238,216,184,.78)}
-.ticket-serial{color:#f0c879}
-.ticket.is-current .ticket-serial{color:#ffe4a8}
-.ticket-dur{color:rgba(226,205,178,.58)}
-.ticket-title{color:rgba(250,245,236,.94)}
-.ticket.is-done .ticket-title{color:rgba(236,226,212,.66)}
-.ticket-foot{color:rgba(226,208,182,.78)}
-.ticket.is-current .ticket-body::before{background:#f0b85c;box-shadow:0 0 8px rgba(240,184,92,.42)}
-.ticket-stamp{color:rgba(205,137,88,.8)}
-.ticket-progress i{background:linear-gradient(90deg,rgba(240,184,92,.62),#f4d59a);box-shadow:0 0 7px rgba(240,184,92,.3)}
-
 /* ==========================================================================
    入场左移：统一画布与页面底色，消除右侧淡色带
    ========================================================================== */
@@ -6286,70 +6148,6 @@ body.is-intro #scrim,body.is-intro #grain{background:none!important;opacity:0!im
 .choice-lon{display:none!important}
 .rail-items{padding-bottom:7px}
 .country-choice{height:29px}
-/* 让票面暖色真正生效（覆盖掉早期叠加的透明纹理 background-image） */
-.ticket-stub{background:var(--tk-stub-bg)!important}
-.ticket-body{background:var(--tk-body-bg)!important}
-
-/* ==========================================================================
-   票根 v4 · 米白档案票
-   ========================================================================== */
-.ticket{
-  --tk-border:rgba(93,74,51,.32);
-  --tk-stub-bg:linear-gradient(180deg,rgba(255,255,255,.16),transparent 55%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(90,70,40,.022) 3px 4px),linear-gradient(180deg,#c9bda9 0%,#bfb39e 100%);
-  --tk-body-bg:linear-gradient(180deg,rgba(255,255,255,.2),transparent 46%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(90,70,40,.018) 3px 4px),linear-gradient(180deg,#d9d0c1 0%,#cec4b2 100%);
-  filter:none;
-  box-shadow:0 5px 14px rgba(0,0,0,.2);
-}
-.ticket:hover,.ticket.is-hover,.ticket:focus-visible{
-  --tk-border:rgba(126,58,48,.7);
-  --tk-stub-bg:linear-gradient(180deg,rgba(255,255,255,.24),transparent 55%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(90,70,40,.025) 3px 4px),linear-gradient(180deg,#d2c5b0 0%,#c6b9a3 100%);
-  --tk-body-bg:linear-gradient(180deg,rgba(255,255,255,.28),transparent 46%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(90,70,40,.02) 3px 4px),linear-gradient(180deg,#e1d8c8 0%,#d4cbb9 100%);
-  transform:translateY(-2px);
-  filter:none;
-  box-shadow:0 10px 22px rgba(0,0,0,.26);
-}
-.ticket.is-current{
-  --tk-border:rgba(126,58,48,.86);
-  --tk-stub-bg:linear-gradient(180deg,rgba(255,255,255,.24),transparent 55%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(90,70,40,.025) 3px 4px),linear-gradient(180deg,#d8cab3 0%,#cbbca3 100%);
-  --tk-body-bg:linear-gradient(180deg,rgba(255,255,255,.3),transparent 46%),repeating-linear-gradient(180deg,transparent 0 3px,rgba(90,70,40,.02) 3px 4px),linear-gradient(180deg,#e5dccb 0%,#d7cdba 100%);
-  box-shadow:0 0 0 1px rgba(126,58,48,.16),0 10px 24px rgba(0,0,0,.3);
-}
-.ticket.is-done{
-  --tk-border:rgba(113,96,72,.26);
-  --tk-stub-bg:linear-gradient(180deg,rgba(255,255,255,.1),transparent 55%),linear-gradient(180deg,#b9ad99 0%,#aea18c 100%);
-  --tk-body-bg:linear-gradient(180deg,rgba(255,255,255,.12),transparent 46%),linear-gradient(180deg,#c8bead 0%,#bcb19e 100%);
-  opacity:1;
-  box-shadow:0 4px 11px rgba(0,0,0,.16);
-}
-.ticket-stub,.ticket-body{border-color:var(--tk-border)}
-.ticket-stub{background:var(--tk-stub-bg)!important;border-top:1px solid rgba(255,255,255,.24)}
-.ticket-body{background:var(--tk-body-bg)!important}
-.ticket-stub::after{border-top-color:rgba(93,74,51,.3)}
-.ticket-top{color:rgba(63,52,38,.72);font-family:var(--sans);font-size:8.5px;letter-spacing:.09em;border-bottom:0}
-.ticket-serial{color:#7a4a1d}
-.ticket.is-current .ticket-serial{color:#7e2f27}
-.ticket.is-done .ticket-serial{color:rgba(126,90,55,.72)}
-.ticket-dur{color:rgba(71,58,42,.56)}
-.ticket-title{color:#201a13;text-shadow:none}
-.ticket.is-current .ticket-title{color:#15100b}
-.ticket.is-done .ticket-title{color:rgba(50,41,31,.58)}
-.ticket-foot{color:rgba(66,53,37,.74)}
-.ticket-count{color:inherit}
-.ticket-live{color:#7a2e26}
-.ticket-live i{background:#8b3a2e;box-shadow:0 0 6px rgba(139,58,46,.45)}
-.ticket.is-current .ticket-body::before{background:#8b3a2e;box-shadow:0 0 8px rgba(139,58,46,.35)}
-.ticket-stamp{color:rgba(168,79,62,.7);filter:none;mix-blend-mode:normal}
-.ticket.is-done .ticket-stamp{opacity:.74}
-.ticket-progress{background:rgba(93,74,51,.12)}
-.ticket-progress i{background:linear-gradient(90deg,rgba(139,58,46,.5),rgba(139,58,46,.86));box-shadow:none}
-.ticket.is-done .ticket-progress i{background:rgba(126,90,55,.3);box-shadow:none}
-.ticket-dots i{box-shadow:0 0 0 1px rgba(255,255,255,.24)}
-@media (max-width:760px){
-  .ticket{box-shadow:0 3px 10px rgba(0,0,0,.17)}
-  .ticket-top{font-size:8px}
-  .ticket-title{font-size:12px}
-}
-
 /* 底部国家栏字号与间距 v2 */
 .rail-region{font-size:9px;color:rgba(200,213,226,.5)}
 .rail-items{gap:11px;padding-top:4px;padding-bottom:9px}
@@ -6646,10 +6444,7 @@ body.is-globe-mode .location-readout{display:none!important}
   .country-intro{background:rgba(4,13,26,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
-/* 8 国以上同报：序号金色；普通多国与首条不再自动变金 */
-.overview-event.is-lead:not(.is-major) .overview-rank::before{color:rgba(143,199,255,.5);text-shadow:none}
-.overview-event.is-major .overview-rank::before{color:var(--sun);text-shadow:0 0 10px rgba(226,178,92,.28)}
-.overview-event.is-major.is-lead .overview-rank::before{color:var(--sun-soft)}
+
 
 /* 播放期间不做全屏 blur 重算，避免叠在 WebGL 画布上掉帧 */
 .playback{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

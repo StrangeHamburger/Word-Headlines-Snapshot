@@ -113,12 +113,12 @@ export function findBannedWords(html) {
  * 这里先把快照里的动态文本（原文、译文、摘要、来源、事件标签等）从 HTML 中移除，
  * 再交给 findBannedWords，保留对模板文案的检查。
  */
-export function findBannedWordsInSnapshotHtml(html, snapshot) {
+export function findBannedWordsInSnapshotHtml(html, snapshot, previous = null) {
   const dynamic = new Set();
   const add = (value) => {
     if (typeof value === 'string' && value.length >= 2) dynamic.add(value);
   };
-  for (const country of snapshot?.countries || []) {
+  for (const country of [...(snapshot?.countries || []), ...(previous?.countries || [])]) {
     add(country.name);
     add(country.silentEvent?.label);
     add(country.silentEvent?.labelZh);
@@ -137,6 +137,8 @@ export function findBannedWordsInSnapshotHtml(html, snapshot) {
   const pieces = new Set();
   for (const value of dynamic) {
     pieces.add(value);
+    // 同一标题可能以 HTML 和安全转义的内联 JSON 两种形式出现。
+    pieces.add(jsJson(value).slice(1, -1));
     const escaped = escapeHtml(value);
     if (escaped !== value) pieces.add(escaped);
   }

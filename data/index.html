@@ -96,8 +96,8 @@ body.is-intro #globe-labels{opacity:0;visibility:hidden}
 body.is-intro .topbar,body.is-intro .consensus,body.is-intro .story-panel,body.is-intro .country-index,body.is-intro .location-readout,body.is-intro .gesture-hint{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 body.is-ui-enter .topbar{animation:introUiTop .62s cubic-bezier(.16,1,.3,1) both}
 body.is-ui-enter .consensus{animation:introUiIn .55s ease .09s both}
-body.is-ui-enter .story-panel{animation:introUiPanel .68s ease .14s both}
-body.is-ui-enter .country-index{animation:introUiNav .68s cubic-bezier(.16,1,.3,1) .24s both}
+body.is-ui-enter .story-panel{animation:introUiPanel .42s ease .04s both}
+body.is-ui-enter .country-index{animation:introUiNav .48s cubic-bezier(.16,1,.3,1) .08s both}
 body.is-ui-enter .location-readout{animation:introUiIn .5s ease .34s both}
 body.is-ui-enter #globe-labels{animation:introUiIn .62s ease .3s both}
 body.is-ui-enter .gesture-hint{animation:introUiIn .55s ease .48s both}
@@ -421,17 +421,188 @@ body.hide-original .overview-country-original { display: none !important; }
 }
 
 /* 入场左移：交给合成器做平移，最后再切回相机 viewOffset */
-body.is-intro-sliding #universe canvas{transition:transform 1400ms cubic-bezier(.72,0,.22,1);will-change:transform;transform-origin:50% 50%}
+body.is-intro-sliding #universe canvas{transition:transform 660ms cubic-bezier(.62,0,.22,1);will-change:transform;transform-origin:50% 50%}
 
 /* 入场显现改为 WebGL 着色器光场：黑幕在 reveal 开始时直接撤掉，由地球/大气遮罩接管 */
 #intro.is-revealing .intro-veil{display:none!important;-webkit-mask-image:none!important;mask-image:none!important}
 .intro-light{display:none!important}
 </style>
-<link rel="stylesheet" href="assets/immersive/draft.css?v=e4f1fd159e">
+<link rel="stylesheet" href="assets/immersive/draft.css?v=370a0f3d96">
+<style>/* 轨道观测档案：封面、导览和同题对照。 */
+:root{--brass:#e7c58b;--silver:#adbdcf;--rule:rgba(189,211,238,.15);--ease-out:cubic-bezier(.2,.78,.24,1)}
+html:not(.js) #time-toggle,#skip-intro,#sheet-grip{display:none}
+.is-intro #skip-intro{display:block;position:fixed;z-index:25;bottom:6vh;right:4vw;border:0;background:transparent;padding:14px;color:var(--silver);font-size:13px;cursor:pointer}
+#skip-intro:hover{color:var(--paper)}
+body .overview-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 25px;padding-bottom:17px;border-bottom:1px solid var(--rule)}
+.overview-header .country-name h2{font-size:clamp(26px,2.1vw,34px);letter-spacing:.04em;white-space:nowrap}
+.overview-header .country-context{margin:0;font-size:12px;line-height:1.6;text-align:right;color:var(--silver);text-wrap:balance}
+.overview-event.is-lead{padding:0;border:0}
+.cover .overview-event-link{display:block}
+.cover .overview-rank{display:none}
+.overview-event.is-lead .overview-event-title{font-size:clamp(29px,2.5vw,39px);line-height:1.36;letter-spacing:.005em;text-wrap:balance}
+.overview-event:not(.is-lead) .overview-event-title{font-size:clamp(19px,1.45vw,23px);line-height:1.5}
+.cover-clause{display:inline-block;max-width:100%;text-wrap:balance}
+.overview-event-body{display:block;min-width:0}
+.overview-event-title,.report-link,#report-title,.story-dialog-title{overflow-wrap:anywhere;line-break:strict}
+.overview-event-link:hover .overview-event-title,.overview-event-link:focus-visible .overview-event-title{color:#ffe5b4;text-decoration:none}
+.overview-event-original{font-size:13.5px;line-height:1.55;color:var(--silver);margin-top:6px}
+.overview-event .overview-event-meta{display:flex;align-items:center;gap:13px;margin-top:10px;color:var(--silver);font:13px/1.5 var(--sans)}
+.overview-event .overview-event-meta strong{color:var(--silver);font-size:12px;font-weight:500;margin:0}
+.overview-event.is-lead .overview-event-meta{margin:0 0 12px}
+.overview-event.is-lead .overview-event-meta strong{color:var(--brass);font-size:14px}
+.cover-source{padding-left:13px;border-left:1px solid var(--rule);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.overview-event .overview-rank{padding-top:6px;color:#96aabf;font:italic 16px/1.25 var(--serif);font-variant-numeric:tabular-nums}
+.overview-event.is-major .overview-rank{color:var(--brass)}
+.cover-action{display:flex;align-items:center;gap:12px;margin-top:17px;color:var(--brass);font:14px/1.6 var(--sans)}
+.cover-action>span:last-child{font-size:18px;transition:transform .3s var(--ease-out)}
+.overview-event-link:hover .cover-action>span:last-child{transform:translateX(6px)}
+.perforations{display:inline-flex;align-items:center;gap:3px;flex:none;line-height:0}
+.perforations i{display:block;width:5px;height:5px;box-sizing:border-box;border-radius:50%;border:1px solid #526070;transition:transform .2s var(--ease-out)}
+.perforations .r-asia{--region:#edbf75}.perforations .r-americas{--region:#71b6ff}.perforations .r-europe{--region:#bfa6fb}.perforations .r-oceania{--region:#65c8b6}.perforations .r-africa{--region:#ee917c}
+.perforations i.filled{background:var(--region);border-color:transparent}
+.perforations i.unavailable{border-radius:0;height:1px;border:0;background:#748296}
+.perforations i:hover{transform:scale(1.75)}
+.country-choice.is-traced,.country-choice.is-traced .choice-name{color:#fff}
+.country-choice.is-traced .choice-dot{box-shadow:0 0 0 4px #efc37640,0 0 14px var(--brass);transform:scale(1.4)}
+.country-choice[data-region=africa] .choice-dot{--dot-color:#ee917c}
+.all-reports{display:inline-block;margin-top:22px;color:var(--brass);font-size:14px}
+body.is-world-view:not(.is-comparing):not(.is-playing):not(.is-globe-mode) .event-summary{display:none!important}
+body.is-world-view:not(.is-comparing,.is-playing,.is-globe-mode) #globe-labels .globe-label:not(.is-hover){background:rgba(5,12,22,.35);border-color:transparent;color:#fff;text-shadow:0 1px 4px #000;box-shadow:none;font-size:13px;padding:3px 6px}
+#globe-labels .globe-label.is-hover{color:#fff;border-color:var(--brass)}
+#globe-labels .globe-label:hover{color:var(--brass);background:#050c16cc}
+/* 收起时只留一张横票。刻度中的每列由该章参与国数量决定。 */
+.guide-tickets{margin:25px 0 26px;padding:0;border:0;z-index:1}
+.ticket-head{position:relative;align-items:stretch;gap:0;margin:0;isolation:isolate}
+.ticket-head::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,#253342,#142030 60%,#192636);border:1px solid #b3d0ee2e;border-left:2px solid #d9b780;mask:radial-gradient(circle at calc(100% - var(--stub,110px)) 0,transparent 5px,#000 5.8px),radial-gradient(circle at calc(100% - var(--stub,110px)) 100%,transparent 5px,#000 5.8px);mask-composite:intersect}
+.guide-launch,.guide-expand{display:flex;align-items:center;justify-content:center;gap:13px;background:none;border:0;color:var(--paper);min-height:64px;font:14px var(--sans);cursor:pointer;transition:color .2s,background .2s}
+.guide-launch{flex:1;min-width:0;padding:0 18px;justify-content:flex-start}
+.guide-launch i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #ddb57999;color:var(--brass);flex:none;transition:color .22s,background .22s}
+.guide-launch i::before{content:'';border:5px solid transparent;border-left:8px solid currentColor;border-right:0;margin-left:3px}
+.guide-launch.is-running i::before{border:0;border-inline:2px solid currentColor;width:4px;height:10px;margin:0}
+.guide-launch b{font-weight:500;white-space:nowrap}
+.guide-launch:hover i{color:#101926;background:var(--brass)}
+.guide-launch svg{width:28%;max-width:112px;margin-left:auto;opacity:.9}
+.guide-expand{position:relative;flex:0 0 110px;color:var(--brass);font-size:13px;gap:10px}
+.guide-expand::before{content:'';position:absolute;inset:7px auto 7px 0;border-left:1px dashed #d2def24d}
+.guide-expand::after{content:'';width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.is-expanded .guide-expand::after{transform:rotate(225deg) translateY(-2px)}
+.guide-expand:hover{color:white;background:#ffffff09}
+.ticket-meta{font-size:12px;color:#bfcede}
+.guide-tickets .ticket-strip[hidden]{display:none}
+.guide-tickets .ticket-strip{position:relative;display:flex;overflow-x:auto;gap:12px;padding:14px 3px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#94abc555 transparent}
+.guide-tickets .ticket-strip .ticket{flex:0 0 176px;scroll-snap-align:start}
+.is-expanded .ticket-strip{animation:unfold .34s var(--ease-out)}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ticket .ticket-title{font-size:15px;line-height:1.45;min-height:4.35em;-webkit-line-clamp:3}
+.ticket .ticket-top,.ticket .ticket-foot{font-size:11px}
+.ticket .ticket-dur,.ticket .ticket-foot{color:#b3c1d1}
+.ticket .perforations{gap:2px}
+.ticket .perforations i{width:4px;height:4px}
+.ticket-foot{justify-content:space-between}
+/* 事件对照 */
+body.is-comparing .overview-panel,body.is-comparing .event-summary{display:none!important}
+#report-view{animation:unfold .38s var(--ease-out)}
+.report-tools,.report-byline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--silver);font-size:13px}
+.report-tools{border-bottom:1px solid var(--rule);padding:0 0 8px}
+.report-tools strong{font-weight:500;color:var(--silver)}
+.report-tools button,.report-locate,.report-tools a{font:inherit;min-height:40px;display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--brass);padding:0;cursor:pointer;text-decoration:none}
+.report-tools button:hover,.report-locate:hover,.report-tools a:hover{color:white}
+#report-title{font:600 clamp(24px,2.25vw,36px)/1.4 var(--serif);color:var(--paper);margin:22px 0 14px;text-wrap:balance}
+.report-entry{border-bottom:1px solid var(--rule);padding:12px 0 19px;transition:background-color .2s}
+.report-entry.is-located{box-shadow:inset 0 -1px var(--brass)}
+.report-byline{justify-content:flex-start;gap:12px;font-size:13px}
+.report-locate{flex:none;font-size:14px}
+.report-locate::before{content:'';background:var(--country-color);width:6px;height:6px;border-radius:50%}
+.report-rank{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+.report-publisher{overflow-wrap:anywhere;min-width:0}
+.report-link{display:block;font:500 clamp(18px,1.5vw,23px)/1.48 var(--serif);color:var(--paper);text-decoration:none}
+a.report-link:hover{color:var(--brass)}
+.report-original,.report-abstract{font:14px/1.65 var(--sans);color:var(--silver);margin:8px 0 0;overflow-wrap:anywhere}
+.report-abstract{color:#d1dce8;margin-top:16px}
+.hide-original .report-original{display:none}
+#reports.is-pair,#pair-selectors:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.is-pair .report-byline{flex-wrap:wrap;gap:4px 10px;margin-bottom:10px}
+.is-pair .report-publisher{order:3;flex-basis:100%}
+.pair-country{margin:14px 0 0;border:1px solid #52637a;background:#101c29;color:#f3e4c9;padding:10px;min-width:0;min-height:44px;font-size:15px}
+:where(button,a,select):focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.story-panel :is(.headline-title,.original,.overview-event-title,.overview-event-original,.report-link,.report-original,.report-abstract),.summary-drawer,.summary-drawer :is(p,h2,span){user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+::selection{background:#927032;color:white}
+@media(min-width:761px) and (max-width:1180px){
+  .overview-event.is-lead .overview-event-title{font-size:clamp(22px,2.88vw,29px)}
+  .guide-launch svg{display:none}
+  .overview-header .country-context{font-size:11px}
+  .country-index{overflow-x:auto;scrollbar-width:none}
+  .country-rail{min-width:max-content}
+  .guide-launch{padding:0 10px;gap:9px}
+}
+@media(max-width:760px){
+  :root{--sheet-top:46svh}
+  .is-reading{--sheet-top:112px}
+  .is-reading .story-panel{background:linear-gradient(180deg,#05080ff5,#05080f 110px)}
+  .is-reading:not(.is-globe-mode,.is-playing) #globe-labels,.is-reading .gesture-hint{visibility:hidden}
+  .js body:not(.is-globe-mode,.is-intro,.has-summary,.is-playing) #sheet-grip{display:grid;place-items:center;position:fixed;top:calc(var(--sheet-top) - 30px);left:calc(50% - 42px);width:84px;height:44px;background:none;border:0;padding:0;touch-action:none;z-index:6;cursor:ns-resize}
+  #sheet-grip::before{content:'';height:4px;width:42px;border-radius:3px;background:#a3b4c5aa}
+  .gesture-hint{display:none}
+  body .overview-header{margin-bottom:15px;padding-bottom:12px;gap:10px}
+  .overview-header .country-name h2{font-size:23px}
+  .overview-header .country-context{font-size:11px;letter-spacing:0}
+  .overview-event.is-lead .overview-event-title{font-size:clamp(20px,6.3vw,29px);line-height:1.4}
+  .overview-event:not(.is-lead) .overview-event-title{font-size:18px}
+  .overview-event-original{font-size:12.5px}
+  .overview-event.is-lead .overview-event-meta{margin-bottom:7px}
+  .overview-event.is-lead .overview-event-meta strong,.cover-action{font-size:13px}
+  .cover-action{margin-top:10px}
+  .perforations{gap:2.5px}
+  .guide-tickets{margin:16px 0 20px}
+  .guide-launch,.guide-expand{min-height:55px;gap:9px;font-size:13px}
+  .guide-launch{padding:0 10px}
+  .guide-launch svg{display:none}
+  .guide-launch i{width:26px;height:26px}
+  .guide-expand{flex-basis:94px}
+  .ticket-head{--stub:94px}
+  .ticket-meta{font-size:11px}
+  .country-choice{min-width:44px;min-height:44px}
+  .country-intro-top .country-intro-close{width:44px;height:44px}
+  .report-entry{padding:10px 0 15px}
+  #report-title{font-size:22px;margin:16px 0 8px}
+  #pair-selectors:not([hidden]){gap:10px}
+  #reports.is-pair{display:block}
+  .is-pair .report-publisher{flex-basis:auto;order:0}
+  .report-tools button,.report-locate,.report-tools a{min-height:44px}
+}
+@media(max-width:360px){.overview-header .country-context{font-size:10.5px}.guide-launch{gap:6px}.ticket-meta{font-size:10px}.cover-action{gap:7px}}
+/* 回看：仅在有两期有效快照时提供入口。 */
+#time-toggle,.time-stops button,.time-row,.guide-souvenir{font:inherit;color:var(--brass);padding:0;border:0;background:none;cursor:pointer}
+#time-toggle{font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:8px 3px;margin:-8px 0}
+#time-toggle:hover,.time-stops button:hover,.guide-souvenir:hover{color:white}
+#time-toggle[aria-expanded=true]{text-decoration:underline;text-underline-offset:5px}
+body.is-time .story-panel>:not(#time-view),body.is-time .location-readout,.is-time .event-summary,.is-no-webgl .guide-tickets{display:none!important}
+#time-heading{font:600 32px/1.3 var(--serif);margin:20px 0 10px;color:var(--paper)}
+.time-stops{display:flex;justify-content:space-between;gap:9px}
+.time-stops button{font:14px var(--sans);color:var(--silver);min-height:44px}
+.time-stops button[aria-pressed=true]{color:var(--brass)}
+#time-range{width:100%;accent-color:var(--brass);cursor:ew-resize;margin:0;height:32px}
+#time-status{font:13px var(--sans);color:var(--silver);margin:14px 0}
+.time-row{display:block;text-align:left;width:100%;padding:18px 0;border-top:1px solid var(--rule);color:var(--paper)}
+.time-row[aria-pressed=true],.time-row:hover{color:var(--brass)}
+.time-meta{display:block;font:13px/1.5 var(--sans);color:var(--silver);margin-bottom:8px}
+.time-title{font:500 21px/1.5 var(--serif);overflow-wrap:anywhere}
+.guide-souvenir{font:14px var(--sans);min-height:44px;margin-top:6px}
+.is-finished .guide-souvenir{animation:unfold .4s var(--ease-out)}
+@media(max-width:760px){
+  .time-stops button{font-size:12px}.time-title{font-size:18px}
+  #time-heading{font-size:24px}
+  .guide-tickets .ticket-strip{margin-inline:0;padding-inline:4px}
+  .is-reading:not(.is-playing,.is-globe-mode,.has-summary) .topbar{background:linear-gradient(#05080f,#05080fb8)}
+  .is-reading:not(.is-playing,.is-globe-mode,.has-summary) #sheet-grip{background:#05080fb8}
+  .is-reading:not(.is-playing,.is-globe-mode,.has-summary) #scrim{background:#05080fe8}
+}
+@media(max-width:360px){.snapshot:has(#time-toggle) small,.snapshot:has(#time-toggle) .snapshot-sep{display:none}}
+</style>
 </head>
 <body>
 <div id="universe" role="region" aria-label="本次快照的三维地球"></div>
-<div id="globe-labels" aria-hidden="true"></div>
+<div id="globe-labels"></div>
 <div id="scrim" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true">
@@ -451,6 +622,7 @@ body.is-intro-sliding #universe canvas{transition:transform 1400ms cubic-bezier(
   </svg>
   <p class="intro-status" id="intro-status"></p>
 </div>
+<button type="button" id="skip-intro">跳过开场</button>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" id="brand" href="index.html" title="返回世界视图" aria-label="世界头条切片，返回世界视图">
@@ -468,6 +640,7 @@ body.is-intro-sliding #universe canvas{transition:transform 1400ms cubic-bezier(
       <span class="snapshot-sep" aria-hidden="true"></span>
       <small>17 / 17</small>
       <i class="snapshot-progress" aria-hidden="true"></i>
+      <button id="time-toggle" type="button" aria-expanded="false" aria-controls="time-view" title="对照上期与本期头条">回看</button>
     </div>
     <nav class="header-links" aria-label="站点">
       <span class="header-primary">
@@ -493,21 +666,114 @@ body.is-intro-sliding #universe canvas{transition:transform 1400ms cubic-bezier(
 </header>
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
 <main id="main">
-  <section class="story-panel" aria-label="国家头条"><section class="overview-panel" id="overview-panel" aria-labelledby="overview-title">
+  <button id="sheet-grip" type="button" aria-label="展开阅读区" aria-expanded="false" aria-controls="reading-panel"></button>
+  <section class="story-panel" id="reading-panel" aria-label="头条阅读"><section class="overview-panel" id="overview-panel" aria-labelledby="overview-title">
   <header class="country-header overview-header">
-    <div class="country-name"><h2 id="overview-title">世界总览</h2><span class="country-code">WORLD</span></div>
+    <div class="country-name"><h2 id="overview-title">世界总览</h2></div>
     <p class="country-context">17 国样本 · 136 条头条 · 19 件多国同报</p>
     <button class="play-snapshot" id="play-snapshot" type="button"><span class="play-icon" aria-hidden="true"></span>播放本期</button>
   </header>
   <section class="overview-section" aria-labelledby="overview-events-title">
-    <h3 class="overview-section-title" id="overview-events-title">多国同报</h3>
-    <ol class="overview-events"><li class="overview-event is-lead is-major" data-event="evt_2b9dca02ad"><button class="overview-event-link" type="button" data-event="evt_2b9dca02ad"><span class="overview-rank">12</span><span class="overview-event-body"><span class="overview-event-title">特朗普称尚未决定是否再袭伊朗</span><span class="overview-event-meta"><strong>12 国样本同报</strong>　中国、日本、韩国、印度、印尼、美国、英国、德国、法国、意大利、俄罗斯、澳大利亚</span></span></button></li><li class="overview-event is-major" data-event="evt_660f91dab9"><button class="overview-event-link" type="button" data-event="evt_660f91dab9"><span class="overview-rank">12</span><span class="overview-event-body"><span class="overview-event-title">美国多地民众继续抗议对古巴的袭击</span><span class="overview-event-meta"><strong>12 国样本同报</strong>　中国、日本、韩国、印度、印尼、加拿大、墨西哥、德国、意大利、西班牙、澳大利亚、南非</span></span></button></li><li class="overview-event is-major" data-event="evt_178e7e89b0"><button class="overview-event-link" type="button" data-event="evt_178e7e89b0"><span class="overview-rank">09</span><span class="overview-event-body"><span class="overview-event-title">俄罗斯与乌克兰再次互换350名被扣押人员</span><span class="overview-event-meta"><strong>9 国样本同报</strong>　中国、日本、韩国、印度、英国、德国、法国、西班牙、俄罗斯</span></span></button></li><li class="overview-event is-major" data-event="evt_44c6f5c998"><button class="overview-event-link" type="button" data-event="evt_44c6f5c998"><span class="overview-rank">08</span><span class="overview-event-body"><span class="overview-event-title">新年庆祝活动直播：印度迎来2027年</span><span class="overview-event-original" lang="und">New Year celebrations LIVE: India rings in 2027</span><span class="overview-event-meta"><strong>8 国样本同报</strong>　印度、印尼、美国、英国、德国、法国、意大利、澳大利亚</span></span></button></li><li class="overview-event" data-event="evt_9adee73554"><button class="overview-event-link" type="button" data-event="evt_9adee73554"><span class="overview-rank">06</span><span class="overview-event-body"><span class="overview-event-title">元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C</span><span class="overview-event-meta"><strong>6 国样本同报</strong>　中国、韩国、印度、巴西、墨西哥、南非</span></span></button></li><li class="overview-event" data-event="evt_6c9fd1b8b0"><button class="overview-event-link" type="button" data-event="evt_6c9fd1b8b0"><span class="overview-rank">05</span><span class="overview-event-body"><span class="overview-event-title">消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹</span><span class="overview-event-original" lang="und">US intelligence has not found that Cuba is developing missiles cited by Trump, sources say</span><span class="overview-event-meta"><strong>5 国样本同报</strong>　印尼、美国、巴西、英国、法国</span></span></button></li><li class="overview-event" data-event="evt_a012353f92"><button class="overview-event-link" type="button" data-event="evt_a012353f92"><span class="overview-rank">05</span><span class="overview-event-body"><span class="overview-event-title">特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益</span><span class="overview-event-original" lang="und">Trump signs bill banning Chinese autos from US for at least 15 years, handing a win to US automakers</span><span class="overview-event-meta"><strong>5 国样本同报</strong>　美国、德国、意大利、澳大利亚、南非</span></span></button></li><li class="overview-event" data-event="evt_821f7f0b60"><button class="overview-event-link" type="button" data-event="evt_821f7f0b60"><span class="overview-rank">04</span><span class="overview-event-body"><span class="overview-event-title">土耳其一辆大巴坠下50米悬崖，造成至少23人死亡</span><span class="overview-event-original" lang="und">Ônibus cai de penhasco de 50 metros e deixa ao menos 23 mortos na Turquia</span><span class="overview-event-meta"><strong>4 国样本同报</strong>　巴西、加拿大、德国、俄罗斯</span></span></button></li><li class="overview-event" data-event="evt_e73d72883d"><button class="overview-event-link" type="button" data-event="evt_e73d72883d"><span class="overview-rank">04</span><span class="overview-event-body"><span class="overview-event-title">弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州</span><span class="overview-event-original" lang="und">Virginia becomes 5th state this month to declare emergency due to escalating cyberattacks</span><span class="overview-event-meta"><strong>4 国样本同报</strong>　美国、法国、意大利、澳大利亚</span></span></button></li><li class="overview-event" data-event="evt_b328f62933"><button class="overview-event-link" type="button" data-event="evt_b328f62933"><span class="overview-rank">04</span><span class="overview-event-body"><span class="overview-event-title">查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行</span><span class="overview-event-original" lang="und">J&amp;K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez</span><span class="overview-event-meta"><strong>4 国样本同报</strong>　印度、美国、英国、俄罗斯</span></span></button></li><li class="overview-event" data-event="evt_e57990d5d7"><button class="overview-event-link" type="button" data-event="evt_e57990d5d7"><span class="overview-rank">03</span><span class="overview-event-body"><span class="overview-event-title">国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力</span><span class="overview-event-meta"><strong>3 国样本同报</strong>　中国、日本、印度</span></span></button></li><li class="overview-event" data-event="evt_509b07fc9f"><button class="overview-event-link" type="button" data-event="evt_509b07fc9f"><span class="overview-rank">03</span><span class="overview-event-body"><span class="overview-event-title">德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继</span><span class="overview-event-meta"><strong>3 国样本同报</strong>　中国、美国、德国</span></span></button></li><li class="overview-event" data-event="evt_688c0c282f"><button class="overview-event-link" type="button" data-event="evt_688c0c282f"><span class="overview-rank">03</span><span class="overview-event-body"><span class="overview-event-title">除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻</span><span class="overview-event-original" lang="und">Silvester: Sprit-Probleme bei Berliner Feuerwehr, Männer beim Böllern schwer verletzt – News</span><span class="overview-event-meta"><strong>3 国样本同报</strong>　德国、意大利、南非</span></span></button></li><li class="overview-event" data-event="evt_68b0cfd39c"><button class="overview-event-link" type="button" data-event="evt_68b0cfd39c"><span class="overview-rank">02</span><span class="overview-event-body"><span class="overview-event-title">今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅</span><span class="overview-event-original" lang="und">Stock market today: Dow, S&amp;P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump</span><span class="overview-event-meta"><strong>2 国样本同报</strong>　印度、美国</span></span></button></li><li class="overview-event" data-event="evt_0df508a0fc"><button class="overview-event-link" type="button" data-event="evt_0df508a0fc"><span class="overview-rank">02</span><span class="overview-event-body"><span class="overview-event-title">大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散</span><span class="overview-event-original" lang="und">Mouvement de foule autour de la cathédrale : un individu ayant crié « Allah akbar » interpellé, le périmètre évacué</span><span class="overview-event-meta"><strong>2 国样本同报</strong>　英国、法国</span></span></button></li></ol>
+    <h3 class="sr-only" id="overview-events-title">多国同报</h3>
+    <ol class="overview-events cover"><li class="overview-event is-lead is-major" data-event="evt_2b9dca02ad">
+      <button class="overview-event-link" type="button" data-event="evt_2b9dca02ad" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">01</span>
+        <span class="overview-event-body"><span class="overview-event-meta"><strong>12 国样本同报</strong><span class="cover-source">新华网</span></span><span class="overview-event-title">特朗普称尚未决定是否再袭伊朗</span><span class="cover-action">对照各国标题 <span aria-hidden="true">→</span></span></span>
+      </button>
+    </li></ol>
+    <div id="guide-slot"></div>
+    <ol class="overview-events" start="2"><li class="overview-event is-major" data-event="evt_660f91dab9">
+      <button class="overview-event-link" type="button" data-event="evt_660f91dab9" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">02</span>
+        <span class="overview-event-body"><span class="overview-event-title">美国多地民众继续抗议对古巴的袭击</span><span class="overview-event-meta"><strong>12 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event is-major" data-event="evt_178e7e89b0">
+      <button class="overview-event-link" type="button" data-event="evt_178e7e89b0" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">03</span>
+        <span class="overview-event-body"><span class="overview-event-title">俄罗斯与乌克兰再次互换350名被扣押人员</span><span class="overview-event-meta"><strong>9 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event is-major" data-event="evt_44c6f5c998">
+      <button class="overview-event-link" type="button" data-event="evt_44c6f5c998" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">04</span>
+        <span class="overview-event-body"><span class="overview-event-title">新年庆祝活动直播：印度迎来2027年</span><span class="overview-event-original" lang="und">New Year celebrations LIVE: India rings in 2027</span><span class="overview-event-meta"><strong>8 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_9adee73554">
+      <button class="overview-event-link" type="button" data-event="evt_9adee73554" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">05</span>
+        <span class="overview-event-body"><span class="overview-event-title">元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C</span><span class="overview-event-meta"><strong>6 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_6c9fd1b8b0">
+      <button class="overview-event-link" type="button" data-event="evt_6c9fd1b8b0" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">06</span>
+        <span class="overview-event-body"><span class="overview-event-title">消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹</span><span class="overview-event-original" lang="und">US intelligence has not found that Cuba is developing missiles cited by Trump, sources say</span><span class="overview-event-meta"><strong>5 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_a012353f92">
+      <button class="overview-event-link" type="button" data-event="evt_a012353f92" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">07</span>
+        <span class="overview-event-body"><span class="overview-event-title">特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益</span><span class="overview-event-original" lang="und">Trump signs bill banning Chinese autos from US for at least 15 years, handing a win to US automakers</span><span class="overview-event-meta"><strong>5 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_821f7f0b60">
+      <button class="overview-event-link" type="button" data-event="evt_821f7f0b60" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">08</span>
+        <span class="overview-event-body"><span class="overview-event-title">土耳其一辆大巴坠下50米悬崖，造成至少23人死亡</span><span class="overview-event-original" lang="und">Ônibus cai de penhasco de 50 metros e deixa ao menos 23 mortos na Turquia</span><span class="overview-event-meta"><strong>4 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_e73d72883d">
+      <button class="overview-event-link" type="button" data-event="evt_e73d72883d" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">09</span>
+        <span class="overview-event-body"><span class="overview-event-title">弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州</span><span class="overview-event-original" lang="und">Virginia becomes 5th state this month to declare emergency due to escalating cyberattacks</span><span class="overview-event-meta"><strong>4 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_b328f62933">
+      <button class="overview-event-link" type="button" data-event="evt_b328f62933" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">10</span>
+        <span class="overview-event-body"><span class="overview-event-title">查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行</span><span class="overview-event-original" lang="und">J&amp;K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez</span><span class="overview-event-meta"><strong>4 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_e57990d5d7">
+      <button class="overview-event-link" type="button" data-event="evt_e57990d5d7" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">11</span>
+        <span class="overview-event-body"><span class="overview-event-title">国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力</span><span class="overview-event-meta"><strong>3 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_509b07fc9f">
+      <button class="overview-event-link" type="button" data-event="evt_509b07fc9f" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">12</span>
+        <span class="overview-event-body"><span class="overview-event-title">德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继</span><span class="overview-event-meta"><strong>3 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_688c0c282f">
+      <button class="overview-event-link" type="button" data-event="evt_688c0c282f" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">13</span>
+        <span class="overview-event-body"><span class="overview-event-title">除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻</span><span class="overview-event-original" lang="und">Silvester: Sprit-Probleme bei Berliner Feuerwehr, Männer beim Böllern schwer verletzt – News</span><span class="overview-event-meta"><strong>3 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_68b0cfd39c">
+      <button class="overview-event-link" type="button" data-event="evt_68b0cfd39c" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">14</span>
+        <span class="overview-event-body"><span class="overview-event-title">今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅</span><span class="overview-event-original" lang="und">Stock market today: Dow, S&amp;P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump</span><span class="overview-event-meta"><strong>2 国样本同报</strong></span></span>
+      </button>
+    </li><li class="overview-event" data-event="evt_0df508a0fc">
+      <button class="overview-event-link" type="button" data-event="evt_0df508a0fc" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">15</span>
+        <span class="overview-event-body"><span class="overview-event-title">大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散</span><span class="overview-event-original" lang="und">Mouvement de foule autour de la cathédrale : un individu ayant crié « Allah akbar » interpellé, le périmètre évacué</span><span class="overview-event-meta"><strong>2 国样本同报</strong></span></span>
+      </button>
+    </li></ol>
+    <a href="event.html" class="all-reports">查看全部事件档案 →</a>
   </section>
   <section class="overview-section" aria-labelledby="overview-countries-title">
     <h3 class="overview-section-title" id="overview-countries-title">各国头条 · 亚洲优先</h3>
     <div class="overview-regions"><div class="overview-region"><div class="overview-region-title">亚洲 · 5</div><ul class="overview-countries"><li><a class="overview-country" href="#CN" data-code="CN"><span class="overview-country-name">中国</span><span class="overview-country-title" lang="zh">国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力</span></a></li><li><a class="overview-country" href="#JP" data-code="JP"><span class="overview-country-name">日本</span><span class="overview-country-title" lang="zh-CN">能登半岛地震明天将满3年 基础设施恢复推进的同时……仍有1.2万多人生活在临时住宅等(日テレNEWS NNN)</span><span class="overview-country-original" lang="ja">能登半島地震からあすで3年 インフラ復旧進む一方...1万2000人以上がいまも仮設住宅などで生活(日テレNEWS NNN)</span></a></li><li><a class="overview-country" href="#KR" data-code="KR"><span class="overview-country-name">韩国</span><span class="overview-country-title" lang="zh-CN">“3、2、1 新年愿望实现吧！” 冒着零下15度 光化门聚集1万人</span><span class="overview-country-original" lang="ko">&quot;3,2,1 새해 소원 이루리!&quot; 영하 15도 뚫고 광화문에 1만명</span></a></li><li><a class="overview-country" href="#IN" data-code="IN"><span class="overview-country-name">印度</span><span class="overview-country-title" lang="zh-CN">查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行</span><span class="overview-country-original" lang="en">J&amp;K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez</span></a></li><li><a class="overview-country" href="#ID" data-code="ID"><span class="overview-country-name">印尼</span><span class="overview-country-title" lang="zh-CN">无人机表演点亮2027年跨年夜HI环岛庆典</span><span class="overview-country-original" lang="id">Drone Show Ramaikan Perayaan Malam Tahun Baru 2027 di Bundaran HI</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">美洲 · 4</div><ul class="overview-countries"><li><a class="overview-country" href="#US" data-code="US"><span class="overview-country-name">美国</span><span class="overview-country-title" lang="zh-CN">伊朗表示已准备好再次开战，特朗普正权衡是否恢复打击</span><span class="overview-country-original" lang="en">Iran says it is ready for renewed war as Trump weighs resuming strikes</span></a></li><li><a class="overview-country" href="#BR" data-code="BR"><span class="overview-country-name">巴西</span><span class="overview-country-title" lang="zh-CN">卢拉将玛丽娜·席尔瓦边缘化并称其“疲惫”，在网络上遭到猛烈批评</span><span class="overview-country-original" lang="pt">Lula recebe saraivada de críticas na internet após escantear Marina Silva e chamá-la de ‘cansada’</span></a></li><li><a class="overview-country" href="#CA" data-code="CA"><span class="overview-country-name">加拿大</span><span class="overview-country-title" lang="zh-CN">美国发动打击后，渥太华未为在古巴的加拿大人提供航班</span><span class="overview-country-original" lang="en">Ottawa not offering flights for Canadians in Cuba after U.S. strikes</span></a></li><li><a class="overview-country" href="#MX" data-code="MX"><span class="overview-country-name">墨西哥</span><span class="overview-country-title" lang="zh-CN">在联合国，各方强烈谴责美国对古巴的袭击；会议未通过决议即告结束</span><span class="overview-country-original" lang="es">En la ONU, rotundo repudio al ataque de EU contra Cuba; concluye sesión sin resolución</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">欧洲 · 6</div><ul class="overview-countries"><li><a class="overview-country" href="#GB" data-code="GB"><span class="overview-country-name">英国</span><span class="overview-country-title" lang="zh-CN">观看世界各地迎接2027年的跨年庆祝活动直播</span><span class="overview-country-original" lang="en">Watch New Year&#39;s Eve celebrations live as world rings in 2027</span></a></li><li><a class="overview-country" href="#DE" data-code="DE"><span class="overview-country-name">德国</span><span class="overview-country-title" lang="zh-CN">除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻</span><span class="overview-country-original" lang="de">Silvester: Sprit-Probleme bei Berliner Feuerwehr, Männer beim Böllern schwer verletzt – News</span></a></li><li><a class="overview-country" href="#FR" data-code="FR"><span class="overview-country-name">法国</span><span class="overview-country-title" lang="zh-CN">直播，2027年新年 | 埃马纽埃尔·马克龙在向法国人发表最后一次新年致辞时承认，十年间他“并非事事成功”，并认为“历史将评判”他的政绩</span><span class="overview-country-original" lang="fr">EN DIRECT, Nouvel An 2027 | Emmanuel Macron reconnaît, lors de ses derniers vœux aux Français, qu’il n’a « pas tout réussi » en dix ans, et estime que « l’histoire jugera » son bilan</span></a></li><li><a class="overview-country" href="#IT" data-code="IT"><span class="overview-country-name">意大利</span><span class="overview-country-title" lang="zh-CN">马塔雷拉以人类之名发表讲话：“反对炮舰政策”。寄语青年：让恐惧化为勇气</span><span class="overview-country-original" lang="it">Mattarella, discorso nel nome dell’umanità: “No alle cannoniere”. Ai giovani: paura diventi coraggio</span></a></li><li><a class="overview-country" href="#ES" data-code="ES"><span class="overview-country-name">西班牙</span><span class="overview-country-title" lang="zh-CN">费霍参加与费利佩六世国王的磋商轮次 26年12月29日</span><span class="overview-country-original" lang="es">Feijóo en la ronda de consultas con S.M. el Rey Felipe VI 29.12.26</span></a></li><li><a class="overview-country" href="#RU" data-code="RU"><span class="overview-country-name">俄罗斯</span><span class="overview-country-title" lang="zh-CN">俄罗斯与乌克兰进行了2026年最后一次战俘交换</span><span class="overview-country-original" lang="ru">Россия и Украина провели последний в 2026 году обмен пленными</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">大洋洲 · 1</div><ul class="overview-countries"><li><a class="overview-country" href="#AU" data-code="AU"><span class="overview-country-name">澳大利亚</span><span class="overview-country-title" lang="zh-CN">前部长称，约翰·霍华德与彼得·科斯特洛领导层‘交易’曝光曾在2006年引发内阁巨大风波</span><span class="overview-country-original" lang="en">Revelation of John Howard-Peter Costello leadership ‘deal’ sparked huge cabinet row in 2006, former minister says</span></a></li></ul></div><div class="overview-region"><div class="overview-region-title">非洲 · 1</div><ul class="overview-countries"><li><a class="overview-country" href="#ZA" data-code="ZA"><span class="overview-country-name">南非</span><span class="overview-country-title" lang="zh-CN">元旦天气：6省出现风暴、冰雹和洪水；林波波省和普马兰加省炎热</span><span class="overview-country-original" lang="en">New Year’s Day weather: Storms, hail, flooding in 6 provinces; hot in Limpopo, Mpumalanga</span></a></li></ul></div></div>
   </section>
 </section>
+    <section id="time-view" hidden aria-labelledby="time-heading">
+      <div class="report-tools"><button type="button" id="time-back">← 返回</button><span>北京时间</span></div>
+      <h2 id="time-heading">时间切片</h2>
+      <div class="time-stops"><button type="button">上期 12/31 20:00</button><button type="button">本期 1/1 02:00</button></div>
+      <input id="time-range" type="range" min="0" max="1" step="1" value="1" aria-label="选择快照">
+      <p id="time-status" aria-live="polite"></p><div id="time-list"></div>
+    </section>
+    <section id="report-view" hidden aria-labelledby="report-title">
+      <div class="report-tools"><button id="report-back" type="button">← 世界总览</button><a id="report-archive" href="event.html">事件档案 ↗</a></div>
+      <h2 id="report-title"></h2>
+      <div class="report-tools"><strong id="report-count"></strong><button id="pair-toggle" type="button" aria-pressed="false">两国对照</button></div>
+      <div id="pair-selectors" hidden></div>
+      <div id="reports"></div>
+    </section>
 <article class="country" data-code="CN" data-country="CN" data-region="asia" aria-labelledby="country-CN">
   <header class="country-header">
     <div class="country-name"><h2 id="country-CN">中国</h2><span class="country-code">CN</span></div>
@@ -1920,8 +2186,9 @@ body.is-intro-sliding #universe canvas{transition:transform 1400ms cubic-bezier(
 <script src="assets/immersive/country-arcs.js"></script>
 <script src="assets/immersive/country-shapes.js"></script>
 <script>
-var POINTS=[{"code":"CN","name":"中国","lon":104,"lat":36},{"code":"JP","name":"日本","lon":138,"lat":36},{"code":"KR","name":"韩国","lon":128,"lat":36},{"code":"IN","name":"印度","lon":78,"lat":22},{"code":"ID","name":"印尼","lon":113,"lat":-2},{"code":"US","name":"美国","lon":-98,"lat":39},{"code":"BR","name":"巴西","lon":-51,"lat":-10},{"code":"CA","name":"加拿大","lon":-106,"lat":56},{"code":"MX","name":"墨西哥","lon":-102,"lat":23},{"code":"GB","name":"英国","lon":-2,"lat":54},{"code":"DE","name":"德国","lon":10,"lat":51},{"code":"FR","name":"法国","lon":2,"lat":47},{"code":"IT","name":"意大利","lon":12,"lat":42},{"code":"ES","name":"西班牙","lon":-4,"lat":40},{"code":"RU","name":"俄罗斯","lon":100,"lat":61},{"code":"AU","name":"澳大利亚","lon":133,"lat":-25},{"code":"ZA","name":"南非","lon":24,"lat":-29}];
-var EVENT_LINKS={"evt_e57990d5d7":{"label":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","original":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","translation":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","count":3,"codes":["CN","JP","IN"]},"evt_9adee73554":{"label":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","original":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","translation":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","count":6,"codes":["CN","KR","IN","BR","MX","ZA"]},"evt_660f91dab9":{"label":"美国多地民众继续抗议对古巴的袭击","original":"美国多地民众继续抗议对古巴的袭击","translation":"美国多地民众继续抗议对古巴的袭击","count":12,"codes":["CN","JP","KR","IN","ID","CA","MX","DE","IT","ES","AU","ZA"]},"evt_2b9dca02ad":{"label":"特朗普称尚未决定是否再袭伊朗","original":"特朗普称尚未决定是否再袭伊朗","translation":"特朗普称尚未决定是否再袭伊朗","count":12,"codes":["CN","JP","KR","IN","ID","US","GB","DE","FR","IT","RU","AU"]},"evt_509b07fc9f":{"label":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","original":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","translation":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","count":3,"codes":["CN","US","DE"]},"evt_178e7e89b0":{"label":"俄罗斯与乌克兰再次互换350名被扣押人员","original":"俄罗斯与乌克兰再次互换350名被扣押人员","translation":"俄罗斯与乌克兰再次互换350名被扣押人员","count":9,"codes":["CN","JP","KR","IN","GB","DE","FR","ES","RU"]},"evt_b328f62933":{"label":"查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行","original":"J&K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez","translation":"查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行","count":4,"codes":["IN","US","GB","RU"]},"evt_44c6f5c998":{"label":"新年庆祝活动直播：印度迎来2027年","original":"New Year celebrations LIVE: India rings in 2027","translation":"新年庆祝活动直播：印度迎来2027年","count":8,"codes":["IN","ID","US","GB","DE","FR","IT","AU"]},"evt_68b0cfd39c":{"label":"今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅","original":"Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump","translation":"今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅","count":2,"codes":["IN","US"]},"evt_6c9fd1b8b0":{"label":"消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹","original":"US intelligence has not found that Cuba is developing missiles cited by Trump, sources say","translation":"消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹","count":5,"codes":["ID","US","BR","GB","FR"]},"evt_14d9bcae7e":{"label":"强大气河流风暴将在除夕夜侵袭加州，降雨来袭","original":"Rains hit California as a major atmospheric river storm is set to soak New Year’s Eve","translation":"强大气河流风暴将在除夕夜侵袭加州，降雨来袭","count":2,"codes":["US","CA"]},"evt_e73d72883d":{"label":"弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州","original":"Virginia becomes 5th state this month to declare emergency due to escalating cyberattacks","translation":"弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州","count":4,"codes":["US","FR","IT","AU"]},"evt_a012353f92":{"label":"特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益","original":"Trump signs bill banning Chinese autos from US for at least 15 years, handing a win to US automakers","translation":"特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益","count":5,"codes":["US","DE","IT","AU","ZA"]},"evt_9dc96b2071":{"label":"美国对加拿大汽车和钢铁的新关税将于元旦生效","original":"New US tariffs on Canadian autos, steel set to go into effect on New Year’s Day","translation":"美国对加拿大汽车和钢铁的新关税将于元旦生效","count":2,"codes":["US","CA"]},"evt_821f7f0b60":{"label":"土耳其一辆大巴坠下50米悬崖，造成至少23人死亡","original":"Ônibus cai de penhasco de 50 metros e deixa ao menos 23 mortos na Turquia","translation":"土耳其一辆大巴坠下50米悬崖，造成至少23人死亡","count":4,"codes":["BR","CA","DE","RU"]},"evt_4a4f770e52":{"label":"特朗普对精炼铜征收15%关税，自1月1日起生效","original":"Trump imposes 15% tariff on refined copper, starting Jan. 1","translation":"特朗普对精炼铜征收15%关税，自1月1日起生效","count":2,"codes":["CA","DE"]},"evt_97da1bdcc6":{"label":"英国天气：风暴埃里克逼近，发布降雪、结冰和大风预警","original":"UK weather: Warnings for snow, ice and wind as Storm Eric heads to the UK","translation":"英国天气：风暴埃里克逼近，发布降雪、结冰和大风预警","count":2,"codes":["GB","FR"]},"evt_0df508a0fc":{"label":"大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散","original":"Mouvement de foule autour de la cathédrale : un individu ayant crié « Allah akbar » interpellé, le périmètre évacué","translation":"大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散","count":2,"codes":["GB","FR"]},"evt_688c0c282f":{"label":"除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻","original":"Silvester: Sprit-Probleme bei Berliner Feuerwehr, Männer beim Böllern schwer verletzt – News","translation":"除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻","count":3,"codes":["DE","IT","ZA"]}};
+var POINTS=[{"code":"CN","name":"中国","lon":104,"lat":36,"available":true},{"code":"JP","name":"日本","lon":138,"lat":36,"available":true},{"code":"KR","name":"韩国","lon":128,"lat":36,"available":true},{"code":"IN","name":"印度","lon":78,"lat":22,"available":true},{"code":"ID","name":"印尼","lon":113,"lat":-2,"available":true},{"code":"US","name":"美国","lon":-98,"lat":39,"available":true},{"code":"BR","name":"巴西","lon":-51,"lat":-10,"available":true},{"code":"CA","name":"加拿大","lon":-106,"lat":56,"available":true},{"code":"MX","name":"墨西哥","lon":-102,"lat":23,"available":true},{"code":"GB","name":"英国","lon":-2,"lat":54,"available":true},{"code":"DE","name":"德国","lon":10,"lat":51,"available":true},{"code":"FR","name":"法国","lon":2,"lat":47,"available":true},{"code":"IT","name":"意大利","lon":12,"lat":42,"available":true},{"code":"ES","name":"西班牙","lon":-4,"lat":40,"available":true},{"code":"RU","name":"俄罗斯","lon":100,"lat":61,"available":true},{"code":"AU","name":"澳大利亚","lon":133,"lat":-25,"available":true},{"code":"ZA","name":"南非","lon":24,"lat":-29,"available":true}];
+var EVENT_LINKS={"evt_e57990d5d7":{"label":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","original":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","translation":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","count":3,"codes":["CN","JP","IN"],"reports":{"CN":{"titleOriginal":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","titleDisplay":"国际媒体热议习近平主席新年贺词:传递中华文化“光彩熠熠”的魅力","lang":"zh","publisher":"中国新闻网","rank":1,"summary":"","url":"https://www.chinanews.com.cn/gj/2027/01-01/10758284.shtml","linkDecoded":true},"JP":{"titleOriginal":"中国の習近平国家主席 新年挨拶で台湾統一に改めて意欲 2027年の共産党大会に向け結束を呼びかけ","titleDisplay":"中国国家主席习近平在新年致辞中重申统一台湾的意愿，并呼吁为2027年中共党代会团结一致","lang":"ja","publisher":"Yahoo!ニュース","rank":11,"summary":"","url":"","linkDecoded":false},"IN":{"titleOriginal":"Full text: President Xi Jinping's 2027 New Year Message","titleDisplay":"Full text: President Xi Jinping's 2027 New Year Message","lang":"en","publisher":"Global Times","rank":12,"summary":"","url":"","linkDecoded":false}}},"evt_9adee73554":{"label":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","original":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","translation":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","count":6,"codes":["CN","KR","IN","BR","MX","ZA"],"reports":{"CN":{"titleOriginal":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","titleDisplay":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","lang":"zh","publisher":"紫牛新闻","rank":2,"summary":"","url":"https://www.yzwb.net/news/jiangsu/202612/t20261231_428225.html","linkDecoded":true},"KR":{"titleOriginal":"서울 낮 영하 8도...새해 첫날 종일 한파","titleDisplay":"首尔白天零下8度……新年第一天全天寒潮","lang":"ko","publisher":"KBS 뉴스","rank":6,"summary":"该报道标题称首尔白天零下8度，新年第一天全天寒潮，但正文显示所请求的页面无法找到，仅提供客服电话02-781-1000（上午8点至下午6点）和邮箱news@kbs.co.kr，未提供具体天气数据或影响信息。","url":"https://news.kbs.co.kr/news/view.do?ncd","linkDecoded":true},"IN":{"titleOriginal":"Delhi records minimum temperature of 7 degrees Celsius; AQI at 237","titleDisplay":"Delhi records minimum temperature of 7 degrees Celsius; AQI at 237","lang":"en","publisher":"The New Indian Express","rank":9,"summary":"","url":"","linkDecoded":false},"BR":{"titleOriginal":"Frente fria, calor de 31°C e virada com guarda-chuva: a combinação meteorológica que vai marcar a chegada de 2027 no Brasil","titleDisplay":"Frente fria, calor de 31°C e virada com guarda-chuva: a combinação meteorológica que vai marcar a chegada de 2027 no Brasil","lang":"pt","publisher":"CNN Brasil","rank":10,"summary":"","url":"","linkDecoded":false},"MX":{"titleOriginal":"Tres frentes fríos afectarán a México antes de Año Nuevo; se prevén lluvias, vientos y bajas temperaturas","titleDisplay":"三股冷锋将在新年前影响墨西哥；预计有降雨、大风和低温","lang":"es","publisher":"UnoTV","rank":7,"summary":"墨西哥国家气象局预报，冷锋15、16、17将在2026年年底前接连影响墨西哥。冷锋15于周日快速移过墨西哥湾沿岸，带来75至150毫米的强降雨、100至120公里/小时的北风阵风，并使北部、中部和东部气温下降。冷锋16于12月28日从北部边境进入，带来强阵风和扬沙，当晚移入美国得克萨斯州后不再影响墨西哥。冷锋17将于12月29日至31日逼近西北部，与高空槽及极地、副热带急流相互作用。","url":"https://www.unotv.com/clima/tres-frentes-frios-afectaran-a-mexico-antes-de-ano-nuevo-se-preven-lluvias-vientos-y-bajas-temperaturas/","linkDecoded":true},"ZA":{"titleOriginal":"New Year’s Day weather: Storms, hail, flooding in 6 provinces; hot in Limpopo, Mpumalanga","titleDisplay":"元旦天气：6省出现风暴、冰雹和洪水；林波波省和普马兰加省炎热","lang":"en","publisher":"News24","rank":1,"summary":"南非气象局预计，元旦期间该国北部和东部大片地区将出现强雷暴，可能带来洪水、大量小冰雹和破坏性大风，影响夸祖鲁-纳塔尔、自由州、普马兰加、豪登、西北和林波波6省。其中夸祖鲁-纳塔尔西部、自由州东北部及普马兰加中南部发布橙色5级预警，其余相关地区为黄色2级预警。林波波东北部和普马兰加低地预计将出现极热天气。","url":"https://www.news24.com/southafrica/weather/new-years-day-weather-storms-hail-flooding-in-6-provinces-hot-in-limpopo-mpumalanga-20261231/","linkDecoded":true}}},"evt_660f91dab9":{"label":"美国多地民众继续抗议对古巴的袭击","original":"美国多地民众继续抗议对古巴的袭击","translation":"美国多地民众继续抗议对古巴的袭击","count":12,"codes":["CN","JP","KR","IN","ID","CA","MX","DE","IT","ES","AU","ZA"],"reports":{"CN":{"titleOriginal":"美国多地民众继续抗议对古巴的袭击","titleDisplay":"美国多地民众继续抗议对古巴的袭击","lang":"zh","publisher":"中国网新闻中心","rank":3,"summary":"","url":"http://news.china.com.cn/2026-12/31/content_118834955.shtml","linkDecoded":true},"JP":{"titleOriginal":"トランプ大統領、キューバ攻撃を連邦議会へ正式通知...無人機拠点の海軍造船所を標的と説明","titleDisplay":"特朗普总统正式向联邦国会通报对古巴的打击……称目标是无人机基地的海军造船厂","lang":"ja","publisher":"読売新聞","rank":2,"summary":"据美国CNN等30日报道，特朗普总统在29日致函联邦议会，正式通知对古巴发动攻击。信中称，此次行动针对古巴首都哈瓦那一处海军造船所，该处是古巴攻击型无人机的开发与储存据点，行动旨在保护美国本土、推进国家利益，并称已尽量减少平民伤亡，美军地面部队未参与。该通知依据1973年制定的战争权限法，该法要求总统在未获议会批准时，须于攻击开始后48小时内通知议会。","url":"https://www.yomiuri.co.jp/world/20261231-GYT1T00082/","linkDecoded":true},"KR":{"titleOriginal":"“트럼프, 쿠바 국영자산 매각 요구 거부되자 공습했다”","titleDisplay":"“트럼프, 쿠바 국영자산 매각 요구 거부되자 공습했다”","lang":"ko","publisher":"한겨레","rank":13,"summary":"","url":"","linkDecoded":false},"IN":{"titleOriginal":"‘Surrender? Never’: Cuba president defies Trump after US strikes, claims ‘pots and pans’ factory hit","titleDisplay":"‘Surrender? Never’: Cuba president defies Trump after US strikes, claims ‘pots and pans’ factory hit","lang":"en","publisher":"The Times of India","rank":14,"summary":"","url":"","linkDecoded":false},"ID":{"titleOriginal":"Setelah Bom dan Sanksi, Apa yang Diincar Trump di Kuba?","titleDisplay":"在炸弹与制裁之后，特朗普在古巴图谋什么？","lang":"id","publisher":"detikNews","rank":5,"summary":"美国对古巴发动军事打击，标志着华盛顿与哈瓦那关系进入新阶段，施压手段从经济制裁转向军事力量。特朗普称袭击摧毁了哈瓦那港的军事设施和无人机生产设施，美方宣称任务成功，并警告若古巴报复将发动后续打击。柏林自由大学学者迈霍尔德认为，这是此前以经济压力推动古巴政权更迭战略的延续，但结果尚不明确、成功机会不确定。迈阿密大学历史学家布斯塔曼特推测，美方主要目的是迫使古巴领导层谈判，要求包括政治改革、明确的领导层更替以及向美国投资开放经济，但影响可能造成灾难。","url":"https://news.detik.com/dw/d-8821596/setelah-bom-dan-sanksi-apa-yang-diincar-trump-di-kuba","linkDecoded":true},"CA":{"titleOriginal":"Ottawa not offering flights for Canadians in Cuba after U.S. strikes","titleDisplay":"美国发动打击后，渥太华未为在古巴的加拿大人提供航班","lang":"en","publisher":"Global News","rank":1,"summary":"美国对古巴发动空袭后，加拿大政府未安排政府主导的撤离航班。截至周四，全球事务部登记在古巴的加拿大人共1,694人，该数字仅为估算。发言人表示，目前仍有国际航空公司的商业航班可用，但航班可能随时减少，建议加拿大人在安全情况下考虑离境。加拿大已将古巴旅行警告升至4级，建议避免所有旅行；加拿大主要航空公司今年早些时候因古巴航空燃油短缺已停飞。自周一起，紧急响应中心已收到113起相关咨询。外长阿南德与美国国务卿鲁比奥通话，重申应优先外交、避免进一步军事行动。","url":"https://globalnews.ca/news/12211243/us-strikes-cuba-canada-flights/","linkDecoded":true},"MX":{"titleOriginal":"En la ONU, rotundo repudio al ataque de EU contra Cuba; concluye sesión sin resolución","titleDisplay":"在联合国，各方强烈谴责美国对古巴的袭击；会议未通过决议即告结束","lang":"es","publisher":"La Jornada","rank":1,"summary":"","url":"https://www.jornada.com.mx/noticia/2026/12/29/mundo/sin-medidas-contra-eu-concluye-sesion-de-emergencia-del-consejo-de-seguridad-por-ataques-a-cuba","linkDecoded":true},"DE":{"titleOriginal":"US-Angriff auf Kuba: Kubas Militär zeigt nach US-Angriff Präsenz in Havanna","titleDisplay":"美国袭击古巴：古巴军方在美国袭击后在哈瓦那展示存在","lang":"de","publisher":"DIE ZEIT","rank":5,"summary":"","url":"https://www.zeit.de/politik/ausland/2026-12/us-angriffe-kuba-havanna-militaer-miguel-diaz-canel","linkDecoded":true},"IT":{"titleOriginal":"Cuba, Trump: 'Lavoriamo a evacuazione'. Soldati cubani a L'Avana","titleDisplay":"古巴，特朗普：“我们正在筹备撤离”。古巴士兵现身哈瓦那","lang":"it","publisher":"Sky TG24","rank":5,"summary":"美国总统特朗普在接受NBC新闻采访时表示，其政府正在努力撤离滞留在古巴的美国人，但未透露细节。与此同时，路透社援引三名目击者称，在美国袭击数日后，哈瓦那多个战略地点出现武装军车和士兵。古巴总统迪亚斯-卡内尔表示古巴处于最高戒备状态，将尽力避免军事升级但保留自卫权，并呼吁与美国进行“尊重、严肃、负责”的对话。特朗普还称，据以色列情报，古巴无人机可能瞄准其佛罗里达州海湖庄园，但他认为只要知情就不危险。","url":"https://tg24.sky.it/mondo/2026/12/31/usa-cuba-trump-news-diretta","linkDecoded":true},"ES":{"titleOriginal":"Última hora del ataque de Estados Unidos a Cuba, en directo | La amenaza de Trump, tensión en la ONU y qué pasa con los vuelos de Air Europa","titleDisplay":"美国袭击古巴最新消息直播｜特朗普的威胁、联合国紧张局势以及欧洲航空的航班情况","lang":"es","publisher":"El Periódico","rank":2,"summary":"","url":"https://www.elperiodico.com/es/internacional/20261231/directo-eeuu-ataca-cuba-ultima-hora-reacciones-consecuencias-137867779","linkDecoded":true},"AU":{"titleOriginal":"Cuba leader calls for dialogue as the CIA ‘finds Havana’s drones couldn’t reach the US’","titleDisplay":"Cuba leader calls for dialogue as the CIA ‘finds Havana’s drones couldn’t reach the US’","lang":"en","publisher":"The Australian","rank":12,"summary":"","url":"","linkDecoded":false},"ZA":{"titleOriginal":"‘Lift US blockade now’: South Africans take Cuba solidarity protest to US consulate","titleDisplay":"‘Lift US blockade now’: South Africans take Cuba solidarity protest to US consulate","lang":"en","publisher":"Daily Maverick","rank":13,"summary":"","url":"","linkDecoded":false}}},"evt_2b9dca02ad":{"label":"特朗普称尚未决定是否再袭伊朗","original":"特朗普称尚未决定是否再袭伊朗","translation":"特朗普称尚未决定是否再袭伊朗","count":12,"codes":["CN","JP","KR","IN","ID","US","GB","DE","FR","IT","RU","AU"],"reports":{"CN":{"titleOriginal":"特朗普称尚未决定是否再袭伊朗","titleDisplay":"特朗普称尚未决定是否再袭伊朗","lang":"zh","publisher":"新华网","rank":6,"summary":"","url":"https://www.news.cn/world/20270101/c0289a20e0fe43c7a2739f7a03d508d0/c.html","linkDecoded":true},"JP":{"titleOriginal":"イラン・アラグチ外相「かつてないほど戦争への準備ができている」 軍事攻撃再開を検討と報道の米を強くけん制","titleDisplay":"イラン・アラグチ外相「かつてないほど戦争への準備ができている」 軍事攻撃再開を検討と報道の米を強くけん制","lang":"ja","publisher":"Yahoo!ニュース","rank":12,"summary":"","url":"","linkDecoded":false},"KR":{"titleOriginal":"\"트럼프, 이란 대규모 공격재개 검토...각료회의 열어\"(종합2보)","titleDisplay":"\"트럼프, 이란 대규모 공격재개 검토...각료회의 열어\"(종합2보)","lang":"ko","publisher":"연합뉴스","rank":11,"summary":"","url":"","linkDecoded":false},"IN":{"titleOriginal":"Iran ‘loaded, locked’ as Trump reportedly mulls new strikes","titleDisplay":"伊朗‘装填完毕、锁定目标’，特朗普据报正考虑发动新打击","lang":"en","publisher":"The Hindu","rank":3,"summary":"伊朗外长阿拉格齐12月31日在南部城市米纳布表示，伊朗武装力量已“装填完毕、锁定目标”，将应对任何新的侵略。此前美国媒体报道，特朗普正考虑对伊朗发动新一轮打击，并于30日在佛罗里达州海湖庄园与国家安全团队开会。阿拉格齐称，新打击威胁不仅针对伊朗，也针对整个地区，并将破坏通过对话结束战争的倡议。报道称，这场已持续10个月的冲突陷入僵局，伊朗试图封锁海湾航运，美国则对伊朗港口实施反封锁。","url":"https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece","linkDecoded":true},"ID":{"titleOriginal":"Trump Mau Fokus ke Iran Lagi Usai Gempur Kuba, Bakal Serang Teheran Besar-besaran","titleDisplay":"Trump Mau Fokus ke Iran Lagi Usai Gempur Kuba, Bakal Serang Teheran Besar-besaran","lang":"id","publisher":"Kompas.com","rank":11,"summary":"","url":"","linkDecoded":false},"US":{"titleOriginal":"Iran says it is ready for renewed war as Trump weighs resuming strikes","titleDisplay":"伊朗表示已准备好再次开战，特朗普正权衡是否恢复打击","lang":"en","publisher":"Reuters","rank":1,"summary":"","url":"https://www.reuters.com/world/middle-east/iran-says-new-us-attack-would-threaten-whole-region-2026-12-31/","linkDecoded":true},"GB":{"titleOriginal":"Oil price jumps after Trump said to be weighing up fresh strikes on Iran","titleDisplay":"Oil price jumps after Trump said to be weighing up fresh strikes on Iran","lang":"en","publisher":"The Guardian","rank":12,"summary":"","url":"","linkDecoded":false},"DE":{"titleOriginal":"Krisentreffen: Trump erwägt neue Angriffe auf Iran – Teheran warnt: „Wir sind bereit für Krieg“","titleDisplay":"危机会议：特朗普考虑对伊朗发动新袭击——德黑兰警告：“我们已做好战争准备”","lang":"de","publisher":"WELT","rank":12,"summary":"伊朗外长阿拉格奇警告美国不要继续威胁伊朗，并称伊朗已准备好继续战争，且准备程度前所未有，还表示美国推动伊朗政权更迭的企图已经失败。美国总统特朗普此前多次威胁对伊朗发动更多袭击，同时坚称战争在军事上“实际上已经结束”；但据《纽约时报》和Axios报道，特朗普周三在佛罗里达州海湖庄园与副总统万斯、国务卿鲁比奥、国防部长赫格塞思等安全顾问商讨对伊下一步行动，尚未作出决定。一名匿名美国官员称，特朗普考虑发动新袭击以迫使伊朗回到谈判桌，白宫暂未回应法新社询问。","url":"https://www.welt.de/politik/ausland/article6b3655bd4c0bb151399da1fa/krisentreffen-trump-erwaegt-neue-angriffe-auf-iran-teheran-warnt-wir-sind-bereit-fuer-krieg.html","linkDecoded":true},"FR":{"titleOriginal":"Guerre en Iran : la menace de nouvelles attaques américaines fait s’envoler le pétrole de plus de 5%","titleDisplay":"Guerre en Iran : la menace de nouvelles attaques américaines fait s’envoler le pétrole de plus de 5%","lang":"fr","publisher":"Le Figaro","rank":11,"summary":"","url":"","linkDecoded":false},"IT":{"titleOriginal":"Trump ad Axios: 'Non abbiamo ancora deciso su nuovi attacchi all'Iran'","titleDisplay":"Trump ad Axios: 'Non abbiamo ancora deciso su nuovi attacchi all'Iran'","lang":"it","publisher":"ANSA","rank":11,"summary":"","url":"","linkDecoded":false},"RU":{"titleOriginal":"Такер Карлсон предупредил о новой волне бомбежек Ирана","titleDisplay":"Такер Карлсон предупредил о новой волне бомбежек Ирана","lang":"ru","publisher":"URA.RU","rank":12,"summary":"","url":"","linkDecoded":false},"AU":{"titleOriginal":"Iran 'ready for war' as Trump weighs fresh military action - ABC News & Headlines – Australian Broadcasting Corporation","titleDisplay":"Iran 'ready for war' as Trump weighs fresh military action - ABC News & Headlines – Australian Broadcasting Corporation","lang":"en","publisher":"ABC News & Headlines – Australian Broadcasting Corporation","rank":11,"summary":"","url":"","linkDecoded":false}}},"evt_509b07fc9f":{"label":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","original":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","translation":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","count":3,"codes":["CN","US","DE"],"reports":{"CN":{"titleOriginal":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","titleDisplay":"德国总理默茨呼吁民众以坚定信心迎接新年:养老金、医疗与长护改革必须推进,否则福利国家难以为继","lang":"zh","publisher":"DW.com","rank":12,"summary":"","url":"","linkDecoded":false},"US":{"titleOriginal":"'Germany sticks together' says Chancellor Friedrich Merz in New Year's address","titleDisplay":"'Germany sticks together' says Chancellor Friedrich Merz in New Year's address","lang":"en","publisher":"DW.com","rank":12,"summary":"","url":"","linkDecoded":false},"DE":{"titleOriginal":"Neujahrsansprache des Bundeskanzlers: Friedrich Merz will 2027 bei Sozialem entschlossen kürzen","titleDisplay":"总理新年致辞：弗里德里希·默茨拟在2027年坚决削减社会福利","lang":"de","publisher":"taz.de","rank":8,"summary":"德国总理默茨在新年致辞中表示，政府将坚持削减社会福利并为企业减负，并称这一路线应在2027年以决心继续推进，包括经济减负以及医疗、护理和养老金领域的必要改革，否则社会保障体系将无法为下一代负担。自1月1日起，医保参保者的药品和住院自付费用将上涨，黑红联合政府还计划进一步增加负担并削减养老金。默茨呼吁民众保持信心，称德国仍是世界第三大经济体，并强调政府将致力于推动乌克兰和平、维护民主。","url":"https://taz.de/Neujahrsansprache-des-Bundeskanzlers/!6242310/","linkDecoded":true}}},"evt_178e7e89b0":{"label":"俄罗斯与乌克兰再次互换350名被扣押人员","original":"俄罗斯与乌克兰再次互换350名被扣押人员","translation":"俄罗斯与乌克兰再次互换350名被扣押人员","count":9,"codes":["CN","JP","KR","IN","GB","DE","FR","ES","RU"],"reports":{"CN":{"titleOriginal":"俄罗斯与乌克兰再次互换350名被扣押人员","titleDisplay":"俄罗斯与乌克兰再次互换350名被扣押人员","lang":"zh","publisher":"Jiemian.com","rank":13,"summary":"","url":"","linkDecoded":false},"JP":{"titleOriginal":"ウクライナで新年停戦 捕虜1400人交換:時事ドットコム","titleDisplay":"ウクライナで新年停戦 捕虜1400人交換:時事ドットコム","lang":"ja","publisher":"時事ドットコム","rank":14,"summary":"","url":"","linkDecoded":false},"KR":{"titleOriginal":"우크라이나·러시아 ‘포로 교환’...새해 맞아 이틀간 ‘휴전’","titleDisplay":"우크라이나·러시아 ‘포로 교환’...새해 맞아 이틀간 ‘휴전’","lang":"ko","publisher":"VOA 한국어 홈페이지","rank":12,"summary":"","url":"","linkDecoded":false},"IN":{"titleOriginal":"Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged","titleDisplay":"Russia, Ukraine trade accusations of breaking New Year truce as 700 POWs are exchanged","lang":"en","publisher":"Reuters","rank":13,"summary":"","url":"","linkDecoded":false},"GB":{"titleOriginal":"New Year ceasefire between Russia and Ukraine takes effect - but violations reported","titleDisplay":"New Year ceasefire between Russia and Ukraine takes effect - but violations reported","lang":"en","publisher":"Sky News","rank":13,"summary":"","url":"","linkDecoded":false},"DE":{"titleOriginal":"Russland bricht Waffenruhe: Drohne tötet Kind I Ukraine-Krieg - T-Online","titleDisplay":"俄罗斯违反停火：无人机致一名儿童死亡 | 乌克兰战争 - T-Online","lang":"de","publisher":"T-Online","rank":2,"summary":"乌克兰军方公布年度伤亡统计，称俄军士兵使用自杀式无人机杀害了一名儿童。报道称俄罗斯违反停火，相关消息在新闻博客中持续更新。","url":"https://www.t-online.de/nachrichten/ukraine/id_101595404/ukraine-krieg-russland-bricht-waffenruhe-drohne-toetet-kind-in-charkiw.html","linkDecoded":true},"FR":{"titleOriginal":"EN DIRECT, guerre en Ukraine : la Russie accuse Kiev d’avoir violé la trêve du Nouvel An ; des attaques de drones russes touchent Kharkiv","titleDisplay":"EN DIRECT, guerre en Ukraine : la Russie accuse Kiev d’avoir violé la trêve du Nouvel An ; des attaques de drones russes touchent Kharkiv","lang":"fr","publisher":"Le Monde.fr","rank":12,"summary":"","url":"","linkDecoded":false},"ES":{"titleOriginal":"Rusia lanza misiles contra Kiev horas antes de la entrada en vigor de la tregua de Año Nuevo","titleDisplay":"Rusia lanza misiles contra Kiev horas antes de la entrada en vigor de la tregua de Año Nuevo","lang":"es","publisher":"DW.com","rank":14,"summary":"","url":"","linkDecoded":false},"RU":{"titleOriginal":"Россия и Украина провели последний в 2026 году обмен пленными","titleDisplay":"俄罗斯与乌克兰进行了2026年最后一次战俘交换","lang":"ru","publisher":"RTVI","rank":1,"summary":"俄罗斯国防部通报，12月30日和31日，俄乌按“350对350”方案完成新年前最后一轮换俘，700名俄军人返回俄罗斯。加上12月15日至16日双方各交换1702名军人的最大规模换俘，莫斯科与基辅已相互移交各1702名军人。据军事记者科茨统计，2026年双方共进行11次换俘，超过3500人返回俄罗斯，美国和阿联酋担任调解方。","url":"https://www.rtvi.com/news/rossiya-i-ukraina-proveli-poslednij-v-2026-godu-obmen-plennymi/","linkDecoded":true}}},"evt_b328f62933":{"label":"查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行","original":"J&K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez","translation":"查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行","count":4,"codes":["IN","US","GB","RU"],"reports":{"IN":{"titleOriginal":"J&K avalanche updates on December 31, 2026: 31 people dead, 25 missing; rescue efforts continue in Gurez","titleDisplay":"查谟和克什米尔2026年12月31日雪崩最新消息：31人死亡，25人失踪；古雷兹救援工作持续进行","lang":"en","publisher":"The Hindu","rank":1,"summary":"12月27日，查谟和克什米尔古雷兹地区贡德古尔谢赫村发生大规模雪崩，造成31人死亡、25人失踪。邻近村庄居民阿卜杜勒·卡尤姆徒步穿越积雪、到有手机信号处后，首次向班迪波拉副专员办公室报警；他说雪崩于当天7时24分至7时40分之间接连袭击该村，约71人被埋在六座非混凝土房屋下。当局已对12个地区发布雪崩预警，古尔马格缆车服务因红色预警暂停，克什米尔各地新年庆祝活动也已取消。","url":"https://www.thehindu.com/news/national/jammu-and-kashmir/jammu-kashmir-bandipora-avalanche-weather-today-live-updates-december-31-2026/article71875826.ece","linkDecoded":true},"US":{"titleOriginal":"Deadly Avalanche Smothers Village in Kashmir, With Scores Feared Dead","titleDisplay":"Deadly Avalanche Smothers Village in Kashmir, With Scores Feared Dead","lang":"en","publisher":"The New York Times","rank":13,"summary":"","url":"","linkDecoded":false},"GB":{"titleOriginal":"At least 31 dead and dozens missing after avalanche buries Kashmir village","titleDisplay":"At least 31 dead and dozens missing after avalanche buries Kashmir village","lang":"en","publisher":"BBC","rank":11,"summary":"","url":"","linkDecoded":false},"RU":{"titleOriginal":"«Душераздирающее зрелище»: появилось видео схода лавины на деревню в индийской части Кашмира","titleDisplay":"«Душераздирающее зрелище»: появилось видео схода лавины на деревню в индийской части Кашмира","lang":"ru","publisher":"ФОНТАНКА.ру","rank":11,"summary":"","url":"","linkDecoded":false}}},"evt_44c6f5c998":{"label":"新年庆祝活动直播：印度迎来2027年","original":"New Year celebrations LIVE: India rings in 2027","translation":"新年庆祝活动直播：印度迎来2027年","count":8,"codes":["IN","ID","US","GB","DE","FR","IT","AU"],"reports":{"IN":{"titleOriginal":"New Year celebrations LIVE: India rings in 2027","titleDisplay":"新年庆祝活动直播：印度迎来2027年","lang":"en","publisher":"The Hindu","rank":6,"summary":"印度迎来2027年新年。国际空间站飞越印度北部时，在站宇航员阿尼尔·梅农送上新年祝福。金奈马里纳海滩聚集大批民众迎接新年，喜马偕尔邦库鲁的马纳利地区游客涌入庆祝，造成交通拥堵。孟加拉国总理塔里克·拉赫曼向不丹、印度、马尔代夫、尼泊尔、巴基斯坦和斯里兰卡等所有南亚区域合作联盟国家领导人发送新年问候和礼物。","url":"https://www.thehindu.com/news/international/new-year-celebrations-across-world-2027/article71876204.ece","linkDecoded":true},"ID":{"titleOriginal":"Drone Show Ramaikan Perayaan Malam Tahun Baru 2027 di Bundaran HI","titleDisplay":"无人机表演点亮2027年跨年夜HI环岛庆典","lang":"id","publisher":"detikNews","rank":1,"summary":"","url":"https://news.detik.com/berita/d-8822517/drone-show-ramaikan-perayaan-malam-tahun-baru-2027-di-bundaran-hi","linkDecoded":true},"US":{"titleOriginal":"PHOTOS: World greets 2027 with spectacular fireworks and celebrations","titleDisplay":"图片：世界各地以绚丽烟花和庆祝活动迎接2027年","lang":"en","publisher":"PBS","rank":3,"summary":"新西兰奥克兰和澳大利亚悉尼于周四率先以烟花迎接2027年，拉开全球新年庆祝序幕。悉尼从海港大桥、歌剧院等地标及驳船上发射近10吨烟花，持续12分钟，为当地30年来最大规模，比纽约早16小时。悉尼人口530万，因2025年12月14日邦迪海滩枪击事件致15死40伤，警方近日派出数百名持半自动步枪警员巡逻。欧洲多城筹备烟花，纽约加强时报广场落球安保；圣诞岛更早进入新年。","url":"https://www.pbs.org/newshour/world/photos-world-greets-2027-with-spectacular-fireworks-and-celebrations","linkDecoded":true},"GB":{"titleOriginal":"Watch New Year's Eve celebrations live as world rings in 2027","titleDisplay":"观看世界各地迎接2027年的跨年庆祝活动直播","lang":"en","publisher":"BBC","rank":1,"summary":"伦敦泰晤士河畔跨年活动门票售罄，约10万名持票者前往现场观看伦敦眼亮灯。伦敦市长萨迪克·汗表示，预计今年烟花表演将是“史上最佳”，并称活动直接为当地经济贡献近1300万英镑。埃塞俄比亚沿用格埃兹历，目前仍为2019年，其新年“恩库塔塔什”将在2027年9月11日到来，届时进入2020年；当地旅游公司创始人阿迪马苏·格贝耶胡当晚为游客举办含骆驼肉烧烤、传统舞蹈和儿童演唱的仪式。","url":"https://www.bbc.co.uk/news/live/cw4gny1m62y3t","linkDecoded":true},"DE":{"titleOriginal":"Willkommen in 2027 - erste Länder begrüßen das neue Jahr","titleDisplay":"欢迎来到2027年——首批国家迎接新年","lang":"de","publisher":"tagesschau.de","rank":6,"summary":"2027年新年率先在南太平洋和新西兰到来。德国时间11时，基里巴斯圣诞岛约7000名居民最先庆祝，15分钟后查塔姆群岛跟进，12时新西兰、萨摩亚和汤加也迎来新年，萨摩亚多数人选择家庭聚会而非燃放鞭炮。新西兰奥克兰328米高的天空塔上演5分半钟烟花秀，使用约500公斤烟火和3500次发射。德国时间14时，悉尼港聚集逾百万人，燃放9吨烟花、约4万个烟火效果，市长称悉尼海港大桥从未燃放过如此多烟花。香港维多利亚港举行约15分钟烟花秀，从23艘船和浮动平台发射逾5万个烟花，为当地历来最大规模。","url":"https://www.tagesschau.de/ausland/ozeanien/silvester-weltweit-138.html","linkDecoded":true},"FR":{"titleOriginal":"EN IMAGES ET VIDÉOS. De Singapour à Sydney, les premiers feux d’artifice et spectacles de drones du Nouvel An 2027","titleDisplay":"EN IMAGES ET VIDÉOS. De Singapour à Sydney, les premiers feux d’artifice et spectacles de drones du Nouvel An 2027","lang":"fr","publisher":"Sud Ouest","rank":13,"summary":"","url":"","linkDecoded":false},"IT":{"titleOriginal":"Capodanno 2027 nel mondo, da Auckland a Sydney le immagini dei primi festeggiamenti","titleDisplay":"2027年全球跨年：从奥克兰到悉尼首批庆祝活动的画面","lang":"it","publisher":"Corriere della Sera","rank":3,"summary":"2027年新年庆祝活动从太平洋开始：当意大利时间为上午11点时，基里巴斯的圣诞岛已率先迎来新年，随后新西兰查塔姆群岛和奥克兰相继庆祝。奥克兰天空塔燃放500公斤烟花、3500次爆炸，最高达320米；悉尼以超过9吨烟花进行12分钟表演，被称为近30年最盛大的一场。日本寺庙敲响108下钟声，首尔普信阁举行33响钟仪式，曼谷、吉隆坡和印尼日惹等地也以烟花和灯光迎接新年。","url":"https://www.corriere.it/esteri/26_dicembre_31/capodanno-2027-nel-mondo-da-auckland-a-sydney-le-immagini-dei-primi-festeggiamenti-e01c0174-cb21-4b3a-a6dc-ff8d640f1xlk.shtml","linkDecoded":true},"AU":{"titleOriginal":"The world welcomes in 2027 with fireworks and celebrations - ABC News & Headlines – Australian Broadcasting Corporation","titleDisplay":"世界以烟花和庆祝活动迎接2027年 - ABC新闻与头条 – 澳大利亚广播公司","lang":"en","publisher":"ABC News & Headlines – Australian Broadcasting Corporation","rank":2,"summary":"全球多地以音乐、仪式和烟花迎接2027年。太平洋偏远岛屿基里蒂马蒂最先跨年，奥克兰民众在雨中观看天空塔烟花秀。随后台北101延续大型烟花传统，东京、首尔、新加坡及中国多座城市也举行庆祝活动；北京长城有传统鼓乐祈福，东京寺庙敲钟108次，首尔市政厅附近举行敲钟仪式。中东迪拜哈利法塔燃放烟花，印度艾哈迈达巴德民众放飞气球，欧洲等地正为倒计时做准备。","url":"https://www.abc.net.au/news/2027-01-01/how-the-world-welcomed-2027/107548846","linkDecoded":true}}},"evt_68b0cfd39c":{"label":"今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅","original":"Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump","translation":"今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅","count":2,"codes":["IN","US"],"reports":{"IN":{"titleOriginal":"Indian shares rise in year's last session; register first annual loss since 2015","titleDisplay":"Indian shares rise in year's last session; register first annual loss since 2015","lang":"en","publisher":"Reuters","rank":15,"summary":"","url":"","linkDecoded":false},"US":{"titleOriginal":"Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump","titleDisplay":"今日股市：道指、标普500指数和纳斯达克指数尽管年末低迷，2026年仍录得个位数涨幅","lang":"en","publisher":"Yahoo Finance","rank":15,"summary":"","url":"","linkDecoded":false}}},"evt_6c9fd1b8b0":{"label":"消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹","original":"US intelligence has not found that Cuba is developing missiles cited by Trump, sources say","translation":"消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹","count":5,"codes":["ID","US","BR","GB","FR"],"reports":{"ID":{"titleOriginal":"Nah Lho! Data CIA Ungkap Drone Kuba Tak Mampu Meluncur Sampai AS","titleDisplay":"Nah Lho! Data CIA Ungkap Drone Kuba Tak Mampu Meluncur Sampai AS","lang":"id","publisher":"detikNews","rank":13,"summary":"","url":"","linkDecoded":false},"US":{"titleOriginal":"US intelligence has not found that Cuba is developing missiles cited by Trump, sources say","titleDisplay":"消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹","lang":"en","publisher":"Reuters","rank":5,"summary":"","url":"https://www.reuters.com/business/aerospace-defense/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-2026-12-31/","linkDecoded":true},"BR":{"titleOriginal":"EUA não têm indícios de que Cuba esteja desenvolvendo mísseis citados por Trump, diz agência","titleDisplay":"EUA não têm indícios de que Cuba esteja desenvolvendo mísseis citados por Trump, diz agência","lang":"pt","publisher":"G1","rank":11,"summary":"","url":"","linkDecoded":false},"GB":{"titleOriginal":"CIA contradicts Trump’s claims over Cuba drone threat","titleDisplay":"中情局反驳特朗普关于古巴无人机威胁的说法","lang":"en","publisher":"The Telegraph","rank":3,"summary":"泄露的CIA评估与特朗普关于古巴拥有可打击美国攻击无人机的说法相矛盾。特朗普在向国会提交的战争权力通知中称，此次打击是针对古巴无人武器系统构成的威胁，并称行动有限、有计划且旨在减少平民伤亡；他此前还称行动旨在摧毁古巴秘密研发空中无人机、导弹和水下攻击系统的项目。但消息人士称，美国情报部门未发现古巴研发此类导弹的证据，CIA评估认为古巴自制无人机无法抵达美国本土。古巴否认拥有威胁美国本土的武器，称其武器仅用于防御美国侵略。","url":"https://www.telegraph.co.uk/world-news/2026/12/31/cia-refutes-donald-trump-cuba-drone-threat-havana-strike/","linkDecoded":true},"FR":{"titleOriginal":"Contrairement à ce qu’affirme Donald Trump, les renseignements américains estiment que les drones de Cuba ne menacent pas le territoire américain","titleDisplay":"与美国总统唐纳德·特朗普的说法相反，美国情报部门认为古巴无人机不威胁美国领土","lang":"fr","publisher":"Le Figaro","rank":3,"summary":"特朗普在对古巴发动打击后称古巴无人机项目直接威胁美国本土，并强调古巴距美国海岸仅145公里。但CNN援引三名接近美国情报部门的消息人士报道，中情局近期评估认为古巴无人机无法抵达美国领土，部分古巴领导人因担心给华盛顿提供攻击借口而对接远程无人机持保留态度。古巴提高无人机产量意在防御美国入侵，相关武器主要由可商购的中国零部件构成，美方情报认为中国支持仅限于材料采购。特朗普被问及武器供应国时回避，随后又提及伊朗可能参与。","url":"https://www.lefigaro.fr/international/contrairement-a-ce-qu-affirme-donald-trump-les-renseignements-americains-estiment-que-les-drones-de-cuba-ne-menacent-pas-le-territoire-americain-20261231","linkDecoded":true}}},"evt_14d9bcae7e":{"label":"强大气河流风暴将在除夕夜侵袭加州，降雨来袭","original":"Rains hit California as a major atmospheric river storm is set to soak New Year’s Eve","translation":"强大气河流风暴将在除夕夜侵袭加州，降雨来袭","count":2,"codes":["US","CA"],"reports":{"US":{"titleOriginal":"Rains hit California as a major atmospheric river storm is set to soak New Year’s Eve","titleDisplay":"强大气河流风暴将在除夕夜侵袭加州，降雨来袭","lang":"en","publisher":"NBC News","rank":2,"summary":"一场持续数日的大气河流风暴袭击加州，引发洪水、救援行动，并导致玫瑰游行首次推迟。加州几乎全境发布洪水、大风和冬季警报，洛杉矶地区截至周六预计降雨约7英寸，迎风坡和山麓可达16英寸，部分地区每小时降雨2英寸。圣马特奥县佩斯卡德罗镇4人从被淹房屋中获救，圣路易斯奥比斯波公路被泥水淹没，旧金山湾区出现道路积水和树木倒伏。内华达山脉降雪最高达12英尺，优胜美地国家公园关闭至周五上午8时。","url":"https://www.nbcnews.com/weather/storms/rains-hit-california-major-atmospheric-river-storm-new-years-rcna617158","linkDecoded":true},"CA":{"titleOriginal":"Massive winter storm drenches Southern California and blizzard conditions hit the mountains","titleDisplay":"Massive winter storm drenches Southern California and blizzard conditions hit the mountains","lang":"en","publisher":"CTV News","rank":14,"summary":"","url":"","linkDecoded":false}}},"evt_e73d72883d":{"label":"弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州","original":"Virginia becomes 5th state this month to declare emergency due to escalating cyberattacks","translation":"弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州","count":4,"codes":["US","FR","IT","AU"],"reports":{"US":{"titleOriginal":"Virginia becomes 5th state this month to declare emergency due to escalating cyberattacks","titleDisplay":"弗吉尼亚州成为本月第五个因网络攻击不断升级而宣布进入紧急状态的州","lang":"en","publisher":"CBS News","rank":7,"summary":"弗吉尼亚州成为本月第五个因人工智能驱动的网络攻击升级而宣布紧急状态的州。州长阿比盖尔·斯潘伯格周四签署行政命令，此前弗吉尼亚州社会服务部和野生动物资源部的多个系统在12月24日和25日遭到攻击。她援引数据称，自2026年12月1日以来全球网络攻击事件响应呼叫增加了3000%。本月早些时候，马里兰州、密苏里州和堪萨斯州也相继宣布紧急状态，美联社报道称12月至少有17个州的失业系统遭到人工智能攻击，导致数千名失业工人无法领取救济金。","url":"https://www.cbsnews.com/news/virginia-cyberattack-emergency-ai-unemployment-systems/","linkDecoded":true},"FR":{"titleOriginal":"Cyberattaque : le site qui gère les papiers d'identité et les permis de conduire suspendu temporairement, quelles données ont été volées","titleDisplay":"Cyberattaque : le site qui gère les papiers d'identité et les permis de conduire suspendu temporairement, quelles données ont été volées","lang":"fr","publisher":"ladepeche.fr","rank":9,"summary":"","url":"","linkDecoded":false},"IT":{"titleOriginal":"“C’è un attacco informatico contro la Regione Toscana, attenzione a email e sms sospetti”. Disservizi in sanità","titleDisplay":"“C’è un attacco informatico contro la Regione Toscana, attenzione a email e sms sospetti”. Disservizi in sanità","lang":"it","publisher":"La Nazione","rank":10,"summary":"","url":"","linkDecoded":false},"AU":{"titleOriginal":"CommSec customers have passport details stolen in third-party hack - ABC News & Headlines – Australian Broadcasting Corporation","titleDisplay":"CommSec customers have passport details stolen in third-party hack - ABC News & Headlines – Australian Broadcasting Corporation","lang":"en","publisher":"ABC News & Headlines – Australian Broadcasting Corporation","rank":15,"summary":"","url":"","linkDecoded":false}}},"evt_a012353f92":{"label":"特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益","original":"Trump signs bill banning Chinese autos from US for at least 15 years, handing a win to US automakers","translation":"特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益","count":5,"codes":["US","DE","IT","AU","ZA"],"reports":{"US":{"titleOriginal":"Trump signs bill banning Chinese autos from US for at least 15 years, handing a win to US automakers","titleDisplay":"特朗普签署法案，禁止中国汽车进入美国至少15年，美国汽车制造商因此获益","lang":"en","publisher":"AP News","rank":9,"summary":"","url":"https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d","linkDecoded":true},"DE":{"titleOriginal":"Trump unterzeichnet Verbot chinesischer Autos in den USA bis 2042","titleDisplay":"特朗普签署禁令，禁止中国汽车进入美国直至2042年","lang":"de","publisher":"FAZ","rank":11,"summary":"美国总统特朗普周三签署法律，禁止中国汽车进入美国市场至少至2042年，商务部还可无限期延长该禁令，中国重型卡车和客车禁令也延长至2032年。美国议员以国家安全和就业担忧为由支持该措施，称中国车企可能抢占市场份额、导致工厂关闭并收集美国驾驶员数据。中国外交部发言人毛宁周四批评美方违背市场经济规律、将经贸问题政治化，称措施将损害美国消费者并破坏全球供应链稳定，中方将坚决维护自身合法权益。","url":"https://www.faz.net/aktuell/wirtschaft/auto-verkehr/trump-unterzeichnet-verbot-chinesischer-autos-in-den-usa-bis-2042-accg-201817428.html","linkDecoded":true},"IT":{"titleOriginal":"Auto cinesi vietate negli USA fino al 2042: la legge di Trump | Quattroruote.it","titleDisplay":"Auto cinesi vietate negli USA fino al 2042: la legge di Trump | Quattroruote.it","lang":"it","publisher":"Quattroruote","rank":15,"summary":"","url":"","linkDecoded":false},"AU":{"titleOriginal":"US bans Chinese cars until at least 2042 - ABC News & Headlines – Australian Broadcasting Corporation","titleDisplay":"US bans Chinese cars until at least 2042 - ABC News & Headlines – Australian Broadcasting Corporation","lang":"en","publisher":"ABC News & Headlines – Australian Broadcasting Corporation","rank":14,"summary":"","url":"","linkDecoded":false},"ZA":{"titleOriginal":"Trump signs bill banning Chinese car imports","titleDisplay":"Trump signs bill banning Chinese car imports","lang":"en","publisher":"News24","rank":11,"summary":"","url":"","linkDecoded":false}}},"evt_9dc96b2071":{"label":"美国对加拿大汽车和钢铁的新关税将于元旦生效","original":"New US tariffs on Canadian autos, steel set to go into effect on New Year’s Day","translation":"美国对加拿大汽车和钢铁的新关税将于元旦生效","count":2,"codes":["US","CA"],"reports":{"US":{"titleOriginal":"New US tariffs on Canadian autos, steel set to go into effect on New Year’s Day","titleDisplay":"美国对加拿大汽车和钢铁的新关税将于元旦生效","lang":"en","publisher":"The Hill","rank":10,"summary":"特朗普对加拿大汽车及汽车零部件征收的50%关税将于元旦生效，同时适用于大小型汽车、卡车、汽车用卡车和钢铁。特朗普8月宣布该关税，此前美加官员贸易谈判破裂，美方已对逾200亿美元加拿大商品加征50%关税，加拿大总理卡尼随后对276亿美元美国产品实施15%、25%和50%的对等关税。牛津经济研究院9月分析称，肯塔基、密歇根和印第安纳州受汽车和钢铁关税影响尤为突出；丰田和本田占加拿大2025年汽车产量的76.5%。","url":"https://thehill.com/homenews/administration/6308812-newyear-tariffs-us-canada-trade-war/","linkDecoded":true},"CA":{"titleOriginal":"’Nobody can pay that bill’: Trump’s tariff deadline looms over Canada’s auto industry","titleDisplay":"’Nobody can pay that bill’: Trump’s tariff deadline looms over Canada’s auto industry","lang":"en","publisher":"BNN Bloomberg","rank":10,"summary":"","url":"","linkDecoded":false}}},"evt_821f7f0b60":{"label":"土耳其一辆大巴坠下50米悬崖，造成至少23人死亡","original":"Ônibus cai de penhasco de 50 metros e deixa ao menos 23 mortos na Turquia","translation":"土耳其一辆大巴坠下50米悬崖，造成至少23人死亡","count":4,"codes":["BR","CA","DE","RU"],"reports":{"BR":{"titleOriginal":"Ônibus cai de penhasco de 50 metros e deixa ao menos 23 mortos na Turquia","titleDisplay":"土耳其一辆大巴坠下50米悬崖，造成至少23人死亡","lang":"pt","publisher":"G1","rank":14,"summary":"","url":"","linkDecoded":false},"CA":{"titleOriginal":"Bus crash in eastern Turkey kills 23, state media reports","titleDisplay":"Bus crash in eastern Turkey kills 23, state media reports","lang":"en","publisher":"CBC","rank":11,"summary":"","url":"","linkDecoded":false},"DE":{"titleOriginal":"Mindestens 23 Menschen sterben bei Busunglück im Osten der Türkei","titleDisplay":"Mindestens 23 Menschen sterben bei Busunglück im Osten der Türkei","lang":"de","publisher":"Spiegel","rank":14,"summary":"","url":"","linkDecoded":false},"RU":{"titleOriginal":"В Турции туристический автобус упал с 50-метровой высоты: погибли не менее 23 человек","titleDisplay":"В Турции туристический автобус упал с 50-метровой высоты: погибли не менее 23 человек","lang":"ru","publisher":"Новый Калининград","rank":14,"summary":"","url":"","linkDecoded":false}}},"evt_4a4f770e52":{"label":"特朗普对精炼铜征收15%关税，自1月1日起生效","original":"Trump imposes 15% tariff on refined copper, starting Jan. 1","translation":"特朗普对精炼铜征收15%关税，自1月1日起生效","count":2,"codes":["CA","DE"],"reports":{"CA":{"titleOriginal":"Trump imposes 15% tariff on refined copper, starting Jan. 1","titleDisplay":"特朗普对精炼铜征收15%关税，自1月1日起生效","lang":"en","publisher":"CBC","rank":15,"summary":"","url":"","linkDecoded":false},"DE":{"titleOriginal":"Zölle: Donald Trump treibt die Kupferpreise nach oben","titleDisplay":"Zölle: Donald Trump treibt die Kupferpreise nach oben","lang":"de","publisher":"Spiegel","rank":15,"summary":"","url":"","linkDecoded":false}}},"evt_97da1bdcc6":{"label":"英国天气：风暴埃里克逼近，发布降雪、结冰和大风预警","original":"UK weather: Warnings for snow, ice and wind as Storm Eric heads to the UK","translation":"英国天气：风暴埃里克逼近，发布降雪、结冰和大风预警","count":2,"codes":["GB","FR"],"reports":{"GB":{"titleOriginal":"UK weather: Warnings for snow, ice and wind as Storm Eric heads to the UK","titleDisplay":"英国天气：风暴埃里克逼近，发布降雪、结冰和大风预警","lang":"en","publisher":"Sky News","rank":2,"summary":"","url":"https://news.sky.com/story/uk-weather-yellow-warnings-in-force-as-storm-eric-heads-to-the-uk-13628816","linkDecoded":true},"FR":{"titleOriginal":"EN DIRECT - Tempête Eric : 63 départements en vigilance orange, la vitesse abaissée sur les routes des Hauts-de-France","titleDisplay":"直播——风暴埃里克：63个省处于橙色预警，上法兰西大区道路限速下调","lang":"fr","publisher":"TF1 Info","rank":2,"summary":"法国63个省因风暴埃里克进入橙色预警。比利牛斯-大西洋省A64高速公路发生多车事故，造成2人重伤、7人轻伤，事发时当地出现局地强冰雹降雨。1月1日，中央-卢瓦尔河谷大区仅40%的TER列车运行，奥弗涅-罗讷-阿尔卑斯大区部分线路中断并限速；巴黎及西海岸机场航班将延误或取消，凡尔赛宫及多地公园、墓地和旺代省森林关闭。高风险车辆在A83和A87禁止超车并限速，内政部长呼吁非必要不出行。","url":"https://www.tf1info.fr/meteo/en-direct-tempete-eric-intemperies-perturbations-meteo-vigilance-orange-vent-pluie-inondation-2485696.html","linkDecoded":true}}},"evt_0df508a0fc":{"label":"大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散","original":"Mouvement de foule autour de la cathédrale : un individu ayant crié « Allah akbar » interpellé, le périmètre évacué","translation":"大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散","count":2,"codes":["GB","FR"],"reports":{"GB":{"titleOriginal":"Moment crowd flees in panic after man yells ‘Allahu Akbar’ in packed cathedral in France as bomb squad scrambled","titleDisplay":"Moment crowd flees in panic after man yells ‘Allahu Akbar’ in packed cathedral in France as bomb squad scrambled","lang":"en","publisher":"The Sun","rank":14,"summary":"","url":"","linkDecoded":false},"FR":{"titleOriginal":"Mouvement de foule autour de la cathédrale : un individu ayant crié « Allah akbar » interpellé, le périmètre évacué","titleDisplay":"大教堂周边发生人群骚动：一名高喊“真主至大”者被拘留，周边区域已疏散","lang":"fr","publisher":"Les Dernières Nouvelles d'Alsace","rank":5,"summary":"12月31日14时30分左右，一名男子在斯特拉斯堡大教堂内高喊“真主至大”，引发哈勒巴德街一带人群骚动。市镇警察中一名便衣警员当场将其逮捕，该男子为1975年出生的欧洲裔秃顶男子，此前无激进化记录。教堂随即全面疏散，15时左右短暂重新开放后，因警方和“哨兵”部队发出炸弹警报再次关闭，排爆车自15时起在其停于古腾堡广场附近的车旁作业。","url":"https://www.dna.fr/faits-divers-justice/2026/12/31/un-homme-crie-dans-la-cathedrale-l-individu-interpelle-notre-dame-evacuee-et-le-perimetre-boucle","linkDecoded":true}}},"evt_688c0c282f":{"label":"除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻","original":"Silvester: Sprit-Probleme bei Berliner Feuerwehr, Männer beim Böllern schwer verletzt – News","translation":"除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻","count":3,"codes":["DE","IT","ZA"],"reports":{"DE":{"titleOriginal":"Silvester: Sprit-Probleme bei Berliner Feuerwehr, Männer beim Böllern schwer verletzt – News","titleDisplay":"除夕：柏林消防队烟花问题，男子燃放爆竹重伤——新闻","lang":"de","publisher":"Spiegel","rank":1,"summary":"柏林消防部门表示，燃油折扣到期后，部分加油站因抢购而断油关闭，给跨年夜救援带来困难。消防部门已增派至1500多名救援人员，并称拥有自有燃油储备，但车辆途中加油受阻会延误出警，目前已制定应急方案。全国范围内，民众因预期新年油价上涨而在加油站排起长队。此外，多地发生烟花事故：费兰一名25岁男子点燃火箭时手部重伤，于特森一名23岁男子点燃爆竹时手部重伤，盖尔森基兴一座教堂遭火箭射入窗内爆炸，当时约150人在做礼拜，无人受伤。","url":"https://www.spiegel.de/panorama/silvester-sprit-probleme-bei-berliner-feuerwehr-maenner-beim-boellern-schwer-verletzt-news-a-959f5b54-958f-4312-8381-45b538106996","linkDecoded":true},"IT":{"titleOriginal":"Capodanno, i rischi per la salute tra cenone, alcol e botti: i consigli degli esperti","titleDisplay":"跨年夜：年夜饭、饮酒和烟花爆竹带来的健康风险——专家建议","lang":"it","publisher":"Sky TG24","rank":6,"summary":"意大利高等卫生研究院指出，跨年夜是意大利全年空气污染峰值最高的时段之一，烟花爆竹推高Pm10、Pm2,5和芳香烃浓度，短时间暴露也可能造成影响，心脏病、高血压、既往中风及哮喘、慢阻肺患者更易受影响。该机构建议燃放烟花时及随后数小时留在室内、关窗，并避免吸烟、点蜡烛或使用清洁化学品等额外污染源。Anmco心脏基金会提醒，暴饮暴食和过量饮酒可致血压升高、心律失常及急性心血管事件，建议节制饮食、少摄入饱和脂肪、糖和盐，饭后散步20至30分钟，并注意保暖、避免突然剧烈运动。","url":"https://tg24.sky.it/salute-e-benessere/2026/12/31/capodanno-rischi-salute-consigli","linkDecoded":true},"ZA":{"titleOriginal":"PROJECT: FIREWORKS - A FESTIVE CELEBRATION THAT CAN TURN INTO A TRAGEDY (PART 16)","titleDisplay":"专题：烟花——可能变成悲剧的节日庆祝活动（第16部分）","lang":"en","publisher":"Mike Bolhuis Specialised Security Services","rank":4,"summary":"南非节日期间烟花常被用于庆祝，但烟花属于爆炸物而非玩具，不当处理、非法销售和不负责任使用会带来严重公共安全风险。专业安全服务公司SSS警告公众，烟花绝不能被视为无害娱乐，一时疏忽可能造成永久后果。儿童是最易受害群体，好奇心和对危险认识不足可能使其遭受严重烧伤、手指截肢、眼部损伤甚至失明、听力损害及致命伤害。2026年开普敦曼嫩贝格一名8岁男孩因鞭炮相关事件死亡，已展开死因调查。此外，南非节日正值夏季高温、植被干燥和大风，烟花火星可能引发火灾，茅草屋顶房屋等尤其脆弱。","url":"https://www.mikebolhuis.co.za/post/project-fireworks-a-festive-celebration-that-can-turn-into-a-tragedy-part-16","linkDecoded":true}}}};
+var TIME_SLICES=[{"slot":"2026-12-31T12:00:00.000Z","date":"12/31 20:00","valid":17,"total":17,"events":[{"label":"特朗普与国家安全团队会面，权衡对伊朗发动新一轮打击","codes":["JP","KR","IN","US","BR","CA","GB","DE","IT","AU","ZA"],"publisher":"Axios"},{"label":"消息人士称，美国情报部门未发现古巴正在研发特朗普所提及的导弹","codes":["IN","US","BR","CA","MX","GB","FR"],"publisher":"Reuters"},{"label":"查谟和克什米尔雪崩直播：31人死亡、25人失踪；古雷兹救援仍在继续","codes":["IN","US","BR","GB","AU"],"publisher":"The Hindu"},{"label":"乌克兰战争：换俘后新年停火开始","codes":["JP","IN","US","GB"],"publisher":"DW.com"},{"label":"我们在2027年关注什么：来自政治台","codes":["IN","US","GB","ZA"],"publisher":"NBC News"}]},{"slot":"2026-12-31T18:00:00.000Z","date":"1/1 02:00","valid":17,"total":17,"events":[{"label":"特朗普称尚未决定是否再袭伊朗","codes":["CN","JP","KR","IN","ID","US","GB","DE","FR","IT","RU","AU"],"publisher":"新华网"},{"label":"美国多地民众继续抗议对古巴的袭击","codes":["CN","JP","KR","IN","ID","CA","MX","DE","IT","ES","AU","ZA"],"publisher":"中国网新闻中心"},{"label":"俄罗斯与乌克兰再次互换350名被扣押人员","codes":["CN","JP","KR","IN","GB","DE","FR","ES","RU"],"publisher":"Jiemian.com"},{"label":"新年庆祝活动直播：印度迎来2027年","codes":["IN","ID","US","GB","DE","FR","IT","AU"],"publisher":"The Hindu"},{"label":"元旦假期江苏晴冷有大风,1日早晨淮北地区最低-7°C","codes":["CN","KR","IN","BR","MX","ZA"],"publisher":"紫牛新闻"}]}];
 var SNAPSHOT_SLOT="2026-12-31T18:00:00.000Z";
 var COUNTRY_COUNTS={"CN":8,"JP":8,"KR":8,"IN":8,"ID":8,"US":8,"BR":8,"CA":8,"MX":8,"GB":8,"DE":8,"FR":8,"IT":8,"ES":8,"RU":8,"AU":8,"ZA":8};
 var VALID_COUNTRIES=17;
@@ -1942,9 +2209,11 @@ var introArcTrack=$('#intro-arc-track'),introArcFill=$('#intro-arc-fill'),introA
 var introVeil=introEl?introEl.querySelector('.intro-veil'):null;
 var introLight=introEl?introEl.querySelector('.intro-light'):null;
 var introStatus=$('#intro-status');
-var INTRO_MIN_MS=650,INTRO_CHARGE_MS=220,INTRO_ROTATE_MS=560,INTRO_REVEAL_MS=1200,INTRO_HOLD_MS=240,INTRO_SLIDE_MS=1400;
-var introState={enabled:!reduce&&!!introEl,active:false,failed:false,phase:'idle',target:0,shown:0,loaded:false,sceneReady:false,startAt:performance.now(),chargeAt:0,revealAt:0,rotateAt:0,holdAt:0,slideAt:0,midX:0,midY:0,cx:0,cy:0,R:0,a0:0,a1:0,span:0,center:-Math.PI/2,arcBaseCenter:-Math.PI/2,rotateFrom:-Math.PI/2,rotateTo:-Math.PI/2,maxR:1,targetX:0,targetY:0,raf:0,slideTimer:0};
-if(introState.enabled){introState.active=true;body.classList.add('is-intro');}
+var INTRO_MIN_MS=240,INTRO_CHARGE_MS=90,INTRO_ROTATE_MS=260,INTRO_REVEAL_MS=560,INTRO_HOLD_MS=60,INTRO_SLIDE_MS=660;
+var skipIntro=!!location.hash||!!location.search;
+try{skipIntro=skipIntro||sessionStorage.getItem('whs-intro')===SNAPSHOT_SLOT}catch(_){}
+var introState={enabled:!reduce&&!skipIntro&&!!introEl,active:false,failed:false,phase:'idle',target:0,shown:0,loaded:false,sceneReady:false,startAt:performance.now(),chargeAt:0,revealAt:0,rotateAt:0,holdAt:0,slideAt:0,midX:0,midY:0,cx:0,cy:0,R:0,a0:0,a1:0,span:0,center:-Math.PI/2,arcBaseCenter:-Math.PI/2,rotateFrom:-Math.PI/2,rotateTo:-Math.PI/2,maxR:1,targetX:0,targetY:0,raf:0,slideTimer:0};
+if(introState.enabled){introState.active=true;body.classList.add('is-intro');try{sessionStorage.setItem('whs-intro',SNAPSHOT_SLOT)}catch(_){}}else if(introEl)introEl.remove();
 var introEnvAlpha=introState.active?0:1;
 var articles=$$('.country'),choices=$$('.country-choice');
 var storyPanel=$('.story-panel'),countryIndex=$('.country-index'),labelLayer=$('#globe-labels');
@@ -1963,8 +2232,9 @@ var BY_CODE={};POINTS_DATA.forEach(function(p){BY_CODE[p.code]=p});
 var DIRECT_ONLY=(typeof DIRECT_ONLY_CODES!=='undefined'&&DIRECT_ONLY_CODES&&DIRECT_ONLY_CODES.length)?DIRECT_ONLY_CODES.map(function(c){return String(c).toUpperCase()}):['CN'];
 function isDirectOnlyCountry(code){return DIRECT_ONLY.indexOf(String(code||'').toUpperCase())!==-1}
 var hashCode=location.hash.replace('#','').toUpperCase();
-var activeCode=null;
+var activeCode=BY_CODE[hashCode]?hashCode:null;
 var activeEvent=null,pinnedEvent=null,selectionToken=0,hovered=null,cameraTween=null,lastPointer={x:0,y:0,moved:0};
+var seenChapters=new Set();
 var playback={active:false,paused:false,manual:false,index:0,events:[],stops:[],nextAt:0,remaining:4800,duration:4800,finished:false,cam:null,manualCamera:false,arrived:false,arrivedShown:false};
 /* 设计稿：一条新闻 = 一章；取消固定镜头与分镜切换，整期导览沿连续旋转路径从一端转到另一端 */
 var PLAYBACK_DURATION=4800,PLAYBACK_DURATION_GLOBAL=6000;
@@ -1998,7 +2268,8 @@ var lastInteraction=performance.now();
 var motionRampStart=0,motionRampValue=1;
 var lastNow=0,viewOffsetX=0,viewOffsetY=0,viewOffsetTargetX=0,viewOffsetTargetY=0,viewApplied=false;
 var MOBILE_VIEW=window.innerWidth<=760;
-var worldDistance=MOBILE_VIEW?6.9:3.68,countryDistance=MOBILE_VIEW?6.6:2.55;
+function overviewDistance(){return MOBILE_VIEW?Math.max(7.6,innerHeight/innerWidth*3.36):Math.max(3.88,innerHeight/innerWidth*6.15)}
+var worldDistance=overviewDistance(),countryDistance=MOBILE_VIEW?6.6:2.55;
 var sunDirection=null;
 /* 摘要侧栏 + 3D→平面（设计稿） */
 var summaryOriginCode=null;
@@ -2043,10 +2314,18 @@ function setControlLabel(button,text){
   var label=button.querySelector('.control-label');
   if(label)label.textContent=text;else button.textContent=text;
 }
-function updateSnapshotClock(){
+function updateSnapshotClock(slice){
   var snapshot=document.querySelector('.snapshot');
   if(!snapshot)return;
-  var date=new Date(SNAPSHOT);
+  if(slice){
+    var count=slice.valid+' / '+slice.total;
+    var stamp=slice.date.split(/\s+/);
+    snapshot.querySelector('time').textContent=stamp.pop();
+    snapshot.querySelector('.snapshot-date').textContent=stamp.join(' ');
+    snapshot.querySelector('small').textContent=count;
+    snapshot.setAttribute('aria-label','快照 · '+slice.date+' · '+count+' 国');
+  }
+  var date=new Date(slice?slice.slot:SNAPSHOT);
   if(isNaN(date.getTime()))return;
   var hour=0,minute=0;
   try{
@@ -2162,7 +2441,7 @@ function updateViewTarget(force){
     viewOffsetTargetX=0;viewOffsetTargetY=Math.max(0,h/2-desired);
     return;
   }
-  var desiredX=ui.panel?Math.max(w*.3,ui.panel.left*.6):w*.5;
+  var desiredX=ui.panel?ui.panel.left*.53:w*.5;
   viewOffsetTargetX=Math.max(0,Math.round(w/2-desiredX));viewOffsetTargetY=0;
 }
 function measureUi(){
@@ -2226,7 +2505,7 @@ function buildLabelCandidates(x,y,w,h,extras){
 function smoothLabelPositions(){
   if(!camera||!labelLayer)return;
   var W=window.innerWidth,H=window.innerHeight;
-  var relatedCodes=(activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes)?EVENTS[activeEvent].codes:[];
+  var relatedCodes=arcState?arcState.codes:[];
   POINTS_DATA.forEach(function(p){
     var el=p.label,line=p.leader;
     if(!el||!p.marker||!el._want)return;
@@ -2250,9 +2529,9 @@ function smoothLabelPositions(){
 }
 function updateLabels(){
   if(!sceneAvailable||!labelLayer)return;
-  if(summaryActive()){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
+  if(summaryActive()||(MOBILE_VIEW&&body.classList.contains('is-reading')&&!playback.active&&!body.classList.contains('is-globe-mode'))){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
   var mobile=window.innerWidth<=760,globeMode=body.classList.contains('is-globe-mode');
-  if(mobile&&!globeMode&&!activeEvent){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
+  if(mobile&&!globeMode&&!activeEvent&&!highlightCode){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});clearClusters();return}
   // 缩放/拖动/镜头飞行过程中先收起标签，停止后再统一排布，避免逐帧抖动与过长的引线
   var nowMs=performance.now();
   var viewSettling=Math.abs(viewOffsetX-viewOffsetTargetX)>.35||Math.abs(viewOffsetY-viewOffsetTargetY)>.35;
@@ -2264,9 +2543,9 @@ function updateLabels(){
   // 导览行进阶段（未到达观察点）完全收起浮动国家名，只保留端点、连线、章节卡与轨道
   if(playback.active&&!playback.arrived){POINTS_DATA.forEach(function(p){if(p.label)hideLabel(p.label)});return}
   var W=window.innerWidth,H=window.innerHeight;
-  var relatedCodes=(activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes)?EVENTS[activeEvent].codes:[];
-  // 只有全屏「专注地球」且没有事件时才显示全部标签；普通放大不再批量弹出国名
-  var showAll=globeMode&&!activeEvent;
+  var relatedCodes=arcState?arcState.codes:[];
+  // 桌面总览和专注地球展示可见的国家标签，手机默认留出地球操作空间。
+  var showAll=(globeMode||(!activeCode&&!mobile))&&!activeEvent;
   var safe=[];
   if(ui.topbar)safe.push({left:0,right:W,top:0,bottom:ui.topbar.bottom+2});
   if(ui.nav)safe.push({left:0,right:W,top:ui.nav.top-2,bottom:H});
@@ -2281,11 +2560,11 @@ function updateLabels(){
   POINTS_DATA.forEach(function(p){
     if(!p.label||!p.marker)return;
     p.label._want=false;
-    var isActive=p.code===activeCode,isRelated=relatedCodes.indexOf(p.code)!==-1,isHover=p===hovered;
+    var isActive=p.code===activeCode,isRelated=relatedCodes.indexOf(p.code)!==-1,isHover=p===hovered||p.code===highlightCode;
     _v1.copy(p.marker.position).normalize();_v2.copy(camera.position).normalize();var facing=_v1.dot(_v2);
     // 事件模式下只允许参与国标签；普通标签需要更正面朝向镜头，避免靠近球缘的扭曲标签
-    var show=activeEvent?isRelated:(isActive||isHover||showAll);
-    if(!show||facing<(isRelated?.07:.2))return;
+    var show=arcState?isRelated||isHover:(isActive||isHover||showAll);
+    if(!show||facing<(arcState&&arcState.cover?.35:isRelated?.07:.2))return;
     var v=_v3.copy(p.marker.position).project(camera);
     if(v.z<-1||v.z>1)return;
     var x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;
@@ -2311,7 +2590,7 @@ function updateLabels(){
       el._want=true;showLabel(el);
       el.classList.toggle('is-active',item.isActive);
       el.classList.toggle('is-related',item.isRelated);
-      el.classList.toggle('is-hover',false);
+      el.classList.toggle('is-hover',item.isHover);
       var tf='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) translate(-50%,-50%)';
       if(el._tf!==tf){el._tf=tf;el.style.transform=tf}
       if(line){
@@ -2366,7 +2645,7 @@ function updateLabels(){
       if(collision<0.5&&safeHit<0.5&&out<0.5&&c.extra<=0.01&&c.dir===0){break}
     }
     if(!best)return;
-    var force=item.isActive||item.isRelated||item.isHover;
+    var force=item.isActive||item.isHover;
     var collides=bestCollision>0.5||bestOut>0.5;
     if(collides&&!force)return;
     placed.push(best.rect);
@@ -2376,7 +2655,7 @@ function updateLabels(){
     showLabel(el);
     el.classList.toggle('is-active',item.isActive);
     el.classList.toggle('is-related',item.isRelated);
-    el.classList.toggle('is-hover',false);
+    el.classList.toggle('is-hover',item.isHover);
     var tf='translate3d('+best.cx.toFixed(1)+'px,'+best.cy.toFixed(1)+'px,0) translate(-50%,-50%)';
     if(el._tf!==tf){el._tf=tf;el.style.transform=tf}
     if(line){
@@ -2515,8 +2794,8 @@ function updateMarkers(now){
   POINTS_DATA.forEach(function(p){
     if(!p.marker)return;
     var active=p.code===activeCode;
-    var related=activeEvent&&EVENTS[activeEvent]&&EVENTS[activeEvent].codes.indexOf(p.code)!==-1;
-    var hot=p===hovered||p.code===clusterHotCode;
+    var related=arcState&&arcState.codes.indexOf(p.code)!==-1;
+    var hot=p===hovered||p.code===highlightCode||p.code===clusterHotCode;
     // 悬停进度：0→1 约 200ms，环/光晕随之缩放淡入淡出，避免硬切
     var hoverT=p._hover||0,targetHot=hot?1:0;
     if(hoverT!==targetHot){
@@ -2537,7 +2816,7 @@ function updateMarkers(now){
     p.ring.material.color.copy(ringColor);
     p.halo.material.color.copy(ringColor);
     var distance=camera.position.distanceTo(p.marker.position),worldPixel=distance*pixelScale;
-    var corePx=active?1.05:(hot?1.0:(related?.8:(world?.46:.62)));
+    var corePx=active?2.1:(hot?2.6:(related?1.9:(world?1.55:.8)));
     var target=worldPixel*corePx/.008;
     var k=reduce?1:.18;
     p.marker.scale.lerp(_v3.set(target,target,target),k);
@@ -2631,7 +2910,7 @@ var ARC_FRAG=`
     // 两束错峰的流光，从锚点方向向目标方向流动
     float speed=0.22+0.07*fract(vSeed*5.13);
     float posA=fract(uTime*speed+vSeed);
-    float posB=fract(uTime*speed*0.83+vSeed+0.5);
+    float posB=1.0-fract(uTime*speed*0.83+vSeed+0.5);
     float dA=abs(vProgress-posA);dA=min(dA,1.0-dA);
     float dB=abs(vProgress-posB);dB=min(dB,1.0-dB);
     float packet=(exp(-(dA*dA)/0.004)+exp(-(dB*dB)/0.004))*uFlow;
@@ -2659,7 +2938,7 @@ function initArcSystem(){
     uTime:{value:0},
     uElapsed:{value:0},
     uFlow:{value:1},
-    uCorePx:{value:2.4},
+    uCorePx:{value:1.75},
     uGlowPx:{value:10.0},
     uCoreColor:{value:new THREE.Color(0xf2c56c)},
     uGlowColor:{value:new THREE.Color(0xe8b34b)},
@@ -2777,11 +3056,24 @@ function buildArcGeometry(anchorCode,targetCodes){
   geo.setAttribute('aBand',new THREE.Float32BufferAttribute(bands,1));
   return geo;
 }
-function buildArcs(id){
+// 封面自动展示第一条的同报连线。只在封面仍在视口时显示，不锁定用户镜头。
+var coverButton=$('.cover .overview-event-link'),coverId=coverButton&&coverButton.dataset.event;
+var coverInView=true;
+function syncCover(){
+  var visible=coverId&&sceneStarted&&!introState.active&&!activeCode&&!activeEvent&&!reportState&&!playback.active&&!summaryActive()&&!body.classList.contains('is-globe-mode')&&coverInView;
+  if(visible&&!arcState)buildArcs(coverId,true);
+  if(!visible&&arcState&&arcState.cover)clearArcs();
+}
+function buildArcs(id,cover){
   clearArcs();if(!id||!EVENTS[id]||!arcMesh)return;
-  var codes=(EVENTS[id].codes||[]).filter(function(code){return !!BY_CODE[code]&&BY_CODE[code].v});
+  var codes=(reportState&&reportState.id===id&&reportState.pair||EVENTS[id].codes||[]).filter(function(code){return !!BY_CODE[code]&&BY_CODE[code].v});
   if(codes.length<2)return;
   var anchorCode=chooseEventAnchor(codes)||codes[0];
+  if(cover){
+    // 初始镜头以东亚为中心，优先从这个半球绘制，避免锚点藏在背面。
+    var visibleCodes=codes.filter(function(c){return BY_CODE[c].v.dot(camera.position)>.3});
+    anchorCode=chooseEventAnchor(visibleCodes)||anchorCode;
+  }
   var anchor=BY_CODE[anchorCode];
   // 所有参与国都必须连线，不再截断为 7 国（曾漏掉澳大利亚、巴西等远端国家）
   var others=codes.filter(function(c){return c!==anchorCode}).sort(function(a,b){
@@ -2794,7 +3086,7 @@ function buildArcs(id){
   arcMesh.geometry=geo;
   arcMesh.visible=true;
   var born=performance.now()+(cameraTween?Math.min(650,cameraTween.duration*.45):0);
-  arcState={id:id,key:key,born:born};
+  arcState={id:id,key:key,born:born,cover:!!cover,codes:codes};
   updateArcs(performance.now());
 }
 function updateArcs(now){
@@ -2804,7 +3096,7 @@ function updateArcs(now){
   arcUniforms.uResolution.value.set(renderer.domElement.width||innerWidth,renderer.domElement.height||innerHeight);
   arcUniforms.uElapsed.value=reduce?10:Math.max(-1,(now-(arcState?arcState.born:now))/1000);
   arcUniforms.uTime.value=reduce?0:now/1000;
-  arcUniforms.uFlow.value=reduce?0:1;
+  arcUniforms.uFlow.value=reduce?0:playback.active?.64:1-smoothstep(.8,2.4,arcUniforms.uElapsed.value);
 }
 function clearEvent(){
   activeEvent=null;pinnedEvent=null;eventView=null;
@@ -2867,9 +3159,10 @@ function setEvent(id,pin){
   }
 }
 function pinEvent(id){if(!id||!EVENTS[id])return;pinnedEvent=id;activeEvent=id;var shots=buildEventShots(id);eventView={id:id,shots:shots,index:0};renderEvent()}
-function clearHoverEvent(){if(pinnedEvent)return;activeEvent=null;eventView=null;if(eventSummary)eventSummary.hidden=true;clearArcs();updateMarkers(performance.now());measureUi()}
+function clearHoverEvent(){clearTimeout(hoverTimer);if(pinnedEvent)return;activeEvent=null;eventView=null;if(eventSummary)eventSummary.hidden=true;clearArcs();updateMarkers(performance.now());measureUi()}
 
 function updatePlaybackToggle(){
+  document.dispatchEvent(new Event('whs:playback'));
   if(!playbackToggle)return;
   playbackToggle.textContent=playback.paused?'继续':'暂停';
   playbackToggle.setAttribute('aria-label',playback.paused?'继续导览':'暂停导览');
@@ -2892,9 +3185,10 @@ function updatePlaybackUI(){
   if(playbackKicker)playbackKicker.textContent='本期导览 · 第 '+String(eventIndex+1).padStart(2,'0')+' / '+String(playback.events.length).padStart(2,'0')+' 章'+(playback.manual?' · 已接管':'');
   $$('.overview-event').forEach(function(row){row.classList.toggle('is-playing',row.dataset.event===id)});
   if(playbackChapters)Array.prototype.forEach.call(playbackChapters.children,function(chapter,index){
-    chapter.classList.toggle('is-done',index<playback.index);
+    var done=seenChapters.has(playback.stops[index].id);
+    chapter.classList.toggle('is-done',done);
     chapter.classList.toggle('is-current',index===playback.index);
-    var bar=chapter.querySelector('i');if(bar)bar.style.transform='scaleX('+(index<playback.index?1:0)+')';
+    var bar=chapter.querySelector('i');if(bar)bar.style.transform='scaleX('+(done?1:0)+')';
   });
   updatePlaybackToggle();
 }
@@ -2920,6 +3214,7 @@ function applyPlaybackCamera(now){
   if(!playback.active||!playback.cam||playback.manualCamera||!camera)return;
   var prog=playback.paused?Math.max(0,Math.min(1,1-playback.remaining/playback.duration)):Math.max(0,Math.min(1,1-(playback.nextAt-now)/playback.duration));
   var cam=playback.cam,ARR=.42;
+  if(reduce){camera.position.copy(cam.targetDir).multiplyScalar(cam.targetDist);camera.lookAt(0,0,0);return}
   if(prog<ARR){
     // 行进阶段：连续转到观察视角；标题卡和国家名保持隐藏
     var t=easeInOut(prog/ARR);
@@ -2955,6 +3250,7 @@ function startPlayback(startIndex){
   summaryReturning=false;
   playback.events=$$('.overview-event-link').map(function(btn){return btn.dataset.event}).filter(function(id){var ev=EVENTS[id];var n=ev&&(ev.count||(ev.codes&&ev.codes.length)||0);return n>=3});
   if(!playback.events.length||!playbackBar)return;
+  if(playback.finished&&Number(startIndex)===0)seenChapters.clear();
   playback.active=true;playback.paused=reduce;playback.manual=false;playback.finished=false;
   body.classList.add('is-playing');playbackBar.hidden=false;measureUi();eventShotCache={};
   playback.stops=[];
@@ -2996,7 +3292,7 @@ function resumePlayback(){
 function stopPlayback(silent){
   if(!playback.active)return;
   playback.active=false;playback.paused=false;playback.manual=false;playback.cam=null;playback.manualCamera=false;
-  body.classList.remove('is-playing');if(playbackBar)playbackBar.hidden=true;measureUi();eventShotCache={};
+  body.classList.remove('is-playing');document.dispatchEvent(new Event('whs:playback'));if(playbackBar)playbackBar.hidden=true;measureUi();eventShotCache={};
   $$('.overview-event.is-playing').forEach(function(row){row.classList.remove('is-playing')});
   if(!silent){
     clearEvent();
@@ -3021,7 +3317,7 @@ function moveNavCursor(){
   cursor.style.opacity='1';
   cursor.style.width=Math.max(22,a.offsetWidth-20)+'px';
   cursor.style.transform='translateX('+(a.offsetLeft+10)+'px)';
-  var targetLeft=Math.max(0,a.offsetLeft-(countryIndex.clientWidth-a.offsetWidth)/2);
+  var targetLeft=Math.max(0,countryIndex.scrollLeft+a.getBoundingClientRect().left-(countryIndex.clientWidth-a.offsetWidth)/2);
   if(countryIndex.scrollTo)countryIndex.scrollTo({left:targetLeft,behavior:reduce?'auto':'smooth'});else countryIndex.scrollLeft=targetLeft;
 }
 function scrollContentToTop(){
@@ -3047,7 +3343,7 @@ function swapCountry(code,keepEvent,initial){
 }
 function showWorldOverview(){
   clearHover();clearEvent();
-  activeCode=null;
+  activeCode=null;coverInView=true;
   body.classList.add('is-world-view');
   body.classList.remove('is-zoomed');
   articles.forEach(function(a){a.classList.remove('is-current','is-leaving')});
@@ -3063,7 +3359,14 @@ function showWorldOverview(){
 }
 function selectCountry(code,zoom,keepEvent){
   if(!point(code))return;
+  if(timeState){closeTime(false);closeReports(false)}
   closeStoryDialog(true);
+  if(reportState&&reportState.id&&EVENTS[reportState.id].codes.includes(code)&&!body.classList.contains('is-globe-mode')){
+    if(reportState.pair&&!reportState.pair.includes(code)){reportState.pair[1]=code;displayReports()}
+    locateReport(code);
+    var row=$('.report-entry[data-code="'+code+'"]');if(row)row.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"});return;
+  }
+  closeReports(false);
   summaryReturning=false;
   if(playback.active)stopPlayback(true);
   body.classList.remove('is-world-view');
@@ -3075,7 +3378,9 @@ function selectCountry(code,zoom,keepEvent){
   if(body.classList.contains('is-globe-mode'))showCountryIntro(code);else hideCountryIntro();
 }
 function worldView(){
+  if(timeState){closeTime(true);return}
   closeStoryDialog(true);
+  if(reportState){closeReports(true);return}
   summaryReturning=false;
   hideCountryIntro();
   if(playback.active)stopPlayback(true);
@@ -3084,6 +3389,7 @@ function worldView(){
   if(sceneAvailable&&sceneStarted)flyTo(null,true);
 }
 function toggleGlobeMode(){
+  closeTime(true);
   if(!sceneAvailable||!globeToggle)return;
   closeStoryDialog(true);
   summaryReturning=false;
@@ -3114,9 +3420,7 @@ function flyVector(endDir,endDist,world,onDone){
   var rotation=new THREE.Quaternion().setFromUnitVectors(startDir,endDir);
   var startZoomed=startDist<2.2;
   // 远距离不再用固定时长：限制最大角速度，避免从一角甩到另一角
-  var maxAngularSpeed=1.15;
-  var minDuration=world?1000:(startZoomed?1150:1200);
-  var duration=Math.min(2800,Math.max(minDuration,(angle/maxAngularSpeed)*1000));
+  var duration=650+Math.min(750,angle*310);
   cameraTween={start:performance.now(),duration:duration,startDir:startDir,startDist:startDist,rotation:rotation,world:world,startZoomed:startZoomed,angle:angle,endDist:endDist,onDone:done};
   markInteraction();
 }
@@ -3179,7 +3483,7 @@ function fitShotToScreen(shot){
     var leftPad=mobile?6:22;
     return Math.max(0,leftPad-(cx-radius))+Math.max(0,28-(cy-radius));
   }
-  var distances=[],baseD=MOBILE_VIEW?worldDistance:3.68;
+  var distances=[],baseD=worldDistance;
   [1,1.12,1.24,1.36,1.48,1.62].forEach(function(r){var d=Math.round(baseD*r*100)/100;if(distances.indexOf(d)===-1)distances.push(d)});
   if(shot.distance){var sd=Math.round(Math.min(MOBILE_VIEW?11.5:5.55,Math.max(MOBILE_VIEW?4:2.6,shot.distance))*100)/100;if(distances.indexOf(sd)===-1)distances.push(sd);}
   distances.sort(function(a,b){return a-b});
@@ -3221,7 +3525,7 @@ function uncoveredCodes(shot,codes){
 function buildEventShots(id){
   if(eventShotCache[id])return eventShotCache[id];
   if(!EVENTS[id])return[];
-  var codes=(EVENTS[id].codes||[]).filter(function(code){return BY_CODE[code]});
+  var codes=(reportState&&reportState.id===id&&reportState.pair||EVENTS[id].codes||[]).filter(function(code){return BY_CODE[code]});
   if(!codes.length){eventShotCache[id]=[];return []}
   var shots=[fitShotToScreen(computeEventShot(codes))];
   // 跨半球事件：首个镜头装不下的国家，补一个以它们为中心的镜头，保证每个参与国至少在一个镜头里出现
@@ -3375,7 +3679,7 @@ function introFrame(now){
   if(!s.active){s.raf=0;return}
   s.raf=requestAnimationFrame(introFrame);
   if(s.shown<s.target){
-    s.shown+=(s.target-s.shown)*(reduce?1:.16);
+    s.shown+=(s.target-s.shown)*(reduce?1:.36);
     if(s.target-s.shown<.002)s.shown=s.target;
   }else if(s.shown>s.target)s.shown=s.target;
   introPaint(s.shown);
@@ -3508,7 +3812,7 @@ function initScene(){
   camera.position.set(0,0,5);
   controls=new THREE.OrbitControls(camera,canvas);
   controls.enableDamping=!reduce;controls.dampingFactor=.065;controls.enablePan=false;controls.rotateSpeed=.5;controls.zoomSpeed=.82;
-  controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:5.6;controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;controls.autoRotate=false;
+  controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:Math.max(5.6,worldDistance);controls.minPolarAngle=.12;controls.maxPolarAngle=Math.PI-.12;controls.autoRotate=false;
   _v1=new THREE.Vector3();_v2=new THREE.Vector3();_v3=new THREE.Vector3();_v4=new THREE.Vector3();_v5=new THREE.Vector3();_q1=new THREE.Quaternion();_q2=new THREE.Quaternion();
   COL_WORLD=new THREE.Color(0xEEF6FF);COL_HOVER=new THREE.Color(0xF3F6F8);COL_RELATED=new THREE.Color(0xE8B34B);
   var maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());
@@ -3536,9 +3840,7 @@ function initScene(){
     upgrade('earth-night-4k.jpg',true,function(t){if(earth.material.uniforms.nightMap){earth.material.uniforms.nightMap.value=t}});
   };
 
-  var date=new Date(SNAPSHOT);if(isNaN(date.getTime()))date=new Date();
-  var hours=date.getUTCHours()+date.getUTCMinutes()/60,sunLon=180-hours*15,dayOfYear=Math.floor((date-new Date(Date.UTC(date.getUTCFullYear(),0,0)))/86400000),decl=-23.44*Math.cos((Math.PI*2/365)*(dayOfYear+10));
-  sunDirection=latLon(sunLon,decl,5).normalize();
+  sunDirection=sunAt(SNAPSHOT);
 
   var earthVert=`
     varying vec2 vUv;varying vec3 vNormalW;varying vec3 vPosW;
@@ -3783,7 +4085,7 @@ function startScene(){
     dir=latLon(106,22,1).normalize();
   }
   var introOn=introState.active&&!introState.failed;
-  camera.position.copy(dir.multiplyScalar(introOn?worldDistance:5.2));camera.lookAt(0,0,0);controls.update();
+  camera.position.copy(dir.multiplyScalar(worldDistance));camera.lookAt(0,0,0);controls.update();
   if(introOn){
     introState.sceneReady=true;
     introLayout();
@@ -3798,8 +4100,8 @@ function startScene(){
   setTimeout(loadLandMask,350);
   animate(performance.now());
   if(!introOn){
-    if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
-    else if(playback.active&&pinnedEvent)frameEvent(pinnedEvent,0);
+    if(pinnedEvent)frameEvent(pinnedEvent,0);
+    else if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
     else if(activeCode)flyTo(activeCode,true);
     else flyTo(null,true);
   }
@@ -3817,9 +4119,9 @@ function onResize(){
   clearHover();
   var wasMobile=MOBILE_VIEW;
   MOBILE_VIEW=window.innerWidth<=760;
-  worldDistance=MOBILE_VIEW?6.9:3.68;countryDistance=MOBILE_VIEW?6.6:2.42;
-  if(controls){controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:5.6;}
-  if(wasMobile!==MOBILE_VIEW&&sceneStarted&&sceneAvailable&&camera&&controls&&!summaryActive()){
+  worldDistance=overviewDistance();countryDistance=MOBILE_VIEW?6.6:2.42;
+  if(controls){controls.minDistance=MOBILE_VIEW?2.4:1.95;controls.maxDistance=MOBILE_VIEW?12:Math.max(5.6,worldDistance);}
+  if((wasMobile!==MOBILE_VIEW||!activeCode)&&sceneStarted&&sceneAvailable&&camera&&controls&&!summaryActive()){
     if(body.classList.contains('is-zoomed')&&activeCode)flyTo(activeCode,false);
     else if(!playback.active)flyTo(null,true);
   }
@@ -3884,7 +4186,7 @@ function animate(now){
   var rawDt=lastNow?(now-lastNow)/1000:0;
   var dt=Math.min(.05,rawDt);lastNow=now;
   var near=camera.position.length()<2.65;
-  controls.autoRotate=!reduce&&!introState.active&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
+  controls.autoRotate=!reading&&!reduce&&!introState.active&&!cameraTween&&!body.classList.contains('is-zoomed')&&!summaryActive()&&!near&&!hovered&&!activeEvent&&(now-lastInteraction>3200);
   if(motionRampStart){
     var rampT=Math.min(1,(now-motionRampStart)/4500);
     motionRampValue=smooth01(rampT);
@@ -3932,7 +4234,8 @@ function animate(now){
     if(starMat)starMat.opacity=(.27+.02*Math.sin(now/2600))*introEnvAlpha;
   }
   if(playback.active){
-    if(!playback.paused&&!reduce&&now>=playback.nextAt){
+    if(!playback.paused&&now>=playback.nextAt){
+      seenChapters.add(playback.stops[playback.index].id);
       if(playback.index<playback.stops.length-1)enterPlaybackChapter(playback.index+1);
       else {playback.finished=true;stopPlayback(false)}
     }
@@ -3942,7 +4245,7 @@ function animate(now){
     }
   }
   if(borderMat){var bf=1-smoothstep(2.05,2.9,distNow);var bIntro=introState.active?0:1;borderMat.opacity=bf*.55*bIntro;borderLines.visible=bIntro>0&&bf>.002}
-  updateMarkers(now);updateArcs(now);updateRipples(now);updateLabels();
+  syncCover();updateMarkers(now);updateArcs(now);updateRipples(now);updateLabels();
   if(summaryActive()||summaryState.progress>0)updateSummary(now,dt);
   // 摘要平面图完全盖住地球时不再绘制 WebGL 画布；关闭摘要时进度一降到未完全遮盖就自动恢复渲染
   if(summaryState.covered){perf.frames=0;perf.accum=0;return}
@@ -4478,8 +4781,8 @@ function updateSummary(now,dt){
   if(!summaryState.open&&summaryState.progress<=0){if(flatRoot)flatRoot.style.opacity='0';return;}
   var p=summaryState.progress;
   if(reduce){p=summaryState.target;summaryState.progress=p;}
-  else if(p<summaryState.target){p=Math.min(summaryState.target,p+dt*1000/1650);summaryState.progress=p;}
-  else if(p>summaryState.target){p=Math.max(summaryState.target,p-dt*1000/1500);summaryState.progress=p;}
+  else if(p<summaryState.target){p=Math.min(summaryState.target,p+dt*1000/880);summaryState.progress=p;}
+  else if(p>summaryState.target){p=Math.max(summaryState.target,p-dt*1000/620);summaryState.progress=p;}
   // 先推近到与平面同尺度（0–.52），短暂停顿（.52–.56），再慢慢叠化成平面（.56–.88）
   var pushT=easeInOutQuart(smooth01(p/0.52));
   var flatT=smooth01((p-0.56)/0.32);
@@ -4584,6 +4887,8 @@ function finalizeSummary(){
       summaryReturning=false;
       swapCountry(returnOrigin,true,false);
     }
+  } else if(reportState){
+    summaryReturning=false;pinEvent(reportState.id);frameEvent(reportState.id,0);
   } else if(switched&&sceneAvailable&&sceneStarted&&camera){
     // 切回原国家（或当前就在目标国家）：从近景平滑回到当前国家的中心视角
     if(reduce){
@@ -4658,7 +4963,7 @@ function closeStoryDialog(instant){
   body.classList.remove('is-summary-open');
   if(summaryDrawer)summaryDrawer.setAttribute('aria-hidden','true');
   if(focusEl)focusEl.style.opacity='0';
-  if(instant||reduce)finalizeSummary();
+  if(instant||reduce||summaryState.progress<=0)finalizeSummary();
 }
 function openStoryDialog(link){
   if(!summaryDrawer||!link)return;
@@ -4731,11 +5036,11 @@ function openSummaryData(code,item,eventId,fallbackSummary){
   var isZh=function(v){return /[\u4e00-\u9fff]/.test(v||'')};
   // 该国条目若没有单独机翻，则使用同事件聚类的中文标题作为中文主标题，并明确标注来源，不伪造为该条原文翻译
   var useOwnTrans=!directOnly&&translation&&isZh(translation);
-  var useEventZh=!directOnly&&!useOwnTrans&&eventZh&&isZh(eventZh)&&eventZh!==original;
+  var useEventZh=!reportState&&!directOnly&&!useOwnTrans&&eventZh&&isZh(eventZh)&&eventZh!==original;
   var primary=directOnly?original:(useOwnTrans?translation:(useEventZh?eventZh:original));
   var originalText=directOnly?'':((useOwnTrans||useEventZh)?original:'');
   var ownSummary=directOnly?'':(item.summary||'');
-  var useFallback=!directOnly&&!ownSummary&&!!fallbackSummary;
+  var useFallback=!reportState&&!directOnly&&!ownSummary&&!!fallbackSummary;
   var summaryText=ownSummary||(useFallback?fallbackSummary:'');
   var url=(item.linkDecoded===true&&/^https?:\/\//i.test(item.url||''))?item.url:'';
   var count=ev.count||(ev.codes&&ev.codes.length)||item.consensusCount||0;
@@ -4754,7 +5059,7 @@ function openSummaryData(code,item,eventId,fallbackSummary){
   if(labelNode)labelNode.textContent=ownSummary?'机器摘要':(useFallback?'同事件参考摘要 · 来自其他参与国样本':'机器摘要');
   summaryBox.hidden=!summaryText;emptyNode.hidden=Boolean(summaryText);
   if(summaryText)$('#story-dialog-summary-text').textContent=summaryText;
-  else emptyNode.textContent=url?'这条样本暂无机器译文与摘要，可查看事件档案或读原文。':'这条样本暂无机器译文与摘要，可查看事件档案。';
+  else emptyNode.textContent=url?'这条样本暂无摘要，可查看事件档案或读原文。':'这条样本暂无摘要，可查看事件档案。';
   var metaBits=[countryName+' '+code];
   if(item.rank)metaBits.push('本国第 '+item.rank+' 条');
   if(item.publisher)metaBits.push(item.publisher);
@@ -4771,17 +5076,246 @@ function openSummaryData(code,item,eventId,fallbackSummary){
   if(domLink){var hi=domLink.closest?domLink.closest('.headline'):null;if(hi)place=headlinePlaceOf(hi,code);}
   if(!place){var pt=point(code);place={label:countryName,lon:pt?pt.lon:0,lat:pt?pt.lat:0};}
   // 切换镜头后，当前国家视图同步切到该国；退出摘要时再从该国飞回最初打开摘要的国家
-  if(code!==activeCode||body.classList.contains('is-world-view')){
+  if(!reportState&&(code!==activeCode||body.classList.contains('is-world-view'))){
     clearEvent();
     body.classList.remove('is-world-view');
     swapCountry(code,true,false);
     if(sceneAvailable)body.classList.add('is-zoomed');
   }
-  summaryTrigger=null;
+  summaryTrigger=reportState?reportState.summaryLink:null;
   openSummaryDrawer(code,place);
 }
 
+// 事件对照与摘要共用同一期完整样本，不依赖各国首页选出的八条。
+var reportView=$('#report-view'), reportState=null, reading=false, hoverTimer=0, highlightCode='';
+function highlightCountry(code){
+  highlightCode=code||'';
+  choices.forEach(function(a){a.classList.toggle('is-traced',a.dataset.code===highlightCode)});
+}
+function reportElement(tag,className,text){
+  var el=document.createElement(tag);el.className=className;
+  if(text)el.textContent=text;
+  return el;
+}
+function displayReports(){
+  var state=reportState, ev=EVENTS[state.id], list=$('#reports');
+  var pair=state.pair, selectors=$('#pair-selectors');
+  $('#pair-toggle').setAttribute('aria-pressed',String(!!pair));
+  $('#pair-toggle').textContent=pair?'全部报道':'两国对照';
+  $('#pair-toggle').hidden=ev.codes.length<2;
+  selectors.hidden=!pair;
+  list.classList.toggle('is-pair',!!pair);
+  selectors.replaceChildren();list.replaceChildren();
+  if(pair)pair.forEach(function(code,index){
+    var select=reportElement('select','pair-country');
+    select.setAttribute('aria-label','对照国家 '+(index+1));
+    ev.codes.forEach(function(c){select.add(new Option(point(c).name,c,false,c===code))});
+    select.onchange=function(){
+      if(select.value===pair[1-index])pair[1-index]=code;
+      pair[index]=select.value;displayReports();selectors.children[index].focus({preventScroll:true});
+      locateReport(select.value);
+    };
+    selectors.appendChild(select);
+  });
+  (pair||ev.codes).forEach(function(code){
+    var item=ev.reports[code],direct=isDirectOnlyCountry(code),translated=item.titleDisplay!==item.titleOriginal;
+    var row=reportElement('article','report-entry');row.dataset.code=code;
+    var top=reportElement('div','report-byline');
+    var locate=reportElement('button','report-locate',point(code).name);
+    locate.title='在地球上定位'+point(code).name;
+    locate.style.setProperty('--country-color',(REGIONS[code]||[])[1]||'#abcbea');
+    locate.disabled=!sceneAvailable;
+    locate.onclick=function(){locateReport(code)};
+    top.append(locate,reportElement('span','report-publisher',item.publisher));
+    if(item.rank)top.append(reportElement('span','report-rank','第 '+item.rank+' 条'));
+    var title=reportElement(direct&&!item.url?'div':'a','report-link',item.titleDisplay);
+    title.lang=translated?'zh-CN':item.lang;
+    if(direct){
+      if(item.url){title.href=item.url;title.target='_blank';title.rel='noopener noreferrer';title.append(' ↗')}
+    }else{
+      title.href='event.html?e='+encodeURIComponent(state.id);
+      title.onclick=function(e){
+        if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!sceneAvailable)return;
+        e.preventDefault();state.summaryLink=title;highlightCountry('');
+        openSummaryData(code,item,state.id,'');
+      };
+    }
+    row.append(top,title);
+    if(translated){var original=reportElement('p','report-original',item.titleOriginal);original.lang=item.lang;row.append(original)}
+    if(pair&&item.summary)row.append(reportElement('p','report-abstract','机器摘要 · '+item.summary));
+    row.onpointerenter=function(){highlightCountry(code)};
+    row.onpointerleave=function(){highlightCountry('')};
+    row.addEventListener('focusin',row.onpointerenter);
+    row.addEventListener('focusout',row.onpointerleave);
+    list.appendChild(row);
+  });
+}
+function locateReport(code){
+  if(!reportState||!sceneAvailable)return;
+  if(reportState.pair){eventShotCache={};buildArcs(reportState.id)}
+  if(MOBILE_VIEW&&body.classList.contains('is-reading'))$('#sheet-grip').click();
+  flyTo(code,false,MOBILE_VIEW?worldDistance:3.1);highlightCountry(code);
+  $$('.report-entry').forEach(function(row){row.classList.toggle('is-located',row.dataset.code===code)});
+}
+function openReports(button){
+  var id=button.dataset.event,ev=EVENTS[id];
+  if(!ev||!ev.reports||!ev.codes.every(function(code){return point(code)&&ev.reports[code]})){
+    location.href='event.html?e='+encodeURIComponent(id);return;
+  }
+  if(playback.active)stopPlayback(true);
+  clearTimeout(hoverTimer);hideHint();clearHover();
+  reportState={id:id,trigger:button,scroll:storyPanel.scrollTop,position:camera&&camera.position.clone(),pair:null};
+  body.classList.add('is-comparing');reportView.hidden=false;
+  setTitle($('#report-title'),ev.label);
+  $('#report-count').textContent=ev.codes.length+' 国样本同报';
+  $('#report-archive').href='event.html?e='+encodeURIComponent(id);
+  displayReports();storyPanel.scrollTop=0;
+  $('#report-back').focus({preventScroll:true});
+  if(sceneAvailable){pinEvent(id);frameEvent(id,0)}
+}
+function closeReports(restore){
+  if(!reportState)return;
+  var state=reportState;reportState=null;eventShotCache={};highlightCountry('');clearEvent();
+  reportView.hidden=true;body.classList.remove('is-comparing');
+  if(restore){
+    suppressHoverEvent=true;
+    storyPanel.scrollTop=state.scroll;state.trigger.focus({preventScroll:true});
+    suppressHoverEvent=false;
+    if(state.position)flyVector(state.position,state.position.length(),true);
+  }
+}
+function setTitle(el,title){
+  var clauses=title.match(/^(.{7,20})([ \u3000])(.{7,20})$/u);
+  if(!clauses||!/[\u4e00-\u9fff]/.test(title)){el.textContent=title;return}
+  el.replaceChildren(reportElement('span','cover-clause',clauses[1]),clauses[2],reportElement('span','cover-clause',clauses[3]));
+}
+function bindReadingPanel(){
+  var lead=$('.cover .overview-event-title');if(lead)setTitle(lead,lead.textContent);
+  $('#report-back').onclick=function(){closeReports(true)};
+  $('#pair-toggle').onclick=function(){
+    var codes=EVENTS[reportState.id].codes;
+    reportState.pair=reportState.pair?null:codes.slice(0,2);
+    highlightCountry('');displayReports();
+    if(sceneAvailable){eventShotCache={};buildArcs(reportState.id);frameEvent(reportState.id,0)}
+  };
+  storyPanel.addEventListener('pointerenter',function(e){reading=e.pointerType!=='touch'});
+  storyPanel.addEventListener('pointerleave',function(){reading=false;markInteraction()});
+  var grip=$('#sheet-grip'), drag=null, last=0;
+  function setSheet(open){
+    body.classList.toggle('is-reading',open);
+    grip.setAttribute('aria-expanded',String(open));grip.setAttribute('aria-label',open?'收起阅读区':'展开阅读区');
+    measureUi();
+  }
+  // 手柄会跟随手指移动。即使浏览器没有持续捕获指针，也要收完这一笔拖动。
+  grip.onpointerdown=function(e){
+    if(drag||!e.isPrimary||e.button!==0)return;
+    drag={id:e.pointerId,y:e.clientY,top:storyPanel.getBoundingClientRect().top};last=0;
+    grip.setPointerCapture(e.pointerId);
+    window.addEventListener('pointermove',moveSheet,true);
+    window.addEventListener('pointerup',endSheet,true);
+    window.addEventListener('pointercancel',endSheet,true);
+    window.addEventListener('blur',endSheet);
+  };
+  function moveSheet(e){
+    if(!drag||drag.id!==e.pointerId)return;
+    last=e.clientY-drag.y;
+    var y=Math.max(112,Math.min(innerHeight*.52,drag.top+last));
+    body.style.setProperty('--sheet-top',y+'px');
+  }
+  function endSheet(e){
+    if(!drag||(e.type!=='blur'&&drag.id!==e.pointerId))return;
+    window.removeEventListener('pointermove',moveSheet,true);
+    window.removeEventListener('pointerup',endSheet,true);
+    window.removeEventListener('pointercancel',endSheet,true);
+    window.removeEventListener('blur',endSheet);
+    if(e.type==='pointerup')last=e.clientY-drag.y;
+    drag=null;body.style.removeProperty('--sheet-top');
+    if(e.type==='pointerup'&&Math.abs(last)>8)setSheet(last<0);
+    else measureUi();
+  }
+  grip.onclick=function(e){if(!e.detail||Math.abs(last)<=8)setSheet(!body.classList.contains('is-reading'))};
+  document.addEventListener('pointerover',function(e){
+    var hole=e.target.closest('.perforations i');if(hole)highlightCountry(hole.dataset.code);
+  });
+  document.addEventListener('pointerout',function(e){if(e.target.closest('.perforations i'))highlightCountry('')});
+}
+
+// 时间切片只在已有两期快照时启用。复用球面投影，关闭后恢复原来的阅读位置。
+var timeView=$('#time-view'), timeState=null;
+function sunAt(iso){
+  var date=new Date(iso);if(isNaN(date.getTime()))date=new Date();
+  var hours=date.getUTCHours()+date.getUTCMinutes()/60;
+  var dayOfYear=Math.floor((date-new Date(Date.UTC(date.getUTCFullYear(),0,0)))/86400000);
+  return latLon(180-hours*15,-23.44*Math.cos((Math.PI*2/365)*(dayOfYear+10)),1).normalize();
+}
+function showSlice(index){
+  var slice=TIME_SLICES[index],range=$('#time-range'),list=$('#time-list');
+  range.value=String(index);range.setAttribute('aria-valuetext',slice.date);
+  $$('.time-stops button').forEach(function(btn,i){btn.setAttribute('aria-pressed',String(i===index))});
+  $('#time-status').textContent=(index?'本期':'上期')+' · 同报国家最多的 '+slice.events.length+' 条';
+  updateSnapshotClock(slice);
+  if(sunDirection)sunDirection.copy(sunAt(slice.slot));
+  list.replaceChildren();
+  slice.events.forEach(function(group,i){
+    var row=reportElement('button','time-row');
+    var meta=reportElement('span','time-meta',group.codes.length+' 国样本同报'+(group.publisher?' · '+group.publisher:''));
+    row.append(meta,reportElement('span','time-title',group.label));
+    row.onclick=function(){
+      $$('.time-row').forEach(function(b){b.setAttribute('aria-pressed',String(b===row))});
+      if(!sceneAvailable)return;
+      var key='slice-'+index+'-'+i;
+      EVENTS[key]=group;
+      activeEvent=pinnedEvent=key;eventView=null;
+      buildArcs(key);measureUi();frameEvent(key,0);
+    };
+    list.appendChild(row);
+  });
+  list.firstChild.click();
+  storyPanel.scrollTop=0;
+}
+function closeTime(restore){
+  if(!timeState)return;
+  var state=timeState;timeState=null;
+  clearEvent();
+  TIME_SLICES.forEach(function(slice,index){
+    slice.events.forEach(function(_,i){delete EVENTS['slice-'+index+'-'+i]});
+  });
+  updateSnapshotClock(TIME_SLICES[1]);
+  if(sunDirection)sunDirection.copy(sunAt(SNAPSHOT));
+  timeView.hidden=true;body.classList.remove('is-time');
+  $('#time-toggle').setAttribute('aria-expanded','false');
+  if(!restore)return;
+  storyPanel.scrollTop=state.scroll;
+  if(state.position)flyVector(state.position,state.position.length(),true);
+  if(state.pin)pinEvent(state.pin);
+  $('#time-toggle').focus({preventScroll:true});
+}
+function bindTime(){
+  if(!timeView)return;
+  $('#time-toggle').onclick=function(){
+    if(timeState){closeTime(true);return}
+    if(playback.active)stopPlayback(true);
+    if(body.classList.contains('is-globe-mode'))toggleGlobeMode();
+    closeStoryDialog(true);clearTimeout(hoverTimer);hideHint();
+    timeState={scroll:storyPanel.scrollTop,position:camera&&camera.position.clone(),pin:pinnedEvent};
+    clearEvent();
+    this.setAttribute('aria-expanded','true');
+    body.classList.add('is-time');timeView.hidden=false;
+    showSlice(0);$('#time-back').focus({preventScroll:true});
+  };
+  $('#time-back').onclick=function(){closeTime(true)};
+  $('#time-range').oninput=function(){showSlice(Number(this.value))};
+  $$('.time-stops button').forEach(function(btn,i){btn.onclick=function(){showSlice(i)}});
+}
+
 function bindSurface(){
+  bindTime();
+  bindReadingPanel();
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playback.active)pausePlayback(false)});
+  $('#skip-intro').onclick=function(){
+    if(introState.phase==='slide'){introFinishSlide();return}
+    introAbort();body.classList.add('is-ready');measureUi();
+  };
   choices.forEach(function(a){a.addEventListener('click',function(event){event.preventDefault();selectCountry(a.dataset.code,true)})});
   if($('#brand'))$('#brand').addEventListener('click',function(event){event.preventDefault();worldView()});
   var originalToggle=$('#original-toggle');
@@ -4807,8 +5341,10 @@ function bindSurface(){
   document.addEventListener('keydown',function(event){
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey)return;
     if(summaryState.open||summaryState.progress>0){if(event.key==='Escape'){event.preventDefault();closeStoryDialog()}return}
+    if(timeState&&event.key==='Escape'){closeTime(true);return}
     var target=event.target;if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
-    if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('has-intro'))hideCountryIntro();else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(pinnedEvent)clearEvent();else worldView();return}
+    if(event.key==='Escape'){if(playback.active)stopPlayback(false);else if(body.classList.contains('has-intro'))hideCountryIntro();else if(body.classList.contains('is-globe-mode'))toggleGlobeMode();else if(reportState)closeReports(true);else if(pinnedEvent)clearEvent();else worldView();return}
+    if(event.code==='Space'&&playback.active&&target===body){event.preventDefault();if(playback.paused)resumePlayback();else pausePlayback(false);return}
     if(event.key==='['||event.key===']'){
       var order=choices.map(function(a){return a.dataset.code});
       var at=order.indexOf(activeCode);
@@ -4825,8 +5361,8 @@ function bindSurface(){
   });
   $$('.overview-event-link').forEach(function(btn){
     var id=btn.dataset.event;if(!EVENTS[id])return;
-    btn.addEventListener('click',function(){markInteraction();hideHint();setEvent(id,true)});
-    btn.addEventListener('mouseenter',function(){setEvent(id,false)});
+    btn.addEventListener('click',function(){markInteraction();openReports(btn)});
+    btn.addEventListener('mouseenter',function(){clearTimeout(hoverTimer);hoverTimer=setTimeout(function(){if(!timeState&&!reportState&&!playback.active)setEvent(id,false)},125)});
     // 鼠标离开始终收起悬停预览；focus 不再阻止清理（修复摘要关闭后焦点留在条目上导致连线常驻）
     btn.addEventListener('mouseleave',function(){clearHoverEvent()});
     btn.addEventListener('focus',function(){setEvent(id,false)});
@@ -4847,7 +5383,7 @@ function bindSurface(){
     item.addEventListener('mouseenter',function(){prebakeHeadline(item);});
     item.addEventListener('focusin',function(){prebakeHeadline(item);});
   });
-  if(storyPanel)storyPanel.addEventListener('scroll',function(){if(!pinnedEvent)clearHoverEvent();hideHint();},{passive:true});
+  if(storyPanel)storyPanel.addEventListener('scroll',function(){markInteraction();if(!timeState&&!activeCode&&!reportState&&coverButton)coverInView=coverButton.getBoundingClientRect().bottom>storyPanel.getBoundingClientRect().top+60;if(activeEvent&&!pinnedEvent)clearHoverEvent();hideHint();},{passive:true});
   window.addEventListener('resize',onResize);
   var headerMore=$('#header-more');
   if(headerMore){
@@ -4867,16 +5403,20 @@ function resumeSummaryFromUrl(){
   if(!code||!BY_CODE[code])return;
   var rank=params.get('rank')||'';
   if(activeCode!==code)selectCountry(code,true);
-  var sel='.country[data-code="'+code+'"] .headline'+(rank?'[data-rank="'+rank+'"]':'')+' .headline-link';
+  if(rank&&!/^\d+$/.test(rank))return;
+  var sel='.country[data-code="'+code+'"] .headline' +(rank?'[data-rank="'+rank+'"]':'')+' .headline-link';
   var link=document.querySelector(sel);
-  if(!link&&rank)link=document.querySelector('.country[data-code="'+code+'"] .headline .headline-link');
+  if(!link&&rank&&!isDirectOnlyCountry(code)){
+    var id=Object.keys(EVENTS).find(function(key){var entry=EVENTS[key].reports&&EVENTS[key].reports[code];return entry&&String(entry.rank)===rank});
+    if(id)setTimeout(function(){if(!summaryState.open&&sceneAvailable)openSummaryData(code,EVENTS[id].reports[code],id,'')},380);
+  }
   if(link)setTimeout(function(){if(!summaryState.open)openStoryDialog(link)},380);
   try{history.replaceState(null,'',location.pathname+(location.hash||('#'+code)))}catch(err){}
 }
 function initialize(){
   createLabels();createSummaryDom();bindSurface();
   if(activeCode){
-    body.classList.remove('is-world-view');
+    body.classList.remove('is-world-view');body.classList.add('is-zoomed');
     swapCountry(activeCode,false,true);
   }else{
     showWorldOverview();
@@ -4897,7 +5437,7 @@ window.__WHS_DRAFT__={
       activeEvent:activeEvent,pinnedEvent:pinnedEvent,activeCode:activeCode,reduce:reduce,
       cam:camera?{dir:camera.position.clone().normalize().toArray().map(function(n){return +n.toFixed(4)}),dist:+camera.position.length().toFixed(3)}:null,
       arc:arcState?{id:arcState.id,key:arcState.key,born:arcState.born}:null,
-      playback:{active:playback.active,paused:playback.paused,manual:playback.manual,finished:playback.finished,arrived:playback.arrived,index:playback.index,events:playback.events.slice(),stops:playback.stops.map(function(s){return {id:s.id,shotIndex:s.shotIndex,shotCount:s.shotCount,global:!!s.global,duration:s.duration}}),duration:playback.duration,remaining:playback.remaining,progress:playback.active?(playback.paused?Math.max(0,Math.min(1,1-playback.remaining/playback.duration)):Math.max(0,Math.min(1,1-(playback.nextAt-performance.now())/playback.duration))):0},
+      playback:{seen:Array.from(seenChapters),active:playback.active,paused:playback.paused,manual:playback.manual,finished:playback.finished,arrived:playback.arrived,index:playback.index,events:playback.events.slice(),stops:playback.stops.map(function(s){return {id:s.id,shotIndex:s.shotIndex,shotCount:s.shotCount,global:!!s.global,duration:s.duration}}),duration:playback.duration,remaining:playback.remaining,progress:playback.active?(playback.paused?Math.max(0,Math.min(1,1-playback.remaining/playback.duration)):Math.max(0,Math.min(1,1-(playback.nextAt-performance.now())/playback.duration))):0},
       summary:{open:summaryState.open,target:summaryState.target,progress:summaryState.progress,covered:summaryState.covered,code:summaryState.code},
       labels:POINTS_DATA.map(function(p){return {code:p.code,name:p.name,visible:!!(p.label&&p.label.classList.contains('is-visible')),related:!!(p.label&&p.label.classList.contains('is-related')),want:!!(p.label&&p.label._want)};}),
       points:POINTS_DATA.map(function(p){return {code:p.code,name:p.name,lon:p.lon,lat:p.lat};})
@@ -4928,7 +5468,7 @@ window.__WHS_DRAFT__={
 })();
 
 </script>
-<script src="assets/immersive/draft.js?v=e4f1fd159e"></script>
-<script src="assets/immersive/guide.js?v=e4f1fd159e"></script>
+<script src="assets/immersive/draft.js?v=370a0f3d96"></script>
+<script src="assets/immersive/guide.js?v=370a0f3d96"></script>
 </body>
 </html>

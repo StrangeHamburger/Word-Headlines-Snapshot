@@ -80,8 +80,8 @@ body.is-intro #globe-labels{opacity:0;visibility:hidden}
 body.is-intro .topbar,body.is-intro .consensus,body.is-intro .story-panel,body.is-intro .country-index,body.is-intro .location-readout,body.is-intro .gesture-hint{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 body.is-ui-enter .topbar{animation:introUiTop .62s cubic-bezier(.16,1,.3,1) both}
 body.is-ui-enter .consensus{animation:introUiIn .55s ease .09s both}
-body.is-ui-enter .story-panel{animation:introUiPanel .68s ease .14s both}
-body.is-ui-enter .country-index{animation:introUiNav .68s cubic-bezier(.16,1,.3,1) .24s both}
+body.is-ui-enter .story-panel{animation:introUiPanel .42s ease .04s both}
+body.is-ui-enter .country-index{animation:introUiNav .48s cubic-bezier(.16,1,.3,1) .08s both}
 body.is-ui-enter .location-readout{animation:introUiIn .5s ease .34s both}
 body.is-ui-enter #globe-labels{animation:introUiIn .62s ease .3s both}
 body.is-ui-enter .gesture-hint{animation:introUiIn .55s ease .48s both}
@@ -405,7 +405,7 @@ body.hide-original .overview-country-original { display: none !important; }
 }
 
 /* 入场左移：交给合成器做平移，最后再切回相机 viewOffset */
-body.is-intro-sliding #universe canvas{transition:transform 1400ms cubic-bezier(.72,0,.22,1);will-change:transform;transform-origin:50% 50%}
+body.is-intro-sliding #universe canvas{transition:transform 660ms cubic-bezier(.62,0,.22,1);will-change:transform;transform-origin:50% 50%}
 
 /* 入场显现改为 WebGL 着色器光场：黑幕在 reveal 开始时直接撤掉，由地球/大气遮罩接管 */
 #intro.is-revealing .intro-veil{display:none!important;-webkit-mask-image:none!important;mask-image:none!important}

@@ -581,3 +581,35 @@ test('fake provider 产出可识别译文，条数对齐', async () => {
   assert.equal(result.texts.length, 2);
   assert.ok(result.texts[0].includes('one'));
 });
+test('事件对照保留展示位以外的标题，来源没有还原时不提供外链', () => {
+  const snapshot = makeSnapshot();
+  const country = snapshot.countries[0];
+  const first = country.items[0];
+  country.items = Array.from({length: 10}, (_, i) => ({ ...first, rank: i+1, eventId: `evt_${i+1}`, consensusCount: i === 9 ? 2 : 1, linkDecoded: false }));
+  const html = renderHtml(snapshot);
+  const links = JSON.parse(html.match(/var EVENT_LINKS=(.+);/)[1]);
+  assert.equal(links.evt_10.reports.DE.rank, 10);
+  assert.equal(links.evt_10.reports.DE.url, '');
+  assert.equal(links.evt_10.reports.DE.titleDisplay, first.titleDisplay);
+  assert.equal((html.match(/<li class="headline"/g) || []).length, 8);
+  assert.ok(!html.includes('class="headline" data-event="evt_10"'));
+});
+
+test('时间切片只接受更早的有效快照，不内嵌旧链接或旧摘要', () => {
+  const current = makeSnapshot();
+  const previous = makeSnapshot();
+  assert.ok(!renderHtml(current, { previousSnapshot: previous }).includes('id="time-toggle"'));
+  previous.slot = '2026-10-27T06:00:00Z';
+  Object.assign(previous.countries[0].items[0], {
+    titleDisplay: '上期标题：审查结果</script>', url: 'https://example.org/old', summary: '只在上期出现的正文摘要',
+  });
+  const html = renderHtml(current, { previousSnapshot: previous });
+  const slices = JSON.parse(html.match(/var TIME_SLICES=(.+);/)[1]);
+  assert.equal(slices[0].events[0].label, previous.countries[0].items[0].titleDisplay);
+  assert.equal(slices[1].slot, current.slot);
+  assert.ok(!html.includes('example.org/old') && !html.includes('只在上期出现的正文摘要'));
+  assert.ok(!html.includes('审查结果</script>'));
+  assert.deepEqual(findBannedWordsInSnapshotHtml(html, current, previous), []);
+  previous.countries = [];
+  assert.ok(!renderHtml(current, { previousSnapshot: previous }).includes('id="time-toggle"'));
+});

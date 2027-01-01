@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { DISPLAY_ITEMS, CONSECUTIVE_TAG, DIRECT_ONLY_COUNTRIES } from './constants.mjs';
 import { SITE_NAME, headMeta } from './site.mjs';
-import { HOME_CSS } from './home-css.mjs';
+import { HOME_CSS, COVER_CSS } from './home-css.mjs';
 import { HOME_JS } from './home-js.mjs';
 import { DRAFT_CSS_TAG, DRAFT_JS_TAG, GUIDE_JS_TAG } from './draft-assets.mjs';
 import { escapeHtml, formatSlot, hostOf, jsJson } from './render-utils.mjs';
@@ -189,6 +189,7 @@ function buildEventLinks(countries) {
         translation: '',
         count: 0,
         codes: [],
+        reports: {},
       };
       eventLinks[eventId] = event;
       if (!event.translation) {
@@ -201,9 +202,38 @@ function buildEventLinks(countries) {
       }
       event.count = Math.max(event.count, item.consensusCount || 0);
       if (!event.codes.includes(country.code)) event.codes.push(country.code);
+      // 对照页使用全部样本；只嵌入阅读字段，避免额外请求和跨期数据混用。
+      const previous = event.reports[country.code];
+      if (!previous || item.rank < previous.rank) {
+        const direct = DIRECT_ONLY_COUNTRIES.has(country.code);
+        const decoded = item.linkDecoded === true && /^https?:\/\//.test(item.url || '');
+        event.reports[country.code] = {
+          titleOriginal: titles.original, titleDisplay: (!direct && titles.translation) || titles.original,
+          lang: titles.lang, publisher: item.publisher || '', rank: item.rank,
+          summary: direct ? '' : item.summary || '', url: decoded ? item.url : '', linkDecoded: decoded,
+        };
+      }
     }
   }
   return eventLinks;
+}
+
+// 上期只内嵌同报数量最多的五组标题、来源和参与国。档案链接始终指向本期。
+function timeSlices(current, previous, currentEvents) {
+  if (!(Date.parse(previous?.slot) < Date.parse(current.slot)) || !Array.isArray(previous.countries)) return null;
+  const slices = [previous, current].map((snapshot, index) => {
+    const events = index ? currentEvents : buildEventLinks(snapshot.countries);
+    const groups = Object.values(events).sort((a,b) => b.count - a.count || a.label.localeCompare(b.label));
+    return {
+      slot: snapshot.slot, date: formatSlot(snapshot.slot, true),
+      valid: snapshot.stats?.countriesValid ?? snapshot.countries.length, total: snapshot.countries.length,
+      events: groups.slice(0,5).map(event => ({
+        label: event.label, codes: event.codes,
+        publisher: Object.values(event.reports).find(it => it.titleDisplay === event.label)?.publisher || '',
+      })),
+    };
+  });
+  return slices.every(slice => slice.events.length) ? slices : null;
 }
 
 export function renderHtml(snapshot, options = {}) {
@@ -212,19 +242,28 @@ export function renderHtml(snapshot, options = {}) {
   const countryNames = Object.fromEntries(countries.map((country) => [country.code, country.name]));
   const countryCounts = Object.fromEntries(countries.map((country) => [country.code, displayItemsOf(country).length]));
 
+  const slices = timeSlices(snapshot, options.previousSnapshot, eventLinks);
   const overviewEvents = Object.entries(eventLinks)
     .sort((a, b) => b[1].count - a[1].count || String(a[1].label).localeCompare(String(b[1].label)))
     .slice(0, 15);
 
   const overviewEventRows = overviewEvents.map(([eventId, event], index) => {
     const codes = (event.codes || []).filter((code) => countryNames[code]);
-    const names = codes.map((code) => countryNames[code]).join('、');
+
     const lead = index === 0 ? ' is-lead' : '';
     const mainTitle = event.translation || event.original || event.label;
+    const source = codes.map(code => event.reports[code]).find(report => report.titleDisplay === mainTitle);
+    const byline = source?.publisher ? `<span class="cover-source">${escapeHtml(source.publisher)}</span>` : '';
+    const meta = `<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>${index === 0 ? byline : ''}</span>`;
     const originalHtml = event.translation && event.original && event.original !== event.translation
       ? `<span class="overview-event-original" lang="und">${escapeHtml(event.original)}</span>`
       : '';
-    return `<li class="overview-event${lead}${event.count >= 8 ? ' is-major' : ''}" data-event="${escapeHtml(eventId)}"><button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}"><span class="overview-rank">${String(event.count).padStart(2, '0')}</span><span class="overview-event-body"><span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}<span class="overview-event-meta"><strong>${event.count} 国样本同报</strong>　${escapeHtml(names)}</span></span></button></li>`;
+    return `<li class="overview-event${lead}${event.count >= 8 ? ' is-major' : ''}" data-event="${escapeHtml(eventId)}">
+      <button class="overview-event-link" type="button" data-event="${escapeHtml(eventId)}" aria-controls="report-view">
+        <span class="overview-rank" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+        <span class="overview-event-body">${index === 0 ? meta : ''}<span class="overview-event-title">${escapeHtml(mainTitle)}</span>${originalHtml}${index === 0 ? '<span class="cover-action">对照各国标题 <span aria-hidden="true">→</span></span>' : meta}</span>
+      </button>
+    </li>`;
   });
 
   const overviewCountryGroups = [];
@@ -265,13 +304,16 @@ export function renderHtml(snapshot, options = {}) {
     : '';
   const overviewHtml = `<section class="overview-panel" id="overview-panel" aria-labelledby="overview-title">
   <header class="country-header overview-header">
-    <div class="country-name"><h2 id="overview-title">世界总览</h2><span class="country-code">WORLD</span></div>
+    <div class="country-name"><h2 id="overview-title">世界总览</h2></div>
     <p class="country-context">${countries.length} 国样本 · ${totalHeadlines} 条头条 · ${Object.keys(eventLinks).length} 件多国同报</p>
     ${playHtml}
   </header>
   <section class="overview-section" aria-labelledby="overview-events-title">
-    <h3 class="overview-section-title" id="overview-events-title">多国同报</h3>
-    <ol class="overview-events">${overviewEventRows.join('')}</ol>
+    <h3 class="sr-only" id="overview-events-title">多国同报</h3>
+    ${overviewEventRows.length ? `<ol class="overview-events cover">${overviewEventRows[0]}</ol>` : ''}
+    <div id="guide-slot"></div>
+    <ol class="overview-events" start="2">${overviewEventRows.slice(1).join('')}</ol>
+    ${Object.keys(eventLinks).length > overviewEvents.length ? '<a href="event.html" class="all-reports">查看全部事件档案 →</a>' : ''}
   </section>
   <section class="overview-section" aria-labelledby="overview-countries-title">
     <h3 class="overview-section-title" id="overview-countries-title">各国头条 · 亚洲优先</h3>
@@ -305,7 +347,7 @@ export function renderHtml(snapshot, options = {}) {
 
   const points = countries
     .filter((country) => GEO[country.code])
-    .map((country) => ({ code: country.code, name: country.name, lon: GEO[country.code][0], lat: GEO[country.code][1] }));
+    .map((country) => ({ code: country.code, name: country.name, lon: GEO[country.code][0], lat: GEO[country.code][1], available: country.status?.ok !== false }));
 
   const valid = snapshot.stats?.countriesValid ?? countries.length;
   const total = countries.length;
@@ -326,10 +368,11 @@ ${meta}
 <script>document.documentElement.classList.add('js')</script>
 <style>${HOME_CSS}</style>
 ${DRAFT_CSS_TAG}
+<style>${COVER_CSS}</style>
 </head>
 <body>
 <div id="universe" role="region" aria-label="本次快照的三维地球"></div>
-<div id="globe-labels" aria-hidden="true"></div>
+<div id="globe-labels"></div>
 <div id="scrim" aria-hidden="true"></div>
 <div id="grain" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true">
@@ -349,6 +392,7 @@ ${DRAFT_CSS_TAG}
   </svg>
   <p class="intro-status" id="intro-status"></p>
 </div>
+<button type="button" id="skip-intro">跳过开场</button>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" id="brand" href="index.html" title="返回世界视图" aria-label="世界头条切片，返回世界视图">
@@ -366,6 +410,7 @@ ${DRAFT_CSS_TAG}
       <span class="snapshot-sep" aria-hidden="true"></span>
       <small>${valid} / ${total}</small>
       <i class="snapshot-progress" aria-hidden="true"></i>
+      ${slices ? '<button id="time-toggle" type="button" aria-expanded="false" aria-controls="time-view" title="对照上期与本期头条">回看</button>' : ''}
     </div>
     <nav class="header-links" aria-label="站点">
       <span class="header-primary">
@@ -391,7 +436,22 @@ ${DRAFT_CSS_TAG}
 </header>
 <noscript><p class="nojs-note">地理场景需要 JavaScript；以下全部国家头条仍可直接阅读。</p></noscript>
 <main id="main">
-  <section class="story-panel" aria-label="国家头条">${overviewHtml}${articles}</section>
+  <button id="sheet-grip" type="button" aria-label="展开阅读区" aria-expanded="false" aria-controls="reading-panel"></button>
+  <section class="story-panel" id="reading-panel" aria-label="头条阅读">${overviewHtml}
+    ${slices ? `<section id="time-view" hidden aria-labelledby="time-heading">
+      <div class="report-tools"><button type="button" id="time-back">← 返回</button><span>北京时间</span></div>
+      <h2 id="time-heading">时间切片</h2>
+      <div class="time-stops"><button type="button">上期 ${escapeHtml(slices[0].date)}</button><button type="button">本期 ${escapeHtml(slices[1].date)}</button></div>
+      <input id="time-range" type="range" min="0" max="1" step="1" value="1" aria-label="选择快照">
+      <p id="time-status" aria-live="polite"></p><div id="time-list"></div>
+    </section>` : ''}
+    <section id="report-view" hidden aria-labelledby="report-title">
+      <div class="report-tools"><button id="report-back" type="button">← 世界总览</button><a id="report-archive" href="event.html">事件档案 ↗</a></div>
+      <h2 id="report-title"></h2>
+      <div class="report-tools"><strong id="report-count"></strong><button id="pair-toggle" type="button" aria-pressed="false">两国对照</button></div>
+      <div id="pair-selectors" hidden></div>
+      <div id="reports"></div>
+    </section>${articles}</section>
   <div class="location-readout" id="location-readout"><span class="location-name" id="location-name"></span><span class="location-coordinates" id="location-coordinates"></span><button class="world-view" id="world-view" type="button">返回世界视图</button></div>
   <p class="event-summary" id="event-summary" aria-live="polite" hidden></p>
   <aside class="summary-drawer" id="story-dialog" aria-labelledby="story-dialog-title" aria-hidden="true">
@@ -446,6 +506,7 @@ ${DRAFT_CSS_TAG}
 <script>
 var POINTS=${jsJson(points)};
 var EVENT_LINKS=${jsJson(eventLinks)};
+var TIME_SLICES=${jsJson(slices)};
 var SNAPSHOT_SLOT=${jsJson(snapshot.slot || '')};
 var COUNTRY_COUNTS=${jsJson(countryCounts)};
 var VALID_COUNTRIES=${valid};

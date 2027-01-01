@@ -241,6 +241,67 @@ async function main() {
     check('请求：全部同源且无 4xx/5xx', external.length === 0 && badResponses.length === 0, `requests=${desktopRequests.length}`);
     check('控制台：无错误', desktopErrors.length === 0, desktopErrors.join(' | '));
 
+    const coverage = await cdp.evaluate(`(() => {
+      const events = [...document.querySelectorAll('.overview-event-link')];
+      const failures = [];
+      for (const btn of events) {
+        const id = btn.dataset.event;
+        const expected = window.EVENT_LINKS[id];
+        btn.click();
+        const rows = [...document.querySelectorAll('#reports .report-entry')];
+        if (rows.length !== expected.count || !rows.every((row, i) => {
+          const code = expected.codes[i];
+          return row.dataset.code === code && row.querySelector('.report-link').textContent.startsWith(expected.reports[code].titleDisplay);
+        })) failures.push(id);
+        document.querySelector('#report-back').click();
+      }
+      return { total: events.length, failures };
+    })()`);
+    check('总览：逐条核对各国标题与同报数量', !coverage.failures.length && coverage.total > 0, JSON.stringify(coverage));
+    const reports = await cdp.evaluate(`(() => {
+      const events = [...document.querySelectorAll('.overview-event-link')];
+      const btn = events.find(el => !document.querySelector('.headline[data-event="' + el.dataset.event + '"]')) || events[0];
+      if (!btn) return { empty: true };
+      const panel = document.querySelector('.story-panel');
+      panel.scrollTop = 150;
+      const top = panel.scrollTop;
+      btn.click();
+      const rows = () => [...document.querySelectorAll('#reports .report-entry')];
+      const all = rows().length;
+      const expected = window.EVENT_LINKS[btn.dataset.event].codes.length;
+      document.querySelector('#pair-toggle').click();
+      const pair = rows().length;
+      const sel = document.querySelector('select.pair-country');
+      sel.selectedIndex = 1; sel.dispatchEvent(new Event('change'));
+      const distinct = rows()[0].dataset.code !== rows()[1].dataset.code;
+      const link = document.querySelector('.report-link[href^="event.html"]');
+      let summary = true;
+      if (link) {
+        link.click();
+        summary = document.body.classList.contains('is-summary-open');
+        window.__WHS_DRAFT__.closeStoryDialog(true);
+        summary = summary && document.activeElement === link && rows().length === 2;
+      }
+      document.querySelector('#report-back').click();
+      const restored = panel.scrollTop === top && document.activeElement === btn;
+      const time = document.querySelector('#time-toggle');
+      let slices = null;
+      if (time) {
+        time.click();
+        const range = document.querySelector('#time-range');
+        const before = range.getAttribute('aria-valuetext');
+        const clock = document.querySelector('.snapshot time');
+        const matches = before.endsWith(clock.textContent);
+        range.value = 1; range.dispatchEvent(new Event('input'));
+        const after = range.getAttribute('aria-valuetext');
+        slices = matches && after.endsWith(clock.textContent) && document.querySelectorAll('.time-row').length > 0 && before !== after;
+        document.querySelector('#time-back').click();
+      }
+      return { all, expected, pair, distinct, summary, restored, slices };
+    })()`);
+    check('对照：完整样本、双国切换、摘要返回与阅读位置', reports.empty || (reports.all === reports.expected && reports.pair === 2 && reports.distinct && reports.summary && reports.restored), JSON.stringify(reports));
+    if (reports.slices != null) check('回看：两期快照可以切换', reports.slices);
+
     const country = await cdp.evaluate(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       document.querySelector('.overview-country[data-code="JP"]').click();
@@ -270,6 +331,7 @@ async function main() {
 
     const playback = await cdp.evaluate(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      document.querySelector('.guide-expand')?.click();
       const trigger = document.querySelector('.ticket') || document.querySelector('#play-snapshot');
       if (!trigger) return { open: false, kicker: '', chapters: 0, closed: false, error: 'no playback trigger' };
       trigger.click();
@@ -294,6 +356,38 @@ async function main() {
     const mobileTextures = mobileResources.filter((u) => /textures\//.test(u));
     check('移动端：1K 纹理档且不加载 2K/4K', mobileTextures.length > 0 && mobileTextures.every((u) => /-1k\.jpg/.test(u)), mobileTextures.map((u) => u.split('/').pop()).join(','));
     check(`移动端：无横向溢出且 ${expectedCountries} 国索引可用`, mobileMetrics.overflowX <= 0 && mobileMetrics.overviewVisible && mobileMetrics.overviewCountries === expectedCountries, `overflowX=${mobileMetrics.overflowX}, countries=${mobileMetrics.overviewCountries}`);
+    const sheet = await cdp.evaluate(`(() => {
+      const grip = document.querySelector('#sheet-grip');
+      const panel = document.querySelector('.story-panel');
+      const start = panel.getBoundingClientRect().top;
+      grip.click();
+      const expanded = panel.getBoundingClientRect().top;
+      grip.click();
+      return expanded < start && panel.getBoundingClientRect().top === start;
+    })()`);
+    check('移动端：阅读区展开与还原', sheet);
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+    const dragSheet = async (dy, touch) => {
+      const { x, y } = await cdp.evaluate(`(() => {
+        const rect = document.querySelector('#sheet-grip').getBoundingClientRect();
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      })()`);
+      if (touch) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy }] });
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      } else {
+        await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
+        await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: y + dy, buttons: 1 });
+        await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y: y + dy, button: 'left', clickCount: 1 });
+      }
+      return cdp.evaluate(`document.querySelector('#sheet-grip').getAttribute('aria-expanded')`);
+    };
+    const up = await dragSheet(-100, true);
+    const down = await dragSheet(100, true);
+    check('移动端：向上和向下拖动阅读区', up === 'true' && down === 'false', JSON.stringify({ up, down }));
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    check('窄屏：指针移出手柄后仍能完成拖动', await dragSheet(-100, false) === 'true' && await dragSheet(100, false) === 'false');
     const mobileDialog = await cdp.evaluate(`(async () => {
       const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       document.querySelector('.overview-country[data-code="DE"]').click();

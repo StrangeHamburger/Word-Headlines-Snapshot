@@ -963,11 +963,11 @@ async function main() {
   await mkdir(path.join(outDir, 'snapshots'), { recursive: true });
 
   // 首页三维地球的分档纹理与同源脚本/国界数据；复制到 data/assets/immersive/
-  const html = renderHtml(snapshot);
+  const html = renderHtml(snapshot, { previousSnapshot });
   const eventHtml = renderEventHtml(snapshot);
   // 首页只扫站方静态文案：外媒/中国源的标题、译文、摘要是外部内容，
   // 真实标题里出现"审查/封锁/沉默"不应让构建失败（D27 约束的是站方文案）。
-  const banned = findBannedWordsInSnapshotHtml(html, snapshot);
+  const banned = findBannedWordsInSnapshotHtml(html, snapshot, previousSnapshot);
   if (banned.length > 0) throw new Error(`渲染结果含禁用词：${banned.join('、')}`);
 
   const latestPath = path.join(outDir, 'latest.json');

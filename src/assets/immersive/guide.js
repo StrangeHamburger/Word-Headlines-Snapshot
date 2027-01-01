@@ -29,7 +29,6 @@
     return REGION_BY_CODE[code] || 'other';
   }
   function links() { return window.EVENT_LINKS || {}; }
-  function isMobile() { return window.innerWidth <= 760; }
   function eventTitle(ev) { return (ev && (ev.translation || ev.label || ev.original)) || '未命名事件'; }
   function eventCount(ev) { return (ev && (ev.count || (ev.codes && ev.codes.length))) || 0; }
   function fmtDuration(sec) {
@@ -96,7 +95,7 @@
     return [Math.round(c[0] + (255 - c[0]) * amount), Math.round(c[1] + (255 - c[1]) * amount), Math.round(c[2] + (255 - c[2]) * amount)];
   }
 
-  var root = null, stripEl = null, metaEl = null, resetBtn = null, slateEl = null;
+  var launch, expand, souvenir, root = null, stripEl = null, metaEl = null, slateEl = null;
   var playToggle = null, playPanel = null, extraEventId = '';
   var model = null, signature = '';
   var tickets = [];
@@ -134,6 +133,24 @@
       root.classList.toggle('is-scroll', next.stops.length > 5);
     }
     buildTickets();
+    // 导览票上的每组孔位对应一章，长度取自该章样本数量。
+    var old = launch.querySelector('svg');
+    if (old) old.remove();
+    var ns = 'http://www.w3.org/2000/svg';
+    var chart = document.createElementNS(ns,'svg');
+    chart.setAttribute('viewBox','0 0 108 32');
+    chart.setAttribute('aria-hidden','true');
+    next.events.forEach(function(id,i){
+      var x = 54 + (i - (next.events.length-1)/2) * Math.min(11,100/next.events.length);
+      var n = eventCount(next.links[id]);
+      for (var j=0;j<n;j++) {
+        var dot = document.createElementNS(ns,'circle');
+        dot.setAttribute('cx',x);dot.setAttribute('cy',16+(j-(n-1)/2)*Math.min(3.5,28/n));
+        dot.setAttribute('r',.86);dot.setAttribute('fill',tickets[i].el.style.getPropertyValue('--ticket-mix-ink'));
+        chart.appendChild(dot);
+      }
+    });
+    launch.appendChild(chart);
     poll();
     return true;
   }
@@ -207,14 +224,7 @@
 
       var foot = document.createElement('span');
       foot.className = 'ticket-foot';
-      var dots = document.createElement('span');
-      dots.className = 'ticket-dots';
-      dots.setAttribute('aria-hidden', 'true');
-      codes.slice(0, 7).forEach(function (code) {
-        var dot = document.createElement('i');
-        dot.className = 'r-' + regionOf(code);
-        dots.appendChild(dot);
-      });
+      var dots = B.perforations(codes);
       var cnt = document.createElement('span');
       cnt.className = 'ticket-count';
       cnt.textContent = count + ' 国';
@@ -292,6 +302,63 @@
     poll();
   }
 
+  // 以各国经度为方位、纬度为半径，将每一章的参与国连接成一笔。
+  function saveTicket() {
+    var canvas = document.createElement('canvas');
+    canvas.width = 1200; canvas.height = 1580;
+    var ctx = canvas.getContext('2d');
+    var bg = ctx.createLinearGradient(0,0,0,1580);
+    bg.addColorStop(0,'#172d45');bg.addColorStop(1,'#050c15');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,1200,1580);
+    ctx.strokeStyle='#c5aa79';ctx.lineWidth=2;ctx.strokeRect(44,44,1112,1492);
+    function text(value,x,y,size,color,font) {
+      ctx.font=size+'px '+(font||'"PingFang SC", sans-serif');ctx.fillStyle=color;ctx.fillText(value,x,y);
+    }
+    function circle(x,y,r,fill){
+      ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+      if(fill){ctx.fillStyle=fill;ctx.fill()}else ctx.stroke();
+    }
+    var date = new Date(Date.parse(window.SNAPSHOT_SLOT)+8*3600000);
+    var slot = isNaN(date)?'':date.toISOString().slice(0,16).replace('T',' ');
+    var gold='#eccb91', white='#f7f3ec', mist='#aabdcf';
+    text('世界头条切片',105,175,70,white,'"Songti SC", serif');
+    text('轨道观测纪念票',842,166,34,gold);
+    text(slot+'   北京时间',108,240,32,mist);
+    ctx.strokeStyle='#99b2c038';ctx.lineWidth=1.4;
+    [100,190,280,370,406].forEach(function(r){circle(600,710,r)});
+    for(var tick=0;tick<120;tick++){
+      var angle=tick*Math.PI/60;
+      var inner=tick%10?397:382;
+      ctx.beginPath();ctx.moveTo(600+inner*Math.cos(angle),710+inner*Math.sin(angle));
+      ctx.lineTo(600+406*Math.cos(angle),710+406*Math.sin(angle));ctx.stroke();
+    }
+    var points = window.POINTS.map(function(p){
+      var t=p.lon*Math.PI/180-Math.PI/2,r=90+(90-p.lat)*1.75;
+      return {code:p.code,x:600+r*Math.cos(t),y:710+r*Math.sin(t),angle:t};
+    }).sort(function(a,b){return a.angle-b.angle});
+    var seen=B.getState().playback.seen;
+    model.events.forEach(function(id,index){
+      var vertices=points.filter(function(p){return model.links[id].codes.indexOf(p.code)>=0});
+      if(!vertices.length)return;
+      ctx.beginPath();ctx.moveTo(vertices[0].x,vertices[0].y);
+      vertices.slice(1).forEach(function(p){ctx.lineTo(p.x,p.y)});ctx.closePath();
+      ctx.strokeStyle=tickets[index].el.style.getPropertyValue('--ticket-mix-ink');
+      ctx.globalAlpha=seen.includes(id)?.86:.2;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+    });
+    points.forEach(function(p){
+      var color=REGION_RGB[regionOf(p.code)]||REGION_RGB.other;
+      circle(p.x,p.y,10,'#0e1925');circle(p.x,p.y,6,'rgb('+color.join(',')+')');
+    });
+    ctx.textAlign='center';text('每条折线连接同一章的样本国',600,1180,29,mist);ctx.textAlign='left';
+    ctx.setLineDash([8,10]);ctx.beginPath();ctx.moveTo(44,1240);ctx.lineTo(1156,1240);ctx.strokeStyle='#c5aa79';ctx.stroke();ctx.setLineDash([]);
+    text(window.VALID_COUNTRIES+' 国样本',108,1345,48,white);
+    text('已看 '+seen.length+' / '+model.events.length+' 章',108,1435,40,gold);
+    ctx.save();ctx.translate(956,1387);ctx.rotate(-.18);ctx.strokeStyle=gold;ctx.lineWidth=4;
+    circle(0,0,100);circle(0,0,88);text('已检',-52,18,52,gold,'"Songti SC", serif');ctx.restore();
+    var link=document.createElement('a');link.download='世界头条切片-'+slot.replace(/:/g,'')+'.png';
+    link.href=canvas.toDataURL('image/png');link.click();
+  }
+
   function renderMeta(state) {
     if (!metaEl || !model) return;
     var pb = state.playback || {};
@@ -300,13 +367,16 @@
     if (pb.active) {
       text = (pb.paused ? '已暂停' : '检票中') + ' · 第 ' + (pb.index + 1) + ' / ' + total + ' 张';
     } else if (pb.finished) {
-      text = '本期已检完 ' + total + ' / ' + total + ' 张';
+      text = '已看 ' + pb.seen.length + ' / ' + total + ' 章';
     } else if (hoverIndex >= 0 && model.stops[hoverIndex]) {
       var hs = model.stops[hoverIndex];
       text = '第 ' + (hoverIndex + 1) + ' / ' + total + ' 张 · 约 ' + Math.max(1, Math.round(hs.duration / 1000)) + ' 秒';
     } else {
-      text = '共 ' + total + ' 张 · 约 ' + fmtDuration(model.totalSeconds) + (isMobile() ? '' : ' · 点击票根开始检票');
+      text = total + ' 章 · 约 ' + fmtDuration(model.totalSeconds);
     }
+    launch.querySelector('b').textContent = pb.active ? (pb.paused ? '继续导览' : '暂停导览') : pb.finished ? '重新播放' : '播放本期';
+    launch.classList.toggle('is-running', !!pb.active && !pb.paused);
+    souvenir.hidden = !pb.finished;
     if (metaEl.textContent !== text) metaEl.textContent = text;
   }
 
@@ -335,13 +405,16 @@
         lastKey = key;
         tickets.forEach(function (t, i) {
           var current = active && i === index;
-          var done = (active && i < index) || finished;
+          var done = pb.seen.indexOf(t.id) >= 0;
           t.el.classList.toggle('is-current', current);
           t.el.classList.toggle('is-done', done && !current);
           if (t.liveText) t.liveText.textContent = paused ? '已暂停' : '检票中';
           if (!current) t.bar.style.transform = 'scaleX(' + (done ? 1 : 0) + ')';
         });
-        if (resetBtn) resetBtn.hidden = !finished;
+        if (active && root.classList.contains('is-expanded') && tickets[index]) {
+          var ticket = tickets[index].el;
+          stripEl.scrollTo({left: ticket.offsetLeft - (stripEl.clientWidth - ticket.offsetWidth) / 2, behavior: state.reduce ? 'auto' : 'smooth'});
+        }
         renderMeta(state);
       }
       if (active) {
@@ -430,24 +503,44 @@
 
     var head = document.createElement('div');
     head.className = 'ticket-head';
-    var kicker = document.createElement('span');
-    kicker.className = 'ticket-kicker';
-    kicker.textContent = '本期入场券';
+    launch = document.createElement('button');
+    launch.className = 'guide-launch';
+    launch.type = 'button';
+    launch.innerHTML = '<i aria-hidden="true"></i><b>播放本期</b>';
+    launch.onclick = function () {
+      var pb = B.getState().playback;
+      startAt(pb.active ? pb.index : 0);
+    };
     metaEl = document.createElement('span');
     metaEl.className = 'ticket-meta';
     metaEl.id = 'guide-meta';
-    resetBtn = document.createElement('button');
-    resetBtn.type = 'button';
-    resetBtn.className = 'ticket-reset';
-    resetBtn.textContent = '↻ 重新检票';
-    resetBtn.hidden = true;
-    resetBtn.addEventListener('click', function () { startAt(0); });
-    head.appendChild(kicker);
-    head.appendChild(metaEl);
-    head.appendChild(resetBtn);
+    launch.appendChild(metaEl);
+    expand = document.createElement('button');
+    expand.className = 'guide-expand';
+    expand.type = 'button';
+    expand.setAttribute('aria-expanded', 'false');
+    expand.setAttribute('aria-controls', 'guide-strip');
+    expand.textContent = '展开票根';
+    expand.onclick = function () {
+      var open = root.classList.toggle('is-expanded');
+      expand.setAttribute('aria-expanded', String(open));
+      expand.textContent = open ? '收起票根' : '展开票根';
+      stripEl.hidden = !open;
+      if (!open) clearPreview();
+      else if (window.innerWidth <= 760) stripEl.scrollIntoView({block:'nearest',behavior:B.getState().reduce?'auto':'smooth'});
+    };
+    head.append(launch,expand);
+    souvenir = document.createElement('button');
+    souvenir.type = 'button';
+    souvenir.className = 'guide-souvenir';
+    souvenir.textContent = '保存本期纪念票 ↓';
+    souvenir.hidden = true;
+    souvenir.onclick = saveTicket;
 
     stripEl = document.createElement('div');
     stripEl.className = 'ticket-strip';
+    stripEl.id = 'guide-strip';
+    stripEl.hidden = true;
     stripEl.setAttribute('role', 'group');
     stripEl.setAttribute('aria-label', '本期导览章节票根');
     stripEl.addEventListener('keydown', function (e) {
@@ -463,13 +556,12 @@
     });
 
     root.appendChild(head);
+    root.appendChild(souvenir);
     root.appendChild(stripEl);
 
     var oldParent = old.parentNode;
     oldParent.removeChild(old);
-    var panel = document.querySelector('.overview-panel');
-    var header = panel ? panel.querySelector('.overview-header') : null;
-    if (header && header.parentNode) header.parentNode.insertBefore(root, header.nextSibling);
+    if (document.getElementById('guide-slot')) document.getElementById('guide-slot').appendChild(root);
     else oldParent.appendChild(root);
 
     slateEl = document.createElement('div');
@@ -505,7 +597,8 @@
     if (!build()) return;
     ensureModel(true);
     poll();
-    setInterval(poll, 140);
+    document.addEventListener('whs:playback', poll);
+    setInterval(function () { if (!document.hidden && root.classList.contains('is-playing')) poll(); }, 140);
     root.addEventListener('mouseenter', function () { if (!B.getState().playback.active) ensureModel(false); });
     window.addEventListener('resize', function () {
       clearTimeout(window.__ticketResizeTimer);

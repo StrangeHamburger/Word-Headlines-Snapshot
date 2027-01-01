@@ -1,0 +1,170 @@
+/* 轨道观测档案：封面、导览和同题对照。 */
+:root{--brass:#e7c58b;--silver:#adbdcf;--rule:rgba(189,211,238,.15);--ease-out:cubic-bezier(.2,.78,.24,1)}
+html:not(.js) #time-toggle,#skip-intro,#sheet-grip{display:none}
+.is-intro #skip-intro{display:block;position:fixed;z-index:25;bottom:6vh;right:4vw;border:0;background:transparent;padding:14px;color:var(--silver);font-size:13px;cursor:pointer}
+#skip-intro:hover{color:var(--paper)}
+body .overview-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 25px;padding-bottom:17px;border-bottom:1px solid var(--rule)}
+.overview-header .country-name h2{font-size:clamp(26px,2.1vw,34px);letter-spacing:.04em;white-space:nowrap}
+.overview-header .country-context{margin:0;font-size:12px;line-height:1.6;text-align:right;color:var(--silver);text-wrap:balance}
+.overview-event.is-lead{padding:0;border:0}
+.cover .overview-event-link{display:block}
+.cover .overview-rank{display:none}
+.overview-event.is-lead .overview-event-title{font-size:clamp(29px,2.5vw,39px);line-height:1.36;letter-spacing:.005em;text-wrap:balance}
+.overview-event:not(.is-lead) .overview-event-title{font-size:clamp(19px,1.45vw,23px);line-height:1.5}
+.cover-clause{display:inline-block;max-width:100%;text-wrap:balance}
+.overview-event-body{display:block;min-width:0}
+.overview-event-title,.report-link,#report-title,.story-dialog-title{overflow-wrap:anywhere;line-break:strict}
+.overview-event-link:hover .overview-event-title,.overview-event-link:focus-visible .overview-event-title{color:#ffe5b4;text-decoration:none}
+.overview-event-original{font-size:13.5px;line-height:1.55;color:var(--silver);margin-top:6px}
+.overview-event .overview-event-meta{display:flex;align-items:center;gap:13px;margin-top:10px;color:var(--silver);font:13px/1.5 var(--sans)}
+.overview-event .overview-event-meta strong{color:var(--silver);font-size:12px;font-weight:500;margin:0}
+.overview-event.is-lead .overview-event-meta{margin:0 0 12px}
+.overview-event.is-lead .overview-event-meta strong{color:var(--brass);font-size:14px}
+.cover-source{padding-left:13px;border-left:1px solid var(--rule);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.overview-event .overview-rank{padding-top:6px;color:#96aabf;font:italic 16px/1.25 var(--serif);font-variant-numeric:tabular-nums}
+.overview-event.is-major .overview-rank{color:var(--brass)}
+.cover-action{display:flex;align-items:center;gap:12px;margin-top:17px;color:var(--brass);font:14px/1.6 var(--sans)}
+.cover-action>span:last-child{font-size:18px;transition:transform .3s var(--ease-out)}
+.overview-event-link:hover .cover-action>span:last-child{transform:translateX(6px)}
+.perforations{display:inline-flex;align-items:center;gap:3px;flex:none;line-height:0}
+.perforations i{display:block;width:5px;height:5px;box-sizing:border-box;border-radius:50%;border:1px solid #526070;transition:transform .2s var(--ease-out)}
+.perforations .r-asia{--region:#edbf75}.perforations .r-americas{--region:#71b6ff}.perforations .r-europe{--region:#bfa6fb}.perforations .r-oceania{--region:#65c8b6}.perforations .r-africa{--region:#ee917c}
+.perforations i.filled{background:var(--region);border-color:transparent}
+.perforations i.unavailable{border-radius:0;height:1px;border:0;background:#748296}
+.perforations i:hover{transform:scale(1.75)}
+.country-choice.is-traced,.country-choice.is-traced .choice-name{color:#fff}
+.country-choice.is-traced .choice-dot{box-shadow:0 0 0 4px #efc37640,0 0 14px var(--brass);transform:scale(1.4)}
+.country-choice[data-region=africa] .choice-dot{--dot-color:#ee917c}
+.all-reports{display:inline-block;margin-top:22px;color:var(--brass);font-size:14px}
+body.is-world-view:not(.is-comparing):not(.is-playing):not(.is-globe-mode) .event-summary{display:none!important}
+body.is-world-view:not(.is-comparing,.is-playing,.is-globe-mode) #globe-labels .globe-label:not(.is-hover){background:rgba(5,12,22,.35);border-color:transparent;color:#fff;text-shadow:0 1px 4px #000;box-shadow:none;font-size:13px;padding:3px 6px}
+#globe-labels .globe-label.is-hover{color:#fff;border-color:var(--brass)}
+#globe-labels .globe-label:hover{color:var(--brass);background:#050c16cc}
+/* 收起时只留一张横票。刻度中的每列由该章参与国数量决定。 */
+.guide-tickets{margin:25px 0 26px;padding:0;border:0;z-index:1}
+.ticket-head{position:relative;align-items:stretch;gap:0;margin:0;isolation:isolate}
+.ticket-head::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(112deg,#253342,#142030 60%,#192636);border:1px solid #b3d0ee2e;border-left:2px solid #d9b780;mask:radial-gradient(circle at calc(100% - var(--stub,110px)) 0,transparent 5px,#000 5.8px),radial-gradient(circle at calc(100% - var(--stub,110px)) 100%,transparent 5px,#000 5.8px);mask-composite:intersect}
+.guide-launch,.guide-expand{display:flex;align-items:center;justify-content:center;gap:13px;background:none;border:0;color:var(--paper);min-height:64px;font:14px var(--sans);cursor:pointer;transition:color .2s,background .2s}
+.guide-launch{flex:1;min-width:0;padding:0 18px;justify-content:flex-start}
+.guide-launch i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #ddb57999;color:var(--brass);flex:none;transition:color .22s,background .22s}
+.guide-launch i::before{content:'';border:5px solid transparent;border-left:8px solid currentColor;border-right:0;margin-left:3px}
+.guide-launch.is-running i::before{border:0;border-inline:2px solid currentColor;width:4px;height:10px;margin:0}
+.guide-launch b{font-weight:500;white-space:nowrap}
+.guide-launch:hover i{color:#101926;background:var(--brass)}
+.guide-launch svg{width:28%;max-width:112px;margin-left:auto;opacity:.9}
+.guide-expand{position:relative;flex:0 0 110px;color:var(--brass);font-size:13px;gap:10px}
+.guide-expand::before{content:'';position:absolute;inset:7px auto 7px 0;border-left:1px dashed #d2def24d}
+.guide-expand::after{content:'';width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+.is-expanded .guide-expand::after{transform:rotate(225deg) translateY(-2px)}
+.guide-expand:hover{color:white;background:#ffffff09}
+.ticket-meta{font-size:12px;color:#bfcede}
+.guide-tickets .ticket-strip[hidden]{display:none}
+.guide-tickets .ticket-strip{position:relative;display:flex;overflow-x:auto;gap:12px;padding:14px 3px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#94abc555 transparent}
+.guide-tickets .ticket-strip .ticket{flex:0 0 176px;scroll-snap-align:start}
+.is-expanded .ticket-strip{animation:unfold .34s var(--ease-out)}
+@keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ticket .ticket-title{font-size:15px;line-height:1.45;min-height:4.35em;-webkit-line-clamp:3}
+.ticket .ticket-top,.ticket .ticket-foot{font-size:11px}
+.ticket .ticket-dur,.ticket .ticket-foot{color:#b3c1d1}
+.ticket .perforations{gap:2px}
+.ticket .perforations i{width:4px;height:4px}
+.ticket-foot{justify-content:space-between}
+/* 事件对照 */
+body.is-comparing .overview-panel,body.is-comparing .event-summary{display:none!important}
+#report-view{animation:unfold .38s var(--ease-out)}
+.report-tools,.report-byline{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--silver);font-size:13px}
+.report-tools{border-bottom:1px solid var(--rule);padding:0 0 8px}
+.report-tools strong{font-weight:500;color:var(--silver)}
+.report-tools button,.report-locate,.report-tools a{font:inherit;min-height:40px;display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--brass);padding:0;cursor:pointer;text-decoration:none}
+.report-tools button:hover,.report-locate:hover,.report-tools a:hover{color:white}
+#report-title{font:600 clamp(24px,2.25vw,36px)/1.4 var(--serif);color:var(--paper);margin:22px 0 14px;text-wrap:balance}
+.report-entry{border-bottom:1px solid var(--rule);padding:12px 0 19px;transition:background-color .2s}
+.report-entry.is-located{box-shadow:inset 0 -1px var(--brass)}
+.report-byline{justify-content:flex-start;gap:12px;font-size:13px}
+.report-locate{flex:none;font-size:14px}
+.report-locate::before{content:'';background:var(--country-color);width:6px;height:6px;border-radius:50%}
+.report-rank{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+.report-publisher{overflow-wrap:anywhere;min-width:0}
+.report-link{display:block;font:500 clamp(18px,1.5vw,23px)/1.48 var(--serif);color:var(--paper);text-decoration:none}
+a.report-link:hover{color:var(--brass)}
+.report-original,.report-abstract{font:14px/1.65 var(--sans);color:var(--silver);margin:8px 0 0;overflow-wrap:anywhere}
+.report-abstract{color:#d1dce8;margin-top:16px}
+.hide-original .report-original{display:none}
+#reports.is-pair,#pair-selectors:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.is-pair .report-byline{flex-wrap:wrap;gap:4px 10px;margin-bottom:10px}
+.is-pair .report-publisher{order:3;flex-basis:100%}
+.pair-country{margin:14px 0 0;border:1px solid #52637a;background:#101c29;color:#f3e4c9;padding:10px;min-width:0;min-height:44px;font-size:15px}
+:where(button,a,select):focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.story-panel :is(.headline-title,.original,.overview-event-title,.overview-event-original,.report-link,.report-original,.report-abstract),.summary-drawer,.summary-drawer :is(p,h2,span){user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+::selection{background:#927032;color:white}
+@media(min-width:761px) and (max-width:1180px){
+  .overview-event.is-lead .overview-event-title{font-size:clamp(22px,2.88vw,29px)}
+  .guide-launch svg{display:none}
+  .overview-header .country-context{font-size:11px}
+  .country-index{overflow-x:auto;scrollbar-width:none}
+  .country-rail{min-width:max-content}
+  .guide-launch{padding:0 10px;gap:9px}
+}
+@media(max-width:760px){
+  :root{--sheet-top:46svh}
+  .is-reading{--sheet-top:112px}
+  .is-reading .story-panel{background:linear-gradient(180deg,#05080ff5,#05080f 110px)}
+  .is-reading:not(.is-globe-mode,.is-playing) #globe-labels,.is-reading .gesture-hint{visibility:hidden}
+  .js body:not(.is-globe-mode,.is-intro,.has-summary,.is-playing) #sheet-grip{display:grid;place-items:center;position:fixed;top:calc(var(--sheet-top) - 30px);left:calc(50% - 42px);width:84px;height:44px;background:none;border:0;padding:0;touch-action:none;z-index:6;cursor:ns-resize}
+  #sheet-grip::before{content:'';height:4px;width:42px;border-radius:3px;background:#a3b4c5aa}
+  .gesture-hint{display:none}
+  body .overview-header{margin-bottom:15px;padding-bottom:12px;gap:10px}
+  .overview-header .country-name h2{font-size:23px}
+  .overview-header .country-context{font-size:11px;letter-spacing:0}
+  .overview-event.is-lead .overview-event-title{font-size:clamp(20px,6.3vw,29px);line-height:1.4}
+  .overview-event:not(.is-lead) .overview-event-title{font-size:18px}
+  .overview-event-original{font-size:12.5px}
+  .overview-event.is-lead .overview-event-meta{margin-bottom:7px}
+  .overview-event.is-lead .overview-event-meta strong,.cover-action{font-size:13px}
+  .cover-action{margin-top:10px}
+  .perforations{gap:2.5px}
+  .guide-tickets{margin:16px 0 20px}
+  .guide-launch,.guide-expand{min-height:55px;gap:9px;font-size:13px}
+  .guide-launch{padding:0 10px}
+  .guide-launch svg{display:none}
+  .guide-launch i{width:26px;height:26px}
+  .guide-expand{flex-basis:94px}
+  .ticket-head{--stub:94px}
+  .ticket-meta{font-size:11px}
+  .country-choice{min-width:44px;min-height:44px}
+  .country-intro-top .country-intro-close{width:44px;height:44px}
+  .report-entry{padding:10px 0 15px}
+  #report-title{font-size:22px;margin:16px 0 8px}
+  #pair-selectors:not([hidden]){gap:10px}
+  #reports.is-pair{display:block}
+  .is-pair .report-publisher{flex-basis:auto;order:0}
+  .report-tools button,.report-locate,.report-tools a{min-height:44px}
+}
+@media(max-width:360px){.overview-header .country-context{font-size:10.5px}.guide-launch{gap:6px}.ticket-meta{font-size:10px}.cover-action{gap:7px}}
+/* 回看：仅在有两期有效快照时提供入口。 */
+#time-toggle,.time-stops button,.time-row,.guide-souvenir{font:inherit;color:var(--brass);padding:0;border:0;background:none;cursor:pointer}
+#time-toggle{font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:8px 3px;margin:-8px 0}
+#time-toggle:hover,.time-stops button:hover,.guide-souvenir:hover{color:white}
+#time-toggle[aria-expanded=true]{text-decoration:underline;text-underline-offset:5px}
+body.is-time .story-panel>:not(#time-view),body.is-time .location-readout,.is-time .event-summary,.is-no-webgl .guide-tickets{display:none!important}
+#time-heading{font:600 32px/1.3 var(--serif);margin:20px 0 10px;color:var(--paper)}
+.time-stops{display:flex;justify-content:space-between;gap:9px}
+.time-stops button{font:14px var(--sans);color:var(--silver);min-height:44px}
+.time-stops button[aria-pressed=true]{color:var(--brass)}
+#time-range{width:100%;accent-color:var(--brass);cursor:ew-resize;margin:0;height:32px}
+#time-status{font:13px var(--sans);color:var(--silver);margin:14px 0}
+.time-row{display:block;text-align:left;width:100%;padding:18px 0;border-top:1px solid var(--rule);color:var(--paper)}
+.time-row[aria-pressed=true],.time-row:hover{color:var(--brass)}
+.time-meta{display:block;font:13px/1.5 var(--sans);color:var(--silver);margin-bottom:8px}
+.time-title{font:500 21px/1.5 var(--serif);overflow-wrap:anywhere}
+.guide-souvenir{font:14px var(--sans);min-height:44px;margin-top:6px}
+.is-finished .guide-souvenir{animation:unfold .4s var(--ease-out)}
+@media(max-width:760px){
+  .time-stops button{font-size:12px}.time-title{font-size:18px}
+  #time-heading{font-size:24px}
+  .guide-tickets .ticket-strip{margin-inline:0;padding-inline:4px}
+  .is-reading:not(.is-playing,.is-globe-mode,.has-summary) .topbar{background:linear-gradient(#05080f,#05080fb8)}
+  .is-reading:not(.is-playing,.is-globe-mode,.has-summary) #sheet-grip{background:#05080fb8}
+  .is-reading:not(.is-playing,.is-globe-mode,.has-summary) #scrim{background:#05080fe8}
+}
+@media(max-width:360px){.snapshot:has(#time-toggle) small,.snapshot:has(#time-toggle) .snapshot-sep{display:none}}

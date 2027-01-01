@@ -24,65 +24,30 @@
   }
 
   /* 1) 共识星座 ---------------------------------------------------------- */
-  function buildDots(codes) {
+  // 等距排列的孔位始终对应底栏国家顺序，空孔表示该期样本未出现。
+  function perforations(codes) {
     var wrap = document.createElement('span');
-    wrap.className = 'consensus-dots';
+    wrap.className = 'perforations';
     wrap.setAttribute('aria-hidden', 'true');
-    var total = codes.length;
-    var columns = total <= 3 ? total : (total <= 6 ? 3 : 5);
-    var rows = Math.ceil(total / columns);
-    var boxW = Math.min(45, Math.max(14, columns * 8 + 5));
-    wrap.style.height = (rows * 10 + 5) + 'px';
-    wrap.style.flexBasis = boxW + 'px';
-    wrap.style.width = boxW + 'px';
-    codes.forEach(function (code, i) {
+    (window.POINTS || []).forEach(function (point) {
       var dot = document.createElement('i');
-      var region = regionOf(code);
-      var row = Math.floor(i / columns);
-      var col = i % columns;
-      var rowCount = row === rows - 1 ? (total - row * columns) : columns;
-      var offset = (columns - rowCount) * 3.4;
-      var x = offset + col * 8 + (row % 2 ? 2.2 : 0);
-      var y = row * 10 + ((i * 5 + row) % 3);
-      dot.className = 'consensus-dot r-' + region;
-      dot.style.setProperty('--x', x.toFixed(1));
-      dot.style.setProperty('--y', y.toFixed(1));
-      dot.style.setProperty('--i', i);
-      dot.title = code;
+      var present = codes.indexOf(point.code) >= 0;
+      dot.className = 'r-' + regionOf(point.code) + (point.available === false ? ' unavailable' : present ? ' filled' : '');
+      dot.title = point.name + (point.available === false ? '：样本不可用' : present ? '：样本中出现' : '：样本中未出现');
+      dot.dataset.code = point.code;
       wrap.appendChild(dot);
     });
     return wrap;
   }
+  if (window.__WHS_DRAFT__) window.__WHS_DRAFT__.perforations = perforations;
 
   function enhanceConsensusEvents() {
-    var links = window.EVENT_LINKS || {};
-    Array.prototype.forEach.call(document.querySelectorAll('.overview-event'), function (item) {
-      var id = item.getAttribute('data-event');
-      var event = links[id];
+    document.querySelectorAll('.overview-event').forEach(function (item) {
+      var event = (window.EVENT_LINKS || {})[item.dataset.event];
+      if (!event) return;
       var meta = item.querySelector('.overview-event-meta');
-      if (!event || !meta || meta.dataset.enhanced === '1') return;
-      var codes = Array.isArray(event.codes) ? event.codes.slice() : [];
-      if (!codes.length) return;
-      var metaText = meta.querySelector('strong');
-      var countryText = meta.textContent.replace(metaText ? metaText.textContent : '', '').trim();
-      meta.textContent = '';
-      meta.appendChild(buildDots(codes));
-      var text = document.createElement('span');
-      text.className = 'overview-event-meta-text';
-      var strong = document.createElement('strong');
-      strong.textContent = (event.count || codes.length) + ' 国样本同报';
-      var names = document.createElement('span');
-      names.className = 'overview-event-countries';
-      names.textContent = countryText;
-      text.appendChild(strong);
-      text.appendChild(names);
-      meta.appendChild(text);
-      meta.dataset.enhanced = '1';
-
-      item.addEventListener('mouseenter', function () { item.classList.add('is-hot'); });
-      item.addEventListener('mouseleave', function () { item.classList.remove('is-hot'); });
-      item.addEventListener('focusin', function () { item.classList.add('is-hot'); });
-      item.addEventListener('focusout', function () { item.classList.remove('is-hot'); });
+      var action = item.querySelector('.cover-action');
+      (action || meta).prepend(perforations(event.codes));
     });
   }
 
@@ -141,7 +106,7 @@
     var codes = event && Array.isArray(event.codes) ? event.codes.filter(function (code) { return !!names[code]; }) : [];
     var current = currentHeadlineCode();
     if (current && codes.indexOf(current) === -1) codes.unshift(current);
-    var indexForEvent = latestIndex && latestIndex[eventId] ? latestIndex[eventId] : null;
+    var indexForEvent = (event && event.reports) || (latestIndex && latestIndex[eventId]);
     // 只保留真正可切换的国家（最新快照全部 15 条里有对应报道），不再显示点不动的假按钮
     var entries = [];
     var fallbackSummary = '';
@@ -228,7 +193,7 @@
           drawer.classList.add('is-switching-out');
           if (flat) flat.classList.add('is-lens-out');
           setTimeout(function () {
-            doSwitch();
+            if (drawer.classList.contains('is-switching-out') && document.body.classList.contains('is-summary-open')) doSwitch();
             drawer.classList.remove('is-switching-out');
             drawer.classList.add('is-switching-in');
             if (flat) { flat.classList.remove('is-lens-out'); flat.classList.add('is-lens-in'); }
@@ -791,7 +756,7 @@
       fetch('latest.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
-          if (!data) return;
+          if (!data || data.slot !== window.SNAPSHOT_SLOT) return;
           var idx = {};
           (data.countries || []).forEach(function (c) {
             (c.items || []).forEach(function (it) {
@@ -842,7 +807,7 @@
     if (reduce) return;
     document.addEventListener('pointerdown', function (e) {
       var target = e.target && e.target.closest ? e.target.closest('button, .story-dialog-primary, .story-dialog-secondary, .world-view') : null;
-      if (!target || target.disabled) return;
+      if (!target || target.disabled || target.closest('.story-panel, .topbar, #sheet-grip, #skip-intro, #globe-labels')) return;
       var r = target.getBoundingClientRect();
       if (!r.width || !r.height) return;
       var size = Math.max(r.width, r.height) * 1.5;
