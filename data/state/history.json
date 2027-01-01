@@ -1,340 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-31T21:41:00.849Z",
+  "updatedAt": "2027-01-01T14:46:24.730Z",
   "slots": [
-    {
-      "slot": "2026-12-25T12:00:00.000Z",
-      "countries": {
-        "US": {
-          "jsd": 0.078,
-          "band": "close"
-        },
-        "BR": {
-          "jsd": 0.099,
-          "band": "slight"
-        },
-        "CA": {
-          "jsd": 0.06,
-          "band": "close"
-        },
-        "MX": {
-          "jsd": 0.071,
-          "band": "close"
-        },
-        "GB": {
-          "jsd": 0.069,
-          "band": "close"
-        },
-        "DE": {
-          "jsd": 0.071,
-          "band": "slight"
-        },
-        "FR": {
-          "jsd": 0.04,
-          "band": "close"
-        },
-        "IT": {
-          "jsd": 0.067,
-          "band": "slight"
-        },
-        "ES": {
-          "jsd": 0.026,
-          "band": "close"
-        },
-        "RU": {
-          "jsd": 0.104,
-          "band": "slight"
-        },
-        "JP": {
-          "jsd": 0.079,
-          "band": "slight"
-        },
-        "KR": {
-          "jsd": 0.052,
-          "band": "close"
-        },
-        "IN": {
-          "jsd": 0.092,
-          "band": "close"
-        },
-        "ID": {
-          "jsd": 0.054,
-          "band": "close"
-        },
-        "CN": {
-          "jsd": 0.068,
-          "band": "close"
-        },
-        "AU": {
-          "jsd": 0.128,
-          "band": "clear"
-        },
-        "ZA": {
-          "jsd": 0.066,
-          "band": "close"
-        }
-      },
-      "events": [
-        {
-          "id": "evt_674f82768a",
-          "titles": [
-            "Ukraine and Russia accuse each other of violatin",
-            "Russia and Ukraine Christmas truce holds but Kre",
-            "Russia launches blitz on Ukraine before ceasefir"
-          ],
-          "countries": [
-            "BR",
-            "CA",
-            "CN",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "ID",
-            "IN",
-            "JP",
-            "KR",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 2,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_abb4cae12f",
-          "titles": [
-            "Alta tensione su Cuba, Cina e Russia ammoniscono",
-            "Cuba's U.N. ambassador says they're ready to fac",
-            "Democrats say they will oppose any US military a"
-          ],
-          "countries": [
-            "BR",
-            "CN",
-            "DE",
-            "FR",
-            "GB",
-            "ID",
-            "IT",
-            "KR",
-            "MX",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_381360fae3",
-          "titles": [
-            "Papa Leão XIV faz apelo de Natal sobre riscos da",
-            "Pope hopes 'peace of Christmas' will spread arou",
-            "Pope Leo issues Christmas 'wake-up' call over AI"
-          ],
-          "countries": [
-            "AU",
-            "BR",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "IT",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_1caa0da8e8",
-          "titles": [
-            "Finland's president says object shot down in Fin",
-            "Russian cruise missile shot down over Finland, s",
-            "Finlande : Helsinki convoque l’ambassadeur russe"
-          ],
-          "countries": [
-            "CA",
-            "DE",
-            "ES",
-            "FR",
-            "GB",
-            "JP",
-            "RU",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_f84e62ceca",
-          "titles": [
-            "Trump to sign bill restricting China's access to",
-            "Trump to sign bill limiting AI chips for China d",
-            "Trump says he will sign a bill curbing China’s a"
-          ],
-          "countries": [
-            "AU",
-            "CA",
-            "DE",
-            "IT",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_5428f38559",
-          "titles": [
-            "Etats-Unis : Neige, vent et pluies torrentielles",
-            "Major winter storm disrupts US Christmas travel ",
-            "Una potente tormenta amenaza con inundaciones el"
-          ],
-          "countries": [
-            "DE",
-            "FR",
-            "GB",
-            "MX",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_9d86ce77fa",
-          "titles": [
-            "South Korea says suspected AI hack exposes data ",
-            "South Korea says suspected AI hack exposes data ",
-            "Coreia do Sul diz que suposto ataque hacker com "
-          ],
-          "countries": [
-            "BR",
-            "IN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_986252844b",
-          "titles": [
-            "Queen Camilla forced to miss royal family’s Chri",
-            "Camilla misses traditional service at Sandringha",
-            "UK royals arrive for Christmas service before Ki"
-          ],
-          "countries": [
-            "AU",
-            "GB",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_e01c1f8bba",
-          "titles": [
-            "Iran, his watches and 'Home Alone 2.' What Trump",
-            "Trump brags about America on Santa Claus call to"
-          ],
-          "countries": [
-            "CA",
-            "GB"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_9a2a5dcc66",
-          "titles": [
-            "Floods kill 115 in Congo's capital this week, he",
-            "Almeno 115 morti e 12 dispersi dopo le inondazio"
-          ],
-          "countries": [
-            "CA",
-            "IT"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_ea494465e6",
-          "titles": [
-            "Hohe Wellen in der Bretagne reißen Frau in den T",
-            "Morbihan : une femme emportée par une vague et u"
-          ],
-          "countries": [
-            "DE",
-            "FR"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_0f4bd7c1c8",
-          "titles": [
-            "Trump questions suspected Russian sabotage behin",
-            "« Nous allons trouver »... Trump veut élucider l"
-          ],
-          "countries": [
-            "FR",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_a0880f22a9",
-          "titles": [
-            "OpenAI智能体自办集体婚礼还训练“女儿”,实验因安全漏洞被叫停",
-            "OpenAI Shares Images From Its AI Agents’ Big Pol"
-          ],
-          "countries": [
-            "CN",
-            "US"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_9fdd3829cf",
-          "titles": [
-            "Maldive, Natale vietato anche nei resort. Stop a",
-            "СМИ: Мальдивы запретили праздновать Рождество на"
-          ],
-          "countries": [
-            "IT",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_85ceb2bdb4",
-          "titles": [
-            "韩国海警称珍岛海域船舶碰撞事故暂不会造成大规模海洋污染",
-            "Un choque de cargueros provoca un derrame de pet"
-          ],
-          "countries": [
-            "CN",
-            "ES"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        },
-        {
-          "id": "evt_8f189f74e9",
-          "titles": [
-            "ФСБ предотвратила в Москве теракт против высокоп",
-            "Rusia dice haber frustrado atentado contra alto "
-          ],
-          "countries": [
-            "ES",
-            "RU"
-          ],
-          "days": 1,
-          "lastDate": "2026-12-25"
-        }
-      ]
-    },
     {
       "slot": "2026-12-25T18:00:00.000Z",
       "countries": {
@@ -4803,6 +4470,444 @@
           "countries": [
             "FR",
             "GB"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "slot": "2027-01-01T12:00:00.000Z",
+      "countries": {
+        "US": {
+          "jsd": 0.087,
+          "band": "slight"
+        },
+        "BR": {
+          "jsd": 0.061,
+          "band": "close"
+        },
+        "CA": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "MX": {
+          "jsd": 0.063,
+          "band": "close"
+        },
+        "GB": {
+          "jsd": 0.1,
+          "band": "slight"
+        },
+        "DE": {
+          "jsd": 0.092,
+          "band": "slight"
+        },
+        "FR": {
+          "jsd": 0.055,
+          "band": "close"
+        },
+        "IT": {
+          "jsd": 0.058,
+          "band": "close"
+        },
+        "ES": {
+          "jsd": 0.094,
+          "band": "slight"
+        },
+        "RU": {
+          "jsd": 0.083,
+          "band": "close"
+        },
+        "JP": {
+          "jsd": 0.066,
+          "band": "close"
+        },
+        "KR": {
+          "jsd": 0.036,
+          "band": "close"
+        },
+        "IN": {
+          "jsd": 0.077,
+          "band": "close"
+        },
+        "ID": {
+          "jsd": 0.046,
+          "band": "close"
+        },
+        "CN": {
+          "jsd": 0.065,
+          "band": "close"
+        },
+        "AU": {
+          "jsd": 0.106,
+          "band": "slight"
+        },
+        "ZA": {
+          "jsd": 0.043,
+          "band": "close"
+        }
+      },
+      "events": [
+        {
+          "id": "evt_33b60ce3d2",
+          "titles": [
+            "EE.UU. exhibe su poder militar mientras Trump ev",
+            "Así ha sido el ataque de EE.UU. sobre Cuba: caza",
+            "La ONU escenifica el aislamiento internacional d"
+          ],
+          "countries": [
+            "CN",
+            "DE",
+            "ES",
+            "FR",
+            "GB",
+            "ID",
+            "IT",
+            "MX"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_1a07d4348c",
+          "titles": [
+            "World welcomes new year with spectacular firewor",
+            "In pictures: World rings in new year with specta",
+            "WATCH | New Zealand, Australia usher in the New "
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "GB",
+            "ID",
+            "RU",
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_0c357d991b",
+          "titles": [
+            "Russia bookends ceasefires with attacks so Ukrai",
+            "Ukraine says three people killed during new year",
+            "EN DIRECT, guerre en Ukraine : des attaques de d"
+          ],
+          "countries": [
+            "AU",
+            "CN",
+            "ES",
+            "FR",
+            "GB",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_7241cc8036",
+          "titles": [
+            "Trump Mau Fokus ke Iran Lagi Usai Gempur Kuba, B",
+            "Iran ‘loaded, locked’ as Trump reportedly mulls ",
+            "As Trump Weighs Escalation Against Iran, Some Re"
+          ],
+          "countries": [
+            "ID",
+            "IN",
+            "JP",
+            "KR",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_e059667718",
+          "titles": [
+            "【大雪情報】北陸・東北・北海道を中心に「警報級の大雪」の恐れ 24時間予想降雪量は北陸100セン",
+            "[道路情報]雪のため、関越道上下線で通行止め(1月1日)",
+            "東京は約17°Cから1°Cへ 関東は今日1日夜にかけて気温が急降下 2日朝は冷え込む(気象予報士"
+          ],
+          "countries": [
+            "DE",
+            "FR",
+            "GB",
+            "JP",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_36960fd849",
+          "titles": [
+            "Groundbreaking law to create ‘smoke-free’ genera",
+            "Britain becomes first in Europe to enforce gener",
+            "Британия ввела пожизненный запрет на сигареты дл"
+          ],
+          "countries": [
+            "GB",
+            "IN",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_1c56027545",
+          "titles": [
+            "Israeli strikes kill 12 people in Gaza, Palestin",
+            "Woman and child among 12 killed in Gaza strikes,",
+            "Gaza : des frappes israéliennes font treize mort"
+          ],
+          "countries": [
+            "AU",
+            "FR",
+            "IT",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_7f436d5a3d",
+          "titles": [
+            "Raul Castro s'exprime pour la première fois depu",
+            "\"Vamos superar\": Raúl Castro se manifesta pela p",
+            "‘Surrender? Never’: Cuba president defies Trump "
+          ],
+          "countries": [
+            "BR",
+            "FR",
+            "IN",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_d635fbdf05",
+          "titles": [
+            "Silvester 2026 Berlin: Mehr als 400 Festnahmen –",
+            "Alemanha: réveillon tem mais de 400 prisões e 2 ",
+            "Silvester aktuell: Randalierer dringen in Superm"
+          ],
+          "countries": [
+            "BR",
+            "DE",
+            "IT",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_df295de455",
+          "titles": [
+            "Equipes de resgate buscam sobreviventes após ava",
+            "カシミール大規模雪崩 男児を救出",
+            "J&K avalanche LIVE updates: Army team finds anot"
+          ],
+          "countries": [
+            "BR",
+            "IN",
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_9dc96b2071",
+          "titles": [
+            "White House plans tariffs hike on Canadian autom",
+            "US raises tariff on Canadian autos, intensifying",
+            "美国将加拿大汽车关税提高至35%"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_1554517157",
+          "titles": [
+            "Mindestlohn, Rente, Steuern: Das ändert sich 202",
+            "Что меняется в налогах и сборах для бизнеса и гр",
+            "Mobili, elettrodomestici, spese veterinarie e sc"
+          ],
+          "countries": [
+            "DE",
+            "IT",
+            "RU"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_7da75c2e90",
+          "titles": [
+            "Panel advances Trump plan to build plaza at Linc",
+            "Three Trump-backed projects win panel's approval",
+            "民主党接管国会前 特朗普阵营突击修改国家首都规划委员会规则"
+          ],
+          "countries": [
+            "CA",
+            "CN",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_27f237b35a",
+          "titles": [
+            "« Je me sens beaucoup plus fort » : rescapé de l",
+            "Crans-Montana, le cerimonie a un anno dalla stra",
+            "Doctors battle to save hand of Alps fire survivo"
+          ],
+          "countries": [
+            "FR",
+            "GB",
+            "IT"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_634e69f35c",
+          "titles": [
+            "California court rejects Gov. Gavin Newsom's bid",
+            "California Supreme Court denies Gov. Newsom's re"
+          ],
+          "countries": [
+            "CA",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_12996dd06f",
+          "titles": [
+            "En 2027, une élection présidentielle qui crispe ",
+            "Eleições, crises e guerra: 2027 pode ser o ano e"
+          ],
+          "countries": [
+            "BR",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_326475232e",
+          "titles": [
+            "Islamic State Militants Behead 34 Catholics in M",
+            "Mozambique vows to bolster security after deadly"
+          ],
+          "countries": [
+            "US",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_b2c7662efe",
+          "titles": [
+            "Cuban drones could reach Mar-a-Lago, Trump says",
+            "Fox News раскрыл, откуда у Трампа появились фото"
+          ],
+          "countries": [
+            "RU",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_0be811890c",
+          "titles": [
+            "Why is Trump invoking a Cold War-era anti-commun",
+            "Frappes américaines sur Cuba : Donald Trump réac"
+          ],
+          "countries": [
+            "CA",
+            "FR"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_e57990d5d7",
+          "titles": [
+            "践行联接中外、沟通世界的职责使命——习近平总书记贺信为国际传播事业发展指明方向",
+            "学习手记·聆听新年贺词|“新新三样”擦亮中国名片",
+            "Full text: President Xi Jinping's 2027 New Year "
+          ],
+          "countries": [
+            "CN",
+            "IN"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_0e048582aa",
+          "titles": [
+            "禁止中国相关机动车进入美国市场,中国机电商会坚决反对美《2026 年网联汽车安全法案》签署成法",
+            "Beijing vows 'countermeasures' after US bans Chi"
+          ],
+          "countries": [
+            "CN",
+            "ZA"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_5d83d7d128",
+          "titles": [
+            "대만 주변 中 군용기 출격 반토막... 시진핑, ‘전쟁 없는 통일’ 노리나",
+            "台湾の頼総統、中台統一攻勢を強める中国に「中台は平和の現状を維持する責任がある」と呼びかけ"
+          ],
+          "countries": [
+            "JP",
+            "KR"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_14d648d66f",
+          "titles": [
+            "トランプ大統領「カストロ一族は国を出て行く」 キューバ攻撃後、政権交代に向け圧力(FNNプライム",
+            "Trump says he expects Castros to leave Cuba at N"
+          ],
+          "countries": [
+            "JP",
+            "US"
+          ],
+          "days": 1,
+          "lastDate": "2027-01-01"
+        },
+        {
+          "id": "evt_05146e98b9",
+          "titles": [
+            "L’“euroconvertitore” e la lettera di Berlusconi ",
+            "25 Jahre Euro-Bargeld: So hat die Euro-Einführun"
+          ],
+          "countries": [
+            "DE",
+            "IT"
           ],
           "days": 1,
           "lastDate": "2027-01-01"
