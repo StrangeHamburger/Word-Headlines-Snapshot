@@ -1,10 +1,10 @@
 # 世界头条切片 · World Headlines Snapshot
 
-**线上地址：** [word-headlines-snapshot.1816414891.workers.dev](https://word-headlines-snapshot.1816414891.workers.dev/)
+**线上地址：** [headline.qqhamburger.top](https://headline.qqhamburger.top/)
 
 同一件事，在不同国家的头条里怎么写？世界头条切片每天两次采集 17 个国家的 Google News Top Stories 样本。点开一条多国同报的新闻，可以并排看两国标题、核对原文，也可以回看上一期的选题。
 
-[事件档案](https://word-headlines-snapshot.1816414891.workers.dev/event.html) · [关于本站](https://word-headlines-snapshot.1816414891.workers.dev/about) · [数据状态](https://word-headlines-snapshot.1816414891.workers.dev/status)
+[事件档案](https://headline.qqhamburger.top/event) · [关于本站](https://headline.qqhamburger.top/about) · [数据状态](https://headline.qqhamburger.top/status)
 
 ## 项目进度
 
@@ -31,7 +31,7 @@
 | 页面元信息（og / favicon / theme-color） | ✅ |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
 | 联系邮箱 / 版权请求 | ✅ `qqstrangehamburger@gmail.com`（关于页 `mailto:`，抓取 UA 同步） |
-| 部署（Cloudflare Workers 静态资源） | ✅ 已启用 `workers.dev` 生产地址，连接 GitHub `main` 分支 |
+| 部署（Cloudflare Workers 静态资源） | ✅ 已绑定 [headline.qqhamburger.top](https://headline.qqhamburger.top/)，连接 GitHub `main` 分支 |
 | 阈值校准 | ⚠️ 拉丁 201 对 + 日韩 78 对完成；召回仍未达 0.70 |
 
 ---
@@ -140,11 +140,11 @@ node src/scripts/audit-groups.mjs --limit 30 # 只看前 30 个多国簇
 
 ## 部署（Cloudflare Workers 静态资源）
 
-- **线上地址**：[https://word-headlines-snapshot.1816414891.workers.dev/](https://word-headlines-snapshot.1816414891.workers.dev/)
+- **线上地址**：[https://headline.qqhamburger.top/](https://headline.qqhamburger.top/)
 - **发布目录**：`data/`（配置在根目录 `wrangler.jsonc` 的 `assets.directory`）；构建命令留空，直接发布仓库内产物。
 - **Cloudflare 连接 Git**：生产分支为 `main`，部署命令为 `npx wrangler deploy`；每次快照提交后自动重新发布。
-- **重写与缓存**：`run.mjs` 每次生成 `data/_redirects`（`/about`、`/status`）与 `data/_headers`（HTML 每次校验；纹理缓存 7 天；同源脚本与国界缓存 1 天；附带 `nosniff` / `Referrer-Policy` / `X-Frame-Options`），由 Workers 静态资源原生读取。
-- **当前域名**：使用 Cloudflare 免费的 `workers.dev` 子域名；自定义域名可以后续在 Cloudflare 的 **Domains → Add Domain** 中绑定。
+- **路由与缓存**：Cloudflare Workers 静态资源默认把 `about.html` / `status.html` 映射为 `/about` / `/status`；`run.mjs` 每次生成 `data/_headers`（HTML 每次校验；纹理缓存 7 天；同源脚本与国界缓存 1 天；附带 `nosniff` / `Referrer-Policy` / `X-Frame-Options`），由 Workers 原生读取。
+- **当前域名**：自定义子域名 `headline.qqhamburger.top`（归属已有域名 `qqhamburger.top`），由 Cloudflare 自动管理 DNS 与 HTTPS。
 
 ---
 
@@ -305,4 +305,4 @@ docs/                      设计文档、可行性评审、校准报告与交�
 - `data/latest.json`、`data/previous.json`、`data/index.html`、`data/event.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
 - `data/state/history.json` 存的是跨时点血缘，**丢了就要重新攒连续天数**，不要当缓存清掉。
 - **默认不收录**：页面带 `<meta name="robots" content="noindex, nofollow">`，构建会生成 `data/robots.txt`（`Disallow: /`）与 `_headers` 的 `X-Robots-Tag`，按个人低传播口径避免被搜索引擎索引。若以后要公开运营，再显式移除这些设置。
-- `workers.dev` 的可达性因网络而异。页面加载后，标题、译文和标记可以直接阅读；原文链接的可用性取决于发布方网站。面向大陆用户的域名与备案规划见[设计文档 §23.4](docs/02-detailed-design.md)。
+- 不同网络对本站域名的可达性可能不同。页面加载后，标题、译文和标记可以直接阅读；原文链接的可用性取决于发布方网站。面向大陆用户的域名与备案规划见[设计文档 §23.4](docs/02-detailed-design.md)。

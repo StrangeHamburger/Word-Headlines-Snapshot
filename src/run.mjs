@@ -1017,12 +1017,6 @@ async function main() {
   await writeFile(path.join(outDir, 'status.json'), `${JSON.stringify(status, null, 2)}\n`, 'utf8');
   await writeFile(path.join(outDir, 'status.html'), statusHtml, 'utf8');
   await writeFile(path.join(outDir, 'about.html'), aboutHtml, 'utf8');
-  // Cloudflare Pages 不会把 about.html 映射到 /about，用 _redirects 补上
-  await writeFile(
-    path.join(outDir, '_redirects'),
-    ['/about /about.html 200', '/status /status.html 200', '/about/ /about.html 200', '/status/ /status.html 200', ''].join('\n'),
-    'utf8',
-  );
   // 个人低传播口径：不主动被搜索引擎收录，避免被广泛传播。
   await writeFile(path.join(outDir, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
   // 同源静态资源的缓存策略：HTML 每次校验，纹理长缓存，脚本/国界日缓存。

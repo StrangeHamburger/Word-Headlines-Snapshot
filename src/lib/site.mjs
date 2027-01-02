@@ -11,7 +11,7 @@ import { escapeHtml } from './render-utils.mjs';
 export const SITE_NAME = '世界头条切片';
 
 // 当前生产站点地址；更换托管或绑定自定义域名时集中修改。
-export const PUBLIC_URL = 'https://word-headlines-snapshot.1816414891.workers.dev/';
+export const PUBLIC_URL = 'https://headline.qqhamburger.top/';
 
 /**
  * 内联 favicon：深色方块 + 一道斜杠。
@@ -26,7 +26,7 @@ export const FAVICON = `data:image/svg+xml,${encodeURIComponent(
  *
  * - `title` 与 `og:title` 同源，`description` 与 `og:description` 同源，避免预览与实际说法不一
  * - 传了 `themeColorDark` 就输出两条带 media 的 theme-color，跟随系统深浅色
- * - 不做 og:image（v1 不生成分享图），也不写 canonical（还没有自定义域名）
+ * - 不做 og:image（v1 不生成分享图）
  */
 export function headMeta({ title, description, themeColor = '#05060A', themeColorDark = null }) {
   const tags = [

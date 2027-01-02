@@ -218,7 +218,7 @@ test('关于页：包含设计要求的每一条声明', () => {
 test('关于页：公开当前线上地址', () => {
   const html = renderAboutHtml({ snapshot: { stats: {} }, status: sampleStatus() });
   assert.ok(html.includes('本站地址'));
-  assert.ok(html.includes('https://word-headlines-snapshot.1816414891.workers.dev/'));
+  assert.ok(html.includes('https://headline.qqhamburger.top/'));
   assert.ok(html.includes('Cloudflare Workers'));
 });
 
