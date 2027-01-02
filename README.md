@@ -136,10 +136,11 @@ node src/scripts/audit-groups.mjs --limit 30 # 只看前 30 个多国簇
 
 ---
 
-## 部署（Cloudflare Pages）
+## 部署（Cloudflare Workers 静态资源）
 
-- **发布目录**：`data/`（仓库根目录 `data`）；构建命令留空，直接发布仓库内产物。
-- **重写与缓存**：`run.mjs` 每次生成 `data/_redirects`（`/about`、`/status`）与 `data/_headers`（HTML 每次校验；纹理缓存 7 天；同源脚本与国界缓存 1 天；附带 `nosniff` / `Referrer-Policy` / `X-Frame-Options`）。
+- **发布目录**：`data/`（配置在根目录 `wrangler.jsonc` 的 `assets.directory`）；构建命令留空，直接发布仓库内产物。
+- **Cloudflare 连接 Git**：生产分支选 `main`，部署命令保留 `npx wrangler deploy`；每次快照提交后自动重新发布。
+- **重写与缓存**：`run.mjs` 每次生成 `data/_redirects`（`/about`、`/status`）与 `data/_headers`（HTML 每次校验；纹理缓存 7 天；同源脚本与国界缓存 1 天；附带 `nosniff` / `Referrer-Policy` / `X-Frame-Options`），由 Workers 静态资源原生读取。
 - **待办**：当前环境没有 Cloudflare 凭据与自定义域名，远端部署尚未执行；接入后在真实域名上复测一次 `npm run qa:home`。
 
 ---

@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "word-headlines-snapshot",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./data"
+  }
+}
