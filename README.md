@@ -1,11 +1,14 @@
 # 世界头条切片 · World Headlines Snapshot
 
-每 12 小时抓一次 17 个国家的 Google News Top Stories 样本，自动算出**共识、本期未包含、议程偏移、时间变化**四类标记，渲染成一个静态页。
+**线上地址：** [word-headlines-snapshot.1816414891.workers.dev](https://word-headlines-snapshot.1816414891.workers.dev/)
 
-- 产品与算法设计：[`docs/02-detailed-design.md`](docs/02-detailed-design.md)
-- 可行性与风险：[`docs/01-feasibility-review.md`](docs/01-feasibility-review.md)
+同一件事，在不同国家的头条里怎么写？世界头条切片每天两次采集 17 个国家的 Google News Top Stories 样本。点开一条多国同报的新闻，可以并排看两国标题、核对原文，也可以回看上一期的选题。
 
-**当前状态：数据管线全线打通、每天自动出两张快照；沉浸式三维地球首页（轨道观测站）与事件档案已接入生产渲染。**
+[事件档案](https://word-headlines-snapshot.1816414891.workers.dev/event.html) · [关于本站](https://word-headlines-snapshot.1816414891.workers.dev/about) · [数据状态](https://word-headlines-snapshot.1816414891.workers.dev/status)
+
+## 项目进度
+
+[产品与算法设计](docs/02-detailed-design.md) · [可行性与风险](docs/01-feasibility-review.md)
 
 | 环节 | 状态 |
 |---|---|
@@ -28,7 +31,7 @@
 | 页面元信息（og / favicon / theme-color） | ✅ |
 | 定时任务 + 自动提交 | ✅ 每天 06:00 / 16:00 UTC |
 | 联系邮箱 / 版权请求 | ✅ `qqstrangehamburger@gmail.com`（关于页 `mailto:`，抓取 UA 同步） |
-| 部署（Cloudflare Pages + 自定义域名） | ⬜ `_headers` / `_redirects` 就绪；待账号凭据与域名 |
+| 部署（Cloudflare Workers 静态资源） | ✅ 已启用 `workers.dev` 生产地址，连接 GitHub `main` 分支 |
 | 阈值校准 | ⚠️ 拉丁 201 对 + 日韩 78 对完成；召回仍未达 0.70 |
 
 ---
@@ -37,20 +40,19 @@
 
 ### 1. 生产页面：`data/index.html`（沉浸式三维地球「轨道观测站」）
 
-CI 每 12 小时生成一次，就是现在真正会发布的东西：
+GitHub Actions 计划在每天北京时间 00:00 和 14:00 采集数据。任务可能延迟，页面标注的是快照所属的时间段。
 
 - **世界总览**：全屏 WebGL 地球 + 右侧阅读栏，默认显示最多 15 条多国同报与 17 国头条索引；地区顺序为**亚洲 → 美洲 → 欧洲 → 大洋洲 → 非洲**，亚洲内部**中国排第一**；无 `#国家码` 时不再默认选中任何国家
 - **国家视图**：点击地球国家、国家标签、底部国家条或总览索引进入，镜头沿球面飞入；`[` / `]` 换国，深链 `#JP` 直接进入对应国家
-- **同事件构图**：点击「N 国样本同报」后按真实屏幕投影自动选择镜头，绘制金色大圆事件弧线；悬停只显示事件，不移动相机
-- **播放本期**：手动启动 5 章导览（每章 9 秒），支持暂停、上下条、章节跳转、`Esc` 退出；拖动、缩放或选择国家会暂停并交由用户接管
-- 每国 8 条标题：**中文译文做主标题，原文做可隐藏的副标题**（顶栏「只看中文」切换）；**点击标题就地弹出摘要卡片**（标题、原文、机器摘要（若有）、来源、同事件国家、查看事件档案 / 读原文）；保留标题链接进站内事件档案，来源单独外链（D25：解不出真实域名就只显示来源名、不给链接）
+- **同题对照**：悬停标题预览地球上的同报连线，点击查看各国标题与来源。「两国对照」可以自由换国，使用每国完整样本，包含未进入首页精选的报道。
+- **回看**：有两期有效数据时，点击顶部「回看」，在两期同报国家最多的各 5 条事件之间切换。地球光照和连线随所选快照变化。
+- **播放本期**：总览中至少 3 国同报的事件各生成一张票根。导览支持暂停、跳章和 `Esc` 退出，完整看过的章节会盖章。播放结束后可以保存带有观看进度和本期连线图的 PNG 纪念票。
+- **手机阅读**：点按或上下拖动地球下方的手柄，展开或收起阅读区。
+- 每国首页最多展示 8 条标题：**中文译文做主标题，原文做可隐藏的副标题**（顶栏「只看中文」切换）；**点击标题就地弹出摘要卡片**（标题、原文、机器摘要（若有）、来源、同事件国家、查看事件档案 / 读原文）；保留标题链接进站内事件档案，来源单独外链（D25：解不出真实域名就只显示来源名、不给链接）
 - 摘要里进入事件档案后，返回按钮为「← 返回摘要」，回到原国家并重新打开该条摘要
 - **国家注记前置**：本期未包含 / 议程偏移 / 较上次突变做成国家顶部可展开徽标；摘要平面图选中国家使用国旗配色点阵填充（美国 13 条纹 + 蓝底星区、韩国太极四卦、中国红底黄星等）
 - **专注地球/国家选中**：在三维球面用发光轮廓描出选中领土；中国轮廓包含台湾、海南等岛屿（海上疆域待接官方标准地图数据，不用外国开源陆地数据代替）
 - **中国源特殊口径**：只展示原标题与直达原文的链接，不机翻、不抓正文、不生成摘要；点击标题直接跳转已还原的真实原文（同样遵守解不出真实域名就不给链接）
-- 国家注记：`本期未包含`、`议程偏移`、`较上次突变`；失败国家明确显示“本期未取到数据”
-- 多国同报最多显示 15 条；只有 **3 国及以上** 的事件才生成票根和参与本期导览
-- 首页不再单独显示顶部「本期共识」条，多国同报事件序号统一为金色
 - 另生成 `event.html`（见下）、`status.html`（数据健康）与 `about.html`（方法与免责 + 素材署名）
 
 **0 个第三方请求**：样式、页面脚本与结构化数据内联；Three.js、OrbitControls、国界数据与分档纹理是同源静态资源，放在 `data/assets/immersive/`。桌面首屏加载 2K 纹理并在闲时渐进升级 4K；移动端、省流或低并发设备只加载 1K 档，不请求 4K。没有 JavaScript / WebGL 时，三维场景让位，全部 17 国头条回到文档流。
@@ -66,7 +68,7 @@ CI 每 12 小时生成一次，就是现在真正会发布的东西：
 生产首页源文件都在仓库内，不再保留设计阶段 mockup 与单文件预览稿：
 
 - 结构 / 数据装配：`src/lib/home.mjs`
-- 样式与交互：`src/assets/immersive/immersive.css`、`immersive.js`（首页主脚本）；`draft.css`、`draft.js`、`guide.js`（全站「轨道编辑台」覆盖层与动态导览，由设计稿同步）
+- 样式与交互：`src/assets/immersive/immersive.css`、`cover.css`、`immersive.js`（首页主脚本）；`draft.css`、`draft.js`、`guide.js`（全站「轨道编辑台」覆盖层与动态导览，由设计稿同步）
 - 同源运行时资源：`src/assets/immersive/`（Three.js、OrbitControls、国界数据、1K·2K·4K 压缩纹理、设计稿覆盖层）
 - 资源版本：`src/lib/draft-assets.mjs` 对覆盖层资源计算内容哈希，自动生成 `draft.css?v=…` / `draft.js?v=…` / `guide.js?v=…` 引用
 - 资源发布：`src/lib/home-assets.mjs` 在构建时把上述资源复制到 `data/assets/immersive/`
@@ -117,13 +119,13 @@ TRANSLATE_MODEL=deepseek-chat
 ## 自测
 
 ```bash
-npm test                                     # 214 个单元测试，不需要网络
+npm test                                     # 本地单元测试，不需要网络
 node --test tests/unit/*.test.mjs            # 同上，某些沙箱里 --test 目录会失败
 node src/run.mjs --fixture tests/fixtures/feeds --offline   # 离线跑通整条管线
 npm run qa:home                              # 真实浏览器冒烟（需 Chrome / Edge / Chromium）
 ```
 
-`npm run qa:home` 会自启本地静态服务与无头浏览器，检查桌面总览、国家切换、播放本期、移动端 1K 档、无 JS 降级、事件档案、同源请求与控制台错误。可用 `CHROME_BIN=/path/to/chrome` 指定浏览器路径。
+`npm run qa:home` 会自启本地静态服务与无头浏览器，检查桌面总览、同题对照、快照回看、国家切换、票根播放、移动端阅读区拖动与 1K 纹理、无 JS 降级、事件档案、同源请求与控制台错误。可用 `CHROME_BIN=/path/to/chrome` 指定浏览器路径。
 
 配好 LLM 密钥并跑出一份 `model.match.used = "llm"` 的快照后，生成人工审计页：
 
@@ -138,10 +140,11 @@ node src/scripts/audit-groups.mjs --limit 30 # 只看前 30 个多国簇
 
 ## 部署（Cloudflare Workers 静态资源）
 
+- **线上地址**：[https://word-headlines-snapshot.1816414891.workers.dev/](https://word-headlines-snapshot.1816414891.workers.dev/)
 - **发布目录**：`data/`（配置在根目录 `wrangler.jsonc` 的 `assets.directory`）；构建命令留空，直接发布仓库内产物。
-- **Cloudflare 连接 Git**：生产分支选 `main`，部署命令保留 `npx wrangler deploy`；每次快照提交后自动重新发布。
+- **Cloudflare 连接 Git**：生产分支为 `main`，部署命令为 `npx wrangler deploy`；每次快照提交后自动重新发布。
 - **重写与缓存**：`run.mjs` 每次生成 `data/_redirects`（`/about`、`/status`）与 `data/_headers`（HTML 每次校验；纹理缓存 7 天；同源脚本与国界缓存 1 天；附带 `nosniff` / `Referrer-Policy` / `X-Frame-Options`），由 Workers 静态资源原生读取。
-- **待办**：当前环境没有 Cloudflare 凭据与自定义域名，远端部署尚未执行；接入后在真实域名上复测一次 `npm run qa:home`。
+- **当前域名**：使用 Cloudflare 免费的 `workers.dev` 子域名；自定义域名可以后续在 Cloudflare 的 **Domains → Add Domain** 中绑定。
 
 ---
 
@@ -278,7 +281,7 @@ src/
   lib/home-js.mjs          读取并内联生产交互源 src/assets/immersive/immersive.js
   lib/home-assets.mjs      把同源脚本、国界数据与分档纹理发布到 data/assets/immersive/
   lib/render-utils.mjs     转义、时间、域名与安全 JSON
-  lib/site.mjs             站点名 / favicon / og 元信息
+  lib/site.mjs             站点名 / 生产地址 / favicon / og 元信息
   lib/status.mjs           状态页数据与渲染
   lib/about.mjs            关于页
   run.mjs                  主流程
@@ -289,7 +292,7 @@ src/
     screen-preview.mjs     筛查预检
     audit-groups.mjs       多国簇人工审计页（LLM 分组验证）
     diag-sim.mjs           逐对打印相似度与门槛判定
-tests/unit/                214 个测试
+tests/unit/                单元测试
 data/                      产物（latest/previous/index.html/event.html/status/about/state/history + assets/immersive/）
 docs/                      设计文档、可行性评审、校准报告与交接记录
 ```
@@ -302,5 +305,4 @@ docs/                      设计文档、可行性评审、校准报告与交�
 - `data/latest.json`、`data/previous.json`、`data/index.html`、`data/event.html`、`data/status.json`、`data/state/history.json`、`data/about.html` 是**产品本身**，必须入库。
 - `data/state/history.json` 存的是跨时点血缘，**丢了就要重新攒连续天数**，不要当缓存清掉。
 - **默认不收录**：页面带 `<meta name="robots" content="noindex, nofollow">`，构建会生成 `data/robots.txt`（`Disallow: /`）与 `_headers` 的 `X-Robots-Tag`，按个人低传播口径避免被搜索引擎索引。若以后要公开运营，再显式移除这些设置。
-- **VPN 只解决"你能不能跑"，不解决"用户能不能打开"。** 产品按内容自包含设计，不能把"用户自备 VPN"写进前提——能挂 VPN 的人，恰好是最不需要这个产品的人。
-- 面向大陆用户的两个前置事实尚未确认：**备案能否通过**、**自定义域名在大陆的实际可达性**。这两项不是代码能解决的，见设计 §23.4。
+- `workers.dev` 的可达性因网络而异。页面加载后，标题、译文和标记可以直接阅读；原文链接的可用性取决于发布方网站。面向大陆用户的域名与备案规划见[设计文档 §23.4](docs/02-detailed-design.md)。

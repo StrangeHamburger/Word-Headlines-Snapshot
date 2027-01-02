@@ -8,8 +8,8 @@
  * 语气要求：描述，不指控。不使用指控性推断词（见 render.mjs 的 BANNED_WORDS）。
  */
 
-import { CONTACT_EMAIL, CONTACT_URL } from './constants.mjs';
-import { headMeta } from './site.mjs';
+import { CONTACT_EMAIL, CONTACT_URL, DISPLAY_ITEMS, LIMIT_PER_COUNTRY, MIN_ITEMS_VALID } from './constants.mjs';
+import { headMeta, PUBLIC_URL } from './site.mjs';
 import { DRAFT_CSS_TAG, DRAFT_JS_TAG } from './draft-assets.mjs';
 
 function escapeHtml(value) {
@@ -25,17 +25,14 @@ const REPO = 'https://github.com/StrangeHamburger/Word-Headlines-Snapshot';
  * @param {object} params
  * @param {object} params.snapshot  最新快照（用于填入本期真实数字）
  * @param {object=} params.status   状态对象（用于展示有效国家数与降级原因）
- * @param {object=} params.constants 阈值（展示口径时用）
  */
 export function renderAboutHtml(params = {}) {
   const snapshot = params.snapshot || {};
   const status = params.status || null;
   const stats = snapshot.stats || {};
-  const limits = params.constants || {};
+  const sampleSize = stats.itemsAfterDedupe;
 
-  const validCountries = status
-    ? status.countries.filter((entry) => entry.itemsFetched >= 10).length
-    : stats.countriesValid;
+  const validCountries = stats.countriesValid ?? status?.countries.filter((entry) => entry.itemsFetched >= MIN_ITEMS_VALID).length;
   const configuredCountries = status
     ? status.countries.length
     : stats.countriesConfigured ?? validCountries;
@@ -83,6 +80,7 @@ ${headMeta({
   h2 { font-family:var(--serif); font-size:21px; font-weight:600; margin:38px 0 12px; padding-top:20px; border-top-color:var(--line); }
   p,li { color:rgba(226,233,242,.84); }
   .lede { color:var(--muted); }
+  .site-address { overflow-wrap:anywhere; }
   .card { background:linear-gradient(155deg,rgba(12,32,52,.86),rgba(5,17,30,.7)); border-color:var(--line); }
   .card p { color:var(--muted); }
   th,td { border-bottom-color:rgba(255,255,255,.075); }
@@ -97,25 +95,34 @@ ${DRAFT_CSS_TAG}
 <body>
 <div class="wrap">
   <h1>关于本站</h1>
-  <p class="lede">同一时刻，把 ${countryCountLabel} 的头条并排放，看哪些事件大家都在报、哪些只有个别地方在报。</p>
+  <p class="lede">同一件事，各国的头条怎么写？世界头条切片把 ${countryCountLabel} 的新闻样本放在一起，方便你对照标题、来源和选题变化。</p>
+  <p class="site-address">本站地址：<a href="${PUBLIC_URL}">${escapeHtml(PUBLIC_URL)}</a></p>
 
   <div class="card">
-    <p><b>它不是新闻阅读器。</b>没有图片、不转载正文全文，也不做推荐。只做一件事：让同一时间点上不同地方的选题差异可见。</p>
-    <p>本期：<b>${validCountries ?? '—'} 个国家</b> · ${stats.itemsAfterDedupe ?? '—'} 条标题 · ${stats.clusters ?? '—'} 个事件簇</p>
+    <p>本期样本：<b>${validCountries ?? '—'} 个有效国家</b> · ${sampleSize ?? '—'} 条标题 · ${stats.clusters ?? '—'} 组事件</p>
+    <p>这里不是新闻阅读器。本站不转载新闻图片或全文，也不做个性化推荐。</p>
   </div>
 
+  <h2>怎么读这张切片</h2>
+  <ul>
+    <li><b>看同一件事：</b>点开世界总览中的标题，再选「两国对照」，就能并排查看两国的标题和来源。地球上的金线连接同报国家，线条方向不表示消息传播路径。</li>
+    <li><b>看同一个国家：</b>点击地球上的标记或底部国名，查看该国最多 ${DISPLAY_ITEMS} 条精选标题。对照页会展示完整样本中与这件事相关的报道。</li>
+    <li><b>看两期变化：</b>有两期数据可供比较时，点顶部「回看」，切换两期各自同报国家最多的 5 条事件。时间均为北京时间。</li>
+    <li><b>播放本期：</b>总览中至少 3 国同报的事件会生成导览票根。可以跳到感兴趣的章节，播放结束后保存本期纪念票。</li>
+  </ul>
+
   <h2>数据来源</h2>
-  <p>全部来自 <b>Google News Top Stories 的公开 RSS</b>。每个国家取一个聚合源（按语言与地区参数区分），每 12 小时抓一次每国前 15 条。</p>
+  <p>全部来自 <b>Google News Top Stories 的公开 RSS</b>。每个国家取一个聚合源（按语言与地区参数区分），每天采集两次，每国目标为 ${LIMIT_PER_COUNTRY} 条，去重和筛查后可能少于这个数量。</p>
   <p>这意味着：<b>我们看到的是算法排序结果，不是任何一家报纸的头版</b>。同一个国家换一个源，头条会不一样。</p>
 
   <h2>四类标记怎么算</h2>
   <table>
     <thead><tr><th>标记</th><th>含义与口径</th></tr></thead>
     <tbody>
-      <tr><td>共识计数</td><td>同一条标题在多少个国家的样本里出现过。跨语言比较，靠语义向量判断"是不是同一件事"，不是比对字面。同一国家多条只计 1 次。</td></tr>
+      <tr><td>共识计数</td><td>同一事件出现在多少个国家的样本中。程序通过语言模型或语义向量把不同语言的标题归组，每国只计一次。</td></tr>
       <tr><td>本期未包含</td><td>这件事有足够多国家在报，但这个国家的样本里没有出现。<b>仅指样本中没有出现</b>，不代表该国媒体没有报道。</td></tr>
       <tr><td>议程偏移</td><td>该国当日头条的主题结构，与其他国家平均结构的差异档位（留一法，用 JS 散度衡量）。<b>这是描述性指标，不代表立场，也不代表内容质量。</b></td></tr>
-      <tr><td>共识条</td><td>当期最广泛共同报道的事件。只在达到门槛时出现：报道国数 ≥ max(${limits.TAU_MIN ?? 6}, 有效国数的 60%)，且簇内凝聚度达标。</td></tr>
+      <tr><td>较上次突变</td><td>与上一期相比，只有该国参与同报的事件和头条的主题分布都明显变化时，才会显示这项标记。</td></tr>
     </tbody>
   </table>
   <p>所有标记都是<b>自动生成</b>，可能存在误差。它们是对样本的描述，不构成任何事实断言。</p>
@@ -126,7 +133,7 @@ ${DRAFT_CSS_TAG}
   <h2>必须说清楚的局限</h2>
   <ul>
     <li><b>样本是算法排序结果</b>，不是报纸头版，也不代表编辑判断。</li>
-    <li><b>"本期未包含"不等于"未报道"</b>。每国样本只有 15 条，漏掉是常态。</li>
+    <li><b>"本期未包含"不等于"未报道"</b>。每国样本通常只有十几条，漏掉是常态。</li>
     <li><b>单一聚合源不能代表一国的媒体生态</b>。它只反映这家聚合服务在该地区的排序。</li>
     <li><b>跨语言匹配会出错</b>。同一主题的不同事件有可能被判为同一件事，也可能把同一件事拆成两件。阈值仍在标定中。</li>
     <li><b>主题分类是粗略的</b>，相邻类别之间存在混淆，因此"议程偏移"只作参考。</li>
@@ -141,18 +148,14 @@ ${DRAFT_CSS_TAG}
   <h2>翻译</h2>
   <p>译文由机器生成（当前提供商见状态页），<b>可能出错</b>。每条标题下方保留原文，<b>原文以链接指向的页面为准</b>。若译文与原文冲突，以原文为准。</p>
 
-  <h2>访问说明</h2>
-  <div class="mark">
-    本站面向中国大陆读者。页面上的全部内容——标题、译文、四类标记、来源名、时间——<b>无需任何境外网络即可完整阅读</b>。
-  </div>
-  <p>但需要说明：<b>部分来源网站本身可能需要可访问境外网络才能打开</b>。这是对方站点的可达性问题，不是本站能解决的。本站不提供、也不引导任何绕过手段。如果你只想核对本站给出的结论，只看页面内容即可完成，不需要点开任何外链。</p>
-
-  <h2>链接怎么处理</h2>
-  <p>除中国源外，每条标题点进去是<b>站内的事件档案</b>：同一件事在各国被报道时的原始标题与来源，按国家排开。要去原站，点旁边的来源名——<b>直达发布方真实域名，不经过任何中转页</b>。<b>中国源标题直接跳转原文</b>，不经过站内弹层。如果某条链接无法还原出真实域名，该条就不显示为可点链接，只保留标题与来源名——宁可不给出口，也不把你送进一个看不出终点的地方。</p>
+  <h2>访问与原文链接</h2>
+  <p>本站由 Cloudflare Workers 托管，使用免费的 <code>workers.dev</code> 子域名。不同网络的访问情况可能不同。页面加载后，可以直接阅读标题、译文和样本标记。</p>
+  <p>点开国家视图中的标题可以查看摘要和站内的事件档案。选择「读原文」会直达发布方真实域名。中国源标题直接链接到原文。无法确认原文地址时，页面保留标题和来源名，省略外链。</p>
+  <p>部分来源网站在你所在的网络可能无法打开。本站不提供、也不引导任何绕过手段。</p>
 
   <h2>更新节奏与故障处理</h2>
-  <p>每天两次：北京时间 14:00 与次日 00:00。抓取失败的国家会在状态页标注，连续失败次数公开；样本不足的国家不参与共识分母，也不参与"未包含"与"议程偏移"的判断。</p>
-  <p>实时状况见 <a href="status.html">数据状态</a>。</p>
+  <p>每天计划在北京时间 00:00 和 14:00 启动采集，实际执行和发布时间可能延后。快照按 6 小时时段归档，页面显示该时段的起始时间。</p>
+  <p>样本不足的国家不参与相应指标的计算。各国采集结果与连续失败次数见 <a href="status.html">数据状态</a>。</p>
 
   <h2 id="credits">素材与许可</h2>
   <p>首页的三维地球使用以下开放素材；站内不加载任何第三方运行时请求，纹理与脚本均随站点同源提供。</p>

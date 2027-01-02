@@ -10,6 +10,9 @@ import { escapeHtml } from './render-utils.mjs';
 
 export const SITE_NAME = '世界头条切片';
 
+// 当前生产站点地址；更换托管或绑定自定义域名时集中修改。
+export const PUBLIC_URL = 'https://word-headlines-snapshot.1816414891.workers.dev/';
+
 /**
  * 内联 favicon：深色方块 + 一道斜杠。
  * 用 data: URI 而不是 <link> 到文件——少一个请求，也少一个可能 404 的资源。
